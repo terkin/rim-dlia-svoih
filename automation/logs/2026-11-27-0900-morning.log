@@ -2124,3 +2124,142 @@ __pycache__/
 ?? docs/it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html
 ?? docs/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Пост: Рим 27.11 — смуги для автобусів, безкоштовні мінерали й Терзіні (uk+it)" && git push origin main 2>&1 | tail -5
+To github.com:terkin/rim-dlia-svoih.git
+   74ccc1d..84d3b8a  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md --cover covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.png 2>&1 | tail -10
+Пост: 1020 символів · 2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md · обкладинка 2026-11-27-rome-bus-lanes-free-weekend-terzini.png
+  message_id=33
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.workflow_runs[0] | {status, conclusion, created_at, updated_at, commit}' 2>&1 | head -20
+expected an object but got: array ([{"commit":"84d3b8ad8fdef ...])
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | {status, error, created_at, updated_at, commit}'
+{"commit":"84d3b8ad8fdef9e1ddf32adeb04695e1853e1813","created_at":"2026-11-27T08:11:46Z","error":{"message":null},"status":"building","updated_at":"2026-11-27T08:11:46Z"}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 12); do s=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0].status'); echo "$i: $s"; [ "$s" = "built" ] && break; [ "$s" = "errored" ] && break; sleep 20; done
+1: built
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 55
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+ids=re.findall(r'data-post=\"rim_dlia_svoih/(\d+)\"',t)
+print('last ids:',ids[-4:])
+txt=re.sub(r'<[^>]+>',' ',t); txt=html.unescape(txt); txt=re.sub(r'\s+',' ',txt)
+i=txt.find('27.11')
+print(txt[max(0,i-400):i+1400] if i>0 else txt[-1200:])
+"
+last ids: ['30', '31', '32', '33']
+ Римі 🚆 Рим, 25.11: аеропорт без поїздів, Борроміні й лід безкоштовно FL1 / Leonardo Express: 26–29.11 поїзди скасовані між Roma Ostiense і Fiumicino. Замість них автобуси із зупинками на всіх станціях; Leonardo Express — автобус Termini–Fiumicino. Час у дорозі довший, місць менше. Складаний велосипед до 40×30×15 см можна, самокати — ні. Довідка: 800 892 021. ZTL/Sosta: онлайн-дозволи не працюють 27.11 17:00 — 29.11 18:00. Оформіть заздалегідь. Безкоштовно: Sala Alessandrina Борроміні (Corso del Rinascimento 40) і виставка про Колізей до 15.01, вт/ср/пт 14–18, чт 9–13. Ковзанка: Colle Oppio, 4.12–28.02, 10–20, вхід вільний, метро B Colosseo. Погода: сьогодні жовте попередження — дощ, грози, вітер. Деталі: https://ucrainiroma.it/posts/2026-11-25-rome-fl1-airport-borromini-ice-rink.html 3 views 08:38 Рим для своїх | Українці в Римі 🎄 Рим, 26–29.11: безкоштовний Ватикан, шоколад і Christmas World 🪪 CIE, open day 28–29.11: запис — з 9:00 пʼятниці 27.11 на prenotazionicie.interno.gov.it , без нього не приймають. Субота: Municipi II (Dire Daua 11, 8–13), III (Fracchia 45, 8–17), VII (Cinecittà 11 і Fortifiocca 71), XIII (Aurelia 470), XV (Bassano 10) — 8:30–16. Центр (Cinque Lune, Sonnino, Santa Maria Maggiore, Petroselli 52): сб 8:30–16:30, нд 8:30–12:30. Взяти: підтвердження, фото, картку, документ. 🍫 Roma Chocolate: 27–29.11, piazza Risorgimento, 10–23, вхід вільний, метро A. 🎄 Christmas World: з 28.11, Вілла Боргезе (вхід piazzale delle Canestre), 10–20 до 10.01. Дорослий від 12,50 €, діти 3–11 від 10,50 €, онлайн на 2 € дешевше. 🏛 Нд 29.11: Музеї Ватикану безкоштовно, 9–14, останній вхід 12:30, без бронювання — приходьте рано. 🌤 Вихідні сухі й холодні: сб 8–15 °C, нд 7–14 °C. FL1 до аеропорту — автобуси до 29.11. Деталі: https://ucrainiroma.it/posts/2026-11-25-rome-weeke
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://ucrainiroma.it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html" "https://ucrainiroma.it/it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html" "https://ucrainiroma.it/covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.png"; do echo "$(curl -s -o /dev/null -w '%{http_code}' "$u") $u"; done
+200 https://ucrainiroma.it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html
+200 https://ucrainiroma.it/it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html
+200 https://ucrainiroma.it/covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.png
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+i=t.find('data-post=\"rim_dlia_svoih/33\"')
+seg=t[i:i+6000] if i>0 else ''
+seg=re.sub(r'<br\s*/?>','\n',seg)
+seg=re.sub(r'<[^>]+>',' ',seg); seg=html.unescape(seg); seg=re.sub(r'[ \t]+',' ',seg)
+print(seg[:1800])
+"
+data-post="rim_dlia_svoih/33" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6MzMsInQiOjE3OTU3NjcxNDYsImgiOiJiMTc5MWVkZjIwNjRkMmViNDgifQ">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Рим для своїх | Українці в Римі 
+
+
+ 
+ 
+ 🚌 Рим, 27.11: автобуси, безкоштовні мінерали й Терзіні 
+
+ 🚌 Транспорт: Кампідолій планує 180 км захищених смуг для автобусів (бар'єри, камери, зелене світло) і скасування зупинок, де ніхто не заходить — за даними датчиків Atac. За 5 років швидкість автобусів упала з 16 до 9 км/год. Biciplan: 1000 км велодоріжок, зроблено 120. План ще не діє.
+
+ 🪨 Безкоштовно 28–29.11: Roma Mineral Show, Ergife Palace Hotel (via Aurelia 619), 9–19 — мінерали, фосилії, майстер-класи. Music Day: вініл, Mercure Roma West (viale degli Eroi di Cefalonia 301), 10–20. Urban Bazar у MAXXI — лише сб 28.11, 11–19:30, via Guido Reni 4A, pet-friendly.
+
+ 🎨 З 27.11: Терзіні «Are you in love? Yes, I'm in Rome», Palazzo Merulana (via Merulana 121) до 10.01. Ср–пт 12–20, сб–нд 10–20, пн–вт зачинено. 13 € / 11 € / 8 € (7–25 років).
+
+ 📚 Libridine! до 29.11: 60 книгарень, вхід вільний.
+
+ 🌤 Сьогодні дощ, 10–14 °C; вихідні сухі: сб 7–15, нд 5–15. Куртка на вечір.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html 
+ 
+ 
+ 
+ 1 view 08:11 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ TWeb.init();
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -c "2026-11-27-rome-bus-lanes-free-weekend-terzini" docs/index.html docs/it/index.html docs/sitemap.xml docs/rss.xml && curl -s https://ucrainiroma.it/ | grep -o "2026-11-27-rome-bus-lanes-free-weekend-terzini.html" | head -2
+docs/index.html:4
+docs/it/index.html:4
+docs/sitemap.xml:2
+docs/rss.xml:2
+2026-11-27-rome-bus-lanes-free-weekend-terzini.html
+2026-11-27-rome-bus-lanes-free-weekend-terzini.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://ucrainiroma.it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html | grep -oE "Ergife|Merulana|Libridine|Open-Meteo" | sort | uniq -c
+3 Ergife
+   5 Libridine
+  12 Merulana
+   1 Open-Meteo
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 27 листопада опубліковано.
+
+**Що в пості (5 римських тем):**
+1. 🚌 План Кампідолію: 180 км захищених смуг для автобусів, скасування порожніх зупинок за даними датчиків Atac, Biciplan на 1000 км велодоріжок (зроблено 120).
+2. 🪨 Безкоштовні вихідні: Roma Mineral Show (Ergife, 28–29.11, 9–19), Music Day / Fiera del Disco (Mercure Roma West, 10–20), Urban Bazar у MAXXI (сб 28.11, 11–19:30).
+3. 🎨 Виставка П’єтро Терзіні «Are you in love? Yes, I’m in Rome» у Palazzo Merulana (27.11–10.01, години й квитки 13/11/8 €).
+4. 📚 Libridine! — останній вікенд, 60 книгарень, вхід вільний.
+5. 🌤 Погода: сьогодні дощ 10–14 °C, вихідні сухі 5–15 °C; анонс Bryan Adams у WeGil з 6.12.
+
+**Файли:**
+- `content/extra/2026-11-27-rome-bus-lanes-free-weekend-terzini.md`
+- `content/it/2026-11-27-rome-bus-lanes-free-weekend-terzini.md`
+- `content/channel/2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md` — 1020 символів
+- `covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.png` (1080×810)
+
+**Публікація та перевірка:**
+- Telegram: message_id **33**, пост видно на `t.me/s/rim_dlia_svoih`
+- Сайт: https://ucrainiroma.it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html — 200
+- IT-версія: https://ucrainiroma.it/it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html — 200
+- Обкладинка: 200; GitHub Pages build — **built**; IndexNow — **HTTP 200** (55 URL)
+- Коміт і push: `84d3b8a`
+
+**Окремо:** незавершений чернетковий матеріал від 26.11 (без обкладинки, через це ламався `site.py`) переміщено в `automation/archive/2026-11-26/`, а не видалено. Він не публікувався і на сайт не потрапив.
+exit=0

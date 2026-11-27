@@ -1,0 +1,861 @@
+=== 2026-11-27 19:21:51 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project process.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh && date
+total 288
+drwxr-xr-x@  22 501  staff    704 Nov 27 09:11 .
+drwxr-x---+ 169 501  staff   5408 Nov 27 15:35 ..
+-rw-r--r--@   1 501  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 501  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 501  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 501  staff    448 Nov 27 09:11 .git
+-rw-r--r--@   1 501  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 501  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 501  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 501  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 501  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 501  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 501  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 501  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 501  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  63 501  staff   2016 Nov 27 09:10 covers
+drwxr-xr-x@  14 501  staff    448 Nov 27 09:11 docs
+-rw-r--r--@   1 501  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 501  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 501  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 501  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 501  staff    128 Nov  9 14:03 reports
+Fri Nov 27 19:21:54 CET 2026
+> build · deepseek-v4.1-flash-free
+Today is Friday, Nov 27, 2026, 19:21. Evening edition — post about Sat Nov 28 and the weekend. Let me check today's existing posts and collect news.
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra/ | tail -20; echo "---CHANNEL---"; ls -la /Users/terkin/rim-dlia-svoikh/content/channel/ | tail -10
+-rw-r--r--@  1 501  staff  1521 Nov 10 08:57 2026-11-10-rent.md
+-rw-r--r--@  1 501  staff  1924 Nov 11 08:58 2026-11-11-lazio-irpef.md
+-rw-r--r--@  1 501  staff  6507 Nov 11 11:01 2026-11-11-rent-long-term.md
+-rw-r--r--@  1 501  staff  3129 Nov 12 08:53 2026-11-12-school-alerts.md
+-rw-r--r--@  1 501  staff  4274 Nov 13 11:13 2026-11-13-peace-talks-eu.md
+-rw-r--r--@  1 501  staff  3064 Nov 13 11:19 2026-11-13-weekend-14-15.md
+-rw-r--r--@  1 501  staff  3365 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 501  staff  3638 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 501  staff  4159 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 501  staff  3255 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 501  staff  3737 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 501  staff  3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 501  staff  4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 501  staff  4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 501  staff  5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 501  staff  5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 501  staff  7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 501  staff  9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 501  staff  7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 501  staff  8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+---CHANNEL---
+-rw-r--r--@  1 501  staff  1289 Nov 19 10:19 2026-11-19-shenzhen-berlin-post.md
+-rw-r--r--@  1 501  staff  1385 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums-post.md
+-rw-r--r--@  1 501  staff  1336 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures-post.md
+-rw-r--r--@  1 501  staff  1403 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1-post.md
+-rw-r--r--@  1 501  staff  1325 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar-post.md
+-rw-r--r--@  1 501  staff  1240 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov-post.md
+-rw-r--r--@  1 501  staff  1177 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+-rw-r--r--@  1 501  staff  1194 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+-rw-r--r--@  1 501  staff  1381 Nov 25 19:57 2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+-rw-r--r--@  1 501  staff  1467 Nov 27 09:10 2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+! ANSA Lazio: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Corriere Roma: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Il Messaggero Roma: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Il Tempo: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! AGI: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Adnkronos: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Il Sole 24 Ore: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Il Fatto Quotidiano: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 0 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+No network from Python DNS. Let me read today's morning post and try fetching news via webfetch.
+[0m→ [0mRead content/extra/2026-11-27-rome-bus-lanes-free-weekend-terzini.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -c 2000 automation/candidates.json; echo; ls covers/ | tail -20
+{
+  "generated_at": "2026-11-27T18:21:57.104264+00:00",
+  "count": 0,
+  "items": []
+}
+2026-11-19-shenzhen-berlin.svg
+2026-11-20-rome-weekend-cie-museums.png
+2026-11-20-rome-weekend-cie-museums.svg
+2026-11-21-rome-open-day-markets-closures.png
+2026-11-21-rome-open-day-markets-closures.svg
+2026-11-21-rome-weekend-parade-fl1.png
+2026-11-21-rome-weekend-parade-fl1.svg
+2026-11-22-rome-week-panettone-bazar.png
+2026-11-22-rome-week-panettone-bazar.svg
+2026-11-23-rome-tram3-free-exhibitions-25nov.png
+2026-11-23-rome-tram3-free-exhibitions-25nov.svg
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.png
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.svg
+2026-11-25-rome-fl1-airport-borromini-ice-rink.png
+2026-11-25-rome-fl1-airport-borromini-ice-rink.svg
+2026-11-25-rome-weekend-cie-christmas-chocolate.png
+2026-11-25-rome-weekend-cie-christmas-chocolate.svg
+2026-11-27-rome-bus-lanes-free-weekend-terzini.png
+2026-11-27-rome-bus-lanes-free-weekend-terzini.svg
+generate.py
+> build · deepseek-v4.1-flash-free
+Morning post covered: Mineral Show, Fiera del Disco, Urban Bazar MAXXI, Terzini, Libridine!. I need fresh Roman events for Nov 28–29. Let me fetch news.
+[0m✗ [0mWebFetch https://news.google.com/rss/search?q=Roma+mostre+novembre+2026&hl=it&gl=IT&ceid=IT:it failed
+[91m[1mError: [0mStatusCode: non 2xx status code (429 GET https://news.google.com/rss/search?q=Roma+mostre+novembre+2026&hl=it&gl=IT&ceid=IT:it)
+[0m% [0mWebFetch https://news.google.com/rss/search?q=Roma+eventi+weekend+28+29+novembre&hl=it&gl=IT&ceid=IT:it 
+> build · deepseek-v4.1-flash-free
+Good leads. Let me dig into the key items: road closures, free museums Sunday, Christmas World, and transport.
+[0m% [0mWebFetch https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMWRYMVF1ek1wVWxIUnZrUUtmTTVkQnBsRG9WSzByYjhUMHVjeTNIa082UndicG1OTFZhRnVaQ1phVlNZa21nUHdpQ1VNeENKTFcyWnRVcjd5VTlSMkJkYzNMNTB6NTJ0MF9XcDZEQWg0ZUV6MG8wdmd2eVlYX2V0el9rLVF4ZTNFVUlN?oc=5 
+[0m% [0mWebFetch https://news.google.com/rss/articles/CBMimgFBVV95cUxQY2k4bEpxU2lqYU9uZGMxdjRnZk1URmd6N3Z3NE5kZHFIeEsxWlBRT0VGbnctc0t1YXNUZ3NWMU5La1p3d0VSNDNOOC1GZ3BUb2RELUV5VGpJQUhzNWRyc3AxOXVOY1VEQWhPRmMwMVFkZkE0OUNYTmNrV21jdDNPWmlxWWFXdWY2cGJGN3c3eUt1RXZkUThrREJ3?oc=5 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Firecrawl "musei gratis Roma domenica 29 novembre 2026 domenica al museo" 
+[0m◈ [0mWeb Search via Firecrawl "Roma strade chiuse sabato 28 domenica 29 novembre 2026 cortei viabilità" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 20 -A "Mozilla/5.0" "https://www.romatoday.it/cronaca/strade-chiuse-roma-28-29-novembre-2026.html" -o /tmp/rt.html -w "%{http_code} %{size_download}\n"
+000 0
+[0m✗ [0mWebFetch https://www.comune.roma.it/web/it/notizia.page?contentId=PRO403419 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.comune.roma.it/web/it/notizia.page?contentId=PRO403419)
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.romatoday.it/cronaca/strade-chiuse-roma-28-29-novembre-2026.html failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.romatoday.it/cronaca/strade-chiuse-roma-28-29-novembre-2026.html)
+[0m✗ [0mWebFetch https://www.romatoday.it/eventi/weekend/28-29-novembre-2026.html failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.romatoday.it/eventi/weekend/28-29-novembre-2026.html/)
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/ 
+> build · deepseek-v4.1-flash-free
+Excellent leads. Let me read the weekend events page and road closures.
+[0m% [0mWebFetch https://www.romatoday.it/attualita/strade-chiuse-roma-sabato-28-domenica-29-novembre-2026.html 
+[0m% [0mWebFetch https://www.romatoday.it/eventi/weekend/28-29-novembre-2026-roma-cosa-fare.html 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+Rich material. Let me verify the practical items (CIE open day, bulky waste) and Christmas World details, plus check for panettone overlap.
+[0m% [0mWebFetch https://www.romatoday.it/eventi/christmas-world-villa-borghese-date-natale-2026.html 
+[0m% [0mWebFetch https://www.romatoday.it/attualita/carta-identita-roma-open-day-cie-28-29-novembre-2026.html 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,40p' content/extra/2026-11-22-rome-week-panettone-bazar.md
+🎄 **Рим 23–29 листопада: Panettone Maximo, Urban Bazar і сухі, але холодні вихідні**
+
+Тиждень починається з хорошої новини для тих, хто їздить електричкою, а завершується двома безкоштовними маркетами й фестивалем панетоне. Ось п'ять речей, які варто знати.
+
+**🚆 FL1 з понеділка знову їде через центр**
+Вікендові роботи на майбутній станції Pigneto завершилися, тож з 23 листопада FL1 Orte–Fiumicino знову проходить між Roma Tiburtina і Roma Ostiense, а FL3 — за звичайним маршрутом. Якщо летите з Fiumicino, все одно виїжджайте із запасом: на цій лінії часто бувають затримки.
+
+**🌧 Погода: сухо у вівторок, зливи в середу й четвер**
+• Понеділок: до +18, мінлива хмарність, без дощу.
+• Вівторок: найкращий день тижня — сухо, до +16.
+• Середа–четвер: дощі й грози, до 26 мм опадів у середу, +15–16. Парасолька й непромокальне взуття обов'язкові.
+• П'ятниця: короткі зливи, +15.
+• Вихідні 28–29 листопада: без опадів, але холодно — +14 вдень і лише +5–7 вночі. Легка куртка вже не врятує, беріть тепліший шар.
+
+**✨ Christmas Garden в Орто Ботаніко — вечірня прогулянка серед світла**
+Просто зараз, до 10 січня, Ботанічний сад у Трастевере (largo Cristina di Svezia 23A) перетворений на двокілометровий маршрут зі світловими інсталяціями. Відкрито щодня з 17:00 до 23:00, останній вхід — о 21:00; на прогулянку варто закласти 1,5–2 години. Квитки краще брати онлайн: від €15,90 для дорослих (у касі — від €18), діти 6–14 років — від €12,90, до 5 років — безкоштовно. Вхід за сеансами кожні 30 хвилин, тому запізнюватися не варто. Гарний варіант на понеділок увечері або на будь-який сухий вечір тижня.
+
+**🛍 Urban Bazar у MAXXI — субота, 28 листопада, безкоштовно**
+Останній маркет 2026 року в Mediterraneo al MAXXI (via Guido Reni 4A), з 11:00 до 19:30. Незалежні бренди: трикотаж і кашемір, прикраси, шкіряні сумки, декор для дому, косметика. Вхід вільний, зручно доїхати метро A до Flaminio або трамваєм. Гарна нагода купити подарунки без натовпу й заодно зайти в музей.
+
+**🥖 Panettone Maximo — неділя, 29 листопада, EUR**
+Восьмий фестиваль італійського панетоне в Salone delle Fontane (via Ciro il Grande 10), з 11:00 до 20:00. Пекарні й кондитерські з усієї Італії змагаються за титул найкращого класичного та шоколадного панетоне, поруч — дегустації й святковий ярмарок. Квиток на вході €20, онлайн до 28 листопада — €15; діти до 12 років безкоштовно. Метро B до EUR Palasport, далі пішки.
+
+**🎁 Arché Natale — субота й неділя, 28–29 листопада, вхід вільний**
+Благодійний маркет у залі церкви Santa Maria Addolorata (via Tagliamento 4, квартал Trieste), з 10:00 до 19:00. Одяг, handmade, домашні солодощі та подарунки від компаній-партнерів; усі збори йдуть на проєкти підтримки мам і дітей у складних ситуаціях. Гарний спосіб зробити подарунки з користю.
+
+**Коротко:** безкоштовно — Urban Bazar і Arché Natale; з дітьми — Panettone Maximo (до 12 років безкоштовно) або Christmas Garden; на понеділок увечері — Christmas Garden; у середу й четвер плануйте домашні справи, а не довгі прогулянки.
+
+Джерела: RomaToday (20–22.11 — Panettone Maximo, Urban Bazar, Arché Natale, Christmas Garden), Christmas Garden Roma (графік і квитки), Vivere Roma (10.11 — графік робіт FL1/FL3 у листопаді), Open-Meteo (прогноз 23–29.11).
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -il "christmas world\|harry potter\|risorgimento\|carta d'identità\|cie\|panettone maximo\|ruota panoramica\|eur" content/extra/*.md content/channel/*.md 2>/dev/null | tail -20
+content/extra/2026-11-11-lazio-irpef.md
+content/extra/2026-11-13-weekend-14-15.md
+content/extra/2026-11-16-week-ahead.md
+content/extra/2026-11-17-inflation-strike.md
+content/extra/2026-11-18-kerch-summit-museums.md
+content/extra/2026-11-20-rome-weekend-cie-museums.md
+content/extra/2026-11-21-rome-weekend-parade-fl1.md
+content/extra/2026-11-22-rome-week-panettone-bazar.md
+content/extra/2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md
+content/extra/2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+content/channel/2026-11-13-weekend-14-15-post.md
+content/channel/2026-11-16-week-ahead-post.md
+content/channel/2026-11-18-kerch-summit-museums-post.md
+content/channel/2026-11-19-shenzhen-berlin-post.md
+content/channel/2026-11-20-rome-weekend-cie-museums-post.md
+content/channel/2026-11-21-rome-weekend-parade-fl1-post.md
+content/channel/2026-11-22-rome-week-panettone-bazar-post.md
+content/channel/2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+content/channel/2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && echo "=== 25.11 weekend ===" && sed -n '1,40p' content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md
+=== 25.11 weekend ===
+🎄 **Рим, 26–29 листопада: безкоштовна неділя у Ватикані, шоколад біля Сан-П'єтро й відкриття Christmas World**
+
+Найближчі чотири дні в Римі щільні: у п'ятницю о 9:00 відкривається запис на CIE, у суботу стартує найбільший різдвяний парк у Віллі Боргезе, а в неділю — безкоштовний вхід у Музеї Ватикану. Плюс ярмарок шоколаду, який працює всі три дні.
+
+**🪪 Carta d'identità elettronica: open day 28–29 листопада, запис — з 9:00 п'ятниці**
+Місто відкриває у суботу п'ять муніципій і кілька центральних пунктів, у неділю — лише центральні. Без попереднього запису не приймають: слоти з'являться 27 листопада з 9:00 на порталі МВС prenotazionicie.interno.gov.it і розійдуться швидко.
+
+Куди йти в суботу 28.11:
+• Municipio II — via Dire Daua 11, 8:00–13:00;
+• Municipio III — via Fracchia 45, 8:00–17:00;
+• Municipio VII — piazza Cinecittà 11 і via Fortifiocca 71, 8:30–16:00;
+• Municipio XIII — via Aurelia 470, 8:30–15:30;
+• Municipio XV — via Enrico Bassano 10, 8:30–16:00.
+
+У суботу й неділю також працюють колишні туристичні пункти: piazza delle Cinque Lune, piazza Sonnino, piazza Santa Maria Maggiore і пункт видачі via Petroselli 52. Субота — 8:30–16:30, неділя — 8:30–12:30.
+
+Що взяти: підтвердження запису, свіжу фотокартку, банківську картку для оплати і старий документ (або заяву про втрату). Порада: обирайте пункт за 10–15 хвилин від дому — у суботу в центрі буде натовп.
+
+Нагадування: з 31 січня 2027 року діє лише електронна картка, паперові поступово виходять з обігу.
+
+**🍫 Roma Chocolate: 27–29 листопада, piazza Risorgimento, 10:00–23:00, вхід вільний**
+Просто біля стін Ватикану, за десять хвилин пішки від метро Ottaviano (лінія A), на три дні розкладають намети шоколатьє: плитки, праліне, гарячий шоколад, подарункові набори. Вхід безкоштовний, платите лише за те, що купуєте.
+
+Хороший варіант на суботу після open day або на неділю після Ватикану — все в одному районі. Увечері буде людно й прохолодно: вдягайтеся тепліше, бо площа відкрита.
+
+**🎄 Christmas World у Віллі Боргезе: відкривається 28 листопада**
+Найбільший різдвяний парк Європи повертається на Galoppatoio у Віллі Боргезе (вхід з piazzale delle Canestre) і працює щодня 10:00–20:00 до 10 січня 2027 року.
+
+У квиток входять сама територія, головна сцена, паради, шоу й зустрічі з персонажами, Snow Village і аквагрим. Каруселі, ковзанка, гірка й їжа — окремо.
+
+Ціни залежать від дня: дорослий квиток — 12,50 € у «низький» день, 16,50 € у стандартний, 18,50 € у пік; діти 3–11 років — 10,50 / 13,50 / 15,50 €; сімейний пакет 2+2 — від 41 €. Діти до 3 років — безкоштовно. Вихідні зазвичай дорожчі, тож перед покупкою перевірте календар на christmasworld.net. Онлайн дешевше на 2 € з квитка, ніж у касі.
+
+Порада для новачків: у суботу зранку буде найбільше людей. Якщо йдете з дітьми — беріть квиток на 10:00 і виходьте до обіду, поки не стемніло й не похолодало.
+
+**🏛 Неділя 29 листопада: безкоштовні Музеї Ватикану, 9:00–14:00**
+Остання неділя місяця — традиційний безкоштовний вхід. Останній вхід о 12:30, черга буває довга: приходьте до відкриття або під кінець ранку. Бронювання не потрібне, але й гарантії, що встигнете, теж немає.
+
+Для тих, хто в Римі недавно: йдіть одразу в Сикстинську капелу, поки там відносно вільно, а потім повертайтеся в галереї. Плечі й коліна мають бути закриті.
+
+**🌤 Погода й транспорт на вихідні**
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "Christmas World\|Harry Potter\|Risorgimento\|carta d'identità\|CIE\|Olimpico\|Acilia\|Repubblica\|FL1" content/extra/2026-11-20-rome-weekend-cie-museums.md content/extra/2026-11-21-rome-weekend-parade-fl1.md content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md | head -40
+content/extra/2026-11-20-rome-weekend-cie-museums.md:1:🏛 **Рим 20–22 листопада: страйк, open day CIE і ніч музеїв**
+content/extra/2026-11-20-rome-weekend-cie-museums.md:6:**🪪 Open day carta d'identità: 21–22 листопада**
+content/extra/2026-11-20-rome-weekend-cie-museums.md:7:Місто відкриває додаткові вікна для електронного посвідчення (CIE). **Запис — з 09:00 п'ятниці 20.11** на порталі Agenda CIE Міністерства внутрішніх справ, місця до вичерпання.
+content/extra/2026-11-20-rome-weekend-cie-museums.md:22:Джерела: RomaToday (20.11 — страйк, гарантовані вікна, відхилення маршрутів; Musei in Musica), Vivere Roma (19.11 — open day CIE, адреси й години), ATAC і Trenitalia (гарантовані вікна), Musei in Comune, christmas-garden.it.
+content/extra/2026-11-21-rome-weekend-parade-fl1.md:1:🚆 **Рим на вихідні 21–22 листопада: парад, безкоштовні маркети й зміни на FL1**
+content/extra/2026-11-21-rome-weekend-parade-fl1.md:5:**🚆 Потяги: FL1 не їде між Tiburtina і Ostiense**
+content/extra/2026-11-21-rome-weekend-parade-fl1.md:7:• FL1 Orte–Fiumicino: рейси скасовані між Roma Tiburtina і Roma Ostiense. Працюють ділянки Orte–Tiburtina та Ostiense–Fiumicino.
+content/extra/2026-11-21-rome-weekend-parade-fl1.md:29:**Коротко:** з дітьми — парад або Game Vintage; без грошей — Ficus і парад; якщо летите — перевірте FL1 і виїжджайте заздалегідь.
+content/extra/2026-11-21-rome-weekend-parade-fl1.md:31:Джерела: Roma Servizi per la Mobilità і Trenitalia (21–22.11 — FL1/FL3, Pigneto), RomaToday (20.11 — перекриття, парад, FL1, Ama), Il Messaggero (20.11 — Ficus, Vegan Village, Christmas Parade), Roma Capitale (Ama il Tuo Quartiere), Open-Meteo (прогноз).
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:1:🎄 **Рим, 26–29 листопада: безкоштовна неділя у Ватикані, шоколад біля Сан-П'єтро й відкриття Christmas World**
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:3:Найближчі чотири дні в Римі щільні: у п'ятницю о 9:00 відкривається запис на CIE, у суботу стартує найбільший різдвяний парк у Віллі Боргезе, а в неділю — безкоштовний вхід у Музеї Ватикану. Плюс ярмарок шоколаду, який працює всі три дні.
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:21:**🍫 Roma Chocolate: 27–29 листопада, piazza Risorgimento, 10:00–23:00, вхід вільний**
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:26:**🎄 Christmas World у Віллі Боргезе: відкривається 28 листопада**
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:43:Нагадування про аеропорт: до неділі 29 листопада FL1 і Leonardo Express замінені автобусами (деталі — у дописі від 25 листопада). Онлайн-сервіс дозволів ZTL/Sosta не працює до 18:00 неділі, тож усе, що потрібно, оформте до 17:00 п'ятниці.
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:45:**Коротко:** 27.11 з 9:00 — запис на CIE; 28–29.11 — open day у 5 муніципіях і центрах (сб 8:30–16:30, нд 8:30–12:30); 27–29.11 — Roma Chocolate, piazza Risorgimento, 10–23, безкоштовно; з 28.11 — Christmas World у Віллі Боргезе, 10–20, від 12,50 €; 29.11 — безкоштовні Музеї Ватикану 9–14; вихідні сухі, але холодні.
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:47:Джерела: Roma Capitale (24.11 — open day CIE, адреси, години, запис з 27.11, перехід на CIE з 31.01.2027), Il Messaggero (24–25.11 — деталі open day), RomaToday (23–25.11 — Roma Chocolate, CIE), Corriere Roma (25.11 — Roma Chocolate, 10–23, вільний вхід), Christmas World / Turismo Roma (26.11 — дати 28.11–10.01, години, вхід з piazzale delle Canestre), LiveOfficialRome (24.11 — ціни off peak / standard / peak, доплата в касі), Roma.Com (23.11 — відкриття 28.11, безкоштовна неділя у Ватикані 9–14, останній вхід 12:30), 3BMeteo і MeteoPop (25.11 — прогноз на 28–29.11, температура й вітер).
+> build · deepseek-v4.1-flash-free
+Important: the Nov 25 post already covered CIE, Roma Chocolate, Christmas World, Vatican, FL1. I'll pick genuinely fresh items. Let me verify the remaining ones.
+[0m% [0mWebFetch https://www.romatoday.it/eventi/albero-natale-harry-potter-galleria-alberto-sordi.html 
+[0m% [0mWebFetch https://www.romatoday.it/eventi/natale-eur-programma-28-novembre-2026-10-gennaio-2027.html 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/eventi/black-market-pratibus-27-novembre-2026-10-gennaio-2027.html 
+[0m% [0mWebFetch https://www.romatoday.it/attualita/visitor-center-carme-archeologia-museo-roma-video.html 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe/Rome&start_date=2026-11-28&end_date=2026-11-29 
+[0m✗ [0mWebFetch https://www.romatoday.it/eventi/cultura/villaggi-natale-roma-2026.html failed
+[91m[1mError: [0mRequest timed out
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://news.google.com/rss/search?q=%22Natale+all%27Eur%22+ruota+panoramica+ingresso&hl=it&gl=IT&ceid=IT:it 
+> build · deepseek-v4.1-flash-free
+Now let me check the cover generator and site builder conventions.
+[0m→ [0mRead covers/generate.py 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,80p' automation/site.py
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "EXTRA\|def parse\|slug\|cover" automation/site.py | head -50
+7:  posts/<slug>.html   — окрема сторінка кожного поста
+8:  covers/*.png        — копії обкладинок
+32:COVERS = ROOT / "covers"
+34:EXTRA = ROOT / "content/extra"
+50:# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+186:    return {path.stem for path in EXTRA.glob("*.md")}
+189:def cover_files() -> list[Path]:
+194:def slug_from_cover(cover: Path) -> str:
+195:    return cover.stem
+198:def post_date(cover: Path) -> datetime:
+199:    return datetime.strptime(cover.name[:10], "%Y-%m-%d")
+257:    """Переклади постів: content/it/<slug>.md → текст."""
+269:    covers = cover_files()
+270:    if len(texts) != len(covers):
+272:            f"Постів {len(texts)}, обкладинок {len(covers)} — кількість має збігатися."
+276:    for text, cover in zip(texts, covers):
+277:        posts.append(make_post(text, cover, translations.get(cover.stem)))
+279:    posts.sort(key=lambda post: (post["date"], post["slug"]))
+280:    unknown = set(translations) - {post["slug"] for post in posts}
+288:def make_post(text: str, cover: Path, text_it: str | None = None) -> dict:
+289:    slug = slug_from_cover(cover)
+292:        "cover": cover,
+293:        "slug": slug,
+294:        "date": post_date(cover),
+297:        "url": f"{SITE_URL}/posts/{slug}.html",
+301:        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+307:    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+310:    for path in sorted(EXTRA.glob("*.md")):
+311:        cover = COVERS / f"{path.stem}.png"
+312:        if not cover.exists():
+313:            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+317:        posts.append(make_post(text, cover, translations.get(path.stem)))
+365:.post img{aspect-ratio:4/3;object-fit:cover;width:100%}
+391:.post-page .cover{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin:24px 0;box-shadow:var(--shadow)}
+411:    og_image = image or f"{SITE_URL}/covers/2026-11-09-intro.png"
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+696:        "image": f"{SITE_URL}/covers/{post['cover'].name}",
+716:  <div class="cover">
+717:    <img src="{SITE_URL}/covers/{post['cover'].name}" alt="{esc(title)}" width="1080" height="810">
+730:        image=f"{SITE_URL}/covers/{post['cover'].name}",
+835:    (DOCS / "covers").mkdir(parents=True)
+837:    for cover in COVERS.glob("*.png"):
+838:        shutil.copy2(cover, DOCS / "covers" / cover.name)
+856:        (DOCS / "posts" / f"{post['slug']}.html").write_text(
+866:            (DOCS / "it" / "posts" / f"{post['slug']}.html").write_text(
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-11-27-rome-bus-lanes-free-weekend-terzini.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls content/extra | tail -8 && echo "---CHANNEL---" && ls content/channel | tail -8 && echo "---IT---" && ls content/it | tail -8 && echo "---COVERS---" && ls covers/*.png | tail -6
+2026-11-21-rome-open-day-markets-closures.md
+2026-11-21-rome-weekend-parade-fl1.md
+2026-11-22-rome-week-panettone-bazar.md
+2026-11-23-rome-tram3-free-exhibitions-25nov.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+2026-11-25-rome-weekend-cie-christmas-chocolate.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+---CHANNEL---
+2026-11-21-rome-open-day-markets-closures-post.md
+2026-11-21-rome-weekend-parade-fl1-post.md
+2026-11-22-rome-week-panettone-bazar-post.md
+2026-11-23-rome-tram3-free-exhibitions-25nov-post.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+---IT---
+2026-11-21-rome-open-day-markets-closures.md
+2026-11-21-rome-weekend-parade-fl1.md
+2026-11-22-rome-week-panettone-bazar.md
+2026-11-23-rome-tram3-free-exhibitions-25nov.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+2026-11-25-rome-weekend-cie-christmas-chocolate.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+---COVERS---
+covers/2026-11-22-rome-week-panettone-bazar.png
+covers/2026-11-23-rome-tram3-free-exhibitions-25nov.png
+covers/2026-11-24-rome-parking-free-museums-chocolate-ensemble.png
+covers/2026-11-25-rome-fl1-airport-borromini-ice-rink.png
+covers/2026-11-25-rome-weekend-cie-christmas-chocolate.png
+covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/it/2026-11-27-rome-bus-lanes-free-weekend-terzini.md 
+[0m→ [0mRead content/channel/2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n '"file"\|"icon"' covers/generate.py | tail -30 && echo "---ICONS---" && grep -n 'icons\s*=\|def icon\|"home"\|"metro"\|"wallet"\|"calendar"\|"star"\|"tree"\|"gift"' covers/generate.py | head -40
+154:        "file": "2026-11-11-lazio-irpef",
+160:        "icon": "wallet",
+163:        "file": "2026-11-11-rent-long-term",
+169:        "icon": "home",
+172:        "file": "2026-11-11-kids",
+178:        "icon": "wheel",
+181:        "file": "2026-11-12-exhibitions",
+187:        "icon": "frame",
+190:        "file": "2026-11-13-money",
+196:        "icon": "wallet",
+199:        "file": "2026-11-14-weekend",
+205:        "icon": "pin",
+208:        "file": "2026-11-15-digest",
+214:        "icon": "mail",
+217:        "file": "2026-11-21-rome-open-day-markets-closures",
+223:        "icon": "pin",
+226:        "file": "2026-11-22-rome-week-panettone-bazar",
+232:        "icon": "pin",
+235:        "file": "2026-11-23-rome-tram3-free-exhibitions-25nov",
+241:        "icon": "wheel",
+244:        "file": "2026-11-24-rome-parking-free-museums-chocolate-ensemble",
+250:        "icon": "frame",
+253:        "file": "2026-11-25-rome-fl1-airport-borromini-ice-rink",
+259:        "icon": "metro",
+262:        "file": "2026-11-25-rome-weekend-cie-christmas-chocolate",
+268:        "icon": "pin",
+271:        "file": "2026-11-27-rome-bus-lanes-free-weekend-terzini",
+277:        "icon": "frame",
+401:  {icon(c["icon"], accent)}
+408:        path = OUT / f'{c["file"]}.svg'
+---ICONS---
+16:        "icon": "home",
+25:        "icon": "metro",
+34:        "icon": "wallet",
+79:        "icon": "metro",
+115:        "icon": "wallet",
+124:        "icon": "wallet",
+160:        "icon": "wallet",
+169:        "icon": "home",
+196:        "icon": "wallet",
+259:        "icon": "metro",
+282:def icon(kind: str, accent: str) -> str:
+306:    if kind == "home":
+312:    if kind == "wallet":
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py [90m[offset=255, limit=70][0m
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://www.romatoday.it/attualita/visitor-center-carme-archeologia-museo-roma-video.html\",\n  \"https://www.romatoday.it/eventi/albero-natale-harry-potter-galleria-alberto-sordi.html\",\n  \"https://www.romatoday.it/eventi/natale-eur-programma-28-novembre-2026-10-gennaio-2027.html\"\n];\nfor (const u of urls) {\n  const r = await fetch(u);\n  const t = await r.text();\n  const clean = t.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \");\n  console.log(\"=== \" + u);\n  for (const kw of [\"CARME\",\"Visitor Center\",\"via\",\"orari\",\"ingresso\",\"Harry\",\"albero\",\"18\",\"Eur\",\"ruota\",\"Oceania\",\"America\",\"gratis\",\"gratuito\",\"fino al\"]) {\n    let i = clean.indexOf(kw);\n    if (i>=0) console.log(\"[\"+kw+\"] ...\" + clean.slice(Math.max(0,i-200), i+400));\n  }\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/eventi/albero-natale-harry-potter-galleria-alberto-sordi.html\");\nconst t = await r.text();\nconst links = [...t.matchAll(/href=\"([^\"]*(?:kairos|romania|ensemble|black-market)[^\"]*)\"/gi)].map(m=>m[1]);\nconsole.log([...new Set(links)].join(\"\\n\"));\n\nconst w = await fetch(\"https://www.romatoday.it/attualita/raccolta-rifiuti-ingombranti-roma-sabato-28-domenica-29-novembre-2026.html\");\nconst wt = await w.text();\nconst clean = wt.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \");\nfor (const kw of [\"ingombranti\",\"28\",\"29\",\"punti\",\"orari\",\"AMA\",\"prenot\"]) {\n  let i = clean.indexOf(kw);\n  if (i>=0) console.log(\"[\"+kw+\"] ...\" + clean.slice(Math.max(0,i-250), i+500));\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const w = await fetch(\"https://www.romatoday.it/attualita/raccolta-rifiuti-ingombranti-roma-sabato-28-domenica-29-novembre-2026.html\");\nconst wt = await w.text();\nconst clean = wt.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \");\nconst i = clean.indexOf(\"Sabato 28 e domenica 29 novem\");\nconsole.log(clean.slice(i, i+2500));\n\nconst k = await fetch(\"https://www.romatoday.it/eventi/kairos-villetta-garbatella-29-novembre-2026.html\");\nconst kt = await k.text();\nconst kc = kt.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \");\nconst j = kc.indexOf(\"Kairos\");\nconsole.log(\"\\n=== KAIROS ===\\n\" + kc.slice(j, j+2200));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'PY'
+t = """🎄 Рим, 28–29.11: дерево Гаррі Поттера, озеро EUR і безкоштовний CARME
+
+🎄 Сб 28.11, 18:00 — Galleria Alberto Sordi (via del Corso) запалює різдвяне дерево за мотивами Гаррі Поттера. Один із двох тематичних дерев у світі. Вхід вільний.
+
+🎡 З сб 28.11 до 10.01 — Natale all'Eur між viale Oceania і viale America: найвище колесо огляду Риму, хата Санти, вертеп 6×3 м, фуд-зона.
+
+🏛 Безкоштовно: CARME, via dei Cerchi біля Circo Massimo. Пт–нд 10:00–16:00. Відеомепінг, історичні мапи, макет Риму 1:500.
+
+🛍 Нд 29.11, 10:00–19:00 — Kairos у Garbatella (La Villetta, via degli Armatori 3), вхід вільний: маркет, таро, майстерні, дітям.
+
+🚛 Сб–нд 08:00–12:30 — безкоштовний вивіз великогабаритних відходів у 13 муніципіях. Точки: viale Terme di Traiano, via Siro Solazzi, via Casilina, via Anagnina, piazzale Cina, lungotevere Pietro Papa, piazza San Giovanni di Dio, via Borgo Ticino, largo Nimis.
+
+🚇 Сб 14:30–20:00 — марш від Repubblica до Ostiense, десятки маршрутів об'їздами. Нд 18:00 — Roma–Monza на Olimpico. FL1 і Leonardo Express не ходять до нд.
+
+🌤 Сухо, 5–15 °C.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html"""
+print(len(t))
+PY
+1152
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'PY'
+t = """🎄 Рим, 28–29.11: дерево Гаррі Поттера, озеро EUR і безкоштовний CARME
+
+🎄 Сб 28.11, 18:00 — Galleria Alberto Sordi (via del Corso) запалює різдвяне дерево за мотивами Гаррі Поттера. Вхід вільний.
+
+🎡 З сб 28.11 до 10.01 — Natale all'Eur між viale Oceania і viale America: найвище колесо огляду Риму, хата Санти, вертеп 6×3 м, фуд-зона.
+
+🏛 Безкоштовно: CARME, via dei Cerchi біля Circo Massimo. Пт–нд 10:00–16:00. Відеомепінг, історичні мапи, макет Риму 1:500.
+
+🛍 Нд 29.11, 10:00–19:00 — Kairos у Garbatella (La Villetta, via degli Armatori 3): маркет, таро, майстерні, дітям. Вхід вільний.
+
+🚛 Сб–нд 08:00–12:30 — безкоштовний вивіз великогабаритних відходів у 13 муніципіях, 9 точок у неділю. Адреси — на romatoday.it.
+
+🚇 Сб 14:30–20:00 — марш від Repubblica до Ostiense, десятки маршрутів об'їздами. Нд 18:00 — Roma–Monza на Olimpico. FL1 і Leonardo Express не ходять до нд.
+
+🌤 Сухо, 5–15 °C.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html"""
+print(len(t))
+PY
+981
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py [90m[limit=95, offset=325][0m
+> build · deepseek-v4.1-flash-free
+Now I'll write the three text files.
+[0m← [0mWrite content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+Created file successfully: content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+Index: content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+===================================================================
+--- content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
++++ content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+@@ -23,9 +23,9 @@
+ 
+ **🛍 Неділя в Garbatella: Kairos**
+ У неділю 29 листопада з 10:00 до 19:00 у La Villetta Social Lab (via degli Armatori 3, Garbatella) — маркет Kairos. Вхід вільний.
+ 
+-Що буде: ремісничі вироби й натуральні продукти, куток таро й астрології, дитяча зона, остерія й бар. З майстерень: з 15:00 до 18:00 — курс «Astro Eros» про еротичну астрологію, з 17:00 до 19:00 — воркшоп із натуральної косметики. О 12:00 — читання-перформанс, о 15:30 — презентація фanzine Readyonair.
++Що буде: ремісничі вироби й натуральні продукти, куток таро й астрології, дитяча зона, остерія й бар. З майстерень: з 15:00 до 18:00 — курс «Astro Eros» про еротичну астрологію, з 17:00 до 19:00 — воркшоп із натуральної косметики. О 12:00 — читання-перформанс, о 15:30 — презентація фанзину Readyonair.
+ 
+ Є й соціальний куток: можна принести вживаний одяг і речі в доброму стані та продати їх, віддавши 50% проєктам Gazzella Odv у Газі. Метро B Garbatella, далі 8–10 хвилин пішки.
+ 
+ **🚛 Субота й неділя: безкоштовно здати великогабаритні відходи**
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+Created file successfully: content/it/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'PY'
+t = """🎄 Рим, 28–29.11: дерево Гаррі Поттера, озеро EUR і безкоштовний CARME
+
+🎄 Сб 28.11, 18:00 — Galleria Alberto Sordi (via del Corso) запалює різдвяне дерево за мотивами Гаррі Поттера. Вхід вільний.
+
+🎡 З сб 28.11 до 10.01 — Natale all'Eur між viale Oceania і viale America: найвище колесо огляду Риму, хата Санти, вертеп 6×3 м, фуд-зона.
+
+🏛 Безкоштовно: CARME, via dei Cerchi біля Circo Massimo. Пт–нд 10:00–16:00. Відеомепінг, історичні мапи, макет Риму 1:500.
+
+🛍 Нд 29.11, 10:00–19:00 — Kairos у Garbatella (La Villetta, via degli Armatori 3): маркет, таро, майстерні, дітям. Вхід вільний.
+
+🚛 Сб–нд 08:00–12:30 — безкоштовний вивіз великогабаритних відходів у 13 муніципіях, 9 точок у неділю. Адреси — у повному пості.
+
+🚇 Сб 14:30–20:00 — марш від Repubblica до Ostiense, десятки маршрутів об'їздами. Нд 18:00 — Roma–Monza на Olimpico. FL1 і Leonardo Express не ходять до нд включно.
+
+🌤 Сухо, 5–15 °C.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html"""
+print(len(t))
+PY
+989
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+Created file successfully: content/channel/2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -275,8 +275,17 @@
+         "date": "27 ЛИСТОПАДА",
+         "accent": "#5FD3C4",
+         "icon": "frame",
+     },
++    {
++        "file": "2026-11-27-rome-weekend-harry-potter-eur-carme",
++        "kicker": "ВИХІДНІ В РИМІ",
++        "title": ["МАГІЯ", "ВИХІДНИХ"],
++        "sub": "Гаррі Поттер · EUR · CARME · Kairos",
++        "date": "28–29 ЛИСТОПАДА",
++        "accent": "#E5C07B",
++        "icon": "wheel",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py | tail -3 && rsvg-convert -w 1080 -h 810 covers/2026-11-27-rome-weekend-harry-potter-eur-carme.svg -o covers/2026-11-27-rome-weekend-harry-potter-eur-carme.png && ls -la covers/2026-11-27-rome-weekend-harry-potter-eur-carme.png
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-25-rome-weekend-cie-christmas-chocolate.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-27-rome-weekend-harry-potter-eur-carme.svg
+-rw-r--r--@ 1 501  staff  195855 Nov 27 21:09 covers/2026-11-27-rome-weekend-harry-potter-eur-carme.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-11-27-rome-weekend-harry-potter-eur-carme.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 31 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 24 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la docs/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html docs/it/2026-11-27-rome-weekend-harry-potter-eur-carme.html 2>&1; python3 - <<'PY'
+from pathlib import Path
+t = Path("content/channel/2026-11-27-rome-weekend-harry-potter-eur-carme-post.md").read_text(encoding="utf-8")
+print("chars:", len(t), "stripped:", len(t.strip()))
+PY
+grep -o '<title>[^<]*</title>' docs/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html
+ls: docs/it/2026-11-27-rome-weekend-harry-potter-eur-carme.html: No such file or directory
+-rw-r--r--@ 1 501  staff  20461 Nov 27 21:09 docs/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html
+chars: 990 stripped: 989
+<title>🎄 Рим, 28–29 листопада: дерево Гаррі Поттера, село на озері EUR і безкоштовний CARME — Рим для своїх</title>
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls docs/it | tail -5 && grep -o 'href="[^"]*harry-potter[^"]*"' docs/index.html | head -5 && grep -c 'harry-potter-eur-carme' docs/index.html docs/sitemap.xml
+index.html
+posts
+href="https://ucrainiroma.it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html"
+href="https://ucrainiroma.it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html"
+href="https://ucrainiroma.it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html"
+docs/index.html:4
+docs/sitemap.xml:2
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls docs/it/posts | tail -4 && grep -o '<title>[^<]*</title>' docs/it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html
+2026-11-25-rome-fl1-airport-borromini-ice-rink.html
+2026-11-25-rome-weekend-cie-christmas-chocolate.html
+2026-11-27-rome-bus-lanes-free-weekend-terzini.html
+2026-11-27-rome-weekend-harry-potter-eur-carme.html
+<title>🎄 Roma, 28–29 novembre: l&#x27;albero di Harry Potter, il villaggio sul lago dell&#x27;Eur e il CARME gratis — Rim per i nostri</title>
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short && git diff --stat
+M automation/candidates.json
+ M automation/logs/2026-11-27-0900-morning.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html
+ M docs/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-11-27-1921-evening.log
+?? content/channel/2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+?? content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+?? content/it/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+?? covers/2026-11-27-rome-weekend-harry-potter-eur-carme.png
+?? covers/2026-11-27-rome-weekend-harry-potter-eur-carme.svg
+?? docs/covers/2026-11-27-rome-weekend-harry-potter-eur-carme.png
+?? docs/it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html
+?? docs/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html
+ automation/candidates.json                         | 287 +--------------------
+ automation/logs/2026-11-27-0900-morning.log        | 139 ++++++++++
+ covers/generate.py                                 |   9 +
+ docs/index.html                                    |  11 +-
+ docs/it/index.html                                 |  11 +-
+ ...-11-27-rome-bus-lanes-free-weekend-terzini.html |   2 +-
+ ...-11-27-rome-bus-lanes-free-weekend-terzini.html |   2 +-
+ docs/rss.xml                                       |   7 +
+ docs/sitemap.xml                                   |   2 +
+ 9 files changed, 182 insertions(+), 288 deletions(-)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git log --oneline -5 && git show --stat --oneline HEAD | head -20
+84d3b8a Пост: Рим 27.11 — смуги для автобусів, безкоштовні мінерали й Терзіні (uk+it)
+74ccc1d Пост: Рим 26–29.11 — CIE open day, Roma Chocolate, Christmas World, безкоштовний Ватикан
+916a6b0 Update morning run log for 25 Nov post
+6ae964c Add posts: Rome 24 Nov (pending) and 25 Nov - FL1 airport closure, Borromini library, free ice rink, weather (uk+it)
+ad8f1f8 Add post: Rome 23 Nov - tram 3 restored, free Riccardi 100 and Shodo exhibitions, 25 Nov city programme (uk+it)
+84d3b8a Пост: Рим 27.11 — смуги для автобусів, безкоштовні мінерали й Терзіні (uk+it)
+ ...11-26-rome-terme-traiano-harry-potter-strike.md |   57 +
+ automation/candidates.json                         |  376 +-
+ automation/logs/2026-11-25-1913-evening.log        |  103 +
+ automation/logs/2026-11-26-0900-morning.log        | 4385 ++++++++++++++++++++
+ automation/logs/2026-11-26-1944-evening.log        |    5 +
+ automation/logs/2026-11-27-0900-morning.log        | 2126 ++++++++++
+ ...-27-rome-bus-lanes-free-weekend-terzini-post.md |   13 +
+ ...26-11-27-rome-bus-lanes-free-weekend-terzini.md |   42 +
+ ...26-11-27-rome-bus-lanes-free-weekend-terzini.md |   42 +
+ ...6-11-27-rome-bus-lanes-free-weekend-terzini.png |  Bin 0 -> 184504 bytes
+ ...6-11-27-rome-bus-lanes-free-weekend-terzini.svg |   35 +
+ covers/generate.py                                 |    9 +
+ ...6-11-27-rome-bus-lanes-free-weekend-terzini.png |  Bin 0 -> 184504 bytes
+ docs/index.html                                    |   11 +-
+ docs/it/index.html                                 |   11 +-
+ ...11-25-rome-weekend-cie-christmas-chocolate.html |    2 +-
+ ...-11-27-rome-bus-lanes-free-weekend-terzini.html |  182 +
+ ...11-25-rome-weekend-cie-christmas-chocolate.html |    2 +-
+ ...-11-27-rome-bus-lanes-free-weekend-terzini.html |  182 +
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls content/extra | tail -14 && echo "---" && grep -ril "harry\|potter\|гаррі" content/extra content/channel | sort
+2026-11-17-inflation-strike.md
+2026-11-18-kerch-summit-museums.md
+2026-11-18-rome-newcomer-events.md
+2026-11-19-shenzhen-berlin.md
+2026-11-20-rome-weekend-cie-museums.md
+2026-11-21-rome-open-day-markets-closures.md
+2026-11-21-rome-weekend-parade-fl1.md
+2026-11-22-rome-week-panettone-bazar.md
+2026-11-23-rome-tram3-free-exhibitions-25nov.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+2026-11-25-rome-weekend-cie-christmas-chocolate.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+2026-11-27-rome-weekend-harry-potter-eur-carme.md
+---
+content/channel/2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git ls-files | grep -i "harry\|potter" ; echo "---log---"; git log --oneline --all -- '*harry*' | head
+automation/archive/2026-11-26/2026-11-26-rome-terme-traiano-harry-potter-strike.md
+---log---
+84d3b8a Пост: Рим 27.11 — смуги для автобусів, безкоштовні мінерали й Терзіні (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,60p' automation/archive/2026-11-26/2026-11-26-rome-terme-traiano-harry-potter-strike.md
+🏛 **Roma, 26 novembre: le Terme di Traiano aprono il giovedì, gli alberi di Harry Potter e lo sciopero del 4 dicembre**
+
+Cinque cose utili per chi vive a Roma: come entrare nel nuovo museo sul Colle Oppio, dove andare sabato per l'accensione gratuita degli alberi, cosa succede ai trasporti il 4 dicembre e come organizzare il ponte del 6–8 dicembre.
+
+**🏛 Terme di Traiano: da oggi visite anche il giovedì**
+Il museo nella galleria sotterranea delle Terme di Traiano, sul Colle Oppio, ha aperto quest'anno e ha già accolto oltre 3.500 visitatori. Dal 26 novembre al 31 dicembre i visitatori singoli possono entrare non solo nel weekend ma anche ogni giovedì dalle 10:00 alle 15:00, con visite ogni 30 minuti. Il 24 e il 31 dicembre dalle 10:00 alle 13:00.
+
+Indirizzo: viale del Monte Oppio, angolo via delle Terme di Tito (Colle Oppio), vicino al Colosseo e alla metro Colosseo (linea B).
+
+Come partecipare:
+• solo visita guidata, gruppi fino a 20 persone, in italiano;
+• prenotazione obbligatoria: 060608 (tutti i giorni 9:00–19:00) oppure online su sovraintendenzaroma.it;
+• biglietto: 7,50 € intero per i non residenti, 6 € ridotto; gratis con la MIC Card in corso di validità (non si può attivare sul posto);
+• non si accettano contanti, l'acquisto online è fortemente consigliato;
+• scarpe comode, una parte del percorso è all'aperto.
+
+Cosa si vede: l'esedra sud-occidentale delle terme, la galleria sotterranea con l'affresco della Città Dipinta e il Grande Mosaico. La prima domenica del mese (6 dicembre) l'ingresso è gratuito, ma i biglietti si comprano solo online e compaiono il giovedì precedente.
+
+**🎄 Sabato 28 novembre: accensione gratuita degli alberi di Harry Potter**
+La Galleria Alberto Sordi, in via del Corso, si trasforma in Hogwarts: due alberi di Natale, una ghirlanda HBO Max, gli stendardi delle quattro Case e vetrofanie alte più di 4 metri con Harry, Hermione e Ron.
+
+L'accensione è sabato 28 novembre alle 18:00, ingresso libero. Canta il coro Roma Gospel Voices. Un albero ricorda la Sala Grande e il Cappello Parlante, l'altro il viaggio verso Hogwarts con l'Hogwarts Express, le lettere, i gufi e i bauli.
+
+Consiglio: arrivate 30–40 minuti prima, lo spazio al centro della galleria è piccolo. Metro A, fermate Spagna o Barberini, poi 5–10 minuti a piedi. La galleria è coperta, quindi la pioggia non è un problema; gli allestimenti restano per tutte le feste.
+
+**🚇 Sciopero 4 dicembre: metro, bus e tram a rischio**
+Lo sciopero generale nazionale di 24 ore è stato indetto da CUB e da altri sindacati di base. A Roma può fermare metro A, B e C, bus e tram; gli orari e i servizi garantiti saranno pubblicati da Roma Servizi per la Mobilità nei giorni precedenti.
+
+Cosa sappiamo già:
+• treni dalle 21:00 di giovedì 3 dicembre alle 21:00 di venerdì 4 dicembre;
+• a Roma, negli scioperi di 24 ore, di solito il servizio è garantito fino alle 8:29 e dalle 17:00 alle 19:59, ma va verificato il giorno stesso;
+• il secondo sciopero della stessa giornata (USI 1912) non riguarda i trasporti: non confondeteli.
+
+In pratica: se potete, concordate il lavoro da casa o spostate gli appuntamenti. Calcolate 40–60 minuti in più, controllate atac.roma.it e romamobilita.it prima di uscire. Taxi e car sharing in quei giorni finiscono subito.
+
+**🚗 Domenica 6 dicembre: domenica ecologica e musei gratis**
+Il 6 dicembre è la seconda domenica ecologica della stagione. Nella ZTL «Fascia Verde» dalle 7:30 alle 12:30 e dalle 16:30 alle 20:30 è vietata la circolazione a tutti i veicoli con motore endotermico. Deroghe e classi ammesse sono nell'ordinanza pubblicata prima della data; controllate romamobilita.it.
+
+Lo stesso giorno è la prima domenica del mese, quindi i musei statali sono gratuiti: Colosseo, Foro Romano, Galleria Borghese, Palazzo Barberini, Terme di Caracalla e altri. I musei civici sono già gratuiti per i residenti di Roma.
+
+Consiglio: gli slot gratuiti per Colosseo e Galleria Borghese finiscono in fretta, prenotate online già ora. Senza auto, domenica conviene muoversi in metro e bus; non è la giornata per andare in centro in macchina.
+
+**🎄 8 dicembre: Immacolata, il Papa e l'accensione dell'albero**
+Per il ponte del 5–8 dicembre Roma aspetta quasi un milione di turisti: secondo l'Ente Bilaterale del Turismo del Lazio sono previsti 383.950 arrivi e 951.300 presenze, con una crescita del 2,83% e del 2,22% rispetto allo scorso anno.
+
+Gli appuntamenti dell'8 dicembre:
+• alle 16:00 Papa Leone XIV arriva a piazza di Spagna per rendere omaggio alla statua dell'Immacolata;
+• alle 18:30, secondo il programma preliminare, si accendono le luminarie di via del Corso e l'albero di Natale in piazza del Popolo.
+
+In pratica: in centro ci saranno folla e strade chiuse; la metro A, fermate Spagna e Flaminio, è la soluzione più comoda ma anche la più affollata. Arrivate in anticipo, con i bambini state lontani dalla calca vicino al palco. Prenotate con largo anticipo i ristoranti del centro.
+
+**🌤 Meteo**
+Oggi temporali, massima 16 °C; nel weekend tempo asciutto, 15 °C sabato e 14–15 °C domenica, notti a 6–7 °C. Da lunedì arriva il freddo: 12 °C, martedì 9 °C con pioggia e nella notte del 3 dicembre circa 0,5 °C. Tirate fuori il cappotto invernale.
+
+**In breve:** Terme di Traiano — giovedì 10–15 fino al 31.12, 7,50 €, gratis con MIC Card; alberi di Harry Potter — 28.11 alle 18:00, gratis; sciopero — 4.12, treni dalle 21:00 del 3.12; 6.12 — domenica ecologica 7:30–12:30 e 16:30–20:30 e musei statali gratis; 8.12 — Papa alle 16:00 a piazza di Spagna, albero alle 18:30.
+
+Fonti: Sovrintendenza Capitolina (23–24.11 — nuovi turni del giovedì, biglietti, prenotazioni), Turismo Roma (calendario domeniche ecologiche 2026–27: 6.12, 7:30–12:30 e 16:30–20:30), RomaToday (24–26.11 — alberi di Harry Potter, eventi del weekend), Spettacolo.eu (24.11 — 28.11 alle 18:00, coro, allestimenti), Metropolitana di Roma / MIT (4.11 — sciopero 4.12, treni 3–4.12, fasce garantite), Sky TG24 (25.11 — sciopero 4.12), Corriere Roma (25.11 — 383.950 arrivi, 951.300 presenze, Papa alle 16:00, luminarie alle 18:30), Vatican News (27.10 — 8.12 a piazza di Spagna), Open-Meteo (26.11 — previsioni).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls automation/*.json automation/*.log 2>/dev/null | head; echo "---"; grep -rl "harry\|Гаррі\|Harry" automation/logs 2>/dev/null | head; echo "---publish log---"; ls automation | head -30
+automation/candidates.json
+automation/report.json
+---
+automation/logs/2026-11-27-0900-morning.log
+automation/logs/2026-11-26-0900-morning.log
+automation/logs/2026-11-27-1921-evening.log
+---publish log---
+__pycache__
+archive
+candidates.json
+collect.py
+crosspost.py
+indexnow.key
+indexnow.py
+logs
+report.json
+report.py
+scheduled_post.sh
+site.py
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconst clean = t.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/\\n{2,}/g,\"\\n\");\nconst idx = clean.lastIndexOf(\"Гаррі\");\nconsole.log(\"has Harry:\", idx);\nconsole.log(clean.slice(Math.max(0, clean.length-6000)));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconst clean = t.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/\\n{2,}/g,\"\\n\");\nconst idx = clean.lastIndexOf(\"Гаррі\");\nconsole.log(clean.slice(Math.max(0, idx-1500), idx+800));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/eventi/albero-natale-harry-potter-galleria-alberto-sordi.html\");\nconst t = await r.text();\nconst clean = t.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \");\nconst i = clean.indexOf(\"La magia di Hogwarts\");\nconsole.log(clean.slice(i, i+1800));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+Index: content/it/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+===================================================================
+--- content/it/2026-11-27-rome-weekend-harry-potter-eur-carme.md
++++ content/it/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+@@ -2,9 +2,9 @@
+ 
+ Cinque cose per il weekend per chi vive a Roma: dove si accende l'albero più magico del centro, dove andare per il villaggio di Natale e la ruota panoramica più alta, quale museo gratuito ha appena aperto vicino al Circo Massimo, dove comprare regali artigianali domenica e dove portare i mobili vecchi.
+ 
+ **🎄 Sabato alle 18: si accende l'albero di Harry Potter**
+-Alla Galleria Alberto Sordi, in via del Corso, sabato 28 novembre alle 18:00 si accende ufficialmente il grande albero di Natale ispirato a "Harry Potter e la Pietra Filosofale". È uno dei due alberi a tema dedicati al mondo creato da J. K. Rowling.
++Alla Galleria Alberto Sordi, in via del Corso, sabato 28 novembre alle 18:00 si accende ufficialmente il grande albero di Natale ispirato a "Harry Potter e la Pietra Filosofale". È uno dei due alberi a tema dedicati al mondo creato da J. K. Rowling in Italia: il secondo si accende il 5 dicembre in piazza della Scala a Milano.
+ 
+ Ingresso libero, galleria in pieno centro: metro A Spagna o Barberini, poi 5–7 minuti a piedi. Dopo le 18 ci sarà molta gente, quindi con i bambini conviene arrivare 20–30 minuti prima. Vicino ci sono piazza Colonna e la Fontana di Trevi: si può unire alla passeggiata.
+ 
+ **🎡 Da sabato: "Natale all'Eur" sul lago**
+
+[0m← [0mEdit content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+Index: content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+===================================================================
+--- content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
++++ content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+@@ -2,9 +2,9 @@
+ 
+ П'ять речей на вихідні для тих, хто живе в Римі: де запалюють казкове дерево в центрі, куди їхати за різдвяним селом і найвищим колесом огляду, який безкоштовний музей відкрився біля Circo Massimo, де в неділю купити ручні подарунки й куди здати старі меблі.
+ 
+ **🎄 Субота, 18:00: у центрі запалюють дерево Гаррі Поттера**
+-У Galleria Alberto Sordi на via del Corso у суботу 28 листопада о 18:00 офіційно запалять велике різдвяне дерево за мотивами «Гаррі Поттера і філософського каменю». Це один із двох тематичних дерев, присвячених світу Дж. К. Роулінг.
++У Galleria Alberto Sordi на via del Corso у суботу 28 листопада о 18:00 офіційно запалять велике різдвяне дерево за мотивами «Гаррі Поттера і філософського каменю». Це одне з двох тематичних дерев у Італії, присвячених світу Дж. К. Роулінг: друге запалять 5 грудня в Мілані на piazza della Scala.
+ 
+ Вхід вільний, галерея в самому центрі: метро A Spagna або Barberini, далі 5–7 хвилин пішки. Після 18:00 тут буде людно, тож із дітьми краще прийти за 20–30 хвилин. Поруч — площа Колони й Fontana di Trevi, можна поєднати з прогулянкою.
+ 
+ **🎡 З суботи: «Natale all'Eur» на озері**
+
+> build · deepseek-v4.1-flash-free

@@ -276,6 +276,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "frame",
     },
+    {
+        "file": "2026-11-27-rome-weekend-harry-potter-eur-carme",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["МАГІЯ", "ВИХІДНИХ"],
+        "sub": "Гаррі Поттер · EUR · CARME · Kairos",
+        "date": "28–29 ЛИСТОПАДА",
+        "accent": "#E5C07B",
+        "icon": "wheel",
+    },
 ]
 
 
