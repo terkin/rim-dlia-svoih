@@ -285,6 +285,15 @@ COVERS = [
         "accent": "#E5C07B",
         "icon": "wheel",
     },
+    {
+        "file": "2026-11-28-rome-christmas-world-chocolate-fotonica",
+        "kicker": "СУБОТА В РИМІ",
+        "title": ["РІЗДВО", "У РИМІ"],
+        "sub": "Christmas World · шоколад · FOTONICA",
+        "date": "28 ЛИСТОПАДА",
+        "accent": "#E5C07B",
+        "icon": "wheel",
+    },
 ]
 
 

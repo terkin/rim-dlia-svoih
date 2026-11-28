@@ -1,0 +1,721 @@
+=== 2026-11-28 09:09:26 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 501  staff    704 Nov 27 21:10 .
+drwxr-x---+ 169 501  staff   5408 Nov 27 15:35 ..
+-rw-r--r--@   1 501  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 501  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 501  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 501  staff    448 Nov 27 21:10 .git
+-rw-r--r--@   1 501  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 501  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 501  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 501  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 501  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 501  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 501  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 501  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 501  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  65 501  staff   2080 Nov 27 21:09 covers
+drwxr-xr-x@  14 501  staff    448 Nov 27 21:10 docs
+-rw-r--r--@   1 501  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 501  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 501  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 501  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 501  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -lt /Users/terkin/rim-dlia-svoikh/content/extra | head -20; echo "---CHANNEL---"; ls -lt /Users/terkin/rim-dlia-svoikh/content/channel | head -20; echo "---IT---"; ls -lt /Users/terkin/rim-dlia-svoikh/content/it | head -10
+total 312
+-rw-r--r--@ 1 501  staff  8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@ 1 501  staff  8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@ 1 501  staff  7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@ 1 501  staff  9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@ 1 501  staff  7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@ 1 501  staff  5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@ 1 501  staff  5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@ 1 501  staff  4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@ 1 501  staff  4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@ 1 501  staff  3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@ 1 501  staff  3737 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@ 1 501  staff  3255 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@ 1 501  staff  4159 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@ 1 501  staff  3638 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@ 1 501  staff  3365 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@ 1 501  staff  3064 Nov 13 11:19 2026-11-13-weekend-14-15.md
+-rw-r--r--@ 1 501  staff  4274 Nov 13 11:13 2026-11-13-peace-talks-eu.md
+-rw-r--r--@ 1 501  staff  3129 Nov 12 08:53 2026-11-12-school-alerts.md
+-rw-r--r--@ 1 501  staff  6507 Nov 11 11:01 2026-11-11-rent-long-term.md
+---CHANNEL---
+total 168
+-rw-r--r--@ 1 501  staff  1444 Nov 27 21:09 2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+-rw-r--r--@ 1 501  staff  1467 Nov 27 09:10 2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+-rw-r--r--@ 1 501  staff  1381 Nov 25 19:57 2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+-rw-r--r--@ 1 501  staff  1194 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+-rw-r--r--@ 1 501  staff  1177 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+-rw-r--r--@ 1 501  staff  1240 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov-post.md
+-rw-r--r--@ 1 501  staff  1325 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar-post.md
+-rw-r--r--@ 1 501  staff  1336 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures-post.md
+-rw-r--r--@ 1 501  staff  1403 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1-post.md
+-rw-r--r--@ 1 501  staff  1385 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums-post.md
+-rw-r--r--@ 1 501  staff  1289 Nov 19 10:19 2026-11-19-shenzhen-berlin-post.md
+-rw-r--r--@ 1 501  staff  1348 Nov 18 10:48 2026-11-18-rome-newcomer-events-post.md
+-rw-r--r--@ 1 501  staff  1457 Nov 18 10:44 2026-11-18-kerch-summit-museums-post.md
+-rw-r--r--@ 1 501  staff  1498 Nov 17 11:25 2026-11-17-inflation-strike-post.md
+-rw-r--r--@ 1 501  staff  1389 Nov 16 08:34 2026-11-16-week-ahead-post.md
+-rw-r--r--@ 1 501  staff  1375 Nov 13 11:20 2026-11-13-weekend-14-15-post.md
+-rw-r--r--@ 1 501  staff  1642 Nov 13 11:14 2026-11-13-peace-talks-eu-post.md
+-rw-r--r--@ 1 501  staff  1589 Nov 12 08:54 2026-11-12-school-alerts-post.md
+-rw-r--r--@ 1 501  staff  1444 Nov 11 10:59 2026-11-11-rent-long-term-post.md
+---IT---
+total 240
+-rw-r--r--@ 1 501  staff  6418 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@ 1 501  staff  5618 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@ 1 501  staff  5382 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@ 1 501  staff  6517 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@ 1 501  staff  4989 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@ 1 501  staff  3928 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@ 1 501  staff  3446 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@ 1 501  staff  3635 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@ 1 501  staff  3033 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -30
+! ANSA Lazio: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Corriere Roma: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Il Messaggero Roma: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Il Tempo: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! AGI: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Adnkronos: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Il Sole 24 Ore: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+  ! Il Fatto Quotidiano: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 0 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md [90m[limit=60][0m
+[0m→ [0mRead content/extra/2026-11-27-rome-bus-lanes-free-weekend-terzini.md [90m[limit=60][0m
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://news.google.com/rss/search?q=Roma+oggi&hl=it&gl=IT&ceid=IT:it 
+[0m% [0mWebFetch https://news.google.com/rss/search?q=Roma+eventi+28+novembre&hl=it&gl=IT&ceid=IT:it 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.comune.roma.it/web/it/notizia.page?contentId=NWS1234567 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.comune.roma.it/web/it/notizia.page?contentId=NWS1234567)
+[0m% [0mWebFetch https://www.romatoday.it/eventi/weekend-roma-28-29-novembre-2026.html 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/eventi/weekend/28-29-novembre-2026-roma-cosa-fare.html 
+[0m◈ [0mWeb Search via Parallel "Roma Capitale mobilità e trasporti weekend 28 29 novembre 2026 strade chiuse" 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/eventi/roma-chocolate-27-29-novembre-2026.html 
+[0m% [0mWebFetch https://www.romatoday.it/eventi/christmas-world-villa-borghese-date-natale-2026.html 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel "Christmas World Villa Borghese 2026 biglietti prezzo orari 28 novembre" 
+[0m◈ [0mWeb Search via Parallel "FOTONICA 2026 Roma festival arte digitale 28 novembre gratis programma" 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Europe/Rome&forecast_days=4 
+[0m% [0mWebFetch https://www.romatoday.it/eventi/panettone-maximo-29-novembre-2026.html 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-11-27-rome-weekend-harry-potter-eur-carme-post.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -60 covers/generate.py && echo "---HEAD---" && head -40 covers/generate.py
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+---HEAD---
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "2026-11-2[0-9]" -A 8 covers/generate.py | tail -60 && echo "---ICONS---" && grep -n 'if name ==' covers/generate.py
+229-        "sub": "Panettone Maximo · Urban Bazar · дощі",
+230-        "date": "23–29 ЛИСТОПАДА",
+231-        "accent": "#FFB86B",
+232-        "icon": "pin",
+233-    },
+234-    {
+235:        "file": "2026-11-23-rome-tram3-free-exhibitions-25nov",
+236-        "kicker": "ПОНЕДІЛОК",
+237-        "title": ["ТРАМВАЙ 3", "І КУЛЬТУРА"],
+238-        "sub": "WeGil · Shodō · 25 листопада",
+239-        "date": "23 ЛИСТОПАДА",
+240-        "accent": "#5FD3C4",
+241-        "icon": "wheel",
+242-    },
+243-    {
+244:        "file": "2026-11-24-rome-parking-free-museums-chocolate-ensemble",
+245-        "kicker": "РИМ · 24 ЛИСТОПАДА",
+246-        "title": ["МУЗЕЇ", "БЕЗ ПЛАТИ"],
+247-        "sub": "Парковка · шоколад · фестиваль",
+248-        "date": "24 ЛИСТОПАДА",
+249-        "accent": "#E5C07B",
+250-        "icon": "frame",
+251-    },
+252-    {
+253:        "file": "2026-11-25-rome-fl1-airport-borromini-ice-rink",
+254-        "kicker": "ТРАНСПОРТ І КУЛЬТУРА",
+255-        "title": ["FL1", "БЕЗ ПОТЯГА"],
+256-        "sub": "26–29.11 · Borromini · безкоштовний лід",
+257-        "date": "25 ЛИСТОПАДА",
+258-        "accent": "#5FD3C4",
+259-        "icon": "metro",
+260-    },
+261-    {
+262:        "file": "2026-11-25-rome-weekend-cie-christmas-chocolate",
+263-        "kicker": "ВИХІДНІ В РИМІ",
+264-        "title": ["БЕЗКОШТОВНА", "НЕДІЛЯ"],
+265-        "sub": "CIE · шоколад · Christmas World",
+266-        "date": "26–29 ЛИСТОПАДА",
+267-        "accent": "#E5C07B",
+268-        "icon": "pin",
+269-    },
+270-    {
+271:        "file": "2026-11-27-rome-bus-lanes-free-weekend-terzini",
+272-        "kicker": "ВИХІДНІ В РИМІ",
+273-        "title": ["БЕЗКОШТОВНІ", "ВИХІДНІ"],
+274-        "sub": "Мінерали · вініл · Терзіні · автобуси",
+275-        "date": "27 ЛИСТОПАДА",
+276-        "accent": "#5FD3C4",
+277-        "icon": "frame",
+278-    },
+279-    {
+280:        "file": "2026-11-27-rome-weekend-harry-potter-eur-carme",
+281-        "kicker": "ВИХІДНІ В РИМІ",
+282-        "title": ["МАГІЯ", "ВИХІДНИХ"],
+283-        "sub": "Гаррі Поттер · EUR · CARME · Kairos",
+284-        "date": "28–29 ЛИСТОПАДА",
+285-        "accent": "#E5C07B",
+286-        "icon": "wheel",
+287-    },
+288-]
+---ICONS---
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "def icon" -A 80 covers/generate.py | head -100
+291:def icon(kind: str, accent: str) -> str:
+292-    cx, cy, r = 862, 545, 112
+293-    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+294-    if kind == "wheel":
+295-        spokes = []
+296-        for angle in range(0, 360, 45):
+297-            import math
+298-            a = math.radians(angle)
+299-            x = cx + 74 * math.cos(a)
+300-            y = cy + 74 * math.sin(a)
+301-            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+302-            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+303-        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+304-    if kind == "frame":
+305-        return base + (
+306-            f'<rect x="{cx-72}" y="{cy-60}" width="144" height="120" rx="6" fill="none" stroke="{accent}" stroke-width="4"/>'
+307-            f'<circle cx="{cx-34}" cy="{cy-24}" r="10" fill="{accent}"/>'
+308-            f'<path d="M{cx-60} {cy+44} L{cx-14} {cy-4} L{cx+18} {cy+26} L{cx+46} {cy-10} L{cx+60} {cy+44} Z" fill="{accent}" opacity="0.85"/>'
+309-        )
+310-    if kind == "pin":
+311-        return base + (
+312-            f'<path d="M{cx} {cy-78} C{cx-46} {cy-78} {cx-62} {cy-34} {cx-62} {cy-8} C{cx-62} {cy+38} {cx} {cy+82} {cx} {cy+82} C{cx} {cy+82} {cx+62} {cy+38} {cx+62} {cy-8} C{cx+62} {cy-34} {cx+46} {cy-78} {cx} {cy-78} Z" fill="none" stroke="{accent}" stroke-width="4"/>'
+313-            f'<circle cx="{cx}" cy="{cy-16}" r="22" fill="{accent}"/>'
+314-        )
+315-    if kind == "home":
+316-        return base + (
+317-            f'<path d="M{cx-70} {cy+10} L{cx} {cy-62} L{cx+70} {cy+10}" fill="none" stroke="{accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+318-            f'<path d="M{cx-52} {cy-2} L{cx-52} {cy+66} L{cx+52} {cy+66} L{cx+52} {cy-2}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'
+319-            f'<rect x="{cx-16}" y="{cy+22}" width="32" height="44" rx="4" fill="{accent}"/>'
+320-        )
+321-    if kind == "wallet":
+322-        return base + (
+323-            f'<rect x="{cx-70}" y="{cy-46}" width="140" height="92" rx="14" fill="none" stroke="{accent}" stroke-width="4"/>'
+324-            f'<path d="M{cx-70} {cy-16} L{cx+70} {cy-16}" stroke="{accent}" stroke-width="3" stroke-opacity="0.5"/>'
+325-            f'<rect x="{cx+22}" y="{cy-6}" width="48" height="32" rx="8" fill="{accent}"/>'
+326-            f'<circle cx="{cx+46}" cy="{cy+10}" r="5" fill="#0A1424"/>'
+327-        )
+328-    if kind == "doc":
+329-        return base + (
+330-            f'<path d="M{cx-52} {cy-72} L{cx+24} {cy-72} L{cx+56} {cy-40} L{cx+56} {cy+72} L{cx-52} {cy+72} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+331-            f'<path d="M{cx+24} {cy-72} L{cx+24} {cy-40} L{cx+56} {cy-40}" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+332-            f'<line x1="{cx-28}" y1="{cy-16}" x2="{cx+32}" y2="{cy-16}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+333-            f'<line x1="{cx-28}" y1="{cy+8}" x2="{cx+32}" y2="{cy+8}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+334-            f'<line x1="{cx-28}" y1="{cy+32}" x2="{cx+12}" y2="{cy+32}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+335-        )
+336-    if kind == "shield":
+337-        return base + (
+338-            f'<path d="M{cx} {cy-78} L{cx+66} {cy-48} L{cx+66} {cy+4} C{cx+66} {cy+42} {cx+28} {cy+68} {cx} {cy+84} C{cx-28} {cy+68} {cx-66} {cy+42} {cx-66} {cy+4} L{cx-66} {cy-48} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+339-            f'<path d="M{cx-24} {cy} L{cx-6} {cy+20} L{cx+28} {cy-18}" fill="none" stroke="{accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+340-        )
+341-    if kind == "mail":
+342-        return base + (
+343-            f'<rect x="{cx-72}" y="{cy-50}" width="144" height="100" rx="12" fill="none" stroke="{accent}" stroke-width="4"/>'
+344-            f'<path d="M{cx-64} {cy-40} L{cx} {cy+8} L{cx+64} {cy-40}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+345-            f'<path d="M{cx-64} {cy+40} L{cx-18} {cy-2} M{cx+64} {cy+40} L{cx+18} {cy-2}" stroke="{accent}" stroke-width="3" stroke-opacity="0.6"/>'
+346-        )
+347-    # metro
+348-    return base + (
+349-        f'<rect x="{cx-64}" y="{cy-52}" width="128" height="104" rx="18" fill="none" stroke="{accent}" stroke-width="4"/>'
+350-        f'<path d="M{cx-38} {cy+30} L{cx-38} {cy-24} L{cx} {cy+10} L{cx+38} {cy-24} L{cx+38} {cy+30}" fill="none" stroke="{accent}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+351-        f'<line x1="{cx-92}" y1="{cy+78}" x2="{cx+92}" y2="{cy+78}" stroke="{accent}" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>'
+352-    )
+353-
+354-
+355-def colosseum(accent: str) -> str:
+356-    # декоративні арки праворуч знизу
+357-    parts = [f'<g opacity="0.10" fill="none" stroke="{accent}" stroke-width="4">']
+358-    for i in range(6):
+359-        x = 690 + i * 64
+360-        parts.append(f'<path d="M{x} 790 L{x} 742 Q{x+22} 716 {x+44} 742 L{x+44} 790"/>')
+361-    parts.append('</g>')
+362-    return "".join(parts)
+363-
+364-
+365-def cover(c: dict) -> str:
+366-    accent = c["accent"]
+367-    lines = c["title"]
+368-    title_svg = []
+369-    y = 330 if len(lines) == 2 else 360
+370-    for line in lines:
+371-        title_svg.append(
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -20 content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md && echo "---IT---" && head -20 content/it/2026-11-25-rome-weekend-cie-christmas-chocolate.md && echo "---SITE PARSE---" && grep -n "def parse\|front\|title" automation/site.py | head -30
+🎄 **Рим, 26–29 листопада: безкоштовна неділя у Ватикані, шоколад біля Сан-П'єтро й відкриття Christmas World**
+
+Найближчі чотири дні в Римі щільні: у п'ятницю о 9:00 відкривається запис на CIE, у суботу стартує найбільший різдвяний парк у Віллі Боргезе, а в неділю — безкоштовний вхід у Музеї Ватикану. Плюс ярмарок шоколаду, який працює всі три дні.
+
+**🪪 Carta d'identità elettronica: open day 28–29 листопада, запис — з 9:00 п'ятниці**
+Місто відкриває у суботу п'ять муніципій і кілька центральних пунктів, у неділю — лише центральні. Без попереднього запису не приймають: слоти з'являться 27 листопада з 9:00 на порталі МВС prenotazionicie.interno.gov.it і розійдуться швидко.
+
+Куди йти в суботу 28.11:
+• Municipio II — via Dire Daua 11, 8:00–13:00;
+• Municipio III — via Fracchia 45, 8:00–17:00;
+• Municipio VII — piazza Cinecittà 11 і via Fortifiocca 71, 8:30–16:00;
+• Municipio XIII — via Aurelia 470, 8:30–15:30;
+• Municipio XV — via Enrico Bassano 10, 8:30–16:00.
+
+У суботу й неділю також працюють колишні туристичні пункти: piazza delle Cinque Lune, piazza Sonnino, piazza Santa Maria Maggiore і пункт видачі via Petroselli 52. Субота — 8:30–16:30, неділя — 8:30–12:30.
+
+Що взяти: підтвердження запису, свіжу фотокартку, банківську картку для оплати і старий документ (або заяву про втрату). Порада: обирайте пункт за 10–15 хвилин від дому — у суботу в центрі буде натовп.
+
+Нагадування: з 31 січня 2027 року діє лише електронна картка, паперові поступово виходять з обігу.
+
+---IT---
+🎄 **Roma, 26–29 novembre: domenica gratis in Vaticano, cioccolato vicino a San Pietro e l'apertura di Christmas World**
+
+I prossimi quattro giorni a Roma sono pieni: venerdì alle 9 apre le prenotazioni per la CIE, sabato parte il più grande parco natalizio a Villa Borghese e domenica i Musei Vaticani sono gratuiti. In più, la fiera del cioccolato aperta per tutti e tre i giorni.
+
+**🪪 Carta d'identità elettronica: open day 28–29 novembre, prenotazioni dalle 9 di venerdì**
+Il Campidoglio apre sabato cinque Municipi e alcuni punti del centro, domenica solo i punti del centro. Senza appuntamento non si viene ricevuti: gli slot saranno disponibili dal 27 novembre alle 9 sul portale del Ministero dell'Interno prenotazionicie.interno.gov.it e finiranno in fretta.
+
+Dove andare sabato 28.11:
+• Municipio II — via Dire Daua 11, 8:00–13:00;
+• Municipio III — via Fracchia 45, 8:00–17:00;
+• Municipio VII — piazza Cinecittà 11 e via Fortifiocca 71, 8:30–16:00;
+• Municipio XIII — via Aurelia 470, 8:30–15:30;
+• Municipio XV — via Enrico Bassano 10, 8:30–16:00.
+
+Sabato e domenica restano aperti anche gli ex Punti di Informazione Turistica di piazza delle Cinque Lune, piazza Sonnino, piazza Santa Maria Maggiore e il punto di rilascio di via Petroselli 52: sabato 8:30–16:30, domenica 8:30–12:30.
+
+Cosa portare: la conferma della prenotazione, una fototessera recente, una carta di pagamento elettronico e il vecchio documento (o la denuncia di smarrimento). Consiglio: scegliete la sede a 10–15 minuti da casa, il sabato in centro ci sarà molta fila.
+
+Promemoria: dal 31 gennaio 2027 è valida solo la Carta di Identità Elettronica, le tessere cartacee escono progressivamente.
+
+---SITE PARSE---
+138:        "title_index": "Рим для своїх — телеграм-канал для українців у Римі",
+168:        "title_index": "Ucraini a Roma — eventi, trasporti, casa e lavoro | Rim per i nostri",
+295:        "title": first_line(text),
+299:        "title_it": first_line(text_it) if text_it else "",
+401:    title: str,
+429:<title>{esc(title)}</title>
+434:<meta property="og:title" content="{esc(title)}">
+440:<meta name="twitter:title" content="{esc(title)}">
+443:<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME[lang])}" href="{SITE_URL}/rss.xml">
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+518:    <h3><a href="{(p['url'] if lang == 'uk' else p['url_it'])}">{esc(p['title'] if lang == 'uk' else p['title_it'])}</a></h3>
+529:  <h3>{esc(title)}</h3>
+532:        for icon, title, text in TOPICS[lang]
+538:  <h3>{esc(title)}</h3>
+541:        for n, title, text in STEPS[lang]
+558:                "name": p["title"] if lang == "uk" else p["title_it"],
+656:        t["title_index"],
+672:    title = post["title_it"] if it else post["title"]
+678:    post_title = lambda p: p["title_it"] if it else p["title"]
+682:        pager.append(f'<a href="{post_url(prev)}">← {esc(post_title(prev))}</a>')
+686:        pager.append(f'<a href="{post_url(nxt)}">{esc(post_title(nxt))} →</a>')
+691:        "headline": title,
+714:  <h1>{esc(title)}</h1>
+717:    <img src="{SITE_URL}/covers/{post['cover'].name}" alt="{esc(title)}" width="1080" height="810">
+725:        f"{title} — {BRAND[lang]}",
+774:      <title>{xml_escape(p['title'])}</title>
+785:    <title>{xml_escape(CHANNEL_TITLE)}</title>
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,80p' publish.py | grep -n "cover" ; grep -n "def cmd_file\|args.cover\|cover" publish.py | head -20
+43:    0: ROOT / "covers/2026-11-09-intro.png",
+44:    1: ROOT / "covers/2026-11-10-transport.png",
+45:    2: ROOT / "covers/2026-11-11-kids.png",
+46:    3: ROOT / "covers/2026-11-12-exhibitions.png",
+47:    4: ROOT / "covers/2026-11-13-money.png",
+48:    5: ROOT / "covers/2026-11-14-weekend.png",
+49:    6: ROOT / "covers/2026-11-15-digest.png",
+43:    0: ROOT / "covers/2026-11-09-intro.png",
+44:    1: ROOT / "covers/2026-11-10-transport.png",
+45:    2: ROOT / "covers/2026-11-11-kids.png",
+46:    3: ROOT / "covers/2026-11-12-exhibitions.png",
+47:    4: ROOT / "covers/2026-11-13-money.png",
+48:    5: ROOT / "covers/2026-11-14-weekend.png",
+49:    6: ROOT / "covers/2026-11-15-digest.png",
+248:    cover = COVERS.get(index)
+249:    if cover and cover.exists():
+250:        message_id = send_photo(text, cover, args.dry_run)
+276:def cmd_file(args) -> None:
+283:    cover = Path(args.cover) if args.cover else ROOT / "covers" / f"{path.stem}.png"
+284:    if not cover.is_absolute():
+285:        cover = ROOT / cover
+286:    if not cover.exists():
+287:        sys.exit(f"Немає обкладинки: {cover}")
+288:    print(f"Пост: {len(text)} символів · {path.name} · обкладинка {cover.name}")
+291:    message_id = send_photo(text, cover, args.dry_run)
+339:    p_file.add_argument("--cover", help="шлях до обкладинки (типово covers/<назва>.png)")
+[0m% [0mWebFetch https://fotonicafestival.com/editions/2026-rome/tickets/ 
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+Created file successfully: content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+Created file successfully: content/it/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -o "Teatr[a-z]*" content/it/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+Teatrionline
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+Created file successfully: content/channel/2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+from pathlib import Path
+p=Path('content/channel/2026-11-28-rome-christmas-world-chocolate-fotonica-post.md')
+t=p.read_text().strip()
+print(len(t))
+"
+1009
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '255,292p' covers/generate.py && echo "---TAIL---" && sed -n '340,420p' covers/generate.py
+"title": ["FL1", "БЕЗ ПОТЯГА"],
+        "sub": "26–29.11 · Borromini · безкоштовний лід",
+        "date": "25 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-25-rome-weekend-cie-christmas-chocolate",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["БЕЗКОШТОВНА", "НЕДІЛЯ"],
+        "sub": "CIE · шоколад · Christmas World",
+        "date": "26–29 ЛИСТОПАДА",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-27-rome-bus-lanes-free-weekend-terzini",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["БЕЗКОШТОВНІ", "ВИХІДНІ"],
+        "sub": "Мінерали · вініл · Терзіні · автобуси",
+        "date": "27 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "frame",
+    },
+    {
+        "file": "2026-11-27-rome-weekend-harry-potter-eur-carme",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["МАГІЯ", "ВИХІДНИХ"],
+        "sub": "Гаррі Поттер · EUR · CARME · Kairos",
+        "date": "28–29 ЛИСТОПАДА",
+        "accent": "#E5C07B",
+        "icon": "wheel",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+---TAIL---
+        )
+    if kind == "mail":
+        return base + (
+            f'<rect x="{cx-72}" y="{cy-50}" width="144" height="100" rx="12" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<path d="M{cx-64} {cy-40} L{cx} {cy+8} L{cx+64} {cy-40}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<path d="M{cx-64} {cy+40} L{cx-18} {cy-2} M{cx+64} {cy+40} L{cx+18} {cy-2}" stroke="{accent}" stroke-width="3" stroke-opacity="0.6"/>'
+        )
+    # metro
+    return base + (
+        f'<rect x="{cx-64}" y="{cy-52}" width="128" height="104" rx="18" fill="none" stroke="{accent}" stroke-width="4"/>'
+        f'<path d="M{cx-38} {cy+30} L{cx-38} {cy-24} L{cx} {cy+10} L{cx+38} {cy-24} L{cx+38} {cy+30}" fill="none" stroke="{accent}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<line x1="{cx-92}" y1="{cy+78}" x2="{cx+92}" y2="{cy+78}" stroke="{accent}" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>'
+    )
+
+
+def colosseum(accent: str) -> str:
+    # декоративні арки праворуч знизу
+    parts = [f'<g opacity="0.10" fill="none" stroke="{accent}" stroke-width="4">']
+    for i in range(6):
+        x = 690 + i * 64
+        parts.append(f'<path d="M{x} 790 L{x} 742 Q{x+22} 716 {x+44} 742 L{x+44} 790"/>')
+    parts.append('</g>')
+    return "".join(parts)
+
+
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -284,8 +284,17 @@
+         "date": "28–29 ЛИСТОПАДА",
+         "accent": "#E5C07B",
+         "icon": "wheel",
+     },
++    {
++        "file": "2026-11-28-rome-christmas-world-chocolate-fotonica",
++        "kicker": "СУБОТА В РИМІ",
++        "title": ["РІЗДВО", "У РИМІ"],
++        "sub": "Christmas World · шоколад · FOTONICA",
++        "date": "28 ЛИСТОПАДА",
++        "accent": "#E5C07B",
++        "icon": "wheel",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py >/dev/null && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-11-28-rome-christmas-world-chocolate-fotonica.svg -o covers/2026-11-28-rome-christmas-world-chocolate-fotonica.png && ls -la covers/2026-11-28-rome-christmas-world-chocolate-fotonica.png
+-rw-r--r--@ 1 501  staff  198295 Nov 28 09:11 covers/2026-11-28-rome-christmas-world-chocolate-fotonica.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-11-28-rome-christmas-world-chocolate-fotonica.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20 && ls docs/posts/2026-11-28* docs/it/posts/2026-11-28* 2>&1
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 32 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 25 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+docs/it/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html
+docs/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -o "<title>[^<]*</title>" docs/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html docs/it/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html && grep -c "<h2" docs/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html && grep -o 'href="[^"]*2026-11-28[^"]*"' docs/index.html | head -3
+docs/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html:<title>🎄 Рим, 28 листопада: Christmas World, шоколад біля Ватикану й останній день FOTONICA — Рим для своїх</title>
+docs/it/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html:<title>🎄 Roma, 28 novembre: Christmas World, cioccolato vicino al Vaticano e l&#x27;ultimo giorno di FOTONICA — Rim per i nostri</title>
+0
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "2026-11-28" docs/index.html | head -5; echo "---"; grep -o "<h[1-4][^>]*>[^<]*" docs/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html | head -10
+103:<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ucrainiroma.it/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html", "name": "🎄 Рим, 28 листопада: Christmas World, шоколад біля Ватикану й останній день FOTONICA"}, {"@type": "ListItem", "position": 2, "url": "https://ucrainiroma.it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html", "name": "🎄 Рим, 28–29 листопада: дерево Гаррі Поттера, село на озері EUR і безкоштовний CARME"}, {"@type": "ListItem", "position": 3, "url": "https://ucrainiroma.it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html", "name": "🚌 Рим, 27 листопада: автобуси без порожніх зупинок, безкоштовні мінерали й Терзіні в Palazzo Merulana"}, {"@type": "ListItem", "position": 4, "url": "https://ucrainiroma.it/posts/2026-11-25-rome-weekend-cie-christmas-chocolate.html", "name": "🎄 Рим, 26–29 листопада: безкоштовна неділя у Ватикані, шоколад біля Сан-П'єтро й відкриття Christmas World"}, {"@type": "ListItem", "position": 5, "url": "https://ucrainiroma.it/posts/2026-11-25-rome-fl1-airport-borromini-ice-rink.html", "name": "🚆 Рим, 25 листопада: чотири дні без FL1 до аеропорту, безкоштовний Борроміні й лід біля Колізею"}, {"@type": "ListItem", "position": 6, "url": "https://ucrainiroma.it/posts/2026-11-24-rome-parking-free-museums-chocolate-ensemble.html", "name": "🏛 Рим, 24 листопада: безкоштовні музеї для резидентів, два безкоштовні вікенди й чесні цифри про парковку"}, {"@type": "ListItem", "position": 7, "url": "https://ucrainiroma.it/posts/2026-11-23-rome-tram3-free-exhibitions-25nov.html", "name": "🚋 Рим, 23 листопада: трамвай 3 знову їде через центр, дві безкоштовні виставки й що буде 25 листопада"}, {"@type": "ListItem", "position": 8, "url": "https://ucrainiroma.it/posts/2026-11-22-rome-week-panettone-bazar.html", "name": "🎄 Рим 23–29 листопада: Panettone Maximo, Urban Bazar і сухі, але холодні вихідні"}, {"@type": "ListItem", "position": 9, "url": "https://ucrainiroma.it/posts/2026-11-21-rome-weekend-parade-fl1.html", "name": "🚆 Рим на вихідні 21–22 листопада: парад, безкоштовні маркети й зміни на FL1"}, {"@type": "ListItem", "position": 10, "url": "https://ucrainiroma.it/posts/2026-11-21-rome-open-day-markets-closures.html", "name": "🎖 Рим 21–22 листопада: безкоштовний open day, ринки й перекриття"}, {"@type": "ListItem", "position": 11, "url": "https://ucrainiroma.it/posts/2026-11-20-rome-weekend-cie-museums.html", "name": "🏛 Рим 20–22 листопада: страйк, open day CIE і ніч музеїв"}, {"@type": "ListItem", "position": 12, "url": "https://ucrainiroma.it/posts/2026-11-19-shenzhen-berlin.html", "name": "🌍 Саміт у Шеньчжені: Трамп обіцяє «закінчити війну»; Мелоні в Берліні — без військ"}, {"@type": "ListItem", "position": 13, "url": "https://ucrainiroma.it/posts/2026-11-18-rome-newcomer-events.html", "name": "🏛 Рим 19–22 листопада: що побачити й куди піти новачкам"}, {"@type": "ListItem", "position": 14, "url": "https://ucrainiroma.it/posts/2026-11-18-kerch-summit-museums.html", "name": "🇺🇦 Кримський міст уражено. У четвер — саміт Трамп–Путін–Сі в Шеньчжені"}, {"@type": "ListItem", "position": 15, "url": "https://ucrainiroma.it/posts/2026-11-17-inflation-strike.html", "name": "📊 Інфляція в Італії вилізла на 5,5%: боллетте, страйк ATAC у п'ятницю і Рим проти заторів"}, {"@type": "ListItem", "position": 16, "url": "https://ucrainiroma.it/posts/2026-11-16-week-ahead.html", "name": "⚡️ Тиждень у Римі 16–22 листопада: опалення, страйки 20–21.11 і боллетте"}, {"@type": "ListItem", "position": 17, "url": "https://ucrainiroma.it/posts/2026-11-15-digest.html", "name": "📬 Тижневий дайджест: 9–15 листопада"}, {"@type": "ListItem", "position": 18, "url": "https://ucrainiroma.it/posts/2026-11-14-weekend.html", "name": "🗓 План на вихідні 14–15 листопада"}, {"@type": "ListItem", "position": 19, "url": "https://ucrainiroma.it/posts/2026-11-13-weekend-14-15.html", "name": "🎪 План на вихідні 14–15 листопада: Рим і околиці"}, {"@type": "ListItem", "position": 20, "url": "https://ucrainiroma.it/posts/2026-11-13-peace-talks-eu.html", "name": "🕊 Переговори про мир: Kushner — «значний прогрес», Європа має 1–2 тижні обрати свого представника"}, {"@type": "ListItem", "position": 21, "url": "https://ucrainiroma.it/posts/2026-11-13-money.html", "name": "💰 Гроші, робота, оренда: що варто знати цього тижня"}, {"@type": "ListItem", "position": 22, "url": "https://ucrainiroma.it/posts/2026-11-12-school-alerts.html", "name": "🚨 Школи й фальшиві загрози: без паніки"}, {"@type": "ListItem", "position": 23, "url": "https://ucrainiroma.it/posts/2026-11-12-exhibitions.html", "name": "🖼 Останній тиждень: три виставки закриваються 15 листопада"}, {"@type": "ListItem", "position": 24, "url": "https://ucrainiroma.it/posts/2026-11-11-rent-long-term.html", "name": "🏠 Довгострокова оренда в Римі: покроковий мануал"}, {"@type": "ListItem", "position": 25, "url": "https://ucrainiroma.it/posts/2026-11-11-lazio-irpef.html", "name": "💶 Лаціо: податок знизять для доходів до 35 000 €"}, {"@type": "ListItem", "position": 26, "url": "https://ucrainiroma.it/posts/2026-11-11-kids.html", "name": "Куди з дітьми у Римі: 14–15 листопада 🎠"}, {"@type": "ListItem", "position": 27, "url": "https://ucrainiroma.it/posts/2026-11-10-transport.html", "name": "🚇 Транспорт у Римі: що змінилося цього тижня"}, {"@type": "ListItem", "position": 28, "url": "https://ucrainiroma.it/posts/2026-11-10-rent.html", "name": "🏠 Оренда в Римі: скільки це зараз"}, {"@type": "ListItem", "position": 29, "url": "https://ucrainiroma.it/posts/2026-11-10-italy-military-aid.html", "name": "🇮🇹🇺🇦 Італія підписала 13-й пакет військової допомоги Україні"}, {"@type": "ListItem", "position": 30, "url": "https://ucrainiroma.it/posts/2026-11-10-events.html", "name": "🎄 Рим перед святами: дати, які варто знати"}, {"@type": "ListItem", "position": 31, "url": "https://ucrainiroma.it/posts/2026-11-10-codice-fiscale.html", "name": "🧾 Codice fiscale: як отримати в Римі"}, {"@type": "ListItem", "position": 32, "url": "https://ucrainiroma.it/posts/2026-11-09-intro.html", "name": "Привіт! Це «Рим для своїх» 🇺🇦🇮🇹"}]}</script>
+183:  <a href="https://ucrainiroma.it/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html"><img src="https://ucrainiroma.it/covers/2026-11-28-rome-christmas-world-chocolate-fotonica.png" alt="🎄 Рим, 28 листопада: Christmas World, шоколад біля Ватикану й останній день FOTONICA" loading="lazy" width="640" height="480"></a>
+185:    <time datetime="2026-11-28">28 листопада 2026</time>
+186:    <h3><a href="https://ucrainiroma.it/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html">🎄 Рим, 28 листопада: Christmas World, шоколад біля Ватикану й останній день FOTONICA</a></h3>
+188:    <a class="more" href="https://ucrainiroma.it/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html">Читати →</a>
+---
+<h1>🎄 Рим, 28–29 листопада: дерево Гаррі Поттера, село на озері EUR і безкоштовний CARME
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,pathlib
+h=pathlib.Path('docs/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html').read_text()
+m=re.search(r'<article.*?</article>',h,re.S)
+body=m.group(0)
+body=re.sub(r'<[^>]+>','\n',body)
+body=re.sub(r'\n{2,}','\n',body)
+print(body[:1500])
+EOF
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AttributeError: 'NoneType' object has no attribute 'group'
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '/<main/,/<\/main>/p' docs/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html | sed 's/<[^>]*>//g' | grep -v '^\s*$' | head -40
+Головна · Пости
+  🎄 Рим, 28 листопада: Christmas World, шоколад біля Ватикану й останній день FOTONICA
+  28 листопада 2026
+  🎄 Рим, 28 листопада: Christmas World, шоколад біля Ватикану й останній день FOTONICA
+Субота в Римі — день, коли остаточно вмикається різдвяний сезон. Сьогодні відкривається найбільший міський парк розваг у Віллі Боргезе, на площі біля Ватикану працює ярмарок шоколаду, а в музеї медіа-арту — останній вечір міжнародного фестивалю. Плюс транспорт, перекриття й погода на вихідні.
+🎄 Christmas World у Віллі Боргезе: відкриття сьогодні
+З 28 листопада до 10 січня у Віллі Боргезе працює Christmas World — різдвяне місто на понад 40 000 м². Вхід із Piazzale delle Canestre, основна зона — Viale del Galoppatoio. Години: щодня 10:00–20:00, останній вхід о 19:00. 24 і 31 грудня — до 18:00, 25 грудня — з 14:00.
+Що всередині: декорації різдвяних міст світу (Нью-Йорк, Париж, Лондон, Берлін), понад 300 артистів, дві Christmas Parade щодня, велике шоу на головній сцені, хата Санти з листами й фото, Snow Village, аквагрим для дітей. Окремо — ковзанка близько 900 м² і атракції: Santa&#x27;s Coaster, Ice Slide, Ice Bumper, каруселі, новинки 2026 року Santa&#x27;s Balloons і Jingle Sleighs.
+Ціни: дорослий квиток 12,50–18,50 € залежно від дня (у вихідні дорожче), діти 3–11 років — 10,50–15,50 €, до 3 років безкоштовно. У вартість входять шоу, паради, Snow Village і аквагрим; атракції та їжа — окремо. Онлайн квиток дешевший приблизно на 2 €, ніж у касі. Перевіряйте точну ціну на christmasworld.net: вона змінюється за календарем.
+Як дістатися: метро A, Flaminio або Spagna, далі 10–15 хвилин пішки. Порада: у перший день буде людно; спокійніше — зранку до 12:00 або після 17:00. Для дітей беріть щось тепле на вечір: територія просто неба.
+🍫 Roma Chocolate на piazza Risorgimento — безкоштовно
+До неділі 29 листопада на piazza Risorgimento, за кілька хвилин від Ватикану, працює ярмарок Roma Chocolate. Години: 10:00–23:00, вхід вільний.
+Тут працюють шоколатьє з праліне, плитками й авторськими виробами; ціни різні, дегустації часто безкоштовні. Це зручний варіант, якщо хочеться різдвяного настрою без квитка: поруч собор Святого Петра, міст Sant&#x27;Angelo і Via Cola di Rienzo.
+Як дістатися: метро A, Ottaviano або Lepanto. У неділю після обіду буде найбільше людей — з дітьми краще прийти до 12:00.
+🖥 FOTONICA: останній день у MAM
+Сьогодні завершується десятий міжнародний фестиваль аудіовізуального мистецтва FOTONICA. Головна локація — MAM, Media Art Museum, Corso d&#x27;Italia 37/D (метро A Spagna або Flaminio, далі 10 хвилин).
+Вдень, з 11:00 до 19:00, відкрита виставка Hypermedia: 32 художники, інсталяції, AI-арт, net-art, інтерактивні роботи й імерсивна зала на 300 м² з 27 проєкторами. Увечері — два live-сети: о 21:30 «Mycelium» від Ultraviolet.to, о 22:30 «Confluence in Blue» від Kati Katona та Natalie Szende (Угорщина).
+Квиток на вечір — 16,35 €, продається онлайн на fotonicafestival.com. Якщо йдете лише на виставку, уточніть умови входу на сайті музею: вечірня програма й денна виставка можуть тарифікуватися окремо.
+🍰 Завтра: Panettone Maximo в EUR
+У неділю 29 листопада з 11:00 до 20:00 у Salone delle Fontane (via Ciro il Grande 10, EUR) — восьмий фестиваль панетоне. Понад 200 видів від пекарень і кондитерських з усієї Італії, дегустації, Christmas Market з вином, сиром, трюфелями й шоколадом, дитяче село з ельфами й Сантою.
+Квиток: 20 € на вході, 15 € онлайн до 28 листопада включно. Діти до 12 років, люди з інвалідністю 100% і ті, хто не пересувається самостійно, — безкоштовно в супроводі дорослого з квитком.
+Метро B, EUR Palasport або EUR Fermi, далі 10 хвилин пішки. Порада: купіть квиток сьогодні онлайн — це мінус 5 € і без черги на вході.
+🚇 Транспорт і перекриття на вихідні
+• Субота, 14:30–20:00 — національний марш до Міжнародного дня боротьби з насильством щодо жінок: від piazza della Repubblica через via Cavour, piazza dell&#x27;Esquilino, via dei Fori Imperiali, Colosseo, Circo Massimo, viale Aventino до piazzale Ostiense. Автобуси й трамваї йдуть об&#x27;їздами, закладайте +20–30 хвилин.
+• Субота, з 15:00 — заборона паркування в Borgo Santo Spirito (від largo Ildebrando Gregori до via San Pio X), зокрема для мотоциклів і самокатів: увечері там подія в Santo Spirito in Sassia.
+• Субота, 22:00–06:00 — остання ніч робіт на Tangenziale Est і sopraelevata: звуження смуг.
+• Субота й неділя, 7:00–19:00 — ZTLT Appia Antica: три камери на via Appia Antica, via Appia Pignatelli і via Ardeatina.
+• До неділі 29 листопада включно — FL1 між Roma Ostiense і Fiumicino не ходить, Leonardo Express теж; є замінюючі автобуси. Хто летить, плануйте +40–60 хвилин.
+• Неділя, з 10:00 — візит Папи Лева XIV до Acilia: закриті via di Macchia Saponara, via Domenico Purificato і via Bruno Molajoli, автобус 712 — об&#x27;їздом.
+• Неділя, 18:00 — Roma–Monza на Stadio Olimpico: заборона паркування в зоні Foro Italico, їхати краще автобусами або трамваєм.
+• Неділя, Ostia — через подію на via delle Baleniere об&#x27;їзди для 04, C4, C13, C02 і C20.
+🌤 Погода
+Сьогодні в Римі 7–15 °C, мінлива хмарність, імовірність дощу низька (до 18%). Неділя — 5–15 °C, сухо, але з вітром: на ярмарках увечері буде холодно. З понеділка холоднішає: вдень близько 12 °C, уночі до 5 °C, можливий дощ. Зимова куртка вже доречна.
+На горизонті: до 10 січня в PratiBus District працює Black Market — 5 000 м² вінтажу, речі можна купити на кіло (преміум-вінтаж — 35 €/кг), є фуд-зона. Це недільний варіант для тих, хто не любить натовп у центрі.
+Коротко: сб — відкриття Christmas World у Віллі Боргезе (10:00–20:00, від 12,50 €); до нд — безкоштовний Roma Chocolate на piazza Risorgimento (10:00–23:00); сб — останній день FOTONICA у MAM (виставка 11:00–19:00, вечірні сети, 16,35 €); нд 11:00–20:00 — Panettone Maximo в EUR (15 € онлайн до сб, 20 € на вході); сб 14:30–20:00 — марш і об&#x27;їзди; FL1 не ходить до нд; погода суха, 7–15 °C.
+Джерела: RomaToday (26.11 — програма вихідних, Christmas World, Roma Chocolate, Panettone Maximo; 23.11 — Roma Chocolate, вхід вільний, 10–23; 20.11 — Panettone Maximo, ціни й години), christmasworld.net (28.11–10.01, 10:00–20:00, вхід з Piazzale delle Canestre, ціни й умови), Romeing (17.11 — 40 000 м², 300 артистів, ковзанка 900 м², атракції), Turismo Roma і Teatrionline (FOTONICA, MAM, Corso d&#x27;Italia 37/D, Hypermedia 11–19, live 28.11), fotonicafestival.com (квиток 16,35 €), Roma Servizi per la Mobilità (23.11 — марш 14:30–20:00, Borgo Santo Spirito, ZTLT Appia Antica, FL1 до 29.11), Dimensione Suono Roma (27.11 — недільні обмеження в Acilia й Ostia, Roma–Monza), Open-Meteo (28.11 — прогноз на вихідні).
+  Читати в Telegram →
+  ← 🎄 Рим, 28–29 листопада: дерево Гаррі Поттера, село на озері EUR і безкоштовний CARME
+> build · deepseek-v4.1-flash-free
