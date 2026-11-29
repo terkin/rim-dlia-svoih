@@ -719,3 +719,12 @@ AttributeError: 'NoneType' object has no attribute 'group'
   Читати в Telegram →
   ← 🎄 Рим, 28–29 листопада: дерево Гаррі Поттера, село на озері EUR і безкоштовний CARME
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "post: 28.11 — Christmas World, Roma Chocolate, FOTONICA" && git push -q origin main && git log --oneline -1
+Command moved to the background (shell ID: sh_221363dfb001xtxl0Fee2IO2JX).
+PID: 26624
+Output is streaming to: /Users/terkin/.local/share/opencode/shell/aa8e047669bdad0a803f2911ad0ce4d18bcf7981/sh_221363dfb001xtxl0Fee2IO2JX.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+> build · deepseek-v4.1-flash-free
+Коміт і пуш запущено у фоні — чекаю на завершення, далі публікація в Telegram та IndexNow.
+exit=0

@@ -294,6 +294,15 @@ COVERS = [
         "accent": "#E5C07B",
         "icon": "wheel",
     },
+    {
+        "file": "2026-11-29-rome-strike-free-museums-navona",
+        "kicker": "ТИЖДЕНЬ УПЕРЕД",
+        "title": ["РИМ", "У ГРУДНІ"],
+        "sub": "страйк · музеї · Навона · ялинка",
+        "date": "30.11 — 08.12",
+        "accent": "#5FD3C4",
+        "icon": "wheel",
+    },
 ]
 
 
