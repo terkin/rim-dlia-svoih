@@ -1277,3 +1277,78 @@ Index: covers/generate.py
 2026-11-28-rome-christmas-world-chocolate-fotonica.html
 2026-11-29-rome-strike-free-museums-navona.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Пост: Рим 30.11–08.12 — страйк 4.12, безкоштовні музеї 6.12, Навона, Rigiocattolo, ялинка (uk+it)" && git push origin main 2>&1 | tail -3
+To github.com:terkin/rim-dlia-svoih.git
+   84d3b8a..99ee624  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-11-29-rome-strike-free-museums-navona-post.md --cover covers/2026-11-29-rome-strike-free-museums-navona.png 2>&1 | tail -10
+Пост: 1022 символів · 2026-11-29-rome-strike-free-museums-navona-post.md · обкладинка 2026-11-29-rome-strike-free-museums-navona.png
+  message_id=34
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 20); do code=$(curl -s -o /dev/null -w "%{http_code}" "https://ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html"); echo "try $i: $code"; if [ "$code" = "200" ]; then break; fi; sleep 15; done
+try 1: 404
+try 2: 404
+try 3: 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mfor u in "https://ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html" "https://ucrainiroma.it/it/posts/2026-11-29-rome-strike-free-museums-navona.html" "https://ucrainiroma.it/covers/2026-11-29-rome-strike-free-museums-navona.png"; do echo "$u -> $(curl -s -o /dev/null -w '%{http_code}' "$u")"; done
+https://ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html -> 200
+https://ucrainiroma.it/it/posts/2026-11-29-rome-strike-free-museums-navona.html -> 200
+https://ucrainiroma.it/covers/2026-11-29-rome-strike-free-museums-navona.png -> 200
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -8
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 61
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+msgs=re.findall(r'data-post=\"rim_dlia_svoih/(\d+)\"(.*?)(?=data-post=|\Z)',t,re.S)
+print('messages found:',len(msgs))
+for pid,body in msgs[-2:]:
+    txt=re.sub(r'<br\s*/?>','\n',body)
+    txt=re.sub(r'<[^>]+>','',txt)
+    txt=html.unescape(txt)
+    print('---',pid,'---')
+    print('\n'.join([l.strip() for l in txt.split('\n') if l.strip()])[:900])
+"
+messages found: 20
+--- 33 ---
+data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6MzMsInQiOjE3OTU5Nzg1ODMsImgiOiJlNjA3OGJhMTUyNzVjZDMwN2UifQ">
+Рим для своїх | Українці в Римі
+🚌 Рим, 27.11: автобуси, безкоштовні мінерали й Терзіні
+🚌 Транспорт: Кампідолій планує 180 км захищених смуг для автобусів (бар'єри, камери, зелене світло) і скасування зупинок, де ніхто не заходить — за даними датчиків Atac. За 5 років швидкість автобусів упала з 16 до 9 км/год. Biciplan: 1000 км велодоріжок, зроблено 120. План ще не діє.
+🪨 Безкоштовно 28–29.11: Roma Mineral Show, Ergife Palace Hotel (via Aurelia 619), 9–19 — мінерали, фосилії, майстер-класи. Music Day: вініл, Mercure Roma West (viale degli Eroi di Cefalonia 301), 10–20. Urban Bazar у MAXXI — лише сб 28.11, 11–19:30, via Guido Reni 4A, pet-friendly.
+🎨 З 27.11: Терзіні «Are you in love? Yes, I'm in Rome», Palazzo Merulana (via Merulana 121) до 10.01. Ср–пт 12–20, сб–нд 10–20, пн–вт зачинено. 
+--- 34 ---
+data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6MzQsInQiOjE3OTU5Nzg1ODMsImgiOiJkMTM3ZjQ0ZmU1MjMzOTc5YTgifQ">
+Рим для своїх | Українці в Римі
+🗓 Рим, 30.11–08.12: страйк, музеї й Навона
+🚇 Пт 4.12 — страйк 24 год. Atac (метро, автобуси, трамваї), Cotral, Metromare і Roma–Nord стоять. Гарантія: до 08:30 і 17:00–20:00. Потяги Trenitalia/Italo: 21:00 3.12 – 21:00 4.12 (гарантія 06:00–09:00, 18:00–21:00). Leonardo Express — під загрозою.
+🏛 Нд 6.12 — музеї безкоштовно. Колізей/Форум/Палатин — квитки в касі, 8:30–16:30, останній вхід 15:30. Borghese — за бронюванням (+2 €). Капітолійські — без окремих виставок.
+🧸 Сб 5.12, з 10:00 — Rigiocattolo, piazza dei Consoli 17 (Тусколано): вживані іграшки, кошти — на проєкти св. Егідія.
+🎄 З 1.12 — ярмарок на piazza Navona (і Mazzini) до 6.01. Краще зранку.
+🎅 8.12 — Immacolata: 18:30 — ялинка на piazza del Popolo і вогні via del Corso. Транспорт — святковий графік.
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html" | grep -o '<title>[^<]*</title>\|hreflang="[a-z-]*"' | head -5; echo "---"; git status --short | head; git log --oneline -3
+<title>🗓 Рим, 30 листопада – 8 грудня: страйк 4-го, безкоштовні музеї й ярмарок на Навоні — Рим для своїх</title>
+hreflang="uk"
+hreflang="it"
+hreflang="x-default"
+hreflang="it"
+---
+ M automation/logs/2026-11-29-1915-evening.log
+99ee624 Пост: Рим 30.11–08.12 — страйк 4.12, безкоштовні музеї 6.12, Навона, Rigiocattolo, ялинка (uk+it)
+16f0c84 Пост: Рим 28.11 — Christmas World, Roma Chocolate, FOTONICA (uk+it)
+bf54fb6 Пост: Рим 28–29.11 — дерево Гаррі Поттера, Natale all'Eur, CARME, Kairos, вивіз відходів (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls automation/logs | tail -3 && tail -5 automation/logs/2026-11-29-1915-evening.log
+launchd-evening.out
+launchd-morning.err
+launchd-morning.out
+ M automation/logs/2026-11-29-1915-evening.log
+99ee624 Пост: Рим 30.11–08.12 — страйк 4.12, безкоштовні музеї 6.12, Навона, Rigiocattolo, ялинка (uk+it)
+16f0c84 Пост: Рим 28.11 — Christmas World, Roma Chocolate, FOTONICA (uk+it)
+bf54fb6 Пост: Рим 28–29.11 — дерево Гаррі Поттера, Natale all'Eur, CARME, Kairos, вивіз відходів (uk+it)
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
