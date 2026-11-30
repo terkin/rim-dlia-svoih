@@ -1,0 +1,1316 @@
+=== 2026-11-30 09:00:02 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Nov 29 19:55 .
+drwxr-x---+ 169 terkin  staff   5408 Nov 30 08:26 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Nov 29 19:56 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  69 terkin  staff   2208 Nov 29 19:55 covers
+drwxr-xr-x@  14 terkin  staff    448 Nov 29 19:55 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -t /Users/terkin/rim-dlia-svoikh/content/extra | head -20; echo "---"; ls -t /Users/terkin/rim-dlia-svoikh/content/channel | head -10; echo "---"; ls /Users/terkin/rim-dlia-svoikh/content/it | tail -10
+2026-11-29-rome-strike-free-museums-navona.md
+2026-11-28-rome-christmas-world-chocolate-fotonica.md
+2026-11-27-rome-weekend-harry-potter-eur-carme.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+2026-11-25-rome-weekend-cie-christmas-chocolate.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+2026-11-23-rome-tram3-free-exhibitions-25nov.md
+2026-11-22-rome-week-panettone-bazar.md
+2026-11-21-rome-open-day-markets-closures.md
+2026-11-21-rome-weekend-parade-fl1.md
+2026-11-20-rome-weekend-cie-museums.md
+2026-11-19-shenzhen-berlin.md
+2026-11-18-rome-newcomer-events.md
+2026-11-18-kerch-summit-museums.md
+2026-11-17-inflation-strike.md
+2026-11-16-week-ahead.md
+2026-11-13-weekend-14-15.md
+2026-11-13-peace-talks-eu.md
+2026-11-12-school-alerts.md
+---
+2026-11-29-rome-strike-free-museums-navona-post.md
+2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+2026-11-23-rome-tram3-free-exhibitions-25nov-post.md
+2026-11-22-rome-week-panettone-bazar-post.md
+2026-11-21-rome-open-day-markets-closures-post.md
+---
+2026-11-21-rome-weekend-parade-fl1.md
+2026-11-22-rome-week-panettone-bazar.md
+2026-11-23-rome-tram3-free-exhibitions-25nov.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+2026-11-25-rome-weekend-cie-christmas-chocolate.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+2026-11-27-rome-weekend-harry-potter-eur-carme.md
+2026-11-28-rome-christmas-world-chocolate-fotonica.md
+2026-11-29-rome-strike-free-museums-navona.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 39 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-11-29-rome-strike-free-museums-navona.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d), len(d) if isinstance(d,list) else d.keys())
+items = d if isinstance(d,list) else d.get('items',[])
+for i,c in enumerate(items):
+    print(i, '|', c.get('source'), '|', c.get('title'))
+"
+<class 'dict'> dict_keys(['generated_at', 'count', 'items'])
+0 | Il Messaggero Roma | Cori contro il marito della Roccella al corteo di Roma, Meloni: «Si vergogni chi ha superato il limite della decenza»
+1 | Il Messaggero Roma | Cinghiali a passeggio per la strada: allarme per l?invasione a Fregene
+2 | Il Messaggero Roma | Roma, trovato cadavere di una giovane donna in via Tiberina. «Segni compatibili con possibile morte di natura traumatica»
+3 | Il Messaggero Roma | Angelo Salis, morto a 88 anni il simbolo del Bar Farnese: addio al barista gentiluomo amatissimo da romani e turisti
+4 | Il Messaggero Roma | Boschi della droga e favelas, a Roma le zone franche dei pusher. «Qui la vita vale pochi spicci»
+5 | Il Tempo | Roma, bomba al Quarticciolo contro la donna che denuncia le gang
+6 | Il Sole 24 Ore | La destra vince in Spagna. Meloni: «Pronti a lavorare insieme»
+7 | Adnkronos | Incasso da 48mila euro ad asta benefica del tartufo bianco pregiato di Basilicata
+8 | Corriere Roma | Giocattoli, mercato da 70 milioni: gli adulti-bambini e i loro acquisti compensano il crollo delle nascite
+9 | Il Fatto Quotidiano | Cosa non torna nel blitz mortale della polizia a Cavarzere (Venezia). Dalla dinamica degli spari alla fuga del ricercato
+10 | Il Fatto Quotidiano | Scuola, il governo frena sull’indennità per i docenti delle sedi disagiate: solo fondi agli istituti, niente aumenti
+11 | Corriere Roma | Black Friday, a Roma solo nel 4,6% dei negozi sconti su tutto il catalogo: oltre la metà ha puntato sulla spesa minima
+12 | Il Fatto Quotidiano | Una serie tv pakistana girata anche in Italia sta aprendo un caso di sicurezza nazionale in India
+13 | Corriere Roma | Roma, per il ponte dell'Immacolata atteso un milione di presenze: «Serve un presidio capillare»
+14 | Corriere Roma | Sicurezza a Roma, scatta il piano anti-maranza. Rapinatori di turisti stranieri bloccati a corso Vittorio Emanuele
+15 | Corriere Roma | Roma, ragazza trovata morta a Prima Porta: analisi sulle tracce biologiche. L'ipotesi: «Il decesso avvenuto altrove, poi scaricata in via Tiberina»
+16 | Il Fatto Quotidiano | Opposizione in crisi: niente accordi e Milano resta senza candidato. Ormai è un ‘cappio largo’
+17 | Adnkronos | De Gennaro, oggi i funerali a Roma: ci saranno anche Mattarella e La Russa
+18 | Il Sole 24 Ore | Qualità della vita delle donne, sommerso e carenza di servizi frenano il lavoro femminile al Sud
+19 | Il Sole 24 Ore | Qualità della vita delle donne, la differenza in busta paga è del 28,5% rispetto agli uomini
+20 | Il Fatto Quotidiano | Rapinatore a 15 anni, barbiere per 50 euro a settimana, poi il red carpet: Francesco Di Napoli e lo spacciatore che lo investì con la moto per salvarlo dalla criminalità
+21 | Adnkronos | De Gennaro, funerali in chiesa nonostante il suicidio: dal no di Ruini a Welby a Zuppi
+22 | Adnkronos | Elezioni in Spagna, Trump: "Sanchez ha perso, se lo merita"
+23 | ANSA Lazio | Testimoni e video, ancora senza nome la ragazza morta a Roma
+24 | Adnkronos | Max Parisi e la lotta contro il tumore al pancreas: "Senza il nuovo farmaco non sarei qui"
+25 | Il Tempo | Il “solito” Malen, la doppietta di Soulè e Castro, la Roma batte il Monza 4-0
+26 | ANSA Lazio | Serie A: Roma-Monza 4-0
+27 | Il Tempo | Antonelli trionfa in Qatar, Hamilton sesto e Leclerc settimo
+28 | Il Sole 24 Ore | Assunzioni a 5,93 milioni, 120mila in più rispetto al 2025: ancora pochi i super tecnici
+29 | Il Tempo | Schlein “Magistratura autonoma e imparziale garanzia di democrazia per cittadini”
+30 | Il Tempo | Papa “Si compiano passi concreti di pacificazione in tutti i luoghi di guerra”
+31 | ANSA Lazio | La Rai ospita a Roma le audizioni italiane dell'Euyo - European Union Youth Orchestra
+32 | AGI | Frosinone, un'auto si schianta sul guardrail dell'autostrada: i vigili non trovano nessuno...
+33 | AGI | La magia di Harry Potter illumina gli alberi di Natale alla Galleria Sordi di Roma
+34 | ANSA Lazio | La magia di Harry Potter illumina il Natale alla Galleria Sordi a Roma
+35 | AGI | Roma, trovato in strada il cadavere di una giovane donna
+36 | ANSA Lazio | Il Premio Europa Cinemas come Imprenditore dell'anno a Valerio Carocci
+37 | AGI | Il liceo Righi di Roma celebra gli 80 anni. Il messaggio di Mattarella
+38 | AGI | In fuga con 380.000 euro, preso dopo un inseguimento nel Reggino
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Roma+oggi" "Roma+eventi+dicembre+2026" "Roma+mostra+apertura" "Roma+gratis" "Roma+trasporti"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re
+d=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',d,re.S)
+for it in items[:12]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S)
+    p=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print('-',(t.group(1) if t else '')[:150],'|',(p.group(1) if p else '')[:16])
+"; done
+=== Roma+oggi ===
+- I convocati giallorossi per Roma-Monza - AS Roma | Sun, 29 Nov 2026
+- Roma Monza in tv e streaming: dove vedere la partita - Sky Sport | Sun, 29 Nov 2026
+- Serie A, oggi Roma-Monza: orario, probabili formazioni e dove vederla - Adnkronos | Sun, 29 Nov 2026
+- Roma-Monza 4-0, gol e highlights della partita di Serie A: giallorossi a -2 dalla Lazio capolista - Fanpage | Sun, 29 Nov 2026
+- Juric e quei 53 giorni sulla panchina della Roma: oggi torna all'Olimpico e sfida il maestro Gasperini - Forzaroma.info | Sun, 29 Nov 2026
+- La marea viola di Non una di meno oggi a Roma - RaiNews | Sat, 28 Nov 2026
+- La camera ardente di De Gennaro oggi a Roma, la diretta | Il saluto degli amici, l'omaggio di Alfano e Gianni Letta. «Non voleva fare la fine di Contr | Sat, 28 Nov 2026
+- La marea fucsia pronta a invadere Roma, oggi il corteo di Non una di meno: "Rivendichiamo il futuro" - RomaToday | Sat, 28 Nov 2026
+- Cosa è successo nelle scuole italiane: l'allerta via mail, allarmi in oltre seimila istituti - Corriere Roma | Wed, 11 Nov 2026
+- Roma, scontri allo sciopero generale del 30 ottobre | I manifestanti tentano di superare il cordone della polizia: «Andiamo in Parlamento». La rispost | Fri, 30 Oct 2026
+- Oggi a Roma i funerali di De Gennaro - ANSA | Mon, 30 Nov 2026
+- Guarda Roma contro Monza in diretta oggi: chi trasmette la partita in TV e in live streaming? - Goal.com | Mon, 30 Nov 2026
+=== Roma+eventi+dicembre+2026 ===
+- Sito Istituzionale | Anche quest'anno un Natale ricco di eventi all'Auditorium - Roma Capitale | Thu, 26 Nov 2026
+- Dicembre 2026 a Roma: scopri e vivi Roma dal 1° al 31 dicembre 2026 - Turismo Roma | Fri, 27 Nov 2026
+- Da Più Libri più Liberi al concerto de Il Volo, tutti gli eventi di dicembre da non perdere a Roma - Moveo by Telepass | Sun, 29 Nov 2026
+- Musei gratis Roma dicembre 2026, via al nuovo ingresso gratuito - The Parallel Vision | Mon, 30 Nov 2026
+- Cosa fare con i bambini a Roma nei weekend di dicembre 2026 e a Natale - RomaWeekend.it | Sat, 28 Nov 2026
+- I migliori eventi da non perdere in Italia a dicembre 2026 - Visit Italy | Fri, 13 Nov 2026
+- Africup 2026, a Roma il torneo calcistico per le comunità africane - RomaToday | Sun, 29 Nov 2026
+- 10 Cose da Fare a Roma a Dicembre 2025: I Migliori Eventi In Città - Secret Roma | Fri, 20 Nov 2026
+- Aerospazio: agenda dei principali appuntamenti su aviazione e spazio in Italia e all’estero (30 nov-31 dic) - AGEEI | Sat, 28 Nov 2026
+- Difendiamo uniti la Sanità Pubblica. Manifestazione nazionale. Roma 5 dicembre 2026 - SaluteInternazionale | Wed, 11 Nov 2026
+- ROMA E IL MARE | Un viaggio senza confini tra Mito e Infinito a Roma - Lazio Eventi | Sat, 28 Nov 2026
+- Roma | Ambiente: criticità e sostenibilità – Mostra e incontro - il Tacco di Bacco | Sun, 29 Nov 2026
+=== Roma+mostra+apertura ===
+- Apertura straordinaria serale della mostra Robert Mapplethorpe nei weekend - Museo dell'Ara Pacis | Tue, 22 Sep 2026
+- Apertura del weekend d’arte a Roma: mostre in ottobre 2026 - inITALY | Wed, 14 Oct 2026
+- Mattarella all'inaugurazione della mostra “Pontormo. La Maniera Italiana” - Quirinale | Wed, 07 Oct 2026
+- Apertura Straordinaria di Palazzo Patrizi Clementi - Oggi Roma | Wed, 01 Jul 2026
+- Mostra "Mario Schifano. Io guardo" | Roma, Galleria Lombardi | Inaugurazione: sabato 18 aprile 2026, ore 18.00 | Apertura al pubblico: 18 aprile – 16  | Sat, 18 Apr 2026
+- Roma: Apertura all'Umano - Mostra d'arte contemporanea nel Lazio - Alvèus Studio - Itinerari nell'Arte | Sat, 07 Mar 2026
+- Roma, apertura della mostra fotografica “Supereroi” - Polizia | Tue, 08 Oct 2024
+- Il volto delle Donne – Mostra | Senato della Repubblica - Senato della Repubblica | Tue, 10 Mar 2026
+- La mostra "The World of Banksy" resta a Roma: prolungata l'apertura alla Stazione Tiburtina - RomaToday | Tue, 10 Jan 2023
+- La mostra di Caravaggio a Roma prolunga gli orari fino a mezzanotte. Nuovi biglietti disponibili - Finestre sull'Arte | Thu, 22 May 2025
+- Apertura serale della mostra "Teatro. Autori, attori e pubblico nell’antica Roma" - Museo dell'Ara Pacis | Sat, 20 Jul 2024
+- Apertura Straordinaria di Palazzo Aeronautica 2024 - Arte.it | Sat, 09 Nov 2024
+=== Roma+gratis ===
+- Musei gratis Roma dicembre 2026, via al nuovo ingresso gratuito - The Parallel Vision | Mon, 30 Nov 2026
+- Cosa fare a Roma (anche gratis) venerdì 27, sabato 28 e domenica 29 novembre?Christmas Market, la Festa del Cioccolato e Urban Bazar al... - Il Messag | Fri, 27 Nov 2026
+- Cosa fare a Roma nel weekend 28-29 novembre, Anohni e Testaccio - Vivere Roma | Thu, 26 Nov 2026
+- Tumore al pancreas, il Lazio apre gratis al nuovo farmaco Daraxonrasib: è la prima Regione in Italia - la Repubblica | Thu, 26 Nov 2026
+- Visitor Center CARME Roma: orari, ingresso gratis e plastico - UniversiNet Magazine | Thu, 26 Nov 2026
+- Sito Istituzionale | Domenica 1° novembre musei e siti archeologici gratuiti - Roma Capitale | Wed, 28 Oct 2026
+- Tumore al pancreas, svolta per i pazienti: nel Lazio accesso gratuito all'innovativo farmaco Daraxonrasib - RomaToday | Thu, 26 Nov 2026
+- Cosa fare con i bambini a Roma nei weekend di dicembre 2026 e a Natale - RomaWeekend.it | Sat, 28 Nov 2026
+- Mostre a Roma 28 e 29 novembre, Lee Gil Rae e Diego Rivera - Vivere Roma | Thu, 26 Nov 2026
+- Domenica al museo a Roma: Colosseo e Capitolini gratis - UniversiNet Magazine | Wed, 25 Nov 2026
+- Sito Istituzionale | Domenica 4 ottobre musei e siti archeologici gratuiti - Roma Capitale | Sun, 04 Oct 2026
+- Domenica 4 ottobre ingresso gratuito per tutti nei musei civici e nei siti archeologici di Roma Capitale - Musei in Comune | Wed, 30 Sep 2026
+=== Roma+trasporti ===
+- Sciopero, venerdì 4 dicembre trasporti pubblici a rischio - Roma Servizi per la Mobilità | Sun, 29 Nov 2026
+- Sito Istituzionale | Mobilità e trasporti, weekend 28 e 29 novembre - Roma Capitale | Sun, 29 Nov 2026
+- Sciopero dei trasporti a Roma e nel Lazio il 4 dicembre: Atac, Cotral e metro a rischio - La Capitale | Sun, 29 Nov 2026
+- Spazio, la Città metropolitana di Roma alla New Space Economy 2026 - Città metropolitana di Roma Capitale | Sun, 29 Nov 2026
+- Sito Istituzionale | Sciopero venerdì 4 dicembre, TPL a rischio - Roma Capitale | Sun, 29 Nov 2026
+- Dicembre, trasporti alla prova: gli stop da segnare in agenda - MetroToday | Sun, 29 Nov 2026
+- Sarà un dicembre di scioperi, dalla scuola ai trasporti: chi si ferma e quando - Quotidiano Nazionale | Fri, 27 Nov 2026
+- Trasporti, per il Frecciarossa Taranto-Roma la Puglia pagherà quasi 800mila euro - La Gazzetta del Mezzogiorno | Tue, 24 Nov 2026
+- Aeroitalia festeggia il milionesimo passeggero, ma intanto blocca la vendita del Cagliari-Roma - La Nuova Sardegna | Fri, 27 Nov 2026
+- Sciopero dei trasporti a Roma, venerdì tram, bus e metro a rischio per 24 ore. I servizi a rischio e le fasce di garanzia - RomaToday | Mon, 16 Nov 2026
+- D18 DIRAMAZIONE ROMA NORD: CHIUSO PER UNA NOTTE IL TRATTO FIANO ROMANO-CASTELNUOVO DI PORTO VERSO ROMA - Trasporti-Italia.com | Sat, 28 Nov 2026
+- Cgil, sciopero generale del 20 novembre a Roma: chi si ferma, trasporti e corteo. La guida - la Repubblica | Tue, 17 Nov 2026
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Pi%C3%B9+Libri+pi%C3%B9+Liberi+2026" "Natale+Auditorium+Parco+della+Musica+2026" "Roma+dicembre+mostre+2026" "Roma+1+dicembre+2026" "Roma+Natale+mercatini+2026"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re
+d=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',d,re.S)
+for it in items[:10]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S)
+    p=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    l=re.search(r'<link>(.*?)</link>',it,re.S)
+    print('-',(t.group(1) if t else '')[:140],'|',(p.group(1) if p else '')[:16])
+"; done
+=== Pi%C3%B9+Libri+pi%C3%B9+Liberi+2026 ===
+- L’AIB a Più Libri più Liberi 2026 - AIB WEB | Fri, 27 Nov 2026
+- Più libri più liberi 2026: "Se guardi meglio cosa vedi?" - Piuculture | Sun, 29 Nov 2026
+- Roma, cinque giorni tra libri, cultura e grandi ospiti dal 4 all'8 dicembre - RomaToday | Fri, 27 Nov 2026
+- La Regione Emilia-Romagna a "Più Libri Più Liberi" 2026 - Regione Emilia-Romagna | Wed, 25 Nov 2026
+- Più libri più liberi 2026: il programma della 25esima edizione della fiera - ilLibraio.it | Tue, 17 Nov 2026
+- La Regione Lazio a Più Libri Più Liberi 2026 - LazioEuropa | Fri, 27 Nov 2026
+- Più libri più liberi, l’editore di destra Idrovolante era escluso ma va in fiera con Regione Lazio - la Repubblica | Thu, 26 Nov 2026
+- Più Libri più Liberi 2026 | Letteratura - Rai Cultura | Fri, 27 Nov 2026
+- Guida a Più libri più liberi 2026: info pratiche, orari, biglietti, accrediti - www.giornaledellalibreria.it | Tue, 17 Nov 2026
+- Più libri più liberi 2026: tre itinerari per visitare la Nuvola in mezza giornata - DiariodelWeb.it | Thu, 26 Nov 2026
+=== Natale+Auditorium+Parco+della+Musica+2026 ===
+- Sito Istituzionale | Anche quest'anno un Natale ricco di eventi all'Auditorium - Roma Capitale | Thu, 26 Nov 2026
+- Natale Auditorium 2026/2027 - Turismo Roma | Sat, 28 Nov 2026
+- Natale Auditorium 2026-2027 - culture.roma.it | Tue, 24 Nov 2026
+- Weekend a Roma: 25 eventi da non perdere sabato 28 e domenica 29 novembre - RomaToday | Sat, 28 Nov 2026
+- BLACK MARKET a Roma: il grande evento dedicato al vintage e allo shopping al chilo - Romeing | Thu, 26 Nov 2026
+- Tosca - culture.roma.it | Tue, 24 Nov 2026
+- Patti Smith, Joss Stone, Noemi e "Mamma ho perso l'aereo": un mese di concerti (e magia) con Natale Auditorium - RomaToday | Mon, 23 Nov 2026
+- Natale a Roma e nel Lazio con i bambini 2026 - Viaggiapiccoli | Sat, 14 Nov 2026
+- Unique Mkt a Roma: il mercatino di Natale alle Industrie Fluviali per tre weekend di dicembre - Romeing | Wed, 25 Nov 2026
+- Villaggi di Natale 2026: i più belli da scoprire a Roma e dintorni - RomaToday | Thu, 26 Nov 2026
+=== Roma+dicembre+mostre+2026 ===
+- Dicembre 2026 a Roma: scopri e vivi Roma dal 1° al 31 dicembre 2026 - Turismo Roma | Fri, 27 Nov 2026
+- Le fotografie di Bryan Adams in mostra allo spazio WeGil di Roma: dietro l'obiettivo, uno degli uomini più fotografati - Finestre sull'Arte | Thu, 26 Nov 2026
+- Sandra Gianesini racconta l’infanzia nella mostra “Playtime” a Roma - inITALY | Mon, 30 Nov 2026
+- Roma, musei e appuntamenti culturali dal 27 novembre al 3 dicembre 2026: mostre, visite guidate e percorsi immersivi - lextra.news | Wed, 25 Nov 2026
+- Roma: Sandra Gianesini. Playtime - Mostra d'arte contemporanea nel Lazio - Itinerari nell'Arte | Sun, 29 Nov 2026
+- Mostre novembre 2026 a Roma: la guida aggiornata - Revenews Arts | Thu, 19 Nov 2026
+- Musei Roma: eventi e mostre dal 27 nov al 3 dic 2026 - Oblo.it | Thu, 26 Nov 2026
+- Bryan Adams a Roma la mostra #SHOTBYADAMS con circa 130 opere - Sugarpulp | Thu, 26 Nov 2026
+- OpenArtMarket, mostra di arte contemporanea - RomaToday | Thu, 26 Nov 2026
+- Gli scatti di Bryan Adams in mostra a Roma dal 6 dicembre al 24 gennaio 2027 - extra! music magazine | Thu, 26 Nov 2026
+=== Roma+1+dicembre+2026 ===
+- Calendario scioperi 30 novembre - 6 dicembre 2026: vertenze, mobilitazioni e iniziative Cgil - CGIL | Sun, 29 Nov 2026
+- Scioperi settimana dal 30 novembre 2026 al 6 dicembre 2026, stop aerei, treni e sanità: venerdì blocco totale - Virgilio | Mon, 30 Nov 2026
+- Dicembre 2026 a Roma: scopri e vivi Roma dal 1° al 31 dicembre 2026 - Turismo Roma | Fri, 27 Nov 2026
+- Venerdì 4 dicembre 2026: possibili disservizi causa sciopero - ASL Roma 1 | Fri, 27 Nov 2026
+- Programma ESPON: il 1° dicembre a Roma l’Infoday sulla transizione digitale e la coesione territoriale - Calabria Europa | Fri, 27 Nov 2026
+- Il 1° dicembre l’Università di Roma Foro Italico conferisce la laurea magistrale Honoris Causa a Ferdinando De Giorgi - Federazione Italiana | Thu, 26 Nov 2026
+- WAS Annual Report 2026 – Roma, 1 dicembre 2026 - Easy News Press Agency | Thu, 26 Nov 2026
+- GIORNATE NAZIONALI DEGLI ARCHIVI, BIBLIOTECHE E CENTRI DI DOCUMENTAZIONE DELLA CGIL - 1 e 2 dicembre 2026 - Fondazione Giuseppe di Vittorio | Sat, 28 Nov 2026
+- «No Justice Without Life»: XVI Congresso Internazionale dei Ministri della Giustizia. 1° dicembre al Senato, il 2 dicembre udienza dal Presi | Sat, 28 Nov 2026
+- We All Love Ennio Morricone: concerto con 15 musicisti storici del Maestro - RomaToday | Sun, 29 Nov 2026
+=== Roma+Natale+mercatini+2026 ===
+- Villaggi di Natale 2026: i più belli da scoprire a Roma e dintorni - RomaToday | Thu, 26 Nov 2026
+- Mercatini di Natale 2026, i più belli di Roma: le date e cosa vedere - Sky TG24 | Sun, 08 Nov 2026
+- I 20 mercatini di Natale più belli in Italia nel 2026 - Idealista | Wed, 25 Nov 2026
+- Cosa fare a Natale 2026 a Roma e quando si accende l’albero in piazza - Immobiliare.it | Thu, 26 Nov 2026
+- Mercatino di Natale, 60 espositori domenica a Quinto di Treviso - TrevisoToday | Sun, 29 Nov 2026
+- A Roma riaprono i mercatini di Natale più iconici della città: oltre 200 artigiani, una pista di pattinaggio e il presepe più grande d’Itali | Thu, 26 Nov 2026
+- Alberi di Natale a Roma: quando si accendono a San Pietro e a piazza del Popolo - Radio Globo - Solo le Migliori | Sun, 29 Nov 2026
+- Natale 2026 con i tuoi, ma in città, montagna, campagna e al mare - Scatti di Gusto | Sat, 28 Nov 2026
+- Natale 2026, Roma è già in festa: mercatini, presepi, giostre e due alberi dedicati a Harry Potter - Il Quotidiano del Lazio | Sun, 29 Nov 2026
+- Colonna – Cantine di Natale 3ª edizione - Città metropolitana di Roma Capitale | Fri, 20 Nov 2026
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "Più Libri\|Nuvola\|Auditorium\|Bryan Adams\|Mapplethorpe\|WeGil" content/extra content/channel | sort | tail -20
+content/channel/2026-11-13-weekend-14-15-post.md
+content/channel/2026-11-23-rome-tram3-free-exhibitions-25nov-post.md
+content/extra/2026-11-13-weekend-14-15.md
+content/extra/2026-11-23-rome-tram3-free-exhibitions-25nov.md
+content/extra/2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL "https://www.romatoday.it/eventi/piu-libri-piu-liberi-2026.html" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+d=re.sub(r'<script.*?</script>','',d,flags=re.S)
+d=re.sub(r'<style.*?</style>','',d,flags=re.S)
+t=re.sub(r'<[^>]+>',' ',d)
+t=html.unescape(re.sub(r'\s+',' ',t))
+print(t[:3000])
+"
+Tutti gli eventi a Roma Lunedì, 30 Novembre 2026 Sereno o poco nuvoloso 5 ° Venti 4 nodi NNE Probabilità di pioggia 0 % --> Abbonati Aggiorna piano Accedi Notizie Cosa fare in città Zone Dossier Come l'Italia è riuscita a ribaltare tutto (con alcuni dettagli notevoli) Matteo Musso La campagna promozionale di Chiara Ferragni è più interessante del documentario Eva Elisabetta Zuccari Eventi Cinema Dove Mangiare Shopping Eventi a Roma Questa settimana Oggi lunedì 30 novembre Domani martedì 1 dicembre Weekend 5 dicembre - 6 dicembre Questa settimana 30 novembre - 6 dicembre Prossima settimana 7 dicembre - 13 dicembre Questo mese 1 novembre - 30 novembre Tipologia Tutti Tipologia Teatri Mostre Concerti Manifestazioni Incontri Mercatini Cinema Turismo Escursioni Sagre Cibo E Vino Hobby Disco Feste Inaugurazioni Sport Moda Promozioni Fiere Età ideale Evento per Bambini Tema Natale Halloween Applica filtri Segnala Evento Filtra Calendario Speciale Weekend 10 eventi da non perdere nel weekend del 30 e 31 Luglio Tutti gli eventi per Natale Mi interessa --> Teatri A Roma un'agorà civica con spazio di pensiero: le grandi rassegne e i cicli culturali tra i palcoscenici di Argentina, Valle e Torlonia dal 13 dicembre 2026 al 9 giugno 2027 Teatri Argentina (largo di Torre Argentina, 52), Valle (via del Teatro Valle, 21) e Torlonia (via Lazzaro Spallanzani, 1A) --> Incontri Da Eataly Roma Ostiense ti aspetta solo il bello del Natale dal 8 dicembre 2026 al 10 gennaio 2027 Eataly Roma Ostiense Gratis --> Teatri Tre storie, tre sguardi sull'esistenza: il teatro racconta identità, guerra e sentimenti dal 2 dicembre 2026 al 17 gennaio 2027 Teatro Eliseo --> Cinema "Avengers:Doomsday" a Roma: il fan event alle Terme di Caracalla 6 dicembre 2026 Terme di Caracalla Gratis --> Concerti Arisa, Live Tour al Teatro Brancaccio 7 dicembre 2026 Teatro Brancaccio --> Concerti Patti Smith, omaggio a San Francesco d'Assisi all'Auditorium Parco della Musica 6 dicembre 2026 Auditorium Parco della Musica - Sala Santa Cecilia --> Concerti Lucio Corsi in concerto al Palazzo dello Sport 5 dicembre 2026 Palazzo dello Sport --> Sagra della Mosciarella a Capranica Prenestina 6 dicembre 2026 Capranica Prenestina --> "Bob Dylan Forever Young": 11 foto di John Cohen in mostra alla Vinyl Room 5 dicembre 2026 Vinyl Room --> La Notte delle Lanterne a Saracinesco 5 dicembre 2026 Saracinesco --> Il Lago dei Cigni al Teatro Orione 2 dicembre 2026 Nuovo Teatro Orione --> "La rivoluzione rock del secondo Novecento", Alex Britti e Giò Alajmo al Teatro Palladium 2 dicembre 2026 Teatro Palladium Gratis --> Modena City Ramblers in concerto al Monk 6 dicembre 2026 Monk Roma --> Roma Ukulele Festival 2026 dal 5 al 6 dicembre 2026 Teatro Tor Pignattara --> "Bamboom! - Piccola fiera per piccoli monelli" a Fusolab dal 5 al 6 dicembre 2026 Fusolab - Centro Commerciale Casilino Gratis --> Joss Stone in "Merry Christmas, Love. With Live Symphony Orchestra" all'Auditorium Parco della Musica 5 dicembre 2026 Audit
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL "https://www.piulibri.it/" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+d=re.sub(r'<script.*?</script>','',d,flags=re.S); d=re.sub(r'<style.*?</style>','',d,flags=re.S)
+t=re.sub(r'<[^>]+>',' ',d); t=html.unescape(re.sub(r'\s+',' ',t))
+print(t[:2500])
+"
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL "https://www.romatoday.it/eventi/piu-libri-piu-liberi-2026.html" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+d=re.sub(r'<script.*?</script>','',d,flags=re.S); d=re.sub(r'<style.*?</style>','',d,flags=re.S)
+t=re.sub(r'<[^>]+>',' ',d); t=html.unescape(re.sub(r'\s+',' ',t))
+i=t.find('Più libri più liberi')
+print(t[i:i+4000] if i>0 else t[3000:7000])
+"
+orium Parco della Musica - Sala Santa Cecilia --> "Uno spettacolo italiano" di e con Fettarappa e Borghesi a Centrale Preneste 4 dicembre 2026 Centrale Preneste Teatro Gratis --> "Feminae a Teatro", nuovo tour di Tosca all'Auditorium Parco della Musica 7 dicembre 2026 Auditorium Parco della Musica - Sala Sinopoli --> Testaccio Comedy Night al Vinificio 3 dicembre 2026 Vinificio --> "Poveri Cristi", Ascanio Celestini a Rimessa Fab 4 dicembre 2026 Rimessa Fab --> Playing Chords: otto nuovi progetti di cantautorato all’Alcazar 30 novembre 2026 Alcazar Livea solo oggi --> "Tartufo" in teatro Sala Umberto dal 1 al 2 dicembre 2026 Teatro Sala Umberto da domani --> Gli anni ’80 contro gli anni ’90: Gino Castaldo e Ema Stokholma all'Auditorium Parco della Musica 5 dicembre 2026 Auditorium Parco della Musica - Sala Sinopoli --> La via dell'olio a Nerola 6 dicembre 2026 Piazza San Sebastiano Gratis --> We All Love Ennio Morricone: concerto con 15 musicisti storici del Maestro 1 dicembre 2026 Palazzo dello Sport Gratis solo domani --> Mostra d'arte "Tra noi" dal 5 al 6 dicembre 2026 Spazio Hangar Gratis --> “Calais – L’alba dell’oro nero" al Teatro Ambra di Velletri 2 dicembre 2026 Teatro Ambra di Velletri --> "Fantasmagorìa" al Teatro Natività di Roma 5 dicembre 2026 Teatro Natività Gratis --> A Gospel Night in Rome inaugura le feste con il Castagnole Community Choir e l'ospite speciale Fabrizio Bosso 7 dicembre 2026 TH Roma Carpegna Palace Hotel --> Closing Party Urban Poetry impact: finale di torneo Poetry Slam e Open mic Poetry Lab 3 dicembre 2026 La Galleria delle Arti Gratis --> La Locomotiva in concerto: tributo a Francesco Guccini 7 dicembre 2026 Primo Piano --> Aperitivo con delitto "T'amo da morire" dal 5 al 6 dicembre 2026 Teatro in casa - Interno 13 --> Sagra del Pangiallo e della Polenta a Riano dal 6 al 8 dicembre 2026 Centro storico --> Lo Schiaccianoci al Teatro Brancaccio dal 4 al 6 dicembre 2026 Teatro Brancaccio --> "Magica", rassegna di spettacoli prodigiosi all'Auditorium Parco della Musica dal 6 al 8 dicembre 2026 Auditorium Parco della Musica Ennio Morricone --> Torna il Villaggio di Natale più iconico di Roma dal 26 settembre 2026 al 17 gennaio 2027 Casal Palocco Gratis --> Dinosauri in Carne e Ossa, la mostra a tema preistorico a Roma dal 1 aprile al 31 dicembre 2026 Appia Joy Park --> Leviathan – Countdown, il nuovo larp di Eryados a Monte Porzio Catone dal 4 al 6 dicembre 2026 Osservatorio Astronomico --> Mostra di mattoncini Lego al centro di Roma dal 16 settembre 2025 al 16 settembre 2030 Via d'Aracoeli, 6 --> Natale all'Eur: villaggio sul lago, ruota panoramica e luminarie dal 28 novembre 2026 al 10 gennaio 2027 Eur --> A Roma arriva un viaggio tra arte e tecnologia: installazioni immersive, intelligenza artificiale e mondi da esplorare dal 20 novembre 2026 al 30 aprile 2027 Forte Trionfale --> Keith Haring, al via l'imperdibile mostra al Museo di Roma dal 6 ottobre 2026 al 11 aprile 2027 Museo di Roma 1 2 3 4 5 Ultima Torna su © Copyright 2009-2026 - RomaToday plurisettimanale telematico reg. tribunale di Roma n. 93/2010 - ISSN 2785-4396 - P.iva 10786801000 USPI ---> Citynews spa - Viale Stelvio 70, 20159 Milano Canali Cronaca Sport Politica --> Ultime notizie Economia e Lavoro Motori --> Cosa fare in città Zone Guide Utili Video --> Segnalazioni Ultime Notizie Italia Link utili La Redazione Registrati --> Codice di condotta Condizioni Generali Informativa Privacy Invia Contenuti --> Consensi Privacy Help Pubblicità sulle nostre testate? Richiedi info Edizioni locali Ultime notizie Homepage Ultime notizie Dossier Cronaca Politica Attualità Sport Economia e Lavoro Annunci Lavoro Meteo Ambiente Salute Casa Formazione Motori Guide Roma Cosa fare in città Eventi Cinema Dove Mangiare Negozi Cibo Dove mangiare Mappa Storie CiboToday Zone Roma Centro Storico Esquilino Monteverde Fiumicino Altre sezioni Foto Video Segnalazioni Opinioni Dossier Accedi Abbonati Aggiorna piano RomaToday è in caricamento , ma ha bisogn
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.piulibri.it/ failed
+[91m[1mError: [0mTransport error (GET https://www.piulibri.it/)
+[0m% [0mWebFetch https://www.auditorium.com/eventi/natale-auditorium-2026 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.giornaledellalibreria.it/piu-libri-piu-liberi-2026-guida-info-pratiche-orari-biglietti-accrediti/ failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.giornaledellalibreria.it/piu-libri-piu-liberi-2026-guida-info-pratiche-orari-biglietti-accrediti/)
+[0m✗ [0mWebFetch https://www.auditorium.com/eventi/natale-auditorium-2026/programma failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.auditorium.com/eventi/natale-auditorium-2026/programma)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "domenica+ecologica+dicembre+2026+Roma" "Bryan+Adams+WeGil+Roma+gratis" "Roma+riscaldamento+1+dicembre+zona+D" "Atac+abbonamento+mensile+dicembre+2026" "Roma+Nuvola+Pi%C3%B9+Libri+ingresso+gratuito+orari"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',d,re.S)
+for it in items[:6]:
+    t=html.unescape(re.search(r'<title>(.*?)</title>',it,re.S).group(1))
+    p=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S).group(1)[:16]
+    l=re.search(r'<link>(.*?)</link>',it,re.S).group(1)
+    print('-',t[:140],'|',p)
+    print('   ',l[:160])
+"; done
+=== domenica+ecologica+dicembre+2026+Roma ===
+=== Bryan+Adams+WeGil+Roma+gratis ===
+- Le fotografie di Bryan Adams in mostra allo spazio WeGil di Roma: dietro l'obiettivo, uno degli uomini più fotografati - Finestre sull'Arte | Thu, 26 Nov 2026
+    https://news.google.com/rss/articles/CBMimAFBVV95cUxPMmllT1RGT3NyNHMzWlk0Q29RUEVTRUh2a3pwVVUtMWU3dExIZnQtZ0gySUxWU21SSzBYREh0YnBuSkdBbmxlQ0dyd2ZmRzNZQmF0R29sSnp
+- Bryan Adams mostra a Roma: le foto al WeGil di Trastevere - UniversiNet Magazine | Sat, 28 Nov 2026
+    https://news.google.com/rss/articles/CBMieEFVX3lxTFA1dkZOUm4zNTNxUEVmQ2RPM3F2d3NfbHk0dEp5Vjlsd2x1M1JlRldFMG51Vmxxbk5XV3c3YXdfbkoyckFodi1mX1J1ejdUdlpYSG1aaVcwS0M
+- Bryan Adams fotografo in mostra a Roma: oltre trent'anni di scatti al WeGil - La Capitale | Sat, 28 Nov 2026
+    https://news.google.com/rss/articles/CBMirAFBVV95cUxOOHltN2ctWXpuWUxmX2pVeEQtNWVqTnczcXplRWVnc3F0dGZua0JVTjlKZzhaNEw3cktRWU12Y25KRU1BcmlPM0JwUWJSa2lWRUx2dWxzSGo
+- Scuola Volonté Roma 2026–29: 84 posti gratuiti, domanda entro il 15 ottobre - UniversiNet Magazine | Mon, 12 Oct 2026
+    https://news.google.com/rss/articles/CBMibkFVX3lxTE8wWkd3czZTMXdhMVdaRlYxYjVpc2dyYTlNRDU0enZVYjNIeUZfRjBCNUdnbUFRUTBsV0V2OGFuSFpuenc2Y05ncEpDU3d5N241R3lFbGlSbFR
+- MUSICA, rock star e immagini. Roma, WeGil: Bryan Adams ShotbyAdams - insidertrend.it | Wed, 25 Nov 2026
+    https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOEZHT0E1UEd4ZXU1VktzdkFmLVVEY0JZQjZybG9DTUtURjJqbnpBb3lGR2twQzZUeVVmWjZDcWNOTWNvSkVkbUliU0c2NlVhTko5bDZydlN
+- Bryan Adams in mostra a Roma: al WeGil 130 scatti tra star e vite invisibili - Blasting News | Thu, 26 Nov 2026
+    https://news.google.com/rss/articles/CBMi3gFBVV95cUxOTkYtSTJSem10WXB6WXB0WW82X0M3ZGw1UzhGdUNxU3YxWklFMXUzYlN3MnJHR1Nka01vTERrQVYwaXB5RThPRnMwajdDckx3Z1A1aDJjdHh
+=== Roma+riscaldamento+1+dicembre+zona+D ===
+=== Atac+abbonamento+mensile+dicembre+2026 ===
+- Roma, sciopero dei mezzi: venerdì 4 dicembre metro e bus a rischio. Orari e fasce di garanzia - RomaToday | Sun, 29 Nov 2026
+    https://news.google.com/rss/articles/CBMigAFBVV95cUxQWFlrZTR3OFhQdThVOWxKV2hyYkNFREFVWC1oOXBlWGc1Mll2WDVIV0N6WmNqS2t4Qkx5VjdqbzV5WVI4VkZaaS1ZakVYTWs3S3ZWdXNTd05
+- Sciopero mezzi pubblici e taxi dicembre 2026: date, orari e fasce garantite - missionline | Thu, 26 Nov 2026
+    https://news.google.com/rss/articles/CBMihwFBVV95cUxNUF9pMmdGV0VJb1Q5NnM5U3ZoMDUzY0s0V2Z3Z3lJbnJ3LUFLaEYxY0QzX0pVckZVSUNic3NIQ2xHeFd2ZGNsN183cXI2dndKeXZTR1RHdkJ
+- Mobilità sharing, fino al 31 dicembre bonus in denaro agli abbonati Metrebus - Roma Servizi per la Mobilità | Tue, 23 Dec 2025
+    https://news.google.com/rss/articles/CBMisgFBVV95cUxNMlR4cGZSYkRzcTZpOXhLc1dla0NPRVRMaVJjWVpQTE82dUZUbGdSUlpLNEdvTU9BQ1NXN1U5a00tNVMtV3hFNWRPQmxWR0tHdmpLMTFjYS1
+- Agevolazioni Metrebus 2026: sconti ISEE dal 30% al 50% - CGIL Roma Lazio | Fri, 12 Jun 2026
+    https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEpLdDlVMm53UFpWVzluS0hGb3B6S3Zfa0FjdEtadHBaVGoxcnYzNEVMaDJZYUdIdnVWM1JDZXFsQkxoZGJLYUxLbThteTNOMEVCX3ZqT3d
+- Biglietto a 2 euro per i mezzi di Roma, ecco quanto incasserà Atac con l'aumento del ticket - RomaToday | Thu, 15 Jan 2026
+    https://news.google.com/rss/articles/CBMijgFBVV95cUxNNUVBSGJjNXpZOEx5eFZmVEdqVGZzN0pmZFdtSWt1UXdDeVAxWWptS3Myci1CSzkyMm1Od0x1OWZPVUNDRUdnY3hxV0hUTFVILVI4b29NbXd
+- Sito Istituzionale | Sciopero venerdì 4 dicembre, TPL a rischio - Roma Capitale | Sun, 29 Nov 2026
+    https://news.google.com/rss/articles/CBMigAFBVV95cUxNbm5YVUR3d0tlaE93elQ5c0JwR0FyYjVsMGV4N3BPcTdhTVNGVDdlVGNlb184ZUI4di02MXVRWVA0dUVaRlR0aGx0LWI4M2s5WjlQYW02Y1J
+=== Roma+Nuvola+Pi%C3%B9+Libri+ingresso+gratuito+orari ===
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "Più Libri più Liberi 2026 La Nuvola 4-8 dicembre orari ingresso gratuito" 
+[0m◈ [0mWeb Search via Tavily "Bryan Adams SHOTBYADAMS WeGil Roma 6 dicembre ingresso gratuito orari" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Roma+Capitale+dal+1+dicembre+2026" "Roma+novit%C3%A0+dicembre+2026+tari+rifiuti" "Roma+trasporti+dicembre+orari+festivi+Atac" "Roma+eventi+gratuiti+dicembre+2026" "Roma+pattinaggio+ghiaccio+2026"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',d,re.S)
+for it in items[:8]:
+    t=html.unescape(re.search(r'<title>(.*?)</title>',it,re.S).group(1))
+    p=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S).group(1)[:16]
+    print('-',t[:150],'|',p)
+"; done
+=== Roma+Capitale+dal+1+dicembre+2026 ===
+- Sito Istituzionale | Anche quest'anno un Natale ricco di eventi all'Auditorium - Roma Capitale | Thu, 26 Nov 2026
+- Dicembre 2026 a Roma: scopri e vivi Roma dal 1° al 31 dicembre 2026 - Turismo Roma | Fri, 27 Nov 2026
+- «No Justice Without Life»: XVI Congresso Internazionale dei Ministri della Giustizia. 1° dicembre al Senato, il 2 dicembre udienza dal Presidente Matt | Sat, 28 Nov 2026
+- AntropoCine Film Fest 2026, a Roma tre giorni di cinema e ambiente: proiezioni gratuite dall'1 al 3 dicembre - La Capitale | Thu, 26 Nov 2026
+- Guida ai mercatini di Natale 2026 a Roma: luoghi e date - RomaToday | Fri, 20 Nov 2026
+- “Agri-Salute-La cultura del futuro” di Confeuro il 1° dicembre all’Holiday Inn – Parco dei Medici - Radio Roma Capitale | Wed, 18 Nov 2026
+- Rottamazione tributi Roma: IMU e TASI al 30 novembre, nuove date per le altre entrate - Associazione Europea Consumatori Indipendenti | Tue, 10 Nov 2026
+- Sito Istituzionale | Definizione agevolata tributi, termini di apertura delle istanze - Roma Capitale | Tue, 03 Nov 2026
+=== Roma+novit%C3%A0+dicembre+2026+tari+rifiuti ===
+- Tari 2026, seconda rata e saldo: come si calcola e quando si paga - Sky TG24 | Sat, 07 Nov 2026
+- Tari a Genova, arrivano i bollettini per il saldo 2026: ecco le scadenze - GenovaToday | Thu, 26 Nov 2026
+- TARI 2026: approvate le tariffe per la tassa rifiuti - Comune di Verona | Thu, 25 Jun 2026
+- Bonus Tari 2026: sconto del 25% sui rifiuti, chi ne ha diritto e come controllare che arrivi - Panorama | Tue, 10 Nov 2026
+- Ci sono delle novità sul pagamento della Tari - BolognaToday | Tue, 30 Jun 2026
+- Tari 2026: nuove scadenze e aumenti per la tassa sui rifiuti - Immobiliare.it | Wed, 28 Jan 2026
+- TARI 2026 scadenza: novità su pagamenti, tariffe e bonus - Idealista | Mon, 02 Mar 2026
+- Bologna, TARI 2026: pagamento in due rate, stop alla soluzione unica - Eco dalle Città | Mon, 25 May 2026
+=== Roma+trasporti+dicembre+orari+festivi+Atac ===
+- Roma, trasporti a Natale 2025: guida completa al piano ATAC e alle agevolazioni - Metro Italia | Wed, 17 Dec 2025
+- Natale a Roma: gli orari di bus, tram e metro - RomaToday | Thu, 25 Dec 2025
+- Natale a Roma, il piano Atac per i trasporti: linee potenziate, bus gratis e pass da 10 euro - la Repubblica | Tue, 23 Dec 2025
+- I trasporti a Roma il 1° gennaio. Gli orari e le modifiche per bus e metro - RomaToday | Thu, 01 Jan 2026
+- Trasporti, gli orari dei mezzi ATAC a Pasqua e Pasquetta - www.romaweekend.it | Thu, 17 Apr 2025
+- Trasporti Roma a Natale e Capodanno, raggiunto l'accordo: metro aperte fino alle 3.30 - RomaToday | Thu, 20 Dec 2018
+- Natale 2025 a Roma: gli orari di metro, bus e tram il 24, 25 e 26 dicembre - Fanpage | Tue, 23 Dec 2025
+- Orario di Capodanno ATAC: trasporti a Roma per oggi 1° gennaio 2026/ Info mobilità e modifiche bus e metro - IlSussidiario.net | Thu, 01 Jan 2026
+=== Roma+eventi+gratuiti+dicembre+2026 ===
+=== Roma+pattinaggio+ghiaccio+2026 ===
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "AntropoCine Film Fest 2026 Roma 1 2 3 dicembre proiezioni gratuite programma" 
+[0m◈ [0mWeb Search via Tavily "Natale Auditorium 2026 2027 programma eventi gratuiti Patti Smith Joss Stone Mamma ho perso l'aereo" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Roma+1+dicembre+test+HIV+gratuito" "Roma+mercatino+alberi+di+Natale+San+Cosimato+2026" "Roma+riscaldamento+zona+climatica+D+orari" "Roma+dicembre+2026+metro+C+Colosseo" "Roma+Agevolazioni+Metrebus+abbonamento+dicembre"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',d,re.S)
+for it in items[:6]:
+    t=html.unescape(re.search(r'<title>(.*?)</title>',it,re.S).group(1))
+    p=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S).group(1)[:16]
+    print('-',t[:150],'|',p)
+"; done
+=== Roma+1+dicembre+test+HIV+gratuito ===
+- Test Hiv gratuiti per adolescenti al Bambino Gesù di Roma: date, orari e come prenotare - RomaToday | Wed, 25 Nov 2026
+- A Fiumicino test rapidi gratuiti per HIV e sifilide in occasione della Giornata mondiale contro l’AIDS - Fiumicino Online | Fri, 27 Nov 2026
+- Giornata mondiale contro l’AIDS: al Bambini Gesù iniziativa gratuita per test e counseling HIV - ZONA ROMA NORD | Thu, 26 Nov 2026
+- Sito Istituzionale | 1 dicembre lotta AIDS, test day pubblico in Campidoglio - Roma Capitale | Fri, 01 Dec 2023
+- Giornata per la lotta all'AIDS, gli eventi di prevenzione in Italia: gli appuntamenti - Sky TG24 | Sun, 30 Nov 2025
+- Giornata Mondiale della lotta all'AIDS, da oggi test gratuiti e campagne ad hoc - RaiNews | Sun, 30 Nov 2025
+=== Roma+mercatino+alberi+di+Natale+San+Cosimato+2026 ===
+=== Roma+riscaldamento+zona+climatica+D+orari ===
+- Quando si accendono i riscaldamenti nel 2026: date e orari per zona climatica - infobuild | Fri, 25 Sep 2026
+- Riscaldamento 2026: date di accensione, orari e regole zona per zona - pensionati.cisl.it | Fri, 13 Nov 2026
+- Quando si accende il riscaldamento a Roma e nel Lazio nel 2026? - Immobiliare.it | Mon, 02 Nov 2026
+- I riscaldamenti si accendono da domani 1° novembre nella zona D: le aree coinvolte e orari - Geopop | Sat, 31 Oct 2026
+- Riscaldamento 2026, quando si possono accendere i termosifoni? Le date zona per zona - Sky TG24 | Fri, 02 Oct 2026
+- Riscaldamento 2026, quando si accendono i termosifoni? Roma slitta al 15 novembre: date, orari e regole per ogni città - FIRSTonline | Tue, 03 Nov 2026
+=== Roma+dicembre+2026+metro+C+Colosseo ===
+- Metro C, l’8 dicembre apre la stazione museo Colosseo - Roma Servizi per la Mobilità | Mon, 22 Dec 2025
+- ARCHEOSTAZIONE METRO C COLOSSEO – FORI IMPERIALI - Touring Club Italiano | Sun, 25 Jan 2026
+- Metro C, visite guidate per conoscere meglio le stazioni Colosseo e Porta Metronia - RomaToday | Tue, 16 Dec 2025
+- Metro C, oggi si inaugurano le stazioni “museo” di Porta Metronia e Colosseo - Moveo by Telepass | Tue, 16 Dec 2025
+- Al Colosseo arriva una nuova metro: l'8 dicembre aprono due stazioni della Linea C - Idealista | Fri, 26 Sep 2025
+- La stazione Colosseo non sarà uno scalo a metà: verrà aperto il passaggio tra la metro B e la C - RomaToday | Wed, 26 Nov 2025
+=== Roma+Agevolazioni+Metrebus+abbonamento+dicembre ===
+- Metrebus agevolato non solo per gli under 19: Roma lo vuole anche per gli universitari under 26 - RomaToday | Fri, 05 Dec 2025
+- Mobilità sharing, fino al 31 dicembre bonus in denaro agli abbonati Metrebus - Roma Servizi per la Mobilità | Tue, 23 Dec 2025
+- Roma, trasporti a Natale 2025: guida completa al piano ATAC e alle agevolazioni - Metro Italia | Wed, 17 Dec 2025
+- Roma, trasporti festività natalizie 2025–2026: linee gratuite, potenziamenti e abbonamento speciale - Metropolitana di Roma | Thu, 04 Dec 2025
+- A Roma abbonamenti per bus e metrò a partire da 30 euro per studenti under 16: domande dal 13 luglio - Fanpage | Sat, 11 Jul 2020
+- Roma, agevolazione abbonamento annuale Metrebus per gli under 16 «fino a esaurimento fondi» - Corriere Roma | Sun, 12 Jul 2020
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Roma+mobilit%C3%A0+30+novembre+2026" "Roma+metro+A+chiusura+dicembre+2026" "Roma+bus+deviato+1+dicembre+2026" "Roma+ZTL+dicembre+2026+novit%C3%A0" "Roma+Natale+2026+albero+piazza+del+Popolo+accensione"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',d,re.S)
+for it in items[:7]:
+    t=html.unescape(re.search(r'<title>(.*?)</title>',it,re.S).group(1))
+    p=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S).group(1)[:16]
+    print('-',t[:150],'|',p)
+"; done
+=== Roma+mobilit%C3%A0+30+novembre+2026 ===
+=== Roma+metro+A+chiusura+dicembre+2026 ===
+- Roma, sciopero dei mezzi: venerdì 4 dicembre metro e bus a rischio. Orari e fasce di garanzia - RomaToday | Sun, 29 Nov 2026
+- Sciopero mezzi pubblici e taxi dicembre 2026: date, orari e fasce garantite - missionline | Thu, 26 Nov 2026
+- Scioperi dicembre, il calendario: bus, metro, treni e aerei, tutte le date, orari e chi aderisce città per città - Il Messaggero | Sun, 29 Nov 2026
+- Sciopero generale 4 dicembre 2026: metro Roma a rischio - Metropolitana di Roma | Wed, 04 Nov 2026
+- Scioperi trasporti dicembre, il calendario: bus, metro, treni e aerei, tutte le date, orari e chi aderisce città per città - Il Messaggero | Thu, 26 Nov 2026
+- Sciopero generale 20 novembre 2026: metro Roma a rischio - Metropolitana di Roma | Fri, 20 Nov 2026
+- Capodanno a Roma, la guida dei trasporti e della ztl per il 31 dicembre 2025 e il primo gennaio 2026 - RomaToday | Wed, 31 Dec 2025
+=== Roma+bus+deviato+1+dicembre+2026 ===
+- Le strade chiuse a Roma sabato 12 e domenica 13 settembre 2026 - RomaToday | Sun, 13 Sep 2026
+- Mille Miglia a Roma: chiude via Veneto, bus deviati dall'11 giugno - RomaToday | Thu, 11 Jun 2026
+- Le strade chiuse a Roma sabato 28 febbraio e domenica 1 marzo 2026 - RomaToday | Sun, 01 Mar 2026
+- Le strade chiuse a Roma sabato 11 e domenica 12 aprile 2026 - RomaToday | Sun, 12 Apr 2026
+- Rome 15K: il percorso, le strade chiuse e i bus deviati - RomaToday | Sun, 08 Nov 2026
+- Le strade chiuse a Roma sabato 21 e domenica 22 marzo 2026 - RomaToday | Sun, 22 Mar 2026
+- Le strade chiuse a Roma sabato 30 novembre e domenica 1 dicembre - RomaToday | Sun, 01 Dec 2024
+=== Roma+ZTL+dicembre+2026+novit%C3%A0 ===
+- ZTL Fascia Verde Roma 2026/2027: Orari, Deroghe e Ordinanza - Confcommercio Roma | Mon, 02 Nov 2026
+- Blocco del traffico a Roma, il 15 novembre sarà domenica ecologica - RomaToday | Sun, 15 Nov 2026
+- Sito Istituzionale | Trasporto merci, nuove regole temporanee per il Centro storico - Roma Capitale | Fri, 31 Jul 2026
+- Trasporto merci al centro di Roma: dal 7 settembre nuove limitazioni - Assotir | Wed, 05 Aug 2026
+- ZTL Tridente a Roma, via libera alle attività di corriere espresso: la decisione del Tar - Rivista Tir | Thu, 03 Sep 2026
+- Nuove Regole ZTL Merci Roma: L'Ordinanza dal 7 Settembre 2026 - Confcommercio Roma | Sat, 17 Oct 2026
+- Blocco del traffico a Roma, ecco le date dello stop completo alle auto nella Ztl Fascia Verde - RomaToday | Tue, 15 Sep 2026
+=== Roma+Natale+2026+albero+piazza+del+Popolo+accensione ===
+- Alberi di Natale a Roma: quando si accendono a San Pietro e a piazza del Popolo - Radio Globo - Solo le Migliori | Sun, 29 Nov 2026
+- Roma si illumina di magia con le festività natalizie - Turismo Roma | Wed, 10 Dec 2025
+- L'albero di Natale di Roma è ufficialmente acceso: la cerimonia in piazza del Popolo - RomaToday | Mon, 08 Dec 2025
+- Sito Istituzionale | Piazza del Popolo, acceso l'albero di Natale - Roma Capitale | Sun, 08 Dec 2024
+- In piazza del Popolo inaugurato l'Albero della Pace - RaiNews | Mon, 08 Dec 2025
+- Roma si accende per il Natale: tutti gli eventi del 7–8 dicembre - Roma.Com | Sun, 07 Dec 2025
+- Roma, il conto alla rovescia per l'accensione dell'albero di Natale - Il Sole 24 ORE | Mon, 08 Dec 2025
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.confcommercioroma.it/ztl-fascia-verde-roma-2026-2027-orari-deroghe-e-ordinanza/ failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.confcommercioroma.it/ztl-fascia-verde-roma-2026-2027-orari-deroghe-e-ordinanza/)
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "domeniche+ecologiche+Roma+2026+2027+calendario" "Fascia+Verde+Roma+novembre+2026+nuove+regole+diesel" "Roma+ZTL+Fascia+Verde+divieti+2026+ordinanza"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',d,re.S)
+for it in items[:7]:
+    t=html.unescape(re.search(r'<title>(.*?)</title>',it,re.S).group(1))
+    p=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S).group(1)[:16]
+    print('-',t[:150],'|',p)
+"; done
+=== domeniche+ecologiche+Roma+2026+2027+calendario ===
+- Sito Istituzionale | Domeniche ecologiche, le date del nuovo calendario - Roma Capitale | Wed, 16 Sep 2026
+- Domeniche Ecologiche Roma 2026-2027: Calendario, Orari e Deroghe per le Attività - Confcommercio Roma | Thu, 15 Oct 2026
+- Roma, orari e divieti per la prima domenica ecologica - RaiNews | Sat, 14 Nov 2026
+- Domenica ecologica 15 novembre 2026 a Roma, orari e regole - Vivere Roma | Wed, 11 Nov 2026
+- Roma, tornano le domeniche ecologiche: il 15 novembre stop alle auto nella Fascia Verde. Tutte le date - Il Messaggero | Tue, 10 Nov 2026
+- Roma, tornano le domeniche ecologiche: il 15 novembre primo stop alle auto nella Fascia Verde - Corriere Roma | Mon, 09 Nov 2026
+- Roma Capitale: approvato il calendario delle domeniche ecologiche - RomaSette | Wed, 16 Sep 2026
+=== Fascia+Verde+Roma+novembre+2026+nuove+regole+diesel ===
+- Blocco del traffico a Roma, il 15 novembre sarà domenica ecologica - RomaToday | Sun, 15 Nov 2026
+- Fascia Verde Roma: blocco diesel Euro 4 ed Euro 5 rinviato al 2027 | Quattroruote.it - Quattroruote | Fri, 23 Oct 2026
+- Fascia Verde Roma dal 1° novembre 2026: chi può circolare - Vivere Roma | Sun, 01 Nov 2026
+- Roma, diesel Euro 4 e 5: arriva la decisione sui divieti - Virgilio | Sun, 25 Oct 2026
+- Domenica blocco del traffico a Roma. Nella fascia verde niente auto: gli orari e le deroghe - RomaToday | Sun, 15 Nov 2026
+- ZTL Fascia Verde Roma, diesel Euro 4 ed Euro 5: cosa cambia dal 1° novembre 2026 - Newsauto.it | Fri, 23 Oct 2026
+- Fascia Verde Roma: la Regione salva ancora gli Euro 4 diesel - SICURAUTO.it | Fri, 23 Oct 2026
+=== Roma+ZTL+Fascia+Verde+divieti+2026+ordinanza ===
+- Sito Istituzionale | Qualità dell'aria, confermate limitazioni al traffico nella Ztl Fascia Verde - Roma Capitale | Thu, 29 Oct 2026
+- ZTL Fascia Verde Roma 2026/2027: Orari, Deroghe e Ordinanza - Confcommercio Roma | Mon, 02 Nov 2026
+- Fascia Verde Roma 2026-2027: mappa, orari e chi può circolare fino al 31 ottobre 2027 - Motori.money | Tue, 24 Nov 2026
+- Blocco del traffico a Roma, il 15 novembre sarà domenica ecologica - RomaToday | Sun, 15 Nov 2026
+- Fascia Verde Roma dal 1° novembre 2026: chi può circolare - Vivere Roma | Sun, 01 Nov 2026
+- Ztl Fascia verde: l’ordinanza del sindaco Gualtieri - RomaSette | Fri, 30 Oct 2026
+- Ztl fascia verde, Gualtieri firma l'ordinanza con divieti e deroghe: tutte le informazioni - RomaToday | Thu, 29 Oct 2026
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.antropocine.it 
+[0m% [0mWebFetch https://www.comune.roma.it/web/it/notizia/mun02-torna-antropocine-viaggio-cinema-sostenibilita-2026.page 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.antropocine.it/antropocine-film-fest-2026/ 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://news.google.com/rss/search?q=Domeniche+ecologiche+Roma+date+calendario+2026+2027&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',d,re.S)
+for it in items[:5]:
+    t=html.unescape(re.search(r'<title>(.*?)</title>',it,re.S).group(1))
+    l=re.search(r'<link>(.*?)</link>',it,re.S).group(1)
+    print('-',t)
+    print('  ',l)
+"
+- Sito Istituzionale | Domeniche ecologiche, le date del nuovo calendario - Roma Capitale
+   https://news.google.com/rss/articles/CBMimwFBVV95cUxNVjdiOTRHWWdnankwS1hHdmd3Q2E3NVQ3QW9SdUtpaDZ2VHFQYlg5SHZWSW5FeGFDalNlYmR4LUN0ZlUwYUZzYXNtbVl6Vk9qWlRnMGNNMzYxcEd6OVBsX2lvbzIxclJrTjlVX2EwMmFFYm5xLVVxclVuZjlPUVhqWmFQaXk5NnQ4N2FPSEZIcm9KamhBckx5ZU9nZw?oc=5
+- Domenica ecologica 15 novembre 2026 a Roma, orari e regole - Vivere Roma
+   https://news.google.com/rss/articles/CBMipgFBVV95cUxPUWcydzZUTEthMWZWY2ZvYWFQb1lEVkdfYVlHUmZ1aHVYeDVtTlc1R3ZzZDlqRnZLaDBsbmY5VFJfLUotbGtNX3lncW9MX1lzY1FveVh1WURGT3NTWElrVThyeXAzZGtKcmxQemFiX2NfUlN0OTFWOUg1S2hSa0ZrMUhrM3ZNVTB2am1pM2ZkeVRYeWVzdGtxV1R2bllvcThLWHJ1dEhn?oc=5
+- Blocco del traffico a Roma, il 15 novembre sarà domenica ecologica - RomaToday
+   https://news.google.com/rss/articles/CBMigwFBVV95cUxQd0hxVVFMeFlFRlJIUzFlTDRvVDUzWDV3YkROaUREdUtELV8tUkxSWVUtNk96UXhzcXBHaml1UXVPbUp6NWVkV3dQSTc4b2xIa05RcVM1X0NRcFBCeU5aYU1uMEZZd190emZpZnZ1SlN0enZUQzlVY0RJdFEtOFg2TUQtQQ?oc=5
+- Domeniche ecologiche a Roma, il 15 novembre scatta il blocco auto: tutte le date - Il Messaggero
+   https://news.google.com/rss/articles/CBMiogFBVV95cUxNbW15Y0JwMHd0LTdYTGZHV29obnA1NDNoeTR4RVMxMkZJWkxScldiOWdiWG5FQllQTUJHSmZTOF9PRXhhMXlNMEwwWXpPdmlPYVNBUUp5VFRSd3RXdTlPamhJRmNnMjRmRGM0SjhXWW40b2RHQVVrbmhreWVpRWc2RTZiTzBtcnhjUzVIMGFjbTFZeXloWVdsVm1EUXZmMGNyLXfSAaABQVVfeXFMUFZUWFlNaktvZ1F3UW5hZ3JnTnJrNHVzamtYLWljTHZHbnJFZE9WV01vcjRPeHF3eTI4b05VWXV4TEI5VFE4TWNYYThEbVJycXZpd0dDNkFNc29kRTBPckphX3hMMEhXcFNZRXlWVFJkemhvZW5QZkxOS1JNRDNzNld2cVpscE45d0NrRjhpZ21obFpXdFF3OUtjVGl2eFpUQg?oc=5
+- Roma, tornano le domeniche ecologiche: il 15 novembre primo stop alle auto nella Fascia Verde - Corriere Roma
+   https://news.google.com/rss/articles/CBMimgJBVV95cUxPQVVqQm9Rb2wzUzNSWl8xbExwbzdDWVNreDF2V0VOZVlKWEt3OG1VNVQxaEQzdnBPbVhjbDhiTkRsM0ZFTjBoZWY2bUF4OGd2RGZ1TEVJZFhmUjJPNVNWb0hITTRJNHlwZjBSV1piZXpucUJzaWtLNEpxWl9pT09pMHYwdGRTNkF6NmtRSTNNejdzakJ2RWxsTFlMaS1TdmZYZ1JxWmNVVGYxajN2cWJBNGRaa1dqQzhWdHYzdTNwQ0lzcFo4eGxFc1dHS0xWUmZzakpaWmIzTnVfbXBfWVhkUWlGc1dqRVNoY0dXQUtwcFVxN1pFRGhrTUNSNXJxVTlhd1BkbFQteUUxeDNWMUtMZzhPaHdDM0Rha3fSAZ8CQVVfeXFMTVdwZFdJQ1c1am5jV1VkUmRrb1RFRGpKdzRvSDkzNlczTkdXM1N2aEFlTURsdnBBQjFfVUFiMjUxMmNkMmJ2Tmk5bHN0cDg1TDU1alZ3N1prVUtfb0hGWWFtb3I3eU9VUU81TzdBSG1pM29tWktsUE1IdWhpcTNmcmFPU055dmYwMklweWJ5a3IwTlZpSlBRZko0S2NQb3k4WUt1R2pBR2xDem1qalFXbVYxNjFORTk2VVA5QmRobTVEdUpEcXFZNGcxUkI0X2EzRGFxZ3pTY1RaMlIwdG1GT3E4RDJySDIxVkRSYzJwRm5wUzMyV29xR2RqXzlDTG5oMTNDSG9GVnlzT1U0UEJrLWF4ME0wU3hxN19ldHdiMFE?oc=5
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://news.google.com/rss/articles/CBMimwFBVV95cUxNVjdiOTRHWWdnankwS1hHdmd3Q2E3NVQ3QW9SdUtpaDZ2VHFQYlg5SHZWSW5FeGFDalNlYmR4LUN0ZlUwYUZzYXNtbVl6Vk9qWlRnMGNNMzYxcEd6OVBsX2lvbzIxclJrTjlVX2EwMmFFYm5xLVVxclVuZjlPUVhqWmFQaXk5NnQ4N2FPSEZIcm9KamhBckx5ZU9nZw?oc=5 
+[0m◈ [0mWeb Search via Tavily "Roma domeniche ecologiche calendario 2026 2027 date 13 dicembre 20 dicembre fascia verde" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://api.open-meteo.com/v1/forecast?latitude=41.9&longitude=12.5&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe/Rome&forecast_days=7" | python3 -m json.tool
+{
+    "latitude": 41.895107,
+    "longitude": 12.526347,
+    "generationtime_ms": 0.2949237823486328,
+    "utc_offset_seconds": 3600,
+    "timezone": "Europe/Rome",
+    "timezone_abbreviation": "GMT+1",
+    "elevation": 58.0,
+    "daily_units": {
+        "time": "iso8601",
+        "weather_code": "wmo code",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "precipitation_probability_max": "%",
+        "wind_speed_10m_max": "km/h"
+    },
+    "daily": {
+        "time": [
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-06"
+        ],
+        "weather_code": [
+            3,
+            61,
+            45,
+            45,
+            45,
+            45,
+            45
+        ],
+        "temperature_2m_max": [
+            11.9,
+            11.4,
+            12.4,
+            10.5,
+            11.2,
+            11.3,
+            11.7
+        ],
+        "temperature_2m_min": [
+            4.3,
+            5.4,
+            1.9,
+            -0.1,
+            -0.3,
+            -0.5,
+            -0.4
+        ],
+        "precipitation_probability_max": [
+            8,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "wind_speed_10m_max": [
+            8.3,
+            7.6,
+            7.6,
+            4.5,
+            4.2,
+            4.0,
+            3.3
+        ]
+    }
+}
+[0m% [0mWebFetch https://wegil.it/al-wegil-la-grande-mostra-fotografica-di-bryan-adams 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/it/2026-11-29-rome-strike-free-museums-navona.md [90m[limit=20][0m
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,120p' covers/generate.py
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "shield",
+    },
+    {
+        "file": "2026-11-21-rome-weekend-parade-fl1",
+        "kicker": "ВИХІДНІ",
+        "title": ["ПАРАД І", "МАРКЕТИ"],
+        "sub": "Christmas Parade · Ficus · Vegan Village · FL1",
+        "date": "21–22 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-20-rome-weekend-cie-museums",
+        "kicker": "РИМ",
+        "title": ["ВИХІДНІ", "21–22 ЛИСТОПАДА"],
+        "sub": "Страйк · CIE · Ніч музеїв",
+        "date": "20 ЛИСТОПАДА",
+        "accent": "#F0A868",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-19-shenzhen-berlin",
+        "kicker": "СВІТ І РИМ",
+        "title": ["САМІТ", "І БЕРЛІН"],
+        "sub": "Трамп–Путін–Сі · Мелоні без військ",
+        "date": "19 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-18-rome-newcomer-events",
+        "kicker": "РИМ",
+        "title": ["ЩО ПОБАЧИТИ", "19–22 ЛИСТОПАДА"],
+        "sub": "Christmas Garden · Caput Mundi · Абрамович",
+        "date": "19–22 ЛИСТОПАДА",
+        "accent": "#A78BFA",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-18-kerch-summit-museums",
+        "kicker": "УКРАЇНА І РИМ",
+        "title": ["КРИМСЬКИЙ МІСТ", "І САМІТ У КИТАЇ"],
+        "sub": "Шеньчжен 19.11 · музеї Sapienza 21.11",
+        "date": "18 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-17-inflation-strike",
+        "kicker": "ІТАЛІЯ",
+        "title": ["ІНФЛЯЦІЯ", "І СТРАЙК"],
+        "sub": "боллетте +61,6% · страйк ATAC 20.11 · затори",
+        "date": "17 ЛИСТОПАДА",
+        "accent": "#FF6B6B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-16-week-ahead",
+        "kicker": "ТЕЖДЕНЬ",
+        "title": ["ТИЖДЕНЬ 16–22", "ЛИСТОПАДА"],
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,80p' automation/site.py; echo "---"; grep -n "h1\|title\|first" automation/site.py | head -40
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+---
+33:CONTENT = ROOT / "content/01-first-week.md"
+113:        "h1": "Рим для своїх — щотижневий дайджест для українців у Римі",
+138:        "title_index": "Рим для своїх — телеграм-канал для українців у Римі",
+143:        "h1": "Ucraini a Roma — il digest settimanale in italiano",
+168:        "title_index": "Ucraini a Roma — eventi, trasporti, casa e lavoro | Rim per i nostri",
+206:def first_line(text: str) -> str:
+220:    """Опис без першого рядка-заголовка (щоб не дублювати h1)."""
+241:    first_done = False
+248:        if not first_done and "<strong>" not in safe:
+252:        first_done = True
+295:        "title": first_line(text),
+299:        "title_it": first_line(text_it) if text_it else "",
+346:.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-.03em;margin:18px 0 16px}
+389:.post-page h1{font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+401:    title: str,
+429:<title>{esc(title)}</title>
+434:<meta property="og:title" content="{esc(title)}">
+440:<meta name="twitter:title" content="{esc(title)}">
+443:<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME[lang])}" href="{SITE_URL}/rss.xml">
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+518:    <h3><a href="{(p['url'] if lang == 'uk' else p['url_it'])}">{esc(p['title'] if lang == 'uk' else p['title_it'])}</a></h3>
+529:  <h3>{esc(title)}</h3>
+532:        for icon, title, text in TOPICS[lang]
+538:  <h3>{esc(title)}</h3>
+541:        for n, title, text in STEPS[lang]
+558:                "name": p["title"] if lang == "uk" else p["title_it"],
+583:    <h1>{t["h1"]}</h1>
+656:        t["title_index"],
+672:    title = post["title_it"] if it else post["title"]
+678:    post_title = lambda p: p["title_it"] if it else p["title"]
+682:        pager.append(f'<a href="{post_url(prev)}">← {esc(post_title(prev))}</a>')
+686:        pager.append(f'<a href="{post_url(nxt)}">{esc(post_title(nxt))} →</a>')
+691:        "headline": title,
+714:  <h1>{esc(title)}</h1>
+717:    <img src="{SITE_URL}/covers/{post['cover'].name}" alt="{esc(title)}" width="1080" height="810">
+725:        f"{title} — {BRAND[lang]}",
+774:      <title>{xml_escape(p['title'])}</title>
+785:    <title>{xml_escape(CHANNEL_TITLE)}</title>
+808:  <h1>Сторінку не знайдено</h1>
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -60 covers/generate.py; echo "---ICONS---"; grep -o '"icon": "[a-z]*"' covers/generate.py | sort -u; echo "---accents---"; grep -o '"accent": "#[0-9A-Fa-f]*"' covers/generate.py | sort -u
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+---ICONS---
+"icon": "doc"
+"icon": "frame"
+"icon": "home"
+"icon": "mail"
+"icon": "metro"
+"icon": "pin"
+"icon": "shield"
+"icon": "wallet"
+"icon": "wheel"
+---accents---
+"accent": "#5FD3C4"
+"accent": "#6EC1FF"
+"accent": "#7BD88F"
+"accent": "#7FB2F0"
+"accent": "#8AB6FF"
+"accent": "#A78BFA"
+"accent": "#C9A7FF"
+"accent": "#E5C07B"
+"accent": "#F0A868"
+"accent": "#F2C14E"
+"accent": "#F4A261"
+"accent": "#FF6B6B"
+"accent": "#FF8A5B"
+"accent": "#FFB020"
+"accent": "#FFB86B"
+"accent": "#FFD166"
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '200,330p' automation/site.py
+def human_date(value: datetime) -> str:
+    return f"{value.day} {MONTHS[value.month]} {value.year}"
+
+
+def first_line(text: str) -> str:
+    line = next((line.strip() for line in text.splitlines() if line.strip()), "Без назви")
+    return line.replace("**", "")
+
+
+def excerpt(text: str, limit: int = 180) -> str:
+    body = " ".join(line.strip() for line in text.splitlines() if line.strip()).replace("**", "")
+    if len(body) <= limit:
+        return body
+    cut = body[:limit].rsplit(" ", 1)[0]
+    return cut + "…"
+
+
+def body_excerpt(text: str, limit: int = 180) -> str:
+    """Опис без першого рядка-заголовка (щоб не дублювати h1)."""
+    lines = text.splitlines()
+    start = 0
+    for i, line in enumerate(lines):
+        if line.strip():
+            start = i + 1
+            break
+    return excerpt("\n".join(lines[start:]), limit)
+
+
+def esc(value: str) -> str:
+    return html.escape(value, quote=True)
+
+
+def paragraphs(text: str) -> str:
+    """Перший рядок — жирний, решта — як є, зі збереженням переносів.
+
+    Підтримує **жирний** усередині рядка (markdown-файли з content/extra).
+    """
+    lines = text.splitlines()
+    out: list[str] = []
+    first_done = False
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            out.append("")
+            continue
+        safe = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(line))
+        if not first_done and "<strong>" not in safe:
+            out.append(f"<strong>{safe}</strong>")
+        else:
+            out.append(safe)
+        first_done = True
+    return "\n".join(out)
+
+
+def italian_texts() -> dict[str, str]:
+    """Переклади постів: content/it/<slug>.md → текст."""
+    if not IT_CONTENT.exists():
+        return {}
+    return {
+        path.stem: path.read_text(encoding="utf-8").strip()
+        for path in sorted(IT_CONTENT.glob("*.md"))
+        if path.read_text(encoding="utf-8").strip()
+    }
+
+
+def load_posts() -> list[dict]:
+    texts = code_blocks(CONTENT)
+    covers = cover_files()
+    if len(texts) != len(covers):
+        raise SystemExit(
+            f"Постів {len(texts)}, обкладинок {len(covers)} — кількість має збігатися."
+        )
+    translations = italian_texts()
+    posts = []
+    for text, cover in zip(texts, covers):
+        posts.append(make_post(text, cover, translations.get(cover.stem)))
+    posts.extend(extra_posts(translations))
+    posts.sort(key=lambda post: (post["date"], post["slug"]))
+    unknown = set(translations) - {post["slug"] for post in posts}
+    if unknown:
+        raise SystemExit(
+            "Переклад без відповідного поста: " + ", ".join(sorted(unknown))
+        )
+    return posts
+
+
+def make_post(text: str, cover: Path, text_it: str | None = None) -> dict:
+    slug = slug_from_cover(cover)
+    post = {
+        "text": text,
+        "cover": cover,
+        "slug": slug,
+        "date": post_date(cover),
+        "title": first_line(text),
+        "excerpt": body_excerpt(text),
+        "url": f"{SITE_URL}/posts/{slug}.html",
+        "text_it": text_it or "",
+        "title_it": first_line(text_it) if text_it else "",
+        "excerpt_it": body_excerpt(text_it) if text_it else "",
+        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+    }
+    return post
+
+
+def extra_posts(translations: dict[str, str] | None = None) -> list[dict]:
+    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+    translations = translations or {}
+    posts = []
+    for path in sorted(EXTRA.glob("*.md")):
+        cover = COVERS / f"{path.stem}.png"
+        if not cover.exists():
+            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+        text = path.read_text(encoding="utf-8").strip()
+        if not text:
+            continue
+        posts.append(make_post(text, cover, translations.get(path.stem)))
+    return posts
+
+
+CSS = """
+:root{
+  --bg:#faf7f2;--paper:#fff;--ink:#1c1917;--ink2:#57534e;--line:#e7e1d8;
+  --accent:#b45309;--accent2:#0f766e;--ua:#0057b7;--ua2:#ffd700;
+  --radius:14px;--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "comune.roma.it "Natale ricco di eventi all'Auditorium" 2026 Natale sotto l'albero gratuito" 
+[0m% [0mWebFetch https://plpl.it/visit/biglietti/ 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.comune.roma.it/web/it/evento/auditorium-natale2026-ricco-di-eventi.page 
+[0m% [0mWebFetch https://plpl.it/visit/info/ 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/attualita/piu-libri-piu-liberi-se-guardi-meglio-novita-venticinque-video.html 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL "https://plpl.it/visit/biglietti/" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+d=re.sub(r'<script.*?</script>','',d,flags=re.S); d=re.sub(r'<style.*?</style>','',d,flags=re.S)
+t=re.sub(r'<[^>]+>',' ',d); t=html.unescape(re.sub(r'[ \t]+',' ',t))
+t=re.sub(r'\n\s*\n+','\n',t)
+i=t.find('Biglietti')
+print(t[i:i+3500])
+"
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL "https://plpl.it/visit/biglietti/" -o /tmp/plpl.html; wc -c /tmp/plpl.html; grep -o "€[^<]\{0,40\}" /tmp/plpl.html | head -40; grep -o "BIGLIETTO[^<]\{0,60\}" /tmp/plpl.html | head -20
+44805 /tmp/plpl.html
+€ 8,64
+€ 9,72
+€ 7,56
+BIGLIETTO OPEN BLACK FRIDAY: € 8,64
+BIGLIETTO OPEN OVER 65: € 9,72
+BIGLIETTO OPEN 6-18 ANNI: € 7,56
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://plpl.it/faq/" "https://plpl.it/visit/" "https://plpl.it/"; do echo "== $u"; curl -sL "$u" -o /tmp/p.html; grep -o "10,00\|12,00\|15,00\|€ [0-9,]*\|biglietto[^<]\{0,80\}" /tmp/p.html | head -15; done
+== https://plpl.it/faq/
+biglietto
+biglietto da visita comprovante l’attività professionale; certificato CCIAA o attestaz
+biglietto deve essere presentato direttamente all’ingresso della fiera.
+== https://plpl.it/visit/
+biglietto
+== https://plpl.it/
+biglietto
+biglietto?
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-11-29-rome-strike-free-museums-navona-post.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "def icon" -A 60 covers/generate.py | head -80
+309:def icon(kind: str, accent: str) -> str:
+310-    cx, cy, r = 862, 545, 112
+311-    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+312-    if kind == "wheel":
+313-        spokes = []
+314-        for angle in range(0, 360, 45):
+315-            import math
+316-            a = math.radians(angle)
+317-            x = cx + 74 * math.cos(a)
+318-            y = cy + 74 * math.sin(a)
+319-            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+320-            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+321-        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+322-    if kind == "frame":
+323-        return base + (
+324-            f'<rect x="{cx-72}" y="{cy-60}" width="144" height="120" rx="6" fill="none" stroke="{accent}" stroke-width="4"/>'
+325-            f'<circle cx="{cx-34}" cy="{cy-24}" r="10" fill="{accent}"/>'
+326-            f'<path d="M{cx-60} {cy+44} L{cx-14} {cy-4} L{cx+18} {cy+26} L{cx+46} {cy-10} L{cx+60} {cy+44} Z" fill="{accent}" opacity="0.85"/>'
+327-        )
+328-    if kind == "pin":
+329-        return base + (
+330-            f'<path d="M{cx} {cy-78} C{cx-46} {cy-78} {cx-62} {cy-34} {cx-62} {cy-8} C{cx-62} {cy+38} {cx} {cy+82} {cx} {cy+82} C{cx} {cy+82} {cx+62} {cy+38} {cx+62} {cy-8} C{cx+62} {cy-34} {cx+46} {cy-78} {cx} {cy-78} Z" fill="none" stroke="{accent}" stroke-width="4"/>'
+331-            f'<circle cx="{cx}" cy="{cy-16}" r="22" fill="{accent}"/>'
+332-        )
+333-    if kind == "home":
+334-        return base + (
+335-            f'<path d="M{cx-70} {cy+10} L{cx} {cy-62} L{cx+70} {cy+10}" fill="none" stroke="{accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+336-            f'<path d="M{cx-52} {cy-2} L{cx-52} {cy+66} L{cx+52} {cy+66} L{cx+52} {cy-2}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'
+337-            f'<rect x="{cx-16}" y="{cy+22}" width="32" height="44" rx="4" fill="{accent}"/>'
+338-        )
+339-    if kind == "wallet":
+340-        return base + (
+341-            f'<rect x="{cx-70}" y="{cy-46}" width="140" height="92" rx="14" fill="none" stroke="{accent}" stroke-width="4"/>'
+342-            f'<path d="M{cx-70} {cy-16} L{cx+70} {cy-16}" stroke="{accent}" stroke-width="3" stroke-opacity="0.5"/>'
+343-            f'<rect x="{cx+22}" y="{cy-6}" width="48" height="32" rx="8" fill="{accent}"/>'
+344-            f'<circle cx="{cx+46}" cy="{cy+10}" r="5" fill="#0A1424"/>'
+345-        )
+346-    if kind == "doc":
+347-        return base + (
+348-            f'<path d="M{cx-52} {cy-72} L{cx+24} {cy-72} L{cx+56} {cy-40} L{cx+56} {cy+72} L{cx-52} {cy+72} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+349-            f'<path d="M{cx+24} {cy-72} L{cx+24} {cy-40} L{cx+56} {cy-40}" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+350-            f'<line x1="{cx-28}" y1="{cy-16}" x2="{cx+32}" y2="{cy-16}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+351-            f'<line x1="{cx-28}" y1="{cy+8}" x2="{cx+32}" y2="{cy+8}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+352-            f'<line x1="{cx-28}" y1="{cy+32}" x2="{cx+12}" y2="{cy+32}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+353-        )
+354-    if kind == "shield":
+355-        return base + (
+356-            f'<path d="M{cx} {cy-78} L{cx+66} {cy-48} L{cx+66} {cy+4} C{cx+66} {cy+42} {cx+28} {cy+68} {cx} {cy+84} C{cx-28} {cy+68} {cx-66} {cy+42} {cx-66} {cy+4} L{cx-66} {cy-48} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+357-            f'<path d="M{cx-24} {cy} L{cx-6} {cy+20} L{cx+28} {cy-18}" fill="none" stroke="{accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+358-        )
+359-    if kind == "mail":
+360-        return base + (
+361-            f'<rect x="{cx-72}" y="{cy-50}" width="144" height="100" rx="12" fill="none" stroke="{accent}" stroke-width="4"/>'
+362-            f'<path d="M{cx-64} {cy-40} L{cx} {cy+8} L{cx+64} {cy-40}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+363-            f'<path d="M{cx-64} {cy+40} L{cx-18} {cy-2} M{cx+64} {cy+40} L{cx+18} {cy-2}" stroke="{accent}" stroke-width="3" stroke-opacity="0.6"/>'
+364-        )
+365-    # metro
+366-    return base + (
+367-        f'<rect x="{cx-64}" y="{cy-52}" width="128" height="104" rx="18" fill="none" stroke="{accent}" stroke-width="4"/>'
+368-        f'<path d="M{cx-38} {cy+30} L{cx-38} {cy-24} L{cx} {cy+10} L{cx+38} {cy-24} L{cx+38} {cy+30}" fill="none" stroke="{accent}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+369-        f'<line x1="{cx-92}" y1="{cy+78}" x2="{cx+92}" y2="{cy+78}" stroke="{accent}" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>'
+> build · deepseek-v4.1-flash-free
+I have enough verified Rome material. Now writing the three text files.
+[0m← [0mWrite content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+Created file successfully: content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+Created file successfully: content/it/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+Created file successfully: content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+t=open('content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md',encoding='utf-8').read().strip()
+print('chars:', len(t))
+"
+chars: 1082
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+Index: content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+===================================================================
+--- content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
++++ content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+@@ -1,13 +1,13 @@
+ 📚 **Рим, 30.11: кіно, книги й неділя без авто**
+ 
+ 🎬 **1–3.12 — AntropoCine, безкоштовно.** Spazio ExtraLibera, via Stamira 5 (метро B Bologna).
+-1.12: 19:00 відкриття, 19:30 «How to feed the planet», 21:00 «Maledetti vegani» з Лореданою Каннатою.
++1.12: 19:30 «How to feed the planet», 21:00 «Maledetti vegani» з Лореданою Каннатою.
+ 2.12: море, ведмеді, «Va Sentiero». 3.12: «Utopia Europa» і нагородження. Вхід вільний.
+ 
+-📚 **4–8.12 — Più Libri più Liberi**, La Nuvola (метро B EUR Fermi), 10:00–20:00. Квиток 10 €, двохденний 15 €, студентам і до 30 років — ваучер 10 € на книжку. 8.12 — свято, тому краще йти в п'ятницю.
++📚 **4–8.12 — Più Libri più Liberi**, La Nuvola (метро B EUR Fermi), 10:00–20:00. Квиток 10 €, двохденний 15 €, студентам і до 30 років — ваучер 10 € на книжку. 8.12 — свято, краще йти в п'ятницю.
+ 
+-🎄 **З 5.12 — Natale all'Auditorium.** Безкоштовно: 6.12 о 18:00 госпел The Sweet Inspirations у Cavea; з 6.12 — безкоштовний світловий маршрут у Giardini Pensili. Платні концерти: Joss Stone 5.12, Patti Smith 6.12.
++🎄 **З 5.12 — Natale all'Auditorium.** Безкоштовно: 6.12 о 18:00 госпел у Cavea; з 6.12 — світловий маршрут у Giardini Pensili. Платні: Joss Stone 5.12, Patti Smith 6.12.
+ 
+ 🚗 **6.12 — неділя без авто** у Fascia Verde: 7:30–12:30 і 16:30–20:30, включно з резидентами. Музеї того дня безкоштовні.
+ 
+ 🖼 **З 6.12 — Bryan Adams у WeGil** (Trastevere): 130 фото, 15 €, до 24.01.
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+t=open('content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md',encoding='utf-8').read().strip()
+print('chars:', len(t))
+"
+chars: 1015
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "2026-11-29" -A 12 covers/generate.py | head -20
+298:        "file": "2026-11-29-rome-strike-free-museums-navona",
+299-        "kicker": "ТИЖДЕНЬ УПЕРЕД",
+300-        "title": ["РИМ", "У ГРУДНІ"],
+301-        "sub": "страйк · музеї · Навона · ялинка",
+302-        "date": "30.11 — 08.12",
+303-        "accent": "#5FD3C4",
+304-        "icon": "wheel",
+305-    },
+306-]
+307-
+308-
+309-def icon(kind: str, accent: str) -> str:
+310-    cx, cy, r = 862, 545, 112
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -302,8 +302,17 @@
+         "date": "30.11 — 08.12",
+         "accent": "#5FD3C4",
+         "icon": "wheel",
+     },
++    {
++        "file": "2026-11-30-rome-antropocine-piu-libri-auditorium",
++        "kicker": "РИМ · ГРУДЕНЬ",
++        "title": ["КНИГИ Й КІНО", "БЕЗ АВТО"],
++        "sub": "AntropoCine · Più Libri · Auditorium · 6.12",
++        "date": "30 ЛИСТОПАДА",
++        "accent": "#7BD88F",
++        "icon": "frame",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py >/dev/null && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-11-30-rome-antropocine-piu-libri-auditorium.svg -o covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png && ls -l covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png
+-rw-r--r--@ 1 terkin  staff  183969 Nov 30 09:05 covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -15 && ls docs/posts/2026-11-30* docs/it/posts/2026-11-30*
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 34 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 27 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+docs/it/posts/2026-11-30-rome-antropocine-piu-libri-auditorium.html
+docs/posts/2026-11-30-rome-antropocine-piu-libri-auditorium.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -30 && git log --oneline -3
+M automation/candidates.json
+ M automation/logs/2026-11-29-1915-evening.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-11-29-rome-strike-free-museums-navona.html
+ M docs/posts/2026-11-29-rome-strike-free-museums-navona.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-11-30-0900-morning.log
+?? content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+?? content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+?? content/it/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+?? covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png
+?? covers/2026-11-30-rome-antropocine-piu-libri-auditorium.svg
+?? docs/covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png
+?? docs/it/posts/2026-11-30-rome-antropocine-piu-libri-auditorium.html
+?? docs/posts/2026-11-30-rome-antropocine-piu-libri-auditorium.html
+33631a5 Update evening run log for 29 Nov post
+99ee624 Пост: Рим 30.11–08.12 — страйк 4.12, безкоштовні музеї 6.12, Навона, Rigiocattolo, ялинка (uk+it)
+16f0c84 Пост: Рим 28.11 — Christmas World, Roma Chocolate, FOTONICA (uk+it)
+> build · deepseek-v4.1-flash-free

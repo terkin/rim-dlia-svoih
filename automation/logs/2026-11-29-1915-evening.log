@@ -1352,3 +1352,34 @@ launchd-morning.out
 bf54fb6 Пост: Рим 28–29.11 — дерево Гаррі Поттера, Natale all'Eur, CARME, Kairos, вивіз відходів (uk+it)
 > build · deepseek-v4.1-flash-free
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Update evening run log for 29 Nov post" && git push origin main 2>&1 | tail -2
+To github.com:terkin/rim-dlia-svoih.git
+   99ee624..33631a5  main -> main
+> build · deepseek-v4.1-flash-free
+Готово — вечірній випуск опубліковано.
+
+## Що вийшло
+
+**Пост:** «Рим, 30.11–08.12: страйк, музеї й Навона» (укр. + іт. версії)
+- Telegram: message_id **34**, з обкладинкою, 1022 символи
+- Сайт: https://ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+- Італ.: https://ucrainiroma.it/it/posts/2026-11-29-rome-strike-free-museums-navona.html
+
+**П'ять практичних римських тем (усі перевірені за джерелами від 27–29.11):**
+1. **Пн 30.11, 12:00** — похорон префекта Де Дженнаро в Santa Maria degli Angeli: piazza della Repubblica перекрита, via Nazionale закрита, автобуси 40/64/170/H об'їздами (RomaMobilità, RomaToday).
+2. **Пт 4.12 — загальний страйк 24 год:** Atac + приватні + Cotral, Metromare, Roma–Nord; гарантія до 08:30 і 17:00–20:00. Потяги Trenitalia/Italo 21:00 3.12 → 21:00 4.12 (гарантія 06:00–09:00, 18:00–21:00); Leonardo Express під загрозою.
+3. **Нд 6.12 — Domenica al Museo:** Колізей/Форум/Палатин безкоштовно лише в касі, 8:30–16:30, останній вхід 15:30; Borghese — бронювання + 2 €.
+4. **Сб 5.12, з 10:00 — Rigiocattolo** Спільноти св. Егідія, piazza dei Consoli 17 (Тусколано); у неділю з 11:00 — збір допомоги.
+5. **З 1.12 — ярмарок на piazza Navona / piazza Mazzini** до 6.01; **8.12, 18:30** — ялинка на piazza del Popolo і вогні via del Corso.
+
+Плюс погода: ночі 3–6.12 близько 0…−1 °C, вдень 11–13 °C, сухо.
+
+## Технічно
+- `collect.py` → 39 кандидатів; додатково Google News RSS (eventi/weekend/sciopero) + перевірка деталей на RomaToday, RomaMobilità, Trenitalia, meglioinformarsi, Sant'Egidio, Comune di Roma.
+- Обкладинка: новий запис у `covers/generate.py`, PNG 1080×810.
+- `site.py` → 33 пости, 26 італійських; commit `99ee624` + лог `33631a5`, запушено в `main`.
+- Pages-білд дочекався (404 → 200), `indexnow.py` → HTTP 200, 61 URL.
+- Живі URL перевірені: укр. 200, іт. 200, обкладинка 200; `t.me/s/rim_dlia_svoih` показує пост 34.
+
+**Одне зауваження:** у каналі перед нашим постом стоїть №33 (27.11), а поста за 28.11 (Christmas World / Roma Chocolate / FOTONICA) немає — схоже, ранковий запуск 28-го не дійшов до публікації, хоча файли й сайт є. Публікувати його заднім числом не став.
+exit=1

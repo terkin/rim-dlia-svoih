@@ -303,6 +303,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "wheel",
     },
+    {
+        "file": "2026-11-30-rome-antropocine-piu-libri-auditorium",
+        "kicker": "РИМ · ГРУДЕНЬ",
+        "title": ["КНИГИ Й КІНО", "БЕЗ АВТО"],
+        "sub": "AntropoCine · Più Libri · Auditorium · 6.12",
+        "date": "30 ЛИСТОПАДА",
+        "accent": "#7BD88F",
+        "icon": "frame",
+    },
 ]
 
 
