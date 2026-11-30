@@ -1,0 +1,1090 @@
+=== 2026-11-30 19:12:45 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README to understand the established process.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Nov 30 09:06 .
+drwxr-x---+ 169 terkin  staff   5408 Nov 30 19:12 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Nov 30 09:06 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  71 terkin  staff   2272 Nov 30 09:05 covers
+drwxr-xr-x@  14 terkin  staff    448 Nov 30 09:06 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra/ | tail -30; echo "---IT---"; ls -la /Users/terkin/rim-dlia-svoikh/content/it/ | tail -20; echo "---CHANNEL---"; ls -la /Users/terkin/rim-dlia-svoikh/content/channel/ | tail -20
+total 376
+drwxr-xr-x@ 29 terkin  staff   928 Nov 30 09:05 .
+drwxr-xr-x@ 11 terkin  staff   352 Nov 10 10:19 ..
+-rw-r--r--@  1 terkin  staff  3656 Nov 10 10:18 2026-11-10-codice-fiscale.md
+-rw-r--r--@  1 terkin  staff  1443 Nov 10 09:31 2026-11-10-events.md
+-rw-r--r--@  1 terkin  staff  1242 Nov 10 14:31 2026-11-10-italy-military-aid.md
+-rw-r--r--@  1 terkin  staff  1521 Nov 10 08:57 2026-11-10-rent.md
+-rw-r--r--@  1 terkin  staff  1924 Nov 11 08:58 2026-11-11-lazio-irpef.md
+-rw-r--r--@  1 terkin  staff  6507 Nov 11 11:01 2026-11-11-rent-long-term.md
+-rw-r--r--@  1 terkin  staff  3129 Nov 12 08:53 2026-11-12-school-alerts.md
+-rw-r--r--@  1 terkin  staff  4274 Nov 13 11:13 2026-11-13-peace-talks-eu.md
+-rw-r--r--@  1 terkin  staff  3064 Nov 13 11:19 2026-11-13-weekend-14-15.md
+-rw-r--r--@  1 terkin  staff  3365 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 terkin  staff  3638 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 terkin  staff  4159 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 terkin  staff  3255 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff  3737 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff  3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff  4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff  4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff  5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff  5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff  7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff  9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff  7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff  8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff  8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff  9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff  7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff  8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+---IT---
+-rw-r--r--@  1 terkin  staff  2719 Nov 13 11:13 2026-11-13-peace-talks-eu.md
+-rw-r--r--@  1 terkin  staff  2320 Nov 13 11:19 2026-11-13-weekend-14-15.md
+-rw-r--r--@  1 terkin  staff  2459 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 terkin  staff  2607 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 terkin  staff  2939 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 terkin  staff  2389 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff  2527 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff  2733 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff  3635 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff  3033 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff  3446 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff  3928 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff  4989 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff  6517 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff  5382 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff  5618 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff  6418 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff  7417 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff  5240 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff  6192 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+---CHANNEL---
+-rw-r--r--@  1 terkin  staff  1642 Nov 13 11:14 2026-11-13-peace-talks-eu-post.md
+-rw-r--r--@  1 terkin  staff  1375 Nov 13 11:20 2026-11-13-weekend-14-15-post.md
+-rw-r--r--@  1 terkin  staff  1389 Nov 16 08:34 2026-11-16-week-ahead-post.md
+-rw-r--r--@  1 terkin  staff  1498 Nov 17 11:25 2026-11-17-inflation-strike-post.md
+-rw-r--r--@  1 terkin  staff  1457 Nov 18 10:44 2026-11-18-kerch-summit-museums-post.md
+-rw-r--r--@  1 terkin  staff  1348 Nov 18 10:48 2026-11-18-rome-newcomer-events-post.md
+-rw-r--r--@  1 terkin  staff  1289 Nov 19 10:19 2026-11-19-shenzhen-berlin-post.md
+-rw-r--r--@  1 terkin  staff  1385 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums-post.md
+-rw-r--r--@  1 terkin  staff  1336 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures-post.md
+-rw-r--r--@  1 terkin  staff  1403 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1-post.md
+-rw-r--r--@  1 terkin  staff  1325 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar-post.md
+-rw-r--r--@  1 terkin  staff  1240 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov-post.md
+-rw-r--r--@  1 terkin  staff  1177 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+-rw-r--r--@  1 terkin  staff  1194 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+-rw-r--r--@  1 terkin  staff  1381 Nov 25 19:57 2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+-rw-r--r--@  1 terkin  staff  1467 Nov 27 09:10 2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+-rw-r--r--@  1 terkin  staff  1444 Nov 27 21:09 2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+-rw-r--r--@  1 terkin  staff  1402 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+-rw-r--r--@  1 terkin  staff  1469 Nov 29 19:55 2026-11-29-rome-strike-free-museums-navona-post.md
+-rw-r--r--@  1 terkin  staff  1386 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -30
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md 
+[0m→ [0mRead content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls covers/*.svg | tail -5 && tail -60 covers/generate.py
+covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.svg
+covers/2026-11-27-rome-weekend-harry-potter-eur-carme.svg
+covers/2026-11-28-rome-christmas-world-chocolate-fotonica.svg
+covers/2026-11-29-rome-strike-free-museums-navona.svg
+covers/2026-11-30-rome-antropocine-piu-libri-auditorium.svg
+
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d), len(d))
+for c in d[:40]:
+    print('-', c.get('date',''), '|', c.get('source',''), '|', c.get('title','')[:130])
+"
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    for c in d[:40]:
+             ~^^^^^
+KeyError: slice(None, 40, None)
+<class 'dict'> 3
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -80 covers/generate.py
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "shield",
+    },
+    {
+        "file": "2026-11-21-rome-weekend-parade-fl1",
+        "kicker": "ВИХІДНІ",
+        "title": ["ПАРАД І", "МАРКЕТИ"],
+        "sub": "Christmas Parade · Ficus · Vegan Village · FL1",
+        "date": "21–22 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-20-rome-weekend-cie-museums",
+        "kicker": "РИМ",
+        "title": ["ВИХІДНІ", "21–22 ЛИСТОПАДА"],
+        "sub": "Страйк · CIE · Ніч музеїв",
+        "date": "20 ЛИСТОПАДА",
+        "accent": "#F0A868",
+        "icon": "metro",
+    },
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(d.keys())
+items = d.get('items') or d.get('candidates') or []
+print(len(items))
+for c in items:
+    print('-', c.get('date',''), '|', c.get('source',''), '|', c.get('title','')[:140])
+"
+dict_keys(['generated_at', 'count', 'items'])
+40
+-  | Il Messaggero Roma | Cori contro il marito della Roccella al corteo di Roma, Meloni: «Si vergogni chi ha superato il limite della decenza»
+-  | Il Messaggero Roma | Cinghiali a passeggio per la strada: allarme per l?invasione a Fregene
+-  | Il Messaggero Roma | Roma, trovato cadavere di una giovane donna in via Tiberina. «Segni compatibili con possibile morte di natura traumatica»
+-  | Il Messaggero Roma | Angelo Salis, morto a 88 anni il simbolo del Bar Farnese: addio al barista gentiluomo amatissimo da romani e turisti
+-  | Il Messaggero Roma | Ragazza trovata morta a Prima Porta, diffuse le prime foto: «Indossava calzini da notte, chi la riconosce contatti i carabinieri»
+-  | Adnkronos | Roma, ragazza trovata morta a Prima Porta: diffuse le immagini dei calzini per l'identificazione
+-  | ANSA Lazio | Donna morta a Roma: diffuse foto degli indumenti per identificarla
+-  | AGI | Roma, donna trovata morta a Prima Porta: diffuse le foto degli indumenti per identificarla
+-  | Corriere Roma | Roma, Gualtieri: «Riduciamo la quota Irpef comunale. La Capitale ha un bilancio solido, seconda dopo Bologna»
+-  | ANSA Lazio | Red Bull Italy SailGp team e circolo canottieri Aniene insieme verso Roma 2027
+-  | Adnkronos | Roma, l'annuncio di Gualtieri: "Ridurremo addizionale Irpef, saremo metropoli con seconda quota più bassa"
+-  | Adnkronos | Polonia, Nawrocki pone il veto alle due leggi sull'aborto
+-  | Il Fatto Quotidiano | Hydra, Rosario Bonvissuto decide di collaborare. E’ il primo pentito del clan dei Gelesi di Busto Arsizio
+-  | ANSA Lazio | Regione Lazio, oltre 24 milioni per l'autonomia energetica delle imprese
+-  | ANSA Lazio | Gualtieri, 'ridurremo la quota addizionale dell'Irpef comunale'
+-  | Il Fatto Quotidiano | Ucraina, Meloni: “La Russia dice di voler la pace ma finora non ha dato un segnale vero in questo senso”
+-  | Il Fatto Quotidiano | Rischio terremoto in Ue dopo la sconfitta dei Socialisti in Spagna. Dal rinnovo delle cariche alla fine della maggioranza Ursula: gli scenar
+-  | Il Fatto Quotidiano | “Qualcuno in Nazionale ha festeggiato quando è stato battuto il mio primato. Mi son detta che il 99% di loro non farà mai un record, stic*zz
+-  | Il Tempo | La città a misura di tutte e tutti: a Roma una ricerca per comprendere i bisogni di chi la vive ogni giorno.
+-  | Il Sole 24 Ore | Un’Italia più sicura in un’Europa più autonoma
+-  | Il Fatto Quotidiano | Marelli, rinviato al 9 l’incontro al ministero sul piano industriale. Alta adesione allo sciopero di Venaria
+-  | Il Tempo | Citroen, la famiglia C3 Aircross si “allarga” con Outdoor
+-  | Il Tempo | E la C3 continua a fare grandi numeri
+-  | Adnkronos | Red Bull Italy Sailgp Team e Circolo Canottieri Aniene insieme verso Roma 2027
+-  | Adnkronos | Accoltella 'rivale' in amore a Ostia, 24enne fermato per tentato omicidio
+-  | Il Sole 24 Ore | Sardegna, continuità territoriale aerea: stop da maggio alle prenotazioni nei collegamenti Cagliari-Roma
+-  | Il Tempo | Tumori, Europa Donna: "Assegnati i riconoscimenti al Laudato Medico Umberto Veronesi 2026"
+-  | Corriere Roma | Cancro al pancreas, nel Lazio un percorso di accesso gratuito al daraxonrasib in 7 giorni. Il plauso dell'Ordine dei medici
+-  | Il Tempo | Unioncamere Emilia-Romagna, il 2/12 webinar su green claims
+-  | ANSA Lazio | Miles Davis 100, a Roma l'omaggio dell'Istituzione Universitaria Concerti
+-  | Il Sole 24 Ore | Poste, Tim entra negli uffici postali: debutta a Roma il primo Shop in Shop
+-  | Corriere Roma | Roma Ostia, giovane accoltellato dal fidanzato della sua ex: è grave. Un arresto per tentato omicidio
+-  | Corriere Roma | Scomparsa a Roma dall'ospedale San Giovanni, si cerca la 25enne Irene Binarelli. L'ultima volta avvistata all'ex Snia Viscosa
+-  | AGI | A Roma i funerali solenni di De Gennaro. L'omelia di monsignor Ruzza: "Era un fedele servi...
+-  | Il Sole 24 Ore | Funerali De Gennaro, l’omelia: «La libertà si ottiene solo con la verità»
+-  | Il Sole 24 Ore | Garlasco, la Procura generale di Milano chiede revisione processo. Stasi può essere innocente
+-  | Corriere Roma | San Lorenzo, blitz degli studenti allo studentato Social Hub: «Basta speculazione»
+-  | AGI | Frosinone, un'auto si schianta sul guardrail dell'autostrada: i vigili non trovano nessuno...
+-  | AGI | La magia di Harry Potter illumina gli alberi di Natale alla Galleria Sordi di Roma
+-  | AGI | Roma, trovato in strada il cadavere di una giovane donna
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Roma eventi domani\",\n  \"Roma weekend 5 6 dicembre\",\n  \"Roma sciopero trasporti dicembre\",\n  \"Roma mostre dicembre 2026\",\n  \"Roma mercatini Natale 2026\",\n];\nconst out = [];\nfor (const q of qs) {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  try {\n    const r = await fetch(url);\n    const t = await r.text();\n    const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0, 12).map(m => {\n      const b = m[1];\n      const title = (b.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || \"\";\n      const date = (b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/) || [])[1] || \"\";\n      return `${date.slice(0,16)} | ${title.replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\").slice(0,150)}`;\n    });\n    out.push(`### ${q}\\n` + items.join(\"\\n\"));\n  } catch (e) {\n    out.push(`### ${q}\\nERROR ${e.message}`);\n  }\n}\nreturn out.join(\"\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh/content/channel && for f in 2026-11-2[5-9]*.md; do echo "=== $f"; cat "$f"; echo; done
+=== 2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+🚆 **Рим, 25.11: аеропорт без поїздів, Борроміні й лід безкоштовно**
+
+**FL1 / Leonardo Express:** 26–29.11 поїзди скасовані між Roma Ostiense і Fiumicino. Замість них автобуси із зупинками на всіх станціях; Leonardo Express — автобус Termini–Fiumicino. Час у дорозі довший, місць менше. Складаний велосипед до 40×30×15 см можна, самокати — ні. Довідка: 800 892 021.
+
+**ZTL/Sosta:** онлайн-дозволи не працюють 27.11 17:00 — 29.11 18:00. Оформіть заздалегідь.
+
+**Безкоштовно:** Sala Alessandrina Борроміні (Corso del Rinascimento 40) і виставка про Колізей до 15.01, вт/ср/пт 14–18, чт 9–13.
+
+**Ковзанка:** Colle Oppio, 4.12–28.02, 10–20, вхід вільний, метро B Colosseo.
+
+**Погода:** сьогодні жовте попередження — дощ, грози, вітер.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-25-rome-fl1-airport-borromini-ice-rink.html
+
+=== 2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+🎄 **Рим, 26–29.11: безкоштовний Ватикан, шоколад і Christmas World**
+
+**🪪 CIE, open day 28–29.11:** запис — з 9:00 пʼятниці 27.11 на prenotazionicie.interno.gov.it, без нього не приймають. Субота: Municipi II (Dire Daua 11, 8–13), III (Fracchia 45, 8–17), VII (Cinecittà 11 і Fortifiocca 71), XIII (Aurelia 470), XV (Bassano 10) — 8:30–16. Центр (Cinque Lune, Sonnino, Santa Maria Maggiore, Petroselli 52): сб 8:30–16:30, нд 8:30–12:30. Взяти: підтвердження, фото, картку, документ.
+
+**🍫 Roma Chocolate:** 27–29.11, piazza Risorgimento, 10–23, вхід вільний, метро A.
+
+**🎄 Christmas World:** з 28.11, Вілла Боргезе (вхід piazzale delle Canestre), 10–20 до 10.01. Дорослий від 12,50 €, діти 3–11 від 10,50 €, онлайн на 2 € дешевше.
+
+**🏛 Нд 29.11:** Музеї Ватикану безкоштовно, 9–14, останній вхід 12:30, без бронювання — приходьте рано.
+
+**🌤 Вихідні сухі й холодні:** сб 8–15 °C, нд 7–14 °C. FL1 до аеропорту — автобуси до 29.11.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-25-rome-weekend-cie-christmas-chocolate.html
+
+=== 2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+🚌 Рим, 27.11: автобуси, безкоштовні мінерали й Терзіні
+
+🚌 Транспорт: Кампідолій планує 180 км захищених смуг для автобусів (бар'єри, камери, зелене світло) і скасування зупинок, де ніхто не заходить — за даними датчиків Atac. За 5 років швидкість автобусів упала з 16 до 9 км/год. Biciplan: 1000 км велодоріжок, зроблено 120. План ще не діє.
+
+🪨 Безкоштовно 28–29.11: Roma Mineral Show, Ergife Palace Hotel (via Aurelia 619), 9–19 — мінерали, фосилії, майстер-класи. Music Day: вініл, Mercure Roma West (viale degli Eroi di Cefalonia 301), 10–20. Urban Bazar у MAXXI — лише сб 28.11, 11–19:30, via Guido Reni 4A, pet-friendly.
+
+🎨 З 27.11: Терзіні «Are you in love? Yes, I'm in Rome», Palazzo Merulana (via Merulana 121) до 10.01. Ср–пт 12–20, сб–нд 10–20, пн–вт зачинено. 13 € / 11 € / 8 € (7–25 років).
+
+📚 Libridine! до 29.11: 60 книгарень, вхід вільний.
+
+🌤 Сьогодні дощ, 10–14 °C; вихідні сухі: сб 7–15, нд 5–15. Куртка на вечір.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-27-rome-bus-lanes-free-weekend-terzini.html
+
+=== 2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+🎄 Рим, 28–29.11: дерево Гаррі Поттера, озеро EUR і безкоштовний CARME
+
+🎄 Сб 28.11, 18:00 — Galleria Alberto Sordi (via del Corso) запалює різдвяне дерево за мотивами Гаррі Поттера. Вхід вільний.
+
+🎡 З сб 28.11 до 10.01 — Natale all'Eur між viale Oceania і viale America: найвище колесо огляду Риму, хата Санти, вертеп 6×3 м, фуд-зона.
+
+🏛 Безкоштовно: CARME, via dei Cerchi біля Circo Massimo. Пт–нд 10:00–16:00. Відеомепінг, історичні мапи, макет Риму 1:500.
+
+🛍 Нд 29.11, 10:00–19:00 — Kairos у Garbatella (La Villetta, via degli Armatori 3): маркет, таро, майстерні, дітям. Вхід вільний.
+
+🚛 Сб–нд 08:00–12:30 — безкоштовний вивіз великогабаритних відходів у 13 муніципіях, 9 точок у неділю. Адреси — у повному пості.
+
+🚇 Сб 14:30–20:00 — марш від Repubblica до Ostiense, десятки маршрутів об'їздами. Нд 18:00 — Roma–Monza на Olimpico. FL1 і Leonardo Express не ходять до нд включно.
+
+🌤 Сухо, 5–15 °C.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-27-rome-weekend-harry-potter-eur-carme.html
+
+=== 2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+🎄 **Рим, 28.11: Christmas World, шоколад і останній день FOTONICA**
+
+🎄 Сьогодні відкривається Christmas World у Віллі Боргезе (Viale del Galoppatoio, вхід з Piazzale delle Canestre). 10:00–20:00 до 10.01: 40 000 м², 2 паради щодня, хата Санти, ковзанка 900 м². Квиток від 12,50 €, у вихідні дорожче, до 3 років безкоштовно; онлайн на ~2 € дешевше.
+
+🍫 До нд 29.11, 10:00–23:00 — Roma Chocolate на piazza Risorgimento біля Ватикану. Вхід вільний.
+
+🖥 Сьогодні останній день FOTONICA у MAM (Corso d'Italia 37/D): виставка Hypermedia 11:00–19:00, увечері два live-сети. Вечірній квиток 16,35 €.
+
+🍰 Нд 29.11, 11:00–20:00 — Panettone Maximo у Salone delle Fontane (via Ciro il Grande 10, EUR): 200+ панетоне, маркет, дітям. 15 € онлайн до сб, 20 € на вході; до 12 років безкоштовно.
+
+🚇 Сб 14:30–20:00 — марш Repubblica→Ostiense, об'їзди. FL1 і Leonardo Express не ходять до нд. Нд 18:00 — Roma–Monza.
+
+🌤 7–15 °C, без дощу.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-28-rome-christmas-world-chocolate-fotonica.html
+
+=== 2026-11-29-rome-strike-free-museums-navona-post.md
+🗓 **Рим, 30.11–08.12: страйк, музеї й Навона**
+
+🚇 **Пт 4.12 — страйк 24 год.** Atac (метро, автобуси, трамваї), Cotral, Metromare і Roma–Nord стоять. Гарантія: до 08:30 і 17:00–20:00. Потяги Trenitalia/Italo: 21:00 3.12 – 21:00 4.12 (гарантія 06:00–09:00, 18:00–21:00). Leonardo Express — під загрозою.
+
+🏛 **Нд 6.12 — музеї безкоштовно.** Колізей/Форум/Палатин — квитки в касі, 8:30–16:30, останній вхід 15:30. Borghese — за бронюванням (+2 €). Капітолійські — без окремих виставок.
+
+🧸 **Сб 5.12, з 10:00 — Rigiocattolo**, piazza dei Consoli 17 (Тусколано): вживані іграшки, кошти — на проєкти св. Егідія.
+
+🎄 **З 1.12 — ярмарок на piazza Navona** (і Mazzini) до 6.01. Краще зранку.
+
+🎅 **8.12 — Immacolata:** 18:30 — ялинка на piazza del Popolo і вогні via del Corso. Транспорт — святковий графік.
+
+⚠️ **Пн 30.11, 12:00** — похорон префекта: piazza della Repubblica перекрита, автобуси об'їздами.
+
+🥶 Ночей до −1 °C, вдень 11–13 °C, сухо.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh/content/extra && for f in 2026-11-2[5-9]*.md 2026-11-30*.md; do echo "=== $f"; head -3 "$f"; done
+=== 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+🚆 **Рим, 25 листопада: чотири дні без FL1 до аеропорту, безкоштовний Борроміні й лід біля Колізею**
+
+Сьогодні — про те, що варто знати до п’ятниці: з 26 по 29 листопада поїзди до Fiumicino не ходять, онлайн-дозволи ZTL/Sosta тимчасово вимкнуть, а в місті можна безкоштовно побачити приховану бібліотеку Борроміні та з 4 грудня — кататися на ковзанці з видом на Колізей. Плюс попередження про дощ і грози.
+=== 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+🎄 **Рим, 26–29 листопада: безкоштовна неділя у Ватикані, шоколад біля Сан-П'єтро й відкриття Christmas World**
+
+Найближчі чотири дні в Римі щільні: у п'ятницю о 9:00 відкривається запис на CIE, у суботу стартує найбільший різдвяний парк у Віллі Боргезе, а в неділю — безкоштовний вхід у Музеї Ватикану. Плюс ярмарок шоколаду, який працює всі три дні.
+=== 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+🚌 **Рим, 27 листопада: автобуси без порожніх зупинок, безкоштовні мінерали й Терзіні в Palazzo Merulana**
+
+Сьогодні — п'ять речей для тих, хто живе в Римі: що Кампідолій планує з автобусами, куди безкоштовно піти в суботу й неділю, яку виставку відкривають просто сьогодні, де востаннє цього року походити книжковими зустрічами і якою буде погода на вихідні.
+=== 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+🎄 **Рим, 28–29 листопада: дерево Гаррі Поттера, село на озері EUR і безкоштовний CARME**
+
+П'ять речей на вихідні для тих, хто живе в Римі: де запалюють казкове дерево в центрі, куди їхати за різдвяним селом і найвищим колесом огляду, який безкоштовний музей відкрився біля Circo Massimo, де в неділю купити ручні подарунки й куди здати старі меблі.
+=== 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+🎄 **Рим, 28 листопада: Christmas World, шоколад біля Ватикану й останній день FOTONICA**
+
+Субота в Римі — день, коли остаточно вмикається різдвяний сезон. Сьогодні відкривається найбільший міський парк розваг у Віллі Боргезе, на площі біля Ватикану працює ярмарок шоколаду, а в музеї медіа-арту — останній вечір міжнародного фестивалю. Плюс транспорт, перекриття й погода на вихідні.
+=== 2026-11-29-rome-strike-free-museums-navona.md
+🗓 **Рим, 30 листопада – 8 грудня: страйк 4-го, безкоштовні музеї й ярмарок на Навоні**
+
+Тиждень у Римі буде нерівним: у понеділок перекриють площу Републіки через похорон, у п'ятницю на добу зупиниться транспорт, а в неділю музеї відчинять двері безкоштовно. Додаємо ярмарок на Навоні, благодійний продаж іграшок у Тусколано й головну ялинку міста 8 грудня. Ось що варто знати заздалегідь.
+=== 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+📚 **Рим, 30 листопада: безкоштовне кіно, книжковий тиждень і неділя без авто**
+
+Грудень у Римі стартує з трьох великих подій: безкоштовного кінофестивалю про довкілля, головної книжкової виставки країни і місяця безкоштовних концертів в Auditorium. Додаємо неділю без авто, виставку Браяна Адамса і холодні ночі. Ось що варто вписати в календар.
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Unique Mkt Industrie Fluviali Roma dicembre\",\n  \"MegaVerse MegaNerd Roma apertura dicembre\",\n  \"Arte e Giustizia Castel Sant'Angelo mostra\",\n  \"Roma 1 dicembre eventi gratis\",\n  \"Roma mercatino Natale piazza Mazzini 2026\",\n];\nconst out = [];\nfor (const q of qs) {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  const r = await fetch(url);\n  const t = await r.text();\n  const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0, 8).map(m => {\n    const b = m[1];\n    const title = (b.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || \"\";\n    const date = (b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/) || [])[1] || \"\";\n    const link = (b.match(/<link>([\\s\\S]*?)<\\/link>/) || [])[1] || \"\";\n    return `${date.slice(0,16)} | ${title.replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\").slice(0,130)}\\n  ${link}`;\n  });\n  out.push(`### ${q}\\n` + items.join(\"\\n\"));\n}\nreturn out.join(\"\\n\\n\");"} 
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://www.romeing.it/unique-mkt-rome-christmas-market/\",\n  \"https://www.romatoday.it/eventi/unique-mkt-industrie-fluviali-roma.html\",\n  \"https://www.romatoday.it/eventi/megaverse-meganerd-roma-apertura.html\",\n];\nconst out = [];\nfor (const u of urls) {\n  try {\n    const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0\" } });\n    const t = await r.text();\n    out.push(`### ${u} [${r.status}]\\n` + t.replace(/<script[\\s\\S]*?<\\/script>/g,\"\").replace(/<style[\\s\\S]*?<\\/style>/g,\"\").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(0, 3000));\n  } catch (e) { out.push(`### ${u} ERROR ${e.message}`); }\n}\nreturn out.join(\"\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://www.romatoday.it/eventi/unique-mkt-industrie-fluviali-roma.html\",\n  \"https://www.romatoday.it/eventi/megaverse-meganerd-roma-apertura.html\",\n  \"https://www.romatoday.it/eventi/avengers-doomsday-terme-di-caracalla-roma.html\",\n];\nconst out = [];\nfor (const u of urls) {\n  try {\n    const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0\" } });\n    const t = await r.text();\n    // extract article body-ish: find <h1 and paragraphs\n    const body = t.replace(/<script[\\s\\S]*?<\\/script>/g,\"\").replace(/<style[\\s\\S]*?<\\/style>/g,\"\");\n    const h1 = (body.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/) || [])[1] || \"\";\n    const ps = [...body.matchAll(/<p[^>]*>([\\s\\S]*?)<\\/p>/g)].map(m => m[1].replace(/<[^>]+>/g,\"\").replace(/&nbsp;/g,\" \").trim()).filter(x => x.length > 40);\n    out.push(`### ${u}\\nH1: ${h1.replace(/<[^>]+>/g,\"\")}\\n` + ps.slice(0, 14).join(\"\\n\"));\n  } catch (e) { out.push(`### ${u} ERROR ${e.message}`); }\n}\nreturn out.join(\"\\n\\n\");"} 
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Roma trasporti 1 dicembre metro chiusura\",\n  \"Roma viabilità dicembre 2026 deviazioni bus\",\n  \"Castel Sant'Angelo mostra arte giustizia dicembre orari\",\n];\nconst out = [];\nfor (const q of qs) {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  const r = await fetch(url);\n  const t = await r.text();\n  const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0, 10).map(m => {\n    const b = m[1];\n    const title = (b.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || \"\";\n    const date = (b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/) || [])[1] || \"\";\n    const desc = (b.match(/<description>([\\s\\S]*?)<\\/description>/) || [])[1] || \"\";\n    return `${date.slice(0,16)} | ${title.replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\").slice(0,140)}\\n   ${desc.replace(/<[^>]+>/g,\"\").replace(/&[a-z]+;/g,\" \").slice(0,200)}`;\n  });\n  out.push(`### ${q}\\n` + items.join(\"\\n\"));\n}\nreturn out.join(\"\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function grab(u, keys) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\"\").replace(/<style[\\s\\S]*?<\\/style>/g,\"\").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&igrave;/g,\"ì\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&ograve;/g,\"ò\").replace(/&ugrave;/g,\"ù\").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/\\n{2,}/g,\"\\n\").trim();\n  const lines = text.split(\"\\n\").map(s=>s.trim()).filter(s=>s.length>25);\n  const hits = [];\n  for (const k of keys) {\n    lines.forEach((l,i)=>{ if (l.toLowerCase().includes(k.toLowerCase()) && hits.length<40 && !hits.some(h=>h.i===i)) hits.push({i,l}); });\n  }\n  hits.sort((a,b)=>a.i-b.i);\n  return `### ${u}\\n` + hits.map(h=>h.l).join(\"\\n\");\n}\nconst out = await Promise.all([\n  grab(\"https://www.romatoday.it/eventi/unique-mkt-industrie-fluviali-roma.html\", [\"Industrie Fluviali\",\"dicembre\",\"Porto Fluviale\",\"weekend\",\"ingresso\",\"orari\"]),\n  grab(\"https://www.romatoday.it/eventi/megaverse-meganerd-roma-apertura.html\", [\"MegaVerse\",\"Lupacchino\",\"Pichelli\",\"via\",\"dicembre\",\"orari\"]),\n]);\nreturn out.join(\"\\n\\n\");"} 
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://www.universinetmagazine.it/stazione-pigneto-quando-apre/\",\n  \"https://www.initaly.com/arte-e-giustizia-in-mostra-a-castel-santangelo/\",\n];\nconst out = [];\nfor (const u of urls) {\n  try {\n    const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0\" } });\n    const t = await r.text();\n    const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\"\").replace(/<style[\\s\\S]*?<\\/style>/g,\"\").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&[a-z]+;/g,\" \").replace(/\\n{2,}/g,\"\\n\").trim();\n    const lines = text.split(\"\\n\").map(s=>s.trim()).filter(s=>s.length>40);\n    out.push(`### ${u} [${r.status}]\\n` + lines.slice(0,40).join(\"\\n\"));\n  } catch (e) { out.push(`### ${u} ERROR ${e.message}`); }\n}\nreturn out.join(\"\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Keith Haring Museo di Roma Palazzo Braschi mostra date\",\n  \"MegaVerse fumetteria MegaNerd Roma via\",\n  \"Unique Market Industrie Fluviali 5 dicembre orari ingresso gratis\",\n  \"Avengers Doomsday fan event Terme di Caracalla 6 dicembre\",\n  \"Roma Ukulele Festival 2026 Tor Pignattara ingresso\",\n];\nconst out = [];\nfor (const q of qs) {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  const r = await fetch(url);\n  const t = await r.text();\n  const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0, 6).map(m => {\n    const b = m[1];\n    const title = (b.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || \"\";\n    const date = (b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/) || [])[1] || \"\";\n    const desc = (b.match(/<description>([\\s\\S]*?)<\\/description>/) || [])[1] || \"\";\n    const link = (b.match(/<link>([\\s\\S]*?)<\\/link>/) || [])[1] || \"\";\n    return `${date.slice(0,16)} | ${title.replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\").slice(0,150)}\\n   D: ${desc.replace(/<[^>]+>/g,\"\").replace(/&[a-z]+;/g,\" \").slice(0,300)}\\n   L: ${link.slice(0,160)}`;\n  });\n  out.push(`### ${q}\\n` + items.join(\"\\n\"));\n}\nreturn out.join(\"\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Pigneto stazione apertura dicembre 2026 metro C FL1\",\n  \"Roma dicembre 2026 eventi apertura mostra nuova\",\n];\nconst out = [];\nfor (const q of qs) {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  const r = await fetch(url); const t = await r.text();\n  const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0, 8).map(m => {\n    const b = m[1];\n    const title = (b.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || \"\";\n    const date = (b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/) || [])[1] || \"\";\n    const link = (b.match(/<link>([\\s\\S]*?)<\\/link>/) || [])[1] || \"\";\n    return `${date.slice(0,16)} | ${title.replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\").slice(0,140)}\\n   ${link.slice(0,150)}`;\n  });\n  out.push(`### ${q}\\n` + items.join(\"\\n\"));\n}\nreturn out.join(\"\\n\\n\");"} 
+[0m⚙ [0mexecute {"code":"async function txt(u) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  return { status: r.status, text: t.replace(/<script[\\s\\S]*?<\\/script>/g,\"\").replace(/<style[\\s\\S]*?<\\/style>/g,\"\").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim() };\n}\nconst urls = [\n  \"https://www.tag24.it/898964-roma-ukulele-festival-2026-programma/\",\n  \"https://www.spaziogames.it/notizie/avengers-doomsday-fan-event-gratis-a-roma-il-6-dicembre-come-prenotare\",\n  \"https://www.meganerd.it/megaverse-la-fumetteria-di-meganerd-apre-a-roma-un-weekend-di-festa-con-emanuela-lupacchino-e-sara-pichelli/\",\n];\nconst out = [];\nfor (const u of urls) {\n  try { const r = await txt(u); out.push(`### ${u} [${r.status}]\\n` + r.text.slice(0, 2500)); }\n  catch(e) { out.push(`### ${u} ERR ${e.message}`); }\n}\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function txt(u) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  return { status: r.status, text: t.replace(/<script[\\s\\S]*?<\\/script>/g,\"\").replace(/<style[\\s\\S]*?<\\/style>/g,\"\").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&igrave;/g,\"ì\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&ograve;/g,\"ò\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim() };\n}\nconst cands = [\n  \"https://www.romatoday.it/eventi/oggi/domani.html\",\n  \"https://www.romatoday.it/eventi/oggi/domani/\",\n  \"https://www.romatoday.it/eventi/weekend.html\",\n];\nconst out = [];\nfor (const u of cands) {\n  try { const r = await txt(u); out.push(`### ${u} [${r.status}]\\n` + r.text.slice(0, 4000)); }\n  catch(e) { out.push(`### ${u} ERR ${e.message}`); }\n}\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Alex Britti Gio Alajmo Teatro Palladium 2 dicembre\",\n  \"Bamboom Fusolab piccola fiera piccoli monelli dicembre\",\n  \"Roma Ukulele Festival Teatro Tor Pignattara programma\",\n  \"Unique Market Industrie Fluviali Roma dicembre artigianato\",\n];\nconst out = [];\nfor (const q of qs) {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  const r = await fetch(url); const t = await r.text();\n  const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0, 6).map(m => {\n    const b = m[1];\n    const title = (b.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || \"\";\n    const date = (b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/) || [])[1] || \"\";\n    const link = (b.match(/<link>([\\s\\S]*?)<\\/link>/) || [])[1] || \"\";\n    return `${date.slice(0,16)} | ${title.replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\").slice(0,150)}\\n   ${link}`;\n  });\n  out.push(`### ${q}\\n` + items.join(\"\\n\"));\n}\nreturn out.join(\"\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://html.duckduckgo.com/html/?q=\" + encodeURIComponent(\"Roma Ukulele Festival 2026 Teatro Tor Pignattara programma ingresso\"), { headers: { \"user-agent\": \"Mozilla/5.0\" } });\nconst t = await r.text();\nconst text = t.replace(/<[^>]+>/g,\" \").replace(/&[a-z]+;/g,\" \").replace(/\\s+/g,\" \");\nreturn `[${r.status}] ` + text.slice(0, 3000);"} 
+[0m⚙ [0mexecute {"code":"async function seg(u, keys, radius=300) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&igrave;/g,\"ì\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&ograve;/g,\"ò\").replace(/&[a-z]+;/g,\" \").replace(/\\s+/g,\" \");\n  const out = [];\n  for (const k of keys) {\n    let idx = 0;\n    while (out.length < 12) {\n      const i = text.toLowerCase().indexOf(k.toLowerCase(), idx);\n      if (i < 0) break;\n      out.push(`…${text.slice(Math.max(0,i-radius), i+radius)}…`);\n      idx = i + k.length + 200;\n    }\n  }\n  return `### ${u} [${r.status}]\\n` + out.join(\"\\n---\\n\");\n}\nconst urls = [\n  [\"https://www.romatoday.it/eventi/la-rivoluzione-rock-del-secondo-novecento-alex-britti-gio-alajmo-teatro-palladium.html\", [\"Palladium\",\"ingresso\",\"dicembre\",\"piazza Bartolomeo Romano\"]],\n  [\"https://www.romatoday.it/eventi/bamboom-piccola-fiera-per-piccoli-monelli-fusolab.html\", [\"Fusolab\",\"ingresso\",\"dicembre\",\"orari\",\"via\"]],\n];\nconst out = [];\nfor (const [u,k] of urls) { try { out.push(await seg(u,k)); } catch(e) { out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function ld(u) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  const blocks = [...t.matchAll(/<script[^>]*application\\/ld\\+json[^>]*>([\\s\\S]*?)<\\/script>/g)].map(m=>m[1]);\n  return `### ${u} [${r.status}] blocks=${blocks.length}\\n` + blocks.map(b=>b.replace(/\\s+/g,\" \").slice(0,1200)).join(\"\\n\");\n}\nconst urls = [\n  \"https://www.romatoday.it/eventi/la-rivoluzione-rock-del-secondo-novecento-alex-britti-gio-alajmo-teatro-palladium.html\",\n  \"https://www.romatoday.it/eventi/bamboom-piccola-fiera-per-piccoli-monelli-fusolab.html\",\n  \"https://www.romatoday.it/eventi/roma-ukulele-festival-2026.html\",\n  \"https://www.romatoday.it/eventi/natale-a-roma-tre-weekend-di-unique-market-artigianato-vintage-design-e-workshop-in-una-location-deccezione.html\",\n];\nconst out = [];\nfor (const u of urls) { try { out.push(await ld(u)); } catch(e) { out.push(`### ${u} ERR ${e.message}`); } }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://www.teatropalladium.it/\",\n  \"https://www.fusolab.it/\",\n  \"https://www.romaukulelefestival.it/\",\n  \"https://industrie-fluviali.com/\",\n];\nconst out = [];\nfor (const u of urls) {\n  try {\n    const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n    const t = await r.text();\n    const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\n    out.push(`### ${u} [${r.status}]\\n` + text.slice(0,1500));\n  } catch(e) { out.push(`### ${u} ERR ${e.message}`); }\n}\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function bing(q) {\n  const r = await fetch(\"https://www.bing.com/search?q=\" + encodeURIComponent(q) + \"&setlang=it\", { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36\", \"accept-language\":\"it-IT,it;q=0.9\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/\\s+/g,\" \");\n  return `[${r.status}] ${text.slice(0, 1800)}`;\n}\nconst qs = [\n  \"Bamboom Fusolab 5 6 dicembre 2026 orari via\",\n  \"Teatro Tor Pignattara indirizzo Roma Ukulele Festival\",\n  \"Unique Market Industrie Fluviali via del Porto Fluviale orari dicembre\",\n];\nconst out = [];\nfor (const q of qs) { try { out.push(`### ${q}\\n` + await bing(q)); } catch(e) { out.push(`### ${q} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const names = [\"Teatro Palladium Roma\",\"Fusolab 2.0 Roma\",\"Teatro Tor Pignattara Roma\",\"Industrie Fluviali Roma\",\"Terme di Caracalla Roma\"];\nconst out = [];\nfor (const n of names) {\n  try {\n    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&q=${encodeURIComponent(n)}`, { headers: { \"user-agent\": \"rim-dlia-svoikh-bot/1.0 (contact: site)\" } });\n    const j = await r.json();\n    out.push(`### ${n}\\n` + j.map(x=>`${x.display_name} | ${x.lat},${x.lon}`).join(\"\\n\"));\n  } catch(e) { out.push(`### ${n} ERR ${e.message}`); }\n}\nreturn out.join(\"\\n\\n\");"} 
+[0m⚙ [0mexecute {"code":"async function txt(u) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  return `[${r.status}] ` + t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\n}\nconst urls = [\n  \"https://www.romeing.it/?s=unique\",\n  \"https://www.romeing.it/events/\",\n];\nconst out = [];\nfor (const u of urls) { try { out.push(`### ${u}\\n` + (await txt(u)).slice(0,2500)); } catch(e) { out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const g = \"https://news.google.com/rss/articles/CBMisgFBVV95cUxNMG5nOTdsWGxGdXEyM2NmSjQtaUNFakU3ckFuSHhDYXJqaGRXZzV1VHBpNXVabmpsb1RQR2RMRDRuUjI2YWhQRkY2OExVWG1EMVViVGpKTFBHaTdDMXlDdEZwYzE1UXJmenVHbFAwejBKYTlhWlo2dVdWcXRRcFpGTzgyWnFNRFNGeXhNN3J0NlpyanhpMGRSNWlUUU45QVBSdDU2b3JQeXZCWHUyVm9oVlNB0gG3AUFVX3lxTE1BRXZXOFhwdGpFdGM5U3JOQmpQUW95S3lDWGp3YlVHSk5VSUcwSEtoUXl0RmMzbjdpYmJaVlhHdEt6R2kzOUlhd2k3YUsxQnJBLWV5YjF4el9TMFUxa18xRHA0NktvWnRjMEl6ejJxUGxKUjhnWGZDQ2tTekEtNUd0M25PeGxwNDRobWNiSlBOc05sR3dGZjdycVA4Wnc5LXdRWTlYWVNNWWcteHRMUllSWnJ0Q2Rxaw?oc=5\";\nconst r = await fetch(g, { headers: { \"user-agent\": \"Mozilla/5.0\" } });\nconst t = await r.text();\nconst m = t.match(/https?:\\/\\/[^\"'\\\\ ]+/g) || [];\nreturn `[${r.status}] len=${t.length}\\n` + m.filter(u=>!u.includes(\"google\")&&!u.includes(\"gstatic\")).slice(0,20).join(\"\\n\") + \"\\n---\\n\" + t.slice(0,600);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const hosts = [\"fusolab.org\",\"www.fusolab.org\",\"bamboom.it\",\"www.bamboom.it\",\"romaukulelefestival.com\",\"www.romaukulelefestival.com\",\"industrie-fluviali.it\"];\nconst out = [];\nfor (const h of hosts) {\n  try { const r = await fetch(`https://${h}/`, { headers: { \"user-agent\": \"Mozilla/5.0\" } }); out.push(`${h} -> ${r.status}`); }\n  catch(e) { out.push(`${h} -> ERR ${e.message}`); }\n}\nreturn out.join(\"\\n\");"} 
+[0m⚙ [0mexecute {"code":"async function find(u, keys) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\n  const lines = text.split(\"\\n\").map(s=>s.trim()).filter(s=>s.length>2);\n  const hits = [];\n  lines.forEach((l,i)=>{ if (keys.some(k=>l.toLowerCase().includes(k.toLowerCase())) && hits.length<25) hits.push(l); });\n  return `### ${u} [${r.status}]\\n` + hits.join(\"\\n\");\n}\nconst out = [];\nfor (const [u,k] of [\n  [\"https://www.teatropalladium.it/programma/\", [\"Britti\",\"Alajmo\",\"rivoluzione\"]],\n  [\"https://www.musicalnews.com/?s=Alex+Britti\", [\"Britti\",\"Palladium\"]],\n]) { try { out.push(await find(u,k)); } catch(e){ out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.bamboom.it/\", { headers: { \"user-agent\": \"Mozilla/5.0\" } });\nconst t = await r.text();\nconst text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\nreturn `[${r.status}]\\n` + text.slice(0, 3000);"} 
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.teatropalladium.it/programma/\", { headers: { \"user-agent\": \"Mozilla/5.0\" } });\nconst t = await r.text();\nconst links = [...t.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]).filter(u=>/britti|rivoluzione|alajmo/i.test(u));\nreturn [...new Set(links)].join(\"\\n\");"} 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function links(u, re) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  const ls = [...t.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]).filter(x=>re.test(x));\n  return `### ${u} [${r.status}]\\n` + [...new Set(ls)].slice(0,25).join(\"\\n\");\n}\nconst out = [];\nfor (const [u,re] of [\n  [\"https://www.romeing.it/?s=unique\", /unique/i],\n  [\"https://www.tag24.it/?s=ukulele\", /ukulele/i],\n  [\"https://www.caragarbatella.it/?s=ukulele\", /ukulele/i],\n]) { try { out.push(await links(u,re)); } catch(e){ out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function body(u) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&igrave;/g,\"ì\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&ograve;/g,\"ò\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\n  const lines = text.split(\"\\n\").map(s=>s.trim()).filter(s=>s.length>30);\n  return `### ${u} [${r.status}]\\n` + lines.slice(0,45).join(\"\\n\");\n}\nconst out = [];\nfor (const u of [\n  \"https://www.romeing.it/unique-mkt-rome/\",\n  \"https://www.tag24.it/1410688-roma-ukulele-festival-2026-programma-completo\",\n  \"https://caragarbatella.it/ukulele-musica-e-sorrisi-il-roma-ukulele-festival-fa-tappa-alla-garbatella/\",\n]) { try { out.push(await body(u)); } catch(e){ out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function ctx(u, key, radius=500) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&igrave;/g,\"ì\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&ograve;/g,\"ò\").replace(/&[a-z]+;/g,\" \").replace(/\\s+/g,\" \");\n  const res=[]; let idx=0;\n  while(res.length<5){ const i=text.toLowerCase().indexOf(key.toLowerCase(), idx); if(i<0)break; res.push(text.slice(Math.max(0,i-radius), i+radius)); idx=i+key.length+300; }\n  return `### ${u} [${r.status}] \"${key}\"\\n` + res.join(\"\\n---\\n\");\n}\nconst out = [];\nfor (const [u,k] of [\n  [\"https://www.romeing.it/unique-mkt-rome/\",\"Industrie Fluviali\"],\n  [\"https://www.romeing.it/unique-mkt-rome/\",\"dicembre\"],\n  [\"https://www.romatoday.it/eventi/bamboom-piccola-fiera-per-piccoli-monelli-fusolab.html\",\"Bamboom\"],\n]) { try { out.push(await ctx(u,k)); } catch(e){ out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const hosts = [\"fusolab.eu\",\"www.fusolab.eu\",\"fusolab2.it\",\"www.fusolab2.it\",\"fusolab.com\",\"www.fusolab.com\",\"fusolab.net\",\"www.fusolab.net\"];\nconst out = [];\nfor (const h of hosts) {\n  try { const r = await fetch(`https://${h}/`, { headers: { \"user-agent\": \"Mozilla/5.0\" } }); out.push(`${h} -> ${r.status} ${r.url}`); }\n  catch(e) { out.push(`${h} -> ERR`); }\n}\nreturn out.join(\"\\n\");"} 
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.teatropalladium.it/programma/\", { headers: { \"user-agent\": \"Mozilla/5.0\" } });\nconst t = await r.text();\nconst idx = t.toLowerCase().indexOf(\"britti\");\nconst around = t.slice(Math.max(0, idx-3000), idx+1500);\nconst links = [...around.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]);\nreturn `status ${r.status} idx=${idx}\\nLINKS:\\n` + [...new Set(links)].join(\"\\n\") + \"\\n\\nTEXT:\\n\" + around.replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(-1200);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function find(u, keys) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0 (Macintosh)\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\n  const lines = text.split(\"\\n\").map(s=>s.trim()).filter(s=>s.length>20);\n  const hits=[]; lines.forEach(l=>{ if(keys.some(k=>l.toLowerCase().includes(k.toLowerCase())) && hits.length<30) hits.push(l); });\n  return `### ${u} [${r.status}]\\n` + hits.join(\"\\n\");\n}\nconst out = [];\nfor (const [u,k] of [\n  [\"https://fusolab.net/\", [\"Bamboom\",\"dicembre\",\"fiera\",\"Natale\"]],\n  [\"https://fusolab.net/eventi/\", [\"Bamboom\",\"dicembre\",\"fiera\"]],\n]) { try { out.push(await find(u,k)); } catch(e){ out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://fusolab.net/\", { headers: { \"user-agent\": \"Mozilla/5.0\" } });\nconst t = await r.text();\nconst links = [...t.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]).filter(u=>/bamboom|fra|fiera|dicembre/i.test(u));\nconst text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\nreturn \"LINKS:\\n\" + [...new Set(links)].join(\"\\n\") + \"\\n\\nTEXT:\\n\" + text.slice(0, 2500);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function body(u) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\n  const i = Math.max(text.toLowerCase().indexOf(\"bamboom\"), text.toLowerCase().indexOf(\"fra \"));\n  return `### ${u} [${r.status}]\\n` + text.slice(0, 1200) + \"\\n...\\n\" + text.slice(Math.max(0, text.length-2500));\n}\nconst out = [];\nfor (const u of [\"https://fusolab.net/bamboom\",\"https://fusolab.net/fra\"]) { try { out.push(await body(u)); } catch(e){ out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://api.open-meteo.com/v1/forecast?latitude=41.8933&longitude=12.4829&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Europe%2FRome&start_date=2026-11-30&end_date=2026-12-07\");\nconst j = await r.json();\nreturn JSON.stringify(j.daily, null, 1);"} 
+[0m$ [0mcd /tmp && curl -sL --max-time 40 "https://www.teatropalladium.it/programma/" -o pal.html && ls -la pal.html && python3 - <<'EOF'
+import re,html
+t=open('/tmp/pal.html',encoding='utf-8',errors='ignore').read()
+i=t.lower().find('britti')
+print('idx',i)
+seg=t[max(0,i-4000):i+2000]
+seg=re.sub(r'<script.*?</script>',' ',seg,flags=re.S)
+seg=re.sub(r'<[^>]+>','\n',seg)
+seg=html.unescape(seg)
+lines=[l.strip() for l in seg.split('\n') if l.strip()]
+print('\n'.join(lines))
+print('---LINKS---')
+for m in re.findall(r'href="([^"]+)"', t[max(0,i-6000):i+3000]):
+    if 'event' in m or 'britti' in m.lower() or 'rivoluzione' in m.lower():
+        print(m)
+EOF
+-rw-r--r--@ 1 terkin  wheel  110705 Nov 30 21:08 pal.html
+idx 65007
+ementor-widget elementor-widget-search-form" data-id="89248d0" data-element_type="widget" data-e-type="widget" data-settings="{"skin":"full_screen"}" data-widget_type="search-form.default">
+Cerca
+Stagione teatrale
+Accordi
+2 dicembre ore 18.30
+La rivoluzione rock del secondo Novecento. Personaggi, immagini, note, tecnologie
+Dialogo fra Giò Alajmo, giornalista musicale, e Alex Britti, musicista
+Dal 23 novembre al 17 dicembre
+Canti e musiche del ciclo natalizio nelle tradizioni popolari
+Musica e terza missione universitaria
+Lunedì 7 dicembre - ore 18.00 CALASCIO (AQ) - Chiesa di S. Maria delle Grazie
+CANTI E MUSICHE DEL CICLO NATALIZIO NELLE TRADIZIONI POPOLARI
+MUSICA E TERZA MISSIONE UNIVERSITARIA
+<div class="elementor-swiper-button elementor-swiper-button-prev" role="button"
+---LINKS---
+https://teatropalladium.uniroma3.it/evento/la-rivoluzione-rock-del-secondo-novecento-personaggi-immagini-note-tecnologie/
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function body(u, keys=[]) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&igrave;/g,\"ì\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&ograve;/g,\"ò\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\n  const lines = text.split(\"\\n\").map(s=>s.trim()).filter(s=>s.length>15);\n  let sel = lines;\n  if (keys.length) sel = lines.filter(l=>keys.some(k=>l.toLowerCase().includes(k.toLowerCase())));\n  return `### ${u} [${r.status}]\\n` + sel.slice(0,30).join(\"\\n\");\n}\nconst out = [];\nfor (const [u,k] of [\n  [\"https://teatropalladium.uniroma3.it/evento/la-rivoluzione-rock-del-secondo-novecento-personaggi-immagini-note-tecnologie/\", [\"dicembre\",\"ingresso\",\"gratuito\",\"prenot\",\"18.30\",\"Palladium\"]],\n  [\"https://fusolab.net/bamboom\", [\"bigliett\",\"gratis\",\"gratuito\",\"ingresso\",\"5 dicembre\",\"10:00\"]],\n]) { try { out.push(await body(u,k)); } catch(e){ out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function ctx(u, key, before=1200, after=1800) {\n  const r = await fetch(u, { headers: { \"user-agent\": \"Mozilla/5.0\" } });\n  const t = await r.text();\n  const text = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\"\\n\").replace(/&nbsp;/g,\" \").replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&igrave;/g,\"ì\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&ograve;/g,\"ò\").replace(/&[a-z]+;/g,\" \").replace(/[ \\t]+/g,\" \").replace(/\\n\\s*\\n+/g,\"\\n\").trim();\n  const i = text.toLowerCase().indexOf(key.toLowerCase());\n  return `### ${u} [${r.status}] idx=${i}\\n` + (i<0? text.slice(0,800) : text.slice(Math.max(0,i-before), i+after));\n}\nconst out = [];\nfor (const [u,k] of [\n  [\"https://fusolab.net/bamboom\",\"Piccola fiera per piccoli monelli\"],\n  [\"https://fusolab.net/biglietti\",\"Bamboom\"],\n]) { try { out.push(await ctx(u,k)); } catch(e){ out.push(`### ${u} ERR ${e.message}`);} }\nreturn out.join(\"\\n\\n=====\\n\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-11-29-rome-strike-free-museums-navona.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 1,120p automation/site.py
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+
+STEPS = {
+    "uk": [
+        ("1", "Відкрийте канал", "Натисніть кнопку «Відкрити в Telegram» — канал публічний, читати можна без акаунта у вебверсії."),
+        ("2", "Підпишіться", "Один дайджест на тиждень. Нічого зайвого: лише те, що стосується життя в Римі."),
+        ("3", "Повертайтеся", "Якщо загубили пост — усі матеріали зібрані на цьому сайті."),
+    ],
+    "it": [
+        ("1", "Apri il canale", "Premi «Apri in Telegram»: il canale è pubblico, si legge anche senza account nella versione web."),
+        ("2", "Iscriviti", "Un digest a settimana. Niente di superfluo: solo ciò che riguarda la vita a Roma."),
+        ("3", "Torna quando vuoi", "Se hai perso un post, tutti i materiali sono raccolti su questo sito."),
+    ],
+}
+
+FAQ = {
+    "uk": [
+        ("Це офіційний канал?", "Ні. Це незалежний дайджест для українців, які нещодавно переїхали до Риму. Ми не установа й не посередник."),
+        ("Скільки коштує підписка?", "Нічого. Канал безкоштовний, без реклами й без платних підписок."),
+        ("Звідки беруться новини?", "З відкритих джерел: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano та офіційних сайтів."),
+        ("Чи можна писати вам?", "Так, у коментарях під постами. Питання й пропозиції допомагають робити дайджест кориснішим."),
+    ],
+    "it": [
+        ("È un canale ufficiale?", "No. È un digest indipendente per gli ucraini arrivati da poco a Roma. Non siamo un ente né un intermediario."),
+        ("Quanto costa l'iscrizione?", "Niente. Il canale è gratuito, senza pubblicità e senza abbonamenti."),
+        ("Da dove arrivano le notizie?", "Da fonti aperte: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano e siti istituzionali."),
+        ("Si può scrivervi?", "Sì, nei commenti sotto i post. Domande e proposte aiutano a rendere il digest più utile."),
+    ],
+}
+
+TEXT = {
+    "uk": {
+        "badge": "🇺🇦🇮🇹 Телеграм-канал для українців у Римі",
+        "h1": "Рим для своїх — щотижневий дайджест для українців у Римі",
+        "lead": "Події, транспорт, житло, робота, здоров'я й безпека. Коротко, з джерелами, без паніки. Для тих, хто нещодавно переїхав до Риму або вже живе тут.",
+        "cta": "Відкрити в Telegram →",
+        "cta2": "Останні пости",
+        "meta": ["📅 Один дайджест на тиждень", "🔗 Джерела в кожному пості", "🆓 Безкоштовно"],
+        "topics_h2": "Що всередині",
+        "topics_sub": "Шість рубрик, які закривають перші місяці життя в Римі.",
+        "posts_h2": "Останні пости",
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/it/2026-11-29-rome-strike-free-museums-navona.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "def parse\|title\|cover" automation/site.py | sed -n 1,60p
+8:  covers/*.png        — копії обкладинок
+32:COVERS = ROOT / "covers"
+138:        "title_index": "Рим для своїх — телеграм-канал для українців у Римі",
+168:        "title_index": "Ucraini a Roma — eventi, trasporti, casa e lavoro | Rim per i nostri",
+189:def cover_files() -> list[Path]:
+194:def slug_from_cover(cover: Path) -> str:
+195:    return cover.stem
+198:def post_date(cover: Path) -> datetime:
+199:    return datetime.strptime(cover.name[:10], "%Y-%m-%d")
+269:    covers = cover_files()
+270:    if len(texts) != len(covers):
+272:            f"Постів {len(texts)}, обкладинок {len(covers)} — кількість має збігатися."
+276:    for text, cover in zip(texts, covers):
+277:        posts.append(make_post(text, cover, translations.get(cover.stem)))
+288:def make_post(text: str, cover: Path, text_it: str | None = None) -> dict:
+289:    slug = slug_from_cover(cover)
+292:        "cover": cover,
+294:        "date": post_date(cover),
+295:        "title": first_line(text),
+299:        "title_it": first_line(text_it) if text_it else "",
+307:    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+311:        cover = COVERS / f"{path.stem}.png"
+312:        if not cover.exists():
+313:            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+317:        posts.append(make_post(text, cover, translations.get(path.stem)))
+365:.post img{aspect-ratio:4/3;object-fit:cover;width:100%}
+391:.post-page .cover{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin:24px 0;box-shadow:var(--shadow)}
+401:    title: str,
+411:    og_image = image or f"{SITE_URL}/covers/2026-11-09-intro.png"
+429:<title>{esc(title)}</title>
+434:<meta property="og:title" content="{esc(title)}">
+440:<meta name="twitter:title" content="{esc(title)}">
+443:<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME[lang])}" href="{SITE_URL}/rss.xml">
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+518:    <h3><a href="{(p['url'] if lang == 'uk' else p['url_it'])}">{esc(p['title'] if lang == 'uk' else p['title_it'])}</a></h3>
+529:  <h3>{esc(title)}</h3>
+532:        for icon, title, text in TOPICS[lang]
+538:  <h3>{esc(title)}</h3>
+541:        for n, title, text in STEPS[lang]
+558:                "name": p["title"] if lang == "uk" else p["title_it"],
+656:        t["title_index"],
+672:    title = post["title_it"] if it else post["title"]
+678:    post_title = lambda p: p["title_it"] if it else p["title"]
+682:        pager.append(f'<a href="{post_url(prev)}">← {esc(post_title(prev))}</a>')
+686:        pager.append(f'<a href="{post_url(nxt)}">{esc(post_title(nxt))} →</a>')
+691:        "headline": title,
+696:        "image": f"{SITE_URL}/covers/{post['cover'].name}",
+714:  <h1>{esc(title)}</h1>
+716:  <div class="cover">
+717:    <img src="{SITE_URL}/covers/{post['cover'].name}" alt="{esc(title)}" width="1080" height="810">
+725:        f"{title} — {BRAND[lang]}",
+730:        image=f"{SITE_URL}/covers/{post['cover'].name}",
+774:      <title>{xml_escape(p['title'])}</title>
+785:    <title>{xml_escape(CHANNEL_TITLE)}</title>
+835:    (DOCS / "covers").mkdir(parents=True)
+837:    for cover in COVERS.glob("*.png"):
+838:        shutil.copy2(cover, DOCS / "covers" / cover.name)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "def icon" -A 60 covers/generate.py | head -80 && echo "=== tail COVERS ===" && grep -n '"file": "2026-11-2' -A 8 covers/generate.py
+318:def icon(kind: str, accent: str) -> str:
+319-    cx, cy, r = 862, 545, 112
+320-    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+321-    if kind == "wheel":
+322-        spokes = []
+323-        for angle in range(0, 360, 45):
+324-            import math
+325-            a = math.radians(angle)
+326-            x = cx + 74 * math.cos(a)
+327-            y = cy + 74 * math.sin(a)
+328-            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+329-            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+330-        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+331-    if kind == "frame":
+332-        return base + (
+333-            f'<rect x="{cx-72}" y="{cy-60}" width="144" height="120" rx="6" fill="none" stroke="{accent}" stroke-width="4"/>'
+334-            f'<circle cx="{cx-34}" cy="{cy-24}" r="10" fill="{accent}"/>'
+335-            f'<path d="M{cx-60} {cy+44} L{cx-14} {cy-4} L{cx+18} {cy+26} L{cx+46} {cy-10} L{cx+60} {cy+44} Z" fill="{accent}" opacity="0.85"/>'
+336-        )
+337-    if kind == "pin":
+338-        return base + (
+339-            f'<path d="M{cx} {cy-78} C{cx-46} {cy-78} {cx-62} {cy-34} {cx-62} {cy-8} C{cx-62} {cy+38} {cx} {cy+82} {cx} {cy+82} C{cx} {cy+82} {cx+62} {cy+38} {cx+62} {cy-8} C{cx+62} {cy-34} {cx+46} {cy-78} {cx} {cy-78} Z" fill="none" stroke="{accent}" stroke-width="4"/>'
+340-            f'<circle cx="{cx}" cy="{cy-16}" r="22" fill="{accent}"/>'
+341-        )
+342-    if kind == "home":
+343-        return base + (
+344-            f'<path d="M{cx-70} {cy+10} L{cx} {cy-62} L{cx+70} {cy+10}" fill="none" stroke="{accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+345-            f'<path d="M{cx-52} {cy-2} L{cx-52} {cy+66} L{cx+52} {cy+66} L{cx+52} {cy-2}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'
+346-            f'<rect x="{cx-16}" y="{cy+22}" width="32" height="44" rx="4" fill="{accent}"/>'
+347-        )
+348-    if kind == "wallet":
+349-        return base + (
+350-            f'<rect x="{cx-70}" y="{cy-46}" width="140" height="92" rx="14" fill="none" stroke="{accent}" stroke-width="4"/>'
+351-            f'<path d="M{cx-70} {cy-16} L{cx+70} {cy-16}" stroke="{accent}" stroke-width="3" stroke-opacity="0.5"/>'
+352-            f'<rect x="{cx+22}" y="{cy-6}" width="48" height="32" rx="8" fill="{accent}"/>'
+353-            f'<circle cx="{cx+46}" cy="{cy+10}" r="5" fill="#0A1424"/>'
+354-        )
+355-    if kind == "doc":
+356-        return base + (
+357-            f'<path d="M{cx-52} {cy-72} L{cx+24} {cy-72} L{cx+56} {cy-40} L{cx+56} {cy+72} L{cx-52} {cy+72} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+358-            f'<path d="M{cx+24} {cy-72} L{cx+24} {cy-40} L{cx+56} {cy-40}" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+359-            f'<line x1="{cx-28}" y1="{cy-16}" x2="{cx+32}" y2="{cy-16}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+360-            f'<line x1="{cx-28}" y1="{cy+8}" x2="{cx+32}" y2="{cy+8}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+361-            f'<line x1="{cx-28}" y1="{cy+32}" x2="{cx+12}" y2="{cy+32}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+362-        )
+363-    if kind == "shield":
+364-        return base + (
+365-            f'<path d="M{cx} {cy-78} L{cx+66} {cy-48} L{cx+66} {cy+4} C{cx+66} {cy+42} {cx+28} {cy+68} {cx} {cy+84} C{cx-28} {cy+68} {cx-66} {cy+42} {cx-66} {cy+4} L{cx-66} {cy-48} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+366-            f'<path d="M{cx-24} {cy} L{cx-6} {cy+20} L{cx+28} {cy-18}" fill="none" stroke="{accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+367-        )
+368-    if kind == "mail":
+369-        return base + (
+370-            f'<rect x="{cx-72}" y="{cy-50}" width="144" height="100" rx="12" fill="none" stroke="{accent}" stroke-width="4"/>'
+371-            f'<path d="M{cx-64} {cy-40} L{cx} {cy+8} L{cx+64} {cy-40}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+372-            f'<path d="M{cx-64} {cy+40} L{cx-18} {cy-2} M{cx+64} {cy+40} L{cx+18} {cy-2}" stroke="{accent}" stroke-width="3" stroke-opacity="0.6"/>'
+373-        )
+374-    # metro
+375-    return base + (
+376-        f'<rect x="{cx-64}" y="{cy-52}" width="128" height="104" rx="18" fill="none" stroke="{accent}" stroke-width="4"/>'
+377-        f'<path d="M{cx-38} {cy+30} L{cx-38} {cy-24} L{cx} {cy+10} L{cx+38} {cy-24} L{cx+38} {cy+30}" fill="none" stroke="{accent}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+378-        f'<line x1="{cx-92}" y1="{cy+78}" x2="{cx+92}" y2="{cy+78}" stroke="{accent}" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>'
+=== tail COVERS ===
+64:        "file": "2026-11-21-rome-weekend-parade-fl1",
+65-        "kicker": "ВИХІДНІ",
+66-        "title": ["ПАРАД І", "МАРКЕТИ"],
+67-        "sub": "Christmas Parade · Ficus · Vegan Village · FL1",
+68-        "date": "21–22 ЛИСТОПАДА",
+69-        "accent": "#FFB86B",
+70-        "icon": "pin",
+71-    },
+72-    {
+73:        "file": "2026-11-20-rome-weekend-cie-museums",
+74-        "kicker": "РИМ",
+75-        "title": ["ВИХІДНІ", "21–22 ЛИСТОПАДА"],
+76-        "sub": "Страйк · CIE · Ніч музеїв",
+77-        "date": "20 ЛИСТОПАДА",
+78-        "accent": "#F0A868",
+79-        "icon": "metro",
+80-    },
+81-    {
+--
+217:        "file": "2026-11-21-rome-open-day-markets-closures",
+218-        "kicker": "РИМ",
+219-        "title": ["OPEN DAY", "І РИНКИ"],
+220-        "sub": "Carabinieri · Streghe · благодійні маркети",
+221-        "date": "21–22 ЛИСТОПАДА",
+222-        "accent": "#FFD166",
+223-        "icon": "pin",
+224-    },
+225-    {
+226:        "file": "2026-11-22-rome-week-panettone-bazar",
+227-        "kicker": "ТИЖДЕНЬ",
+228-        "title": ["РИМ 23–29", "ЛИСТОПАДА"],
+229-        "sub": "Panettone Maximo · Urban Bazar · дощі",
+230-        "date": "23–29 ЛИСТОПАДА",
+231-        "accent": "#FFB86B",
+232-        "icon": "pin",
+233-    },
+234-    {
+235:        "file": "2026-11-23-rome-tram3-free-exhibitions-25nov",
+236-        "kicker": "ПОНЕДІЛОК",
+237-        "title": ["ТРАМВАЙ 3", "І КУЛЬТУРА"],
+238-        "sub": "WeGil · Shodō · 25 листопада",
+239-        "date": "23 ЛИСТОПАДА",
+240-        "accent": "#5FD3C4",
+241-        "icon": "wheel",
+242-    },
+243-    {
+244:        "file": "2026-11-24-rome-parking-free-museums-chocolate-ensemble",
+245-        "kicker": "РИМ · 24 ЛИСТОПАДА",
+246-        "title": ["МУЗЕЇ", "БЕЗ ПЛАТИ"],
+247-        "sub": "Парковка · шоколад · фестиваль",
+248-        "date": "24 ЛИСТОПАДА",
+249-        "accent": "#E5C07B",
+250-        "icon": "frame",
+251-    },
+252-    {
+253:        "file": "2026-11-25-rome-fl1-airport-borromini-ice-rink",
+254-        "kicker": "ТРАНСПОРТ І КУЛЬТУРА",
+255-        "title": ["FL1", "БЕЗ ПОТЯГА"],
+256-        "sub": "26–29.11 · Borromini · безкоштовний лід",
+257-        "date": "25 ЛИСТОПАДА",
+258-        "accent": "#5FD3C4",
+259-        "icon": "metro",
+260-    },
+261-    {
+262:        "file": "2026-11-25-rome-weekend-cie-christmas-chocolate",
+263-        "kicker": "ВИХІДНІ В РИМІ",
+264-        "title": ["БЕЗКОШТОВНА", "НЕДІЛЯ"],
+265-        "sub": "CIE · шоколад · Christmas World",
+266-        "date": "26–29 ЛИСТОПАДА",
+267-        "accent": "#E5C07B",
+268-        "icon": "pin",
+269-    },
+270-    {
+271:        "file": "2026-11-27-rome-bus-lanes-free-weekend-terzini",
+272-        "kicker": "ВИХІДНІ В РИМІ",
+273-        "title": ["БЕЗКОШТОВНІ", "ВИХІДНІ"],
+274-        "sub": "Мінерали · вініл · Терзіні · автобуси",
+275-        "date": "27 ЛИСТОПАДА",
+276-        "accent": "#5FD3C4",
+277-        "icon": "frame",
+278-    },
+279-    {
+280:        "file": "2026-11-27-rome-weekend-harry-potter-eur-carme",
+281-        "kicker": "ВИХІДНІ В РИМІ",
+282-        "title": ["МАГІЯ", "ВИХІДНИХ"],
+283-        "sub": "Гаррі Поттер · EUR · CARME · Kairos",
+284-        "date": "28–29 ЛИСТОПАДА",
+285-        "accent": "#E5C07B",
+286-        "icon": "wheel",
+287-    },
+288-    {
+289:        "file": "2026-11-28-rome-christmas-world-chocolate-fotonica",
+290-        "kicker": "СУБОТА В РИМІ",
+291-        "title": ["РІЗДВО", "У РИМІ"],
+292-        "sub": "Christmas World · шоколад · FOTONICA",
+293-        "date": "28 ЛИСТОПАДА",
+294-        "accent": "#E5C07B",
+295-        "icon": "wheel",
+296-    },
+297-    {
+298:        "file": "2026-11-29-rome-strike-free-museums-navona",
+299-        "kicker": "ТИЖДЕНЬ УПЕРЕД",
+300-        "title": ["РИМ", "У ГРУДНІ"],
+301-        "sub": "страйк · музеї · Навона · ялинка",
+302-        "date": "30.11 — 08.12",
+303-        "accent": "#5FD3C4",
+304-        "icon": "wheel",
+305-    },
+306-    {
+> build · deepseek-v4.1-flash-free
+Now I'll write the Ukrainian post.
+[0m← [0mWrite content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md
+Created file successfully: content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-11-30-rome-weekend-free-fairs-ukulele.md
+Created file successfully: content/it/2026-11-30-rome-weekend-free-fairs-ukulele.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -nP "[\x{0400}-\x{04FF}]" content/it/2026-11-30-rome-weekend-free-fairs-ukulele.md || echo "no cyrillic"
+grep: invalid option -- P
+usage: grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-C[num]]
+	[-e pattern] [-f file] [--binary-files=value] [--color=when]
+	[--context[=num]] [--directories=action] [--label] [--line-buffered]
+	[--null] [pattern] [file ...]
+no cyrillic
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re
+for f in ["content/it/2026-11-30-rome-weekend-free-fairs-ukulele.md"]:
+    t=open(f,encoding="utf-8").read()
+    for i,l in enumerate(t.split("\n"),1):
+        if re.search(r"[\u0400-\u04FF]", l):
+            print(f, i, l[:160])
+EOF
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+Created file successfully: content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+t=open('content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md',encoding='utf-8').read()
+print('chars:', len(t))
+print('chars stripped:', len(t.strip()))
+"
+chars: 1126
+chars stripped: 1125
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const t = `🎶 **Рим, 2–6.12: безкоштовні ярмарки й укулеле**\n\n🎸 Ср 2.12, 18:30 — Alex Britti і Giò Alajmo, Teatro Palladium (piazza Bartolomeo Romano 8, метро B Garbatella). Розмова про рок XX ст., вхід вільний до заповнення залу.\n\n🧸 Сб–нд 5–6.12, 10:00–19:30 — Bamboom! у Fusolab (viale della Bella Villa 96, метро C Alessandrino): книжки 0–16, LEGO, настільні ігри, кіно. Безкоштовний квиток: fusolab.net/biglietti\n\n🎁 5–8, 12–13, 19–20.12 — FRA' там же: усе handmade до 50 €, 10:00–20:00, вхід вільний. Паркінг Ipercoop — 600 безкоштовних місць.\n\n🛍 Вікенди 5–20.12 — Unique Mkt в Industrie Fluviali (via del Porto Fluviale 35, метро B Piramide): сб 11:00–20:00, нд 10:00–19:30, добровільний внесок.\n\n🪕 5–6.12 — Ukulele Festival: сб 15:00 майстерні (via Pavia 106), 20:30 open mic у Garbatella; нд 11:00 флешмоб біля метро C Colosseo, з 14:00 концерти в Teatro Tor Pignattara, вхід безкоштовний.\n\n🚇 Пт 4.12 — страйк: гарантія до 8:30 і 17:00–20:00.\n\n🥶 Сухо, 11–12 °C, ночі до −1 °C.\n\nДеталі: https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html\n`;\nreturn `${t.length}\\n${[...t].length}`;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const t = `🎶 **Рим, 2–6.12: безкоштовні ярмарки й укулеле**\n\n🎸 Ср 2.12, 18:30 — Alex Britti і Giò Alajmo, Teatro Palladium (piazza B. Romano 8, метро B Garbatella). Розмова про рок XX ст., вхід вільний до заповнення залу.\n\n🧸 Сб–нд 5–6.12, 10:00–19:30 — Bamboom! у Fusolab (viale della Bella Villa 96, метро C Alessandrino): книжки 0–16, LEGO, настільні ігри, кіно. Квиток: fusolab.net/biglietti\n\n🎁 5–8, 12–13, 19–20.12 — FRA' там же: усе handmade до 50 €, 10:00–20:00, вхід вільний. Паркінг Ipercoop — 600 безкоштовних місць.\n\n🛍 Вікенди 5–20.12 — Unique Mkt в Industrie Fluviali (via del Porto Fluviale 35, метро B Piramide): сб 11:00–20:00, нд 10:00–19:30, добровільний внесок.\n\n🪕 5–6.12 — Ukulele Festival: сб 15:00 майстерні, 20:30 open mic у Garbatella; нд 11:00 флешмоб біля метро C Colosseo, з 14:00 концерти в Teatro Tor Pignattara, вхід безкоштовний.\n\n🚇 Пт 4.12 — страйк: гарантія до 8:30 і 17:00–20:00.\n\n🥶 Сухо, 11–12 °C, ночі до −1 °C.\n\nДеталі: https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html\n`;\nreturn `${t.length} / ${[...t].length}`;"} 
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+Wrote file successfully: content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+t=open('content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md',encoding='utf-8').read()
+print('len:', len(t))
+print('utf16:', len(t.encode('utf-16-le'))//2)
+print('has link:', 'ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html' in t)
+"
+len: 1024
+utf16: 1032
+has link: True
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+Index: content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+===================================================================
+--- content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
++++ content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+@@ -1,7 +1,7 @@
+ 🎶 **Рим, 2–6.12: безкоштовні ярмарки й укулеле**
+ 
+-🎸 Ср 2.12, 18:30 — Alex Britti і Giò Alajmo, Teatro Palladium (piazza B. Romano 8, метро B Garbatella). Розмова про рок XX ст., вхід вільний до заповнення залу.
++🎸 Ср 2.12, 18:30 — Alex Britti і Giò Alajmo, Teatro Palladium (piazza B. Romano 8, метро B Garbatella). Рок XX ст., вхід вільний до заповнення залу.
+ 
+ 🧸 Сб–нд 5–6.12, 10:00–19:30 — Bamboom! у Fusolab (viale della Bella Villa 96, метро C Alessandrino): книжки 0–16, LEGO, настільні ігри, кіно. Квиток: fusolab.net/biglietti
+ 
+ 🎁 5–8, 12–13, 19–20.12 — FRA' у Fusolab: усе handmade до 50 €, 10:00–20:00, вхід вільний. Паркінг Ipercoop — 600 безкоштовних місць.
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+t=open('content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md',encoding='utf-8').read()
+print('len:', len(t), 'utf16:', len(t.encode('utf-16-le'))//2)
+" && grep -n "1024\|MAX\|len(" publish.py | head -20
+len: 1012 utf16: 1020
+163:        print(f"  [dry-run] sendMessage · {len(text)} символів")
+179:        print(f"  [dry-run] sendPhoto · {image.name} · підпис {len(text)} символів")
+181:    if len(text) > 1024:
+182:        sys.exit(f"Підпис {len(text)} символів — більше ліміту 1024.")
+211:    print(f"Опис оновлено ({len(DESCRIPTION)} символів).")
+242:    if not 1 <= number <= len(posts):
+243:        sys.exit(f"Є лише {len(posts)} постів (1–{len(posts)}).")
+247:    print(f"Пост {number}: {len(text)} символів · {first_line[:60]}")
+258:    print(f"Публікую {len(posts)} постів у {channel()}…")
+259:    for number in range(1, len(posts) + 1):
+260:        print(f"\n[{number}/{len(posts)}]")
+271:    print(f"Текст: {len(text)} символів · {path.name}")
+288:    print(f"Пост: {len(text)} символів · {path.name} · обкладинка {cover.name}")
+289:    if len(text) > 1024:
+290:        sys.exit(f"Підпис {len(text)} символів — більше ліміту 1024.")
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 296,330p covers/generate.py
+},
+    {
+        "file": "2026-11-29-rome-strike-free-museums-navona",
+        "kicker": "ТИЖДЕНЬ УПЕРЕД",
+        "title": ["РИМ", "У ГРУДНІ"],
+        "sub": "страйк · музеї · Навона · ялинка",
+        "date": "30.11 — 08.12",
+        "accent": "#5FD3C4",
+        "icon": "wheel",
+    },
+    {
+        "file": "2026-11-30-rome-antropocine-piu-libri-auditorium",
+        "kicker": "РИМ · ГРУДЕНЬ",
+        "title": ["КНИГИ Й КІНО", "БЕЗ АВТО"],
+        "sub": "AntropoCine · Più Libri · Auditorium · 6.12",
+        "date": "30 ЛИСТОПАДА",
+        "accent": "#7BD88F",
+        "icon": "frame",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+    if kind == "wheel":
+        spokes = []
+        for angle in range(0, 360, 45):
+            import math
+            a = math.radians(angle)
+            x = cx + 74 * math.cos(a)
+            y = cy + 74 * math.sin(a)
+            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -311,8 +311,17 @@
+         "date": "30 ЛИСТОПАДА",
+         "accent": "#7BD88F",
+         "icon": "frame",
+     },
++    {
++        "file": "2026-11-30-rome-weekend-free-fairs-ukulele",
++        "kicker": "БЕЗКОШТОВНІ ВИХІДНІ",
++        "title": ["ЯРМАРКИ", "Й УКУЛЕЛЕ"],
++        "sub": "Palladium · Fusolab · Unique Mkt · 5–6.12",
++        "date": "2–6 ГРУДНЯ",
++        "accent": "#FFB86B",
++        "icon": "wheel",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py | tail -3 && rsvg-convert -w 1080 -h 810 covers/2026-11-30-rome-weekend-free-fairs-ukulele.svg -o covers/2026-11-30-rome-weekend-free-fairs-ukulele.png && ls -la covers/2026-11-30-rome-weekend-free-fairs-ukulele.*
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-29-rome-strike-free-museums-navona.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-30-rome-antropocine-piu-libri-auditorium.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-30-rome-weekend-free-fairs-ukulele.svg
+-rw-r--r--@ 1 terkin  staff  191000 Nov 30 21:11 covers/2026-11-30-rome-weekend-free-fairs-ukulele.png
+-rw-r--r--@ 1 terkin  staff    3914 Nov 30 21:11 covers/2026-11-30-rome-weekend-free-fairs-ukulele.svg
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-11-30-rome-weekend-free-fairs-ukulele.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20 && ls -la docs/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html docs/it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 35 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 28 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+-rw-r--r--@ 1 terkin  staff  16797 Nov 30 21:11 docs/it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html
+-rw-r--r--@ 1 terkin  staff  20337 Nov 30 21:11 docs/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html
+> build · deepseek-v4.1-flash-free

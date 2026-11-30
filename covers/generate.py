@@ -312,6 +312,15 @@ COVERS = [
         "accent": "#7BD88F",
         "icon": "frame",
     },
+    {
+        "file": "2026-11-30-rome-weekend-free-fairs-ukulele",
+        "kicker": "БЕЗКОШТОВНІ ВИХІДНІ",
+        "title": ["ЯРМАРКИ", "Й УКУЛЕЛЕ"],
+        "sub": "Palladium · Fusolab · Unique Mkt · 5–6.12",
+        "date": "2–6 ГРУДНЯ",
+        "accent": "#FFB86B",
+        "icon": "wheel",
+    },
 ]
 
 

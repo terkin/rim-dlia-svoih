@@ -1314,3 +1314,81 @@ M automation/candidates.json
 99ee624 Пост: Рим 30.11–08.12 — страйк 4.12, безкоштовні музеї 6.12, Навона, Rigiocattolo, ялинка (uk+it)
 16f0c84 Пост: Рим 28.11 — Christmas World, Roma Chocolate, FOTONICA (uk+it)
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Пост: Рим 30.11 — безкоштовний AntropoCine, Più Libri, Natale all'Auditorium, неділя без авто (uk+it)" && git push origin main 2>&1 | tail -3
+To github.com:terkin/rim-dlia-svoih.git
+   33631a5..cd88f75  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md --cover covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png 2>&1 | tail -10
+Пост: 1015 символів · 2026-11-30-rome-antropocine-piu-libri-auditorium-post.md · обкладинка 2026-11-30-rome-antropocine-piu-libri-auditorium.png
+  message_id=35
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0:3][] | [.status, .created_at, .commit] | @tsv' 2>&1
+building	2026-11-30T08:06:17Z	cd88f75e1b8ebb104e61a57048879b62e7d4d6ac
+built	2026-11-29T18:56:34Z	33631a5acafd1af707f51a11fc0ea71c2d624752
+built	2026-11-29T18:55:38Z	99ee6244eb81d89dd8d17bd37db6f774eb57c31d
+> build · deepseek-v4.1-flash-free
+[0m$ [0msleep 30; cd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | [.status, .created_at, .commit] | @tsv'
+built	2026-11-30T08:06:17Z	cd88f75e1b8ebb104e61a57048879b62e7d4d6ac
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -8
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 63
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+d=sys.stdin.read()
+msgs=re.findall(r'data-post=\"rim_dlia_svoih/(\d+)\"(.*?)(?=data-post=|\Z)',d,re.S)
+for mid,body in msgs[-2:]:
+    t=re.sub(r'<br\s*/?>','\n',body)
+    t=re.sub(r'<[^>]+>','',t)
+    t=html.unescape(t)
+    t=re.sub(r'\n\s*\n+','\n',t).strip()
+    print('--- post',mid,'---')
+    print(t[:900])
+"
+--- post 34 ---
+data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6MzQsInQiOjE3OTYwMjYwMjcsImgiOiI4MGVkNTk5MjBiZjM5MWZhNjkifQ">
+    Рим для своїх | Українці в Римі
+🗓 Рим, 30.11–08.12: страйк, музеї й Навона
+🚇 Пт 4.12 — страйк 24 год. Atac (метро, автобуси, трамваї), Cotral, Metromare і Roma–Nord стоять. Гарантія: до 08:30 і 17:00–20:00. Потяги Trenitalia/Italo: 21:00 3.12 – 21:00 4.12 (гарантія 06:00–09:00, 18:00–21:00). Leonardo Express — під загрозою.
+🏛 Нд 6.12 — музеї безкоштовно. Колізей/Форум/Палатин — квитки в касі, 8:30–16:30, останній вхід 15:30. Borghese — за бронюванням (+2 €). Капітолійські — без окремих виставок.
+🧸 Сб 5.12, з 10:00 — Rigiocattolo, piazza dei Consoli 17 (Тусколано): вживані іграшки, кошти — на проєкти св. Егідія.
+🎄 З 1.12 — ярмарок на piazza Navona (і Mazzini) до 6.01. Краще зранку.
+🎅 8.12 — Immacolata: 18:30 — ялинка на piazza del Popolo і вогні via del Corso. Транспорт — святковий граф
+--- post 35 ---
+data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6MzUsInQiOjE3OTYwMjYwMjcsImgiOiI0ZmY5NTZiMDhmNjMxNzMxN2MifQ">
+    Рим для своїх | Українці в Римі
+📚 Рим, 30.11: кіно, книги й неділя без авто
+🎬 1–3.12 — AntropoCine, безкоштовно. Spazio ExtraLibera, via Stamira 5 (метро B Bologna).
+1.12: 19:30 «How to feed the planet», 21:00 «Maledetti vegani» з Лореданою Каннатою.
+2.12: море, ведмеді, «Va Sentiero». 3.12: «Utopia Europa» і нагородження. Вхід вільний.
+📚 4–8.12 — Più Libri più Liberi, La Nuvola (метро B EUR Fermi), 10:00–20:00. Квиток 10 €, двохденний 15 €, студентам і до 30 років — ваучер 10 € на книжку. 8.12 — свято, краще йти в п'ятницю.
+🎄 З 5.12 — Natale all'Auditorium. Безкоштовно: 6.12 о 18:00 госпел у Cavea; з 6.12 — світловий маршрут у Giardini Pensili. Платні: Joss Stone 5.12, Patti Smith 6.12.
+🚗 6.12 — неділя без авто у Fascia Verde: 7:30–12:30 і 16:30–20:30, включно з резидентами. Музеї тог
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://ucrainiroma.it/posts/2026-11-30-rome-antropocine-piu-libri-auditorium.html" "https://ucrainiroma.it/it/posts/2026-11-30-rome-antropocine-piu-libri-auditorium.html" "https://ucrainiroma.it/covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png"; do code=$(curl -s -o /dev/null -w "%{http_code}" "$u"); echo "$code $u"; done
+200 https://ucrainiroma.it/posts/2026-11-30-rome-antropocine-piu-libri-auditorium.html
+200 https://ucrainiroma.it/it/posts/2026-11-30-rome-antropocine-piu-libri-auditorium.html
+200 https://ucrainiroma.it/covers/2026-11-30-rome-antropocine-piu-libri-auditorium.png
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 30 листопада опубліковано.
+
+**Що вийшло (5 римських тем + погода):**
+1. 🎬 **AntropoCine Film Fest** — 1–3 грудня, Spazio ExtraLibera (via Stamira 5, метро B Bologna), вхід вільний; розписано сеанси по днях.
+2. 📚 **Più Libri più Liberi** — 4–8 грудня, La Nuvola (EUR), 10:00–20:00; квиток 10 €, двохденний 15 €, ваучер 10 € для студентів і до 30 років.
+3. 🎄 **Natale all'Auditorium** — 5.12–6.01; безкоштовний госпел 6.12 о 18:00 у Cavea і безкоштовний світловий маршрут у Giardini Pensili.
+4. 🚗 **6 грудня — неділя без авто** у Fascia Verde (7:30–12:30, 16:30–20:30, включно з резидентами).
+5. 🖼 **Bryan Adams #SHOTBYADAMS** у WeGil з 6 грудня, 15 €.
+Плюс погода: ночі до −1 °C, вдень 10–12 °C.
+
+**Технічно:**
+- Тексти: `content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md`, `content/it/...`, `content/channel/...-post.md` (1015 символів ≤ 1024).
+- Обкладинка додана в `covers/generate.py`, PNG 1080×810 згенеровано.
+- Сайт перегенеровано, commit `cd88f75` запушено в `main`.
+- Telegram: опубліковано, `message_id=35`, з обкладинкою.
+- GitHub Pages: білд `built`; IndexNow — HTTP 200 (63 URL).
+- Перевірено: UA та IT сторінки і обкладинка віддають **200**, пост видно на `t.me/s/rim_dlia_svoih`.
+
+Тем із попередніх двох днів (страйк 4.12, безкоштовні музеї 6.12, Навона, Christmas World, FOTONICA) як головних не повторював — лише коротке нагадування про музеї в блоці про неділю без авто.
+exit=0
