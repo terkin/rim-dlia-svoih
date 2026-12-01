@@ -1013,3 +1013,82 @@ index 7018b3b..a98037b 100644
  
  </main>
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Вечірній випуск 1.12: CIE 5–6.12, Natale all'EUR, Тиціан, Caro Mercato, транспорт (uk+it)" && git push origin main 2>&1 | tail -5
+warning: in the working copy of 'automation/logs/2026-12-01-0900-morning.log', CRLF will be replaced by LF the next time Git touches it
+To github.com:terkin/rim-dlia-svoih.git
+   567387d..7971867  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md --cover covers/2026-12-01-rome-weekend-cie-eur-tiziano.png 2>&1 | tail -12
+Пост: 991 символів · 2026-12-01-rome-weekend-cie-eur-tiziano-post.md · обкладинка 2026-12-01-rome-weekend-cie-eur-tiziano.png
+  message_id=38
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sleep 45 && curl -s -o /dev/null -w "uk:%{http_code}\n" https://ucrainiroma.it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html && curl -s -o /dev/null -w "it:%{http_code}\n" https://ucrainiroma.it/it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html && curl -s -o /dev/null -w "cover:%{http_code}\n" https://ucrainiroma.it/covers/2026-12-01-rome-weekend-cie-eur-tiziano.png
+uk:200
+it:200
+cover:200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://t.me/s/rim_dlia_svoih | python3 -c "
+import sys,re,html
+s=sys.stdin.read()
+posts=re.findall(r'data-post=\"rim_dlia_svoih/(\d+)\"(.*?)(?=data-post=\"rim_dlia_svoih/|\Z)',s,re.S)
+for pid,body in posts[-4:]:
+    t=re.search(r'class=\"tgme_widget_message_text.*?>(.*?)</div>',body,re.S)
+    txt=re.sub('<[^>]+>','',t.group(1)) if t else ''
+    print(pid, '|', html.unescape(txt)[:180].replace('\n',' '))
+"
+35 | 📚 Рим, 30.11: кіно, книги й неділя без авто🎬 1–3.12 — AntropoCine, безкоштовно. Spazio ExtraLibera, via Stamira 5 (метро B Bologna).1.12: 19:30 «How to feed the planet», 21:00 «Mal
+36 | 🎶 Рим, 2–6.12: безкоштовні ярмарки й укулеле🎸 Ср 2.12, 18:30 — Alex Britti і Giò Alajmo, Teatro Palladium (piazza B. Romano 8, метро B Garbatella). Рок XX ст., вхід вільний до запо
+37 | 🏛 Рим, 1.12: Irpef, Villa Lante і парк на Тибрі💰 Irpef comunale. Гуальтєрі оголосив зниження муніципальної надбавки: Рим платить 0,9% — одну з найвищих у Італії. Ставку й дату ще н
+38 | 🎄 Рим, 2–8.12: CIE, вільний EUR, Тиціан🩰 2–3.12, 19:00 — «Лускунчик», Teatro Nazionale (via del Viminale 51, метро A Repubblica). Квитки: operaroma.it.🪪 5–6.12 — open day CIE. Запи
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -15
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 69
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://ucrainiroma.it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html | grep -c "Natale all'EUR" && curl -s https://ucrainiroma.it/it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html | grep -c "Natale all'EUR"
+0
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://t.me/s/rim_dlia_svoih | python3 -c "
+import sys,re
+s=sys.stdin.read()
+i=s.find('data-post=\"rim_dlia_svoih/38\"')
+blk=s[i:i+6000]
+m=re.search(r'background-image:url\(&#39;(.*?)&#39;\)',blk)
+print('cover:', m.group(1) if m else 'NOT FOUND')
+"
+cover: NOT FOUND
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://t.me/s/rim_dlia_svoih | python3 -c "
+import sys,re
+s=sys.stdin.read()
+i=s.find('data-post=\"rim_dlia_svoih/38\"')
+blk=s[i:i+3000]
+for m in re.finditer(r'background-image[^\)]*\)', blk):
+    print(m.group(0)[:300])
+print('---photo---')
+print('tgme_widget_message_photo' in blk)
+" && curl -s https://ucrainiroma.it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html | grep -o "Natale all[^<]*" | head -3
+---photo---
+True
+Natale all&#x27;EUR: вхід вільний, працює щодня
+Natale all&#x27;EUR — безкоштовний вхід щодня 10:00–23:00, колесо 12 €. До 8 грудня — Тиціан у Galleria Borghese, бронювання обов&#x27;язкове. 5–6 грудня — безкоштовний Caro Mercato на Aurelia. 4 грудня — страйк транспорту, гарантія до 8:30 і 17:00–20:00. З 8 грудня — безкоштовний проїзд для 16–25 із «Bella X Noi». Ночами до −2 °C.
+Natale all&#x27;EUR, 27.11–10.01, 10:00–23:00, вільний вхід, колесо 50 м, 12 €, viale America і viale Oceania, метро B), Arte.it і Galleria Borghese (Tiziano, 20.10–8.12, вт–нд 9:00–19:00, квитки 16 € + 2 €, пільговий 2 € для 18–25), Romaracconta і Il Messaggero (Caro Mercato, 5–6, 12–13, 19–20.12, 10:00–20:00, вільний вхід, via della Stazione Aurelia 185), Open-Meteo (прогноз 1–9.12).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://t.me/s/rim_dlia_svoih | python3 -c "
+import sys,re
+s=sys.stdin.read()
+i=s.find('data-post=\"rim_dlia_svoih/38\"')
+blk=s[i:i+4000]
+for m in re.finditer(r'(?:src|background-image)[^>]{0,200}', blk):
+    t=m.group(0)
+    if 'telesco' in t or 'photo' in t or 'cdn' in t:
+        print(t[:220])
+"
+src="https://cdn4.telesco.pe/file/WjiLDfPxtO1EAafDdA4ytnKfM2ZxSLVo1KAYWzH--gRW01zKF1szumMWKRNbVRT3Tf-WomMu7U528s8OK88w9aJRZZuhytGe5XN18tLAHtAS0B4JP3Tg5WuYccq0L-CTz-tBJ5c9g9g7bWDYgmZ8VTmzyVUuO0uaUrbpPr1s5
+background-image:url('https://cdn4.telesco.pe/file/LcEh-Z-JsCMm9X6DM0xhkH9O6jk4SfSJwVhWSbYwnEUSTdu9z84QREDmHZJ8N1YzAb7DXEiV0gkmNDEYOot1CvFjBsvT7eAim1d3CVceU_Cxa9s2YMbrWGLFjnevYpd_3FCKSoWlQ-SJHgt4pB4Ca3NaKgoEFqHn3IibY
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://ucrainiroma.it/it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html | grep -o "<h1[^>]*>[^<]*" | head -2 && curl -s https://ucrainiroma.it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html | grep -o "<h1[^>]*>[^<]*" | head -2 && git status --short | head
+<h1>🎄 Roma, 2–8 dicembre: CIE senza code, EUR gratis e l&#x27;ultimo Tiziano
+<h1>🎄 Рим, 2–8 грудня: CIE без черг, безкоштовний EUR і останній Тиціан
+ M automation/logs/2026-12-01-1904-evening.log
+> build · deepseek-v4.1-flash-free
