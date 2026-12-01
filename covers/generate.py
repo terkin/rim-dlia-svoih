@@ -321,6 +321,15 @@ COVERS = [
         "accent": "#FFB86B",
         "icon": "wheel",
     },
+    {
+        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["ПОДАТКИ", "І ПАРК НА ТИБРІ"],
+        "sub": "Villa Lante gratis · Bird їде · метро B",
+        "date": "1 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "wallet",
+    },
 ]
 
 

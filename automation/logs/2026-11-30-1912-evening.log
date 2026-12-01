@@ -1088,3 +1088,120 @@ Index: covers/generate.py
 -rw-r--r--@ 1 terkin  staff  16797 Nov 30 21:11 docs/it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html
 -rw-r--r--@ 1 terkin  staff  20337 Nov 30 21:11 docs/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Вечірній випуск 30.11: безкоштовні вихідні 2–6 грудня (Palladium, Fusolab, Unique Mkt, Ukulele Festival)" && git push origin main 2>&1 | tail -5 && git log --oneline -1
+To github.com:terkin/rim-dlia-svoih.git
+   cd88f75..a0b090d  main -> main
+a0b090d Вечірній випуск 30.11: безкоштовні вихідні 2–6 грудня (Palladium, Fusolab, Unique Mkt, Ukulele Festival)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md --cover covers/2026-11-30-rome-weekend-free-fairs-ukulele.png 2>&1 | tail -20
+Пост: 1011 символів · 2026-11-30-rome-weekend-free-fairs-ukulele-post.md · обкладинка 2026-11-30-rome-weekend-free-fairs-ukulele.png
+  message_id=36
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 30); do code=$(curl -s -o /tmp/p.html -w "%{http_code}" "https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html?cb=$RANDOM"); if [ "$code" = "200" ] && grep -q "Fusolab" /tmp/p.html; then echo "OK after $i tries ($code)"; break; fi; sleep 10; done; grep -o "<title>[^<]*</title>" /tmp/p.html
+OK after 4 tries (200)
+<title>🎶 Рим, 2–6 грудня: безкоштовні ярмарки, укулеле й рок-лекція в Palladium — Рим для своїх</title>
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 65
+  HTTP 200
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s -o /tmp/it.html -w "it:%{http_code}\n" "https://ucrainiroma.it/it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html" && grep -o "<title>[^<]*</title>" /tmp/it.html; curl -s -o /tmp/c.png -w "cover:%{http_code} %{size_download}\n" "https://ucrainiroma.it/covers/2026-11-30-rome-weekend-free-fairs-ukulele.png"; curl -s "https://t.me/s/rim_dlia_svoih" -o /tmp/tg.html -w "tg:%{http_code}\n"; python3 - <<'EOF'
+import re,html
+t=open('/tmp/tg.html',encoding='utf-8',errors='ignore').read()
+posts=re.findall(r'data-post="([^"]+)"',t)
+print('last posts:', posts[-3:])
+i=t.find('ЯРМАРКИ')
+seg=t[max(0,i-1500):i+1500]
+txt=html.unescape(re.sub(r'<[^>]+>',' ',seg))
+print(re.sub(r'\s+',' ',txt)[:700])
+EOF
+it:200
+<title>🎶 Roma, 2–6 dicembre: fiere gratuite, ukulele e una lezione di rock al Palladium — Rim per i nostri</title>
+cover:200 191000
+tg:200
+last posts: ['rim_dlia_svoih/34', 'rim_dlia_svoih/35', 'rim_dlia_svoih/36']
+ Рим для своїх | Українці в Римі – Telegram <meta property="twitter:image" content="https://cdn4.telesco.pe/file/k7Lub5dswHzrqaSeATH7hjBxbdRw4Acw5UB51t8r2UtEWJJVqG2KHABF3mAbctuxwQqAOXL7J8K0oVYbwd8zCe-I5L7SDAmpt_qJpvkOjSvY8U9BirUVaUSB0ESJu_j_0W5pHfTAbqYWg9lg
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+t=open('/tmp/tg.html',encoding='utf-8',errors='ignore').read()
+i=t.rfind('data-post="rim_dlia_svoih/36"')
+seg=t[i:i+9000]
+txt=html.unescape(re.sub(r'<br\s*/?>','\n',seg))
+txt=re.sub(r'<[^>]+>',' ',txt)
+txt=re.sub(r'[ \t]+',' ',txt)
+print(txt[:1200])
+print('--- photo present:', 'tgme_widget_message_photo_wrap' in seg)
+EOF
+data-post="rim_dlia_svoih/36" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6MzYsInQiOjE3OTYwNjk1NTksImgiOiIwMjFmNDI4NzkwZDkwZDYzNWUifQ">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Рим для своїх | Українці в Римі 
+
+
+ 
+ 
+ 🎶 Рим, 2–6.12: безкоштовні ярмарки й укулеле 
+
+ 🎸 Ср 2.12, 18:30 — Alex Britti і Giò Alajmo, Teatro Palladium (piazza B. Romano 8, метро B Garbatella). Рок XX ст., вхід вільний до заповнення залу.
+
+ 🧸 Сб–нд 5–6.12, 10:00–19:30 — Bamboom! у Fusolab (viale della Bella Villa 96, метро C Alessandrino): книжки 0–16, LEGO, настільні ігри, кіно. Квиток: fusolab.net/biglietti 
+
+ 🎁 5–8, 12–13, 19–20.12 — FRA' у Fusolab: усе handmade до 50 €, 10:00–20:00, вхід вільний. Паркінг Ipercoop — 600 безкоштовних місць.
+
+ 🛍 Вікенди 5–20.12 — Unique Mkt в Industrie Fluviali (via del Porto Fluviale 35, метро B Piramide): сб 11:00–20:00, нд 10:00–19:30, добровільний внесок.
+
+ 🪕 5–6.12 — Ukulele Festival: сб 15:00 майстерні, 20:30 open mic у Garbatella; нд 11:00 флешмоб біля метро C Colosseo, з 14:00 концерти в Teatro Tor Pignattara, вхід безкоштовний.
+
+ 🚇 Пт 4.12 — страйк: гарантія до 8:30 і 17:00–20:00.
+
+ 🥶 Сухо, 11–12 °C, ночі до −1 °C.
+
+Деталі: https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs
+--- photo present: True
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -c "2026-11-30-rome-weekend-free-fairs-ukulele" docs/sitemap.xml && grep -o 'hreflang="[^"]*" href="[^"]*2026-11-30-rome-weekend-free[^"]*"' docs/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html | sort -u
+2
+hreflang="it" href="https://ucrainiroma.it/it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html"
+hreflang="uk" href="https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html"
+hreflang="x-default" href="https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html"
+> build · deepseek-v4.1-flash-free
+Вечірній випуск готовий і опублікований.
+
+**Що вийшло — пост про Рим на 2–6 грудня (без повторів ранкового):**
+
+1. **Ср 2.12, 18:30** — Alex Britti і Giò Alajmo, Teatro Palladium (Garbatella): розмова про рок XX століття, вхід вільний до заповнення залу.
+2. **Сб–нд 5–6.12** — Bamboom! у Fusolab (метро C Alessandrino): книжки 0–16, LEGO, настільні ігри, кіно; безкоштовний квиток через fusolab.net/biglietti.
+3. **5–8, 12–13, 19–20.12** — FRA' там же: ярмарок autoprodotto-подарунків до 50 €, вхід вільний, 600 безкоштовних паркомісць.
+4. **Вікенди 5–20.12** — Unique Mkt в Industrie Fluviali (Ostiense): три поверхи, сб 11:00–20:00, нд 10:00–19:30, добровільний внесок.
+5. **5–6.12** — Roma Ukulele Festival: майстерні, open mic у Garbatella, флешмоб біля Колізею, концерти в Teatro Tor Pignattara.
+6. Нагадування про страйк 4.12 (гарантія до 8:30 і 17:00–20:00) + холодна суха погода, ночі до −1 °C.
+
+**Файли:**
+- `content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md` (сайт)
+- `content/it/2026-11-30-rome-weekend-free-fairs-ukulele.md` (італійська)
+- `content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md` (1011 символів)
+- `covers/2026-11-30-rome-weekend-free-fairs-ukulele.png` (1080×810)
+
+**Публікація та перевірки:**
+- commit `a0b090d` → push у `main`
+- Telegram: message_id **36**, з обкладинкою
+- `https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html` — 200
+- `https://ucrainiroma.it/it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html` — 200, hreflang uk/it/x-default на місці
+- обкладинка на сайті — 200
+- IndexNow — HTTP 200 (65 URL)
+
+Світових новин у пості немає — лише римські події та практичні дрібниці.
+exit=1
