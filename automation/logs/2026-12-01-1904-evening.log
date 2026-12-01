@@ -1,0 +1,1015 @@
+=== 2026-12-01 19:04:21 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project workflow.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  1 09:05 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  1 19:04 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  1 09:05 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  75 terkin  staff   2400 Dec  1 09:05 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  1 09:05 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,120p' covers/generate.py
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "shield",
+    },
+    {
+        "file": "2026-11-21-rome-weekend-parade-fl1",
+        "kicker": "ВИХІДНІ",
+        "title": ["ПАРАД І", "МАРКЕТИ"],
+        "sub": "Christmas Parade · Ficus · Vegan Village · FL1",
+        "date": "21–22 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-20-rome-weekend-cie-museums",
+        "kicker": "РИМ",
+        "title": ["ВИХІДНІ", "21–22 ЛИСТОПАДА"],
+        "sub": "Страйк · CIE · Ніч музеїв",
+        "date": "20 ЛИСТОПАДА",
+        "accent": "#F0A868",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-19-shenzhen-berlin",
+        "kicker": "СВІТ І РИМ",
+        "title": ["САМІТ", "І БЕРЛІН"],
+        "sub": "Трамп–Путін–Сі · Мелоні без військ",
+        "date": "19 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-18-rome-newcomer-events",
+        "kicker": "РИМ",
+        "title": ["ЩО ПОБАЧИТИ", "19–22 ЛИСТОПАДА"],
+        "sub": "Christmas Garden · Caput Mundi · Абрамович",
+        "date": "19–22 ЛИСТОПАДА",
+        "accent": "#A78BFA",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-18-kerch-summit-museums",
+        "kicker": "УКРАЇНА І РИМ",
+        "title": ["КРИМСЬКИЙ МІСТ", "І САМІТ У КИТАЇ"],
+        "sub": "Шеньчжен 19.11 · музеї Sapienza 21.11",
+        "date": "18 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-17-inflation-strike",
+        "kicker": "ІТАЛІЯ",
+        "title": ["ІНФЛЯЦІЯ", "І СТРАЙК"],
+        "sub": "боллетте +61,6% · страйк ATAC 20.11 · затори",
+        "date": "17 ЛИСТОПАДА",
+        "accent": "#FF6B6B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-16-week-ahead",
+        "kicker": "ТЕЖДЕНЬ",
+        "title": ["ТИЖДЕНЬ 16–22", "ЛИСТОПАДА"],
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la content/extra/ | tail -20 && echo "---IT---" && ls -la content/it/ | tail -10 && echo "---CHANNEL---" && ls -la content/channel/ | tail -10 && echo "---DATE---" && date
+-rw-r--r--@  1 terkin  staff   3365 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 terkin  staff   3638 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 terkin  staff   4159 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 terkin  staff   3255 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff   3737 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff   3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+---IT---
+-rw-r--r--@  1 terkin  staff  4989 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff  6517 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff  5382 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff  5618 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff  6418 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff  7417 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff  5240 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff  6192 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff  6074 Nov 30 21:10 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  8041 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+---CHANNEL---
+-rw-r--r--@  1 terkin  staff  1177 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+-rw-r--r--@  1 terkin  staff  1194 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+-rw-r--r--@  1 terkin  staff  1381 Nov 25 19:57 2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+-rw-r--r--@  1 terkin  staff  1467 Nov 27 09:10 2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+-rw-r--r--@  1 terkin  staff  1444 Nov 27 21:09 2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+-rw-r--r--@  1 terkin  staff  1402 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+-rw-r--r--@  1 terkin  staff  1469 Nov 29 19:55 2026-11-29-rome-strike-free-museums-navona-post.md
+-rw-r--r--@  1 terkin  staff  1386 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+-rw-r--r--@  1 terkin  staff  1362 Nov 30 21:11 2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+-rw-r--r--@  1 terkin  staff  1445 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird-post.md
+---DATE---
+Tue Dec  1 19:22:18 CET 2026
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m✗ [0m failed
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+[0m✗ [0m failed
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-01-rome-irpef-villa-lante-parco-bird.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d))
+print(json.dumps(d, ensure_ascii=False)[:800])
+"
+<class 'dict'>
+{"generated_at": "2026-12-01T18:47:38.572698+00:00", "count": 40, "items": [{"source": "Il Messaggero Roma", "title": "Sciopero Atac venerdì 4 dicembre: bus, metro e tram a rischio per 24 ore: orari e fasce di garanzia", "link": "https://www.ilmessaggero.it/roma/metropoli/sciopero_atac_venerdi_4_dicembre_roma_bus_metro_tram_orari_fasce_garanzia-9925079.html", "published": "mar, 01 dic 2026 18:59:35 +0100", "summary": "Venerdì 4 dicembre 2026 sarà una - nuova - giornata difficile per chi si sposta con i mezzi pubblici a Roma. È infatti in programma uno sciopero di 24 ore che..."}, {"source": "Il Messaggero Roma", "title": "Taglio Irpef a Roma, quanto risparmieranno i cittadini? Cosa cambia con la riduzione annunciata da Gualtieri", "link": "https://www.ilmessaggero.it/economia/schede/taglio
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Roma+eventi+domani" "Roma+weekend" "Roma+sciopero+trasporti"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=${q}&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+s=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',s,re.S)
+for it in items[:12]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S)
+    d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print((d.group(1)[:16] if d else '?'), '|', html.unescape(t.group(1)) if t else '?')
+"; done
+=== Roma+eventi+domani ===
+Fri, 13 Nov 2026 | Weekend a Roma: 25 eventi da non perdere sabato 14 e domenica 15 novembre - RomaToday
+Mon, 09 Nov 2026 | Sito Istituzionale | Domenica ecologica, eventi e stop al traffico - Roma Capitale
+Sun, 01 Nov 2026 | Cerimonie del 4 novembre e Villaggio Difesa: la viabilità tra piazza Venezia e Circo Massimo - Roma Servizi per la Mobilità
+Wed, 04 Nov 2026 | Se Domani Non Torno - Oggi Roma
+Tue, 08 Sep 2026 | Notte Bianca di Via Roma a Torino: il programma degli eventi gratuiti tra musica, spettacoli e musei - Guida Torino
+Tue, 08 Sep 2026 | In via Roma "inizia una nuova storia", è festa sabato 12 settembre: taglio del nastro, più di cento negozi aperti fino a tardi e oltre 50 eventi per l'inaugurazione - TorinoToday
+Wed, 05 Aug 2026 | Axios, 'colloqui Israele-Libano a Roma interrotti per gli eventi sul terreno' - ANSA
+Wed, 30 Sep 2026 | Settembre 2026 a Roma: scopri e vivi Roma dal 1° al 30 settembre 2026 - Turismo Roma
+Tue, 24 Feb 2026 | Informare oggi per proteggere il domani: prevenzione senologica under 40 all’Istituto di Medicina Aerospaziale di Roma - Ministero della Difesa
+Thu, 29 Jan 2026 | Zone Franche Doganali, confronto tecnico in vista del tavolo di domani a Roma con la Struttura di missione ZES - Regione Marche
+Wed, 22 Oct 2025 | "We Are Stories" terza edizione, 23 ottobre eventi FAPAV a Roma - Key4biz
+Mon, 31 Aug 2026 | Agosto 2026 a Roma: scopri e vivi Roma dal 1° al 31 agosto 2026 - Turismo Roma
+=== Roma+weekend ===
+Sat, 28 Nov 2026 | Weekend a Roma: 25 eventi da non perdere sabato 28 e domenica 29 novembre - RomaToday
+Tue, 01 Dec 2026 | Cosa fare a Roma nel weekend 5-8 dicembre, musei gratis e clima - Vivere Roma
+Sun, 29 Nov 2026 | Sito Istituzionale | Mobilità e trasporti, weekend 28 e 29 novembre - Roma Capitale
+Mon, 30 Nov 2026 | Novembre 2026 a Roma: scopri e vivi Roma dal 1° al 30 novembre 2026 - Turismo Roma
+Tue, 01 Dec 2026 | Weekend 4-5-6 dicembre: cosa fare a Roma e dintorni tra Più libri più liberi, Patti Smith e i musei gratis - Roma.Com
+Sun, 29 Nov 2026 | Weekend a Roma e nel Lazio, 28 e 29 novembre. Il Natale accende i borghi: sagre, mercatini, polenta e presepi - Il Quotidiano del Lazio
+Sat, 28 Nov 2026 | Cosa fare con i bambini a Roma nei weekend di dicembre 2026 e a Natale - RomaWeekend.it
+Sun, 29 Nov 2026 | Roma eventi weekend. Jovanotti al Moderno, Pivetti alla Sala Umberto, festa della cioccolata in piazza e Natale con Harry Potter - Il Messaggero
+Sat, 28 Nov 2026 | Ivan Juric, la Roma e un weekend che sa di rivalsa - Sky Sport
+Sun, 29 Nov 2026 | A Roma il weekend si accende con villaggi e iniziative per famiglie - inITALY
+Fri, 27 Nov 2026 | Roma outlet village accoglie 40mila persone nel primo weekend di apertura - Requadro
+Mon, 30 Nov 2026 | MegaVerse, la fumetteria di MegaNerd, apre a Roma: un weekend di festa con Emanuela Lupacchino e Sara Pichelli - MegaNerd
+=== Roma+sciopero+trasporti ===
+Sun, 29 Nov 2026 | Sito Istituzionale | Sciopero venerdì 4 dicembre, TPL a rischio - Roma Capitale
+Tue, 01 Dec 2026 | Scioperi a dicembre 2026: calendario manifestazioni, date e orari - Sky TG24
+Fri, 20 Nov 2026 | Sciopero generale 20 novembre 2026: metro Roma a rischio - Metropolitana di Roma
+Tue, 01 Dec 2026 | Sciopero dei trasporti dicembre 2026: calendario e orari città per città - Virgilio
+Mon, 30 Nov 2026 | Sciopero 4 dicembre dei trasporti pubblici, fermi Atac e Cotral - la Repubblica
+Mon, 30 Nov 2026 | Sciopero dei trasporti venerdì 4 dicembre: gli orari dei treni e le fasce garantite a Roma - Civonline
+Mon, 30 Nov 2026 | Tutti gli scioperi di dicembre: si comincia il 4 per finire il 18 - RaiNews
+Thu, 26 Nov 2026 | Nuovo venerdì a rischio disagi a Roma: il 4 dicembre sarà sciopero generale - RomaToday
+Sun, 15 Nov 2026 | Calendario scioperi e mobilitazioni dal 9 al 15 novembre 2026: call center, trasporti, sanità e spettacolo - CGIL
+Mon, 30 Nov 2026 | Diritto di sciopero: arrivano le prime contestazioni ai lavoratori - Unione Sindacale di Base
+Mon, 30 Nov 2026 | Il calendario degli scioperi di dicembre 2026: dai treni agli aerei e ai taxi, gli orari degli stop - Corriere della Sera
+Thu, 26 Nov 2026 | Sciopero mezzi pubblici e taxi dicembre 2026: date, orari e fasce garantite - missionline
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+for it in d['items']:
+    print('-', it['published'][:16], '|', it['source'], '|', it['title'])
+"
+- mar, 01 dic 2026 | Il Messaggero Roma | Sciopero Atac venerdì 4 dicembre: bus, metro e tram a rischio per 24 ore: orari e fasce di garanzia
+- mar, 01 dic 2026 | Il Messaggero Roma | Taglio Irpef a Roma, quanto risparmieranno i cittadini? Cosa cambia con la riduzione annunciata da Gualtieri
+- mar, 01 dic 2026 | Il Messaggero Roma | Carta d'identità elettronica a Roma: sabato 5 e domenica 6 dicembre nuovo open day. Tutte le informazioni complete
+- mar, 01 dic 2026 | Il Messaggero Roma | Il Villino della Meridiana a Roma, il piccolo custode del tempo che racconta la storia del Portuense
+- mar, 01 dic 2026 | Il Messaggero Roma | Rapinato Babbo Natale a Roma: un uomo con il costume minacciato con un coltellino e derubato vicino Ponte Sisto
+- 2026-12-01T18:46 | Il Sole 24 Ore | Manovra, vigili del fuoco pronti allo sciopero: «Parità di trattamento rispetto alle Forze di polizia»
+- 2026-12-01T18:40 | Il Fatto Quotidiano | “Ci ascolti, abbiamo bisogno di più alloggi”: il corteo degli studenti della Sapienza per l’insediamento del nuovo rettore
+- 2026-12-01T18:29 | Adnkronos | Gas, per le famiglie italiane bollette più care del 50% questo inverno: l'analisi
+- 2026-12-01T17:56 | Adnkronos | Levialdi Ghiron (Tor Vergata): "Aiutiamo i ragazzi a superare le difficoltà"
+- 2026-12-01T17:43 | Il Fatto Quotidiano | Cnr, rinviato il prelievo sui progetti dei ricercatori dopo le proteste. Accordo sulle prime assunzioni, ma l’occupazione continua
+- 2026-12-01T17:40 | Adnkronos | Kolo Muani, multa e due giornate di squalifica dopo il pugno a Valle in Como-Juve: quali partite salterà
+- 2026-12-01T17:30 | Il Fatto Quotidiano | “Io precaria da 25 anni in enti di ricerca in Italia”. “Rinnovi ogni sei mesi, nessuna certezza per mutuo e affitto”: le voci dei precari che stanno occupando il Cnr
+- 2026-12-01T17:26 | Corriere Roma | Atreju, Meloni apre. Poi arrivano Le Pen e Abascal. Vannacci non invitato. Il programma e gli ospiti
+- 2026-12-01T17:18 | Il Fatto Quotidiano | Grandi navi e sgomberi, riesplode la protesta a Fiumicino. Scontro in consiglio comunale su responsabilità e assistenza agli sfollati
+- 2026-12-01T17:16 | Il Fatto Quotidiano | Atreju: Mancini, Gattuso e Cannavaro alla corte di Meloni. Il tecnico della Lazio sfiderà Lollobrigida nel “derby della gastronomia”
+- 2026-12-01T17:12 | Adnkronos | Morto Michael Caine, l'attore premio Oscar con 'Hannah e le sue sorelle' e 'Le regole della casa del sidro' aveva 93 anni
+- 2026-12-01T16:48 | Adnkronos | Ilaria Salis: "Preoccupati per il risultato delle elezioni in Spagna, ci sarà opposizione forte"
+- 2026-12-01T16:33 | Il Sole 24 Ore | Ncc, foglio di servizio digitale obbligatorio da giugno. Le sigle annunciano ricorsi
+- 2026-12-01T16:26 | Il Sole 24 Ore | Vaticano, il Papa convoca per febbraio il terzo concistoro straordinario dei cardinali
+- 2026-12-01T16:21 | Il Sole 24 Ore | Finanza: educazione finanziaria, un liceo classico di Siena tra le migliori scuole al mondo nella competizione della Wharton University
+- 2026-12-01T16:01 | ANSA Lazio | Roma: l'ad Galantic, difficile un colpo significativo a gennaio
+- 2026-12-01T15:31 | Il Tempo | Comunicato Stampa: Minacce alla Premier Meloni
+- 2026-12-01T15:30 | Il Tempo | “Nessuno vince da solo”. L’università di Roma Tor Vergata inaugura l’anno accademico 2026/2027
+- 2026-12-01T15:30 | Corriere Roma | Procopio, il racconto della paziente: «L'ho trovato sui social, all'inizio avevo paura ma lui mi ha tranquillizzata»
+- 2026-12-01T15:27 | Il Tempo | Inizia l’era Kroesche “Farò del mio meglio per far tornare il Milan in vetta”
+- 2026-12-01T15:24 | Corriere Roma | Marco Antonio Procopio, il chirurgo a giudizio per la morte di Margaret Spada, torna a operare: i nuovi video con la siringa in mano
+- 2026-12-01T15:17 | Il Sole 24 Ore | Sardegna, dalla Regione un piano da 41 milioni per sostenere porti e filiera nautica
+- 2026-12-01T15:00 | Il Tempo | Bambini in sala operatoria e terapia intensiva, Siaarti: "Pari opportunità di cura"
+- 2026-12-01T14:59 | Il Tempo | A Roma l'ultimo saluto a De Gennaro
+- 2026-12-01T14:48 | ANSA Lazio | Regione, torna 'Natale in tour 2026' con Tpl gratuito per gli under 25
+- 2026-12-01T14:26 | ANSA Lazio | Regioni, 'rinnovare contratti Sanità privata, a rischio assistenza'
+- 2026-12-01T14:26 | ANSA Lazio | Antimafia valuta sopralluogo alla periferia di Roma dopo esplosione ordigno
+- 2026-12-01T13:39 | ANSA Lazio | Litiga in strada e aggredisce agenti, denunciato Rudy Guede
+- 2026-12-01T13:14 | AGI | I lavoratori della sanità privata si incatenano davanti al Ministero: "Vogliamo un impegno concreto"
+- 2026-12-01T12:38 | AGI | Emergenza abitativa a Roma, mancano 70mila alloggi
+- 2026-12-01T11:31 | AGI | Francesco Schettino, il primo giorno di lavoro dopo 9 anni di carcere: ecco dove è stato assunto
+- 2026-12-01T11:12 | Corriere Roma | «Luoghi Letterari», cinque scrittori alla scoperta dei municipi di Roma
+- 2026-12-01T10:38 | Corriere Roma | Roma Magliana, altri quattro quintali di droga nei trolley sequestrati: «Valore di mercato 60 milioni di euro»
+- 2026-12-01T10:08 | AGI | Clima, superata per la prima volta nella storia la soglia critica dei +2 gradi: novembre 2...
+- 2026-12-01T10:07 | AGI | Divise fasciste e naziste destinate a una casa d'aste, maxi sequestro al Gran San Bernardo
+[0m◈ [0mWeb Search via Tavily "Roma weekend 4 5 6 dicembre 2026 eventi Più libri più liberi Patti Smith musei gratis" 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWeb Search via Tavily "Carta d'identità elettronica open day Roma 5 6 dicembre 2026 orari prenotazione" failed
+[91m[1mError: [0mUnable to search the web for Carta d'identità elettronica open day Roma 5 6 dicembre 2026 orari prenotazione
+[0m◈ [0mWeb Search via Tavily "Più libri più liberi 2026 La Nuvola orari ingresso gratuito 4-8 dicembre programma" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+for it in d['items']:
+    if 'Carta' in it['title'] or 'Natale in tour' in it['title']:
+        print(it['link'])
+"
+https://www.ilmessaggero.it/roma/montesacro/carta_d_identita_elettronica_roma_sabato_5_domenica_6_dicembre-9924899.html
+https://www.ansa.it/lazio/notizie/2026/12/01/regione-torna-natale-in-tour-2026-con-tpl-gratuito-per-gli_6454ded3-151a-43ea-8d28-9724916835a2.html
+[0m◈ [0mWeb Search via Tavily ""Natale in tour" 2026 Lazio TPL gratuito under 25 Roma" 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.ilmessaggero.it/roma/montesacro/carta_d_identita_elettronica_roma_sabato_5_domenica_6_dicembre-9924899.html 
+[0m% [0mWebFetch https://www.ansa.it/lazio/notizie/2026/12/01/regione-torna-natale-in-tour-2026-con-tpl-gratuito-per-gli_6454ded3-151a-43ea-8d28-9724916835a2.html 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -40 content/extra/2026-11-29-rome-strike-free-museums-navona.md
+🗓 **Рим, 30 листопада – 8 грудня: страйк 4-го, безкоштовні музеї й ярмарок на Навоні**
+
+Тиждень у Римі буде нерівним: у понеділок перекриють площу Републіки через похорон, у п'ятницю на добу зупиниться транспорт, а в неділю музеї відчинять двері безкоштовно. Додаємо ярмарок на Навоні, благодійний продаж іграшок у Тусколано й головну ялинку міста 8 грудня. Ось що варто знати заздалегідь.
+
+**⚠️ Понеділок 30 листопада: площа Републіки перекрита**
+О 12:00 у базиліці Santa Maria degli Angeli e dei Martiri на piazza della Repubblica — похорон префекта Джованні Де Дженнаро, очікується президент Маттарелла. З ночі з неділі на понеділок заборонена зупинка на piazza della Repubblica, via Parigi, via Romita та прилеглих вулицях; via Nazionale закрита на ділянці від via Depretis до площі.
+
+Що це означає на практиці: автобуси 40, 64, 170, H та інші лінії йдуть об'їздами, а район Termini–Repubblica буде під посиленою охороною. Якщо в понеділок у вас справи в центрі або потяг із Termini — закладайте +30 хвилин або їдьте метро.
+
+**🚇 П'ятниця 4 грудня: доба без громадського транспорту**
+Загальний страйк триватиме 24 години. У Римі та Лаціо стоять Atac (метро, автобуси, трамваї, тролейбуси), приватні перевізники й Cotral — разом із Metromare (Roma–Lido) і залізницею Roma–Nord.
+
+Гарантовані вікна: від початку денного руху до 08:30 і з 17:00 до 20:00. У решту часу можливі скасування й зупинки по всій мережі.
+
+Потяги: з 21:00 3 грудня до 21:00 4 грудня страйкують Trenitalia, Italo і Trenord. Регіональні потяги гарантовані з 06:00 до 09:00 і з 18:00 до 21:00 в робочі дні.
+
+Аеропорт: Leonardo Express — це Trenitalia, тому в п'ятницю він під загрозою. Майте запасний план: таксі (фіксований тариф Рим–Fiumicino діє), приватний шатл або автобусний перевізник.
+
+Нічні автобуси: у ніч із четверга на п'ятницю можливі зупинки ліній «N», у ніч із п'ятниці на суботу «N» працюють, але можливі перерви на денних лініях після півночі, включно з метро. Страйк загальний, тож можливі перебої й у школах — уточніть у своїй школі напередодні.
+
+**🏛 Неділя 6 грудня: музеї безкоштовно**
+Перша неділя місяця — Domenica al Museo, коли державні музеї відкриті безкоштовно для всіх, незалежно від громадянства й прописки.
+
+• **Колізей, Форум і Палатин.** Безкоштовні квитки видають лише в касі в день візиту, біля Арки Тита; онлайн-бронювання на цю дату немає. Зимовий графік — 8:30–16:30, останній вхід о 15:30. Арена й підземелля Колізею не входять.
+• **Galleria Borghese.** Вхід безкоштовний, але бронювання обов'язкове, з фіксованим збором 2 €.
+• **Капітолійські музеї, Centrale Montemartini** та інші міські музеї — безкоштовно, крім виставок з окремим квитком.
+
+Порада: оберіть один музей і приходьте до відкриття. У неділю безкоштовного дня натовп у Колізеї та Капітолійських буде найбільшим за місяць.
+
+**🧸 5–6 грудня: Rigiocattolo у Тусколано**
+У суботу 5 грудня з 10:00 на piazza dei Consoli 17, у районі Тусколано, — Rigiocattolo від Спільноти святого Егідія: продаж уживаних іграшок, а кошти йдуть на проєкти спільноти. У неділю з 11:00 там же, у Casa della Comunità, збирають різдвяну допомогу.
+
+Вхід вільний. Це гарна нагода розібрати дитячу кімнату перед святами й купити подарунки за кілька євро — іграшки перевіряють і сортують перед продажем.
+
+**🎄 З 1 грудня: ярмарок на piazza Navona**
+За міським календарем різдвяний ярмарок на piazza Navona та piazza Mazzini працює з 1 грудня до 6 січня. Вхід вільний: дерев'яні будиночки з солодощами, прикрасами, іграшками й ремеслом, а 6 січня тут традиційно з'являється Бефана.
+
+Найспокійніше — зранку до 11:00 або після 21:00. Метро A, Spagna, далі 7–8 хвилин пішки. Дати відкриття можуть зсунутися на кілька днів, тож перед поїздкою гляньте, чи вже стоять будиночки.
+
+**🎅 8 грудня: Immacolata і головна ялинка міста**
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -45 content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md
+🎶 **Рим, 2–6 грудня: безкоштовні ярмарки, укулеле й рок-лекція в Palladium**
+
+Довгий вікенд 5–8 грудня у Римі — це не лише платні концерти й великі виставки. Поруч із ними працює кілька безкоштовних речей, на які варто звернути увагу: розмова про рок у Teatro Palladium, дитячий ярмарок і маркет подарунків до 50 € у Fusolab, різдвяний маркет в Ostiense і дводенний фестиваль укулеле. Ось як спланувати суботу й неділю, не витративши зайвого.
+
+**🎸 Середа 2 грудня, 18:30 — Alex Britti і Giò Alajmo в Teatro Palladium**
+У Teatro Palladium на piazza Bartolomeo Romano 8 (Garbatella, метро B Garbatella) — розмова «La rivoluzione rock del secondo Novecento. Personaggi, immagini, note, tecnologie». Музикант Alex Britti і музичний журналіст Giò Alajmo говорять про те, як рок другої половини XX століття змінив музику, технології та міську культуру: з ілюстраціями, записами й живими прикладами.
+
+Вхід безкоштовний, доки є місця, без бронювання. Зал невеликий, тож приходьте за 20–30 хвилин до початку. Це гарний варіант для тих, хто вчить італійську: мова проста, тема знайома, а слухати музикантів легше, ніж читати ті самі тексти.
+
+**🧸 Субота й неділя 5–6 грудня, 10:00–19:30 — Bamboom! у Fusolab**
+Fusolab на viale della Bella Villa 96 (метро C Alessandrino) перетворюється на маленьке містечко для дітей і батьків: 14 незалежних видавництв із книжками для віку 0–16, настільні ігри, простір LEGO, кінозал із попкорном, аквагрим, цукрова вата й майстерні.
+
+Вхід безкоштовний, але квиток треба взяти заздалегідь на fusolab.net/biglietti — кількість місць обмежена. Майстерні та вистави теж безкоштовні, вони йдуть у межах проєкту BLA BLA LAB. У суботу працює ярмарок книжок і ігор, у неділю — більше вистав і майстерень для найменших. Зручно, що все під дахом: погода на вихідні буде холодною.
+
+**🎁 5–20 грудня — FRA': ярмарок подарунків, де все до 50 €**
+У тому ж Fusolab, на першому поверсі, працює FRA — Fiera del Regalo Accessibile. Дати: 5, 6, 7, 8, 12, 13, 19 і 20 грудня, з 10:00 до 20:00. Вхід вільний, бронювання безкоштовного квитка — на fusolab.net/biglietti.
+
+Правило ярмарку просте: усе, що продають, коштує максимум 50 € і зроблено руками — ілюстрації, кераміка, текстиль, книжки малих видавництв, прикраси. Це практичний варіант, якщо треба купити кілька подарунків і не вийти за бюджет. На території є кухня FUK, а в паркінгу Ipercoop Casilino — 600 безкоштовних місць на 1–3 поверхах (на −1 не паркуйтеся).
+
+**🛍 5–20 грудня — Unique Mkt Christmas Edition в Industrie Fluviali**
+Колишня фабрика Industrie Fluviali на via del Porto Fluviale 35 (Ostiense, метро B Piramide або станція Ostiense) приймає різдвяний маркет на трьох поверхах. Три вікенди: 5–6, 12–13 і 19–20 грудня. Субота — 11:00–20:00, неділя — 10:00–19:30.
+
+Вхід за добровільний внесок. Всередині — незалежні майстри, дизайн, винтаж і їжа; окремо йдуть майстерні: цианотипія, кінцуґі (ремонт кераміки із золотими швами) і робота з кольором. На терасі — фуд-зона з вегетаріанськими стравами й гарячим вином; тераса відома ще й тим, що знімалася у фільмі «Le fate ignoranti». Для тих, хто приїде машиною, є домовленість із двома охоронюваними паркінгами за 200 метрів зі знижкою 25 %.
+
+**🪕 5–6 грудня — Roma Ukulele Festival**
+Фестиваль розкиданий по місту, і майже все безкоштовне.
+
+• **Субота, 15:00–19:00** — чотири майстерні в книгарні L'Altra Città, via Pavia 106 (San Lorenzo): для дітей, новачків і тих, хто вже грає.
+• **Субота, 20:30** — Ukulele Meeting і відкритий мікрофон у Circolo ARCI Arcobaleno, via Giacinto Pullino 1 (Garbatella). Прийти можна навіть без інструмента.
+• **Неділя, 11:00** — музична прогулянка центром із флешмобом укулеле, старт біля метро C Colosseo.
+• **Неділя, з 14:00** — Teatro Tor Pignattara, via Amedeo Cencelli 68: стенди, майстри інструментів, конкурс відео, колективний урок гавайського танцю хула. О 18:45–21:00 — фінал з Orchestra Ukulele Italiana, UkuWaves, UkuNora і Danilo Vignola.
+
+Вхід у театр безкоштовний із добровільним внеском, доки є місця; місце можна гарантувати через краудфандинг фестивалю. Решта подій — просто приходьте.
+
+**🚇 Нагадування: п'ятниця 4 грудня — страйк транспорту**
+У п'ятницю 24 години не працюють Atac (метро, автобуси, трамваї), Cotral, Metromare і Roma–Nord. Гарантовані вікна — до 08:30 і з 17:00 до 20:00. Якщо в п'ятницю треба в аеропорт, закладайте запас і майте запасний план: Leonardo Express — це Trenitalia, він теж під загрозою. Деталі ми писали окремо: ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+
+**🌡 Погода**
+Сухо, але холодно: удень 11–12 °C, уночі з 3 грудня близько нуля, 5–6 грудня — до −0,7 °C. Уранці 3 і 5–7 грудня можливий туман та іній на машинах. Для ярмарків під дахом це не проблема, а от на флешмоб біля Колізею о 11:00 вдягайтеся тепло.
+
+**Коротко:** середа 2.12 — безкоштовна розмова про рок у Palladium; 5–6.12 — Bamboom для дітей і Ukulele Festival; 5–20.12 — FRA' з подарунками до 50 € і Unique Mkt в Ostiense; п'ятниця 4.12 — страйк, гарантія до 8:30 і 17:00–20:00.
+
+Джерела: RomaToday (23.11 — Palladium, 2.12, вхід вільний; 25.11 — Bamboom, Fusolab; 30.11 — Unique Market, три вікенди; 6.12 — Ukulele Festival), Romeing (25.11 — Unique Mkt: 5–6, 12–13, 19–20.12, via del Porto Fluviale 35, сб 11:00–20:00, нд 10:00–19:30, добровільний внесок), fusolab.net (Bamboom і FRA': дати, години, безкоштовний квиток, адреса, паркінг), teatropalladium.uniroma3.it (2.12, 18:30, вхід вільний до заповнення залу), caragarbatella.it і tag24.it (програма Ukulele Festival, адреси, безкоштовний вхід із добровільним внеском), Open-Meteo (прогноз 30.11–7.12).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '40,60p' content/extra/2026-11-29-rome-strike-free-museums-navona.md
+**🎅 8 грудня: Immacolata і головна ялинка міста**
+Вівторок 8 грудня — державний вихідний. О 18:30 на piazza del Popolo запалюють головну ялинку Риму та вогні на via del Corso. Приходьте за 20–30 хвилин, щоб застати момент: після 18:30 площа заповнюється швидко.
+
+Що працює у свято: державні й міські музеї відчинені за звичайним графіком, транспорт їде за недільним святковим розкладом, магазини в центрі працюють. Це останній день довгого вікенду 5–8 грудня, тому ввечері в центрі буде людно.
+
+**🌡 Погода**
+Ночей стане помітно холодніше: з 3 по 6 грудня мінімум близько 0, подекуди до −1 °C, удень 11–13 °C, без істотного дощу. Уранці можливий іній на машинах. Хто в п'ятницю довго стоятиме на зупинці, хай вдягнеться тепліше — вітер у Римі робить +11 °C відчутно холоднішими.
+
+**Коротко:** понеділок — об'їзди біля Repubblica, п'ятниця — страйк і аеропорт із запасом, неділя — безкоштовні музеї, 8 грудня — ялинка і свято. Решта — звичайний римський тиждень.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "Più libri\|Piu libri\|Patti Smith\|Natale in tour\|Carta d'identità\|Carta d.identità\|Auditorium" content/extra content/channel | sort
+content/channel/2026-11-13-weekend-14-15-post.md
+content/channel/2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+content/extra/2026-11-10-codice-fiscale.md
+content/extra/2026-11-13-weekend-14-15.md
+content/extra/2026-11-20-rome-weekend-cie-museums.md
+content/extra/2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md
+content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+content/extra/2026-12-01-rome-irpef-villa-lante-parco-bird.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -i "cie\|carta d" content/extra/2026-11-20-rome-weekend-cie-museums.md | head -20
+1:🏛 **Рим 20–22 листопада: страйк, open day CIE і ніч музеїв**
+6:**🪪 Open day carta d'identità: 21–22 листопада**
+7:Місто відкриває додаткові вікна для електронного посвідчення (CIE). **Запис — з 09:00 п'ятниці 20.11** на порталі Agenda CIE Міністерства внутрішніх справ, місця до вичерпання.
+22:Джерела: RomaToday (20.11 — страйк, гарантовані вікна, відхилення маршрутів; Musei in Musica), Vivere Roma (19.11 — open day CIE, адреси й години), ATAC і Trenitalia (гарантовані вікна), Musei in Comune, christmas-garden.it.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -i "libri\|auditorium\|patti" content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md | head -20 && echo "---" && head -12 content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+3:Грудень у Римі стартує з трьох великих подій: безкоштовного кінофестивалю про довкілля, головної книжкової виставки країни і місяця безкоштовних концертів в Auditorium. Додаємо неділю без авто, виставку Браяна Адамса і холодні ночі. Ось що варто вписати в календар.
+15:**📚 4–8 грудня: Più Libri più Liberi у La Nuvola**
+22:**🎄 5 грудня – 6 січня: Natale all'Auditorium, є безкоштовні події**
+23:Auditorium Parco della Musica на viale Pietro de Coubertin 30 перетворюється на місяць музики, театру, цирку й магії. Частина програми — платні концерти: Joss Stone 5 грудня, Macy Gray і Patti Smith 6 грудня, Tosca 7 грудня, Herbie Hancock 14 грудня.
+30:Окремо з 6 грудня до 6 січня працює **Auditorium Christmas Lights** — безкоштовний світловий маршрут у Giardini Pensili: піаніно, гітари, ноти й скрипкові ключі з тисяч LED-вогнів. Дістатися: трамвай 2 до Apollodoro або метро A Flaminio плюс 15 хвилин пішки.
+45:**Коротко:** 1–3 грудня — безкоштовний AntropoCine (метро B Bologna); 4–8 грудня — Più Libri più Liberi у La Nuvola (10 €, до 30 років ваучер 10 €); з 5 грудня — Natale all'Auditorium, 6 грудня о 18:00 безкоштовний госпел; 6 грудня — неділя без авто 7:30–12:30 і 16:30–20:30; з 6 грудня — Bryan Adams у WeGil (15 €); ночі до −1 °C.
+47:Джерела: Roma Capitale (26.11 — AntropoCine, Municipio II, безкоштовний вхід; 26.11 — Natale all'Auditorium 2026/27, безкоштовна програма в Cavea і Christmas Lights; 16.09 — календар екологічних неділь), antropocine.it (програма 1–3.12, фільми, години, вхід вільний), plpl.it (4–8.12, La Nuvola, 10:00–20:00, квитки), RomaToday (17.11 — Più Libri, ціни 10/15 €, Family, ваучер 10 € для до 30), auditorium.com і culture.roma.it (Natale Auditorium 5.12–6.01), Turismo Roma (екологічні неділі 2026/27: 6.12, 7:30–12:30 і 16:30–20:30), wegil.it (Bryan Adams, 6.12–24.01, 10:00–19:00, квиток 15 €), Open-Meteo (прогноз 30.11–6.12).
+---
+📚 **Рим, 30 листопада: безкоштовне кіно, книжковий тиждень і неділя без авто**
+
+Грудень у Римі стартує з трьох великих подій: безкоштовного кінофестивалю про довкілля, головної книжкової виставки країни і місяця безкоштовних концертів в Auditorium. Додаємо неділю без авто, виставку Браяна Адамса і холодні ночі. Ось що варто вписати в календар.
+
+**🎬 1–3 грудня: AntropoCine Film Fest — безкоштовно**
+Четверта римська програма кіно про екологію проходить у Spazio ExtraLibera, via Stamira 5 — це колишнє кіно в районі Болонья, кілька хвилин пішки від метро B Bologna. Вхід на всі покази вільний, без квитків.
+
+Програма:
+• **Вівторок 1 грудня.** 19:00 — відкриття з представниками Municipio II. 19:30 — «How to feed the planet» (73 хв) про те, як нагодувати майже 10 мільярдів людей; буде режисер Франческо Де Аугустініс. 21:00 — «Maledetti vegani» (82 хв) про веганську культуру в Італії, представить акторка Лоредана Канната.
+• **Середа 2 грудня.** 19:00 — «Un giardino per il mare» (70 хв) про підводне землеробство. 20:30 — «L'estate dell'orsa maggiore» (62 хв) про порятунок двох ведмежат; буде режисер Андреа Д'Амброзіо. 22:00 — «Va Sentiero» (100 хв) про найдовший піший маршрут Італією.
+• **Четвер 3 грудня.** 19:30 — «Utopia Europa» (71 хв) про соціальну економіку Європи, далі прем'єра короткометражки «Dianara». 21:30 — оголошення переможців.
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "Roma 2 dicembre 2026 eventi cosa fare mercoledì mostre inaugurazioni" 
+[0m◈ [0mWeb Search via Tavily "Villaggio di Natale EUR 2026 viale America ingresso gratuito date" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "Tiziano Dialoghi tra Sacro e Profano Galleria Borghese fino 8 dicembre 2026 orari biglietti" 
+[0m◈ [0mWeb Search via Tavily "Caro Mercato Snodo Roma Aurelia 5 6 dicembre 2026 ingresso gratuito" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "Lo Schiaccianoci Teatro Nazionale Roma 2 dicembre 2026 orari biglietti" 
+[0m◈ [0mWeb Search via Tavily "Galleria Borghese biglietti dicembre 2026 prezzo ingresso mostra Tiziano incluso prenotazione" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,60p' content/channel/2026-12-01-rome-irpef-villa-lante-parco-bird-post.md && echo "--- len ---" && python3 -c "print(len(open('content/channel/2026-12-01-rome-irpef-villa-lante-parco-bird-post.md').read()))"
+🏛 **Рим, 1.12: Irpef, Villa Lante і парк на Тибрі**
+
+💰 **Irpef comunale.** Гуальтєрі оголосив зниження муніципальної надбавки: Рим платить 0,9% — одну з найвищих у Італії. Ставку й дату ще не назвали, сьогодні мер зустрічається з профспілками. У четвер — нові правила короткострокової оренди.
+
+🏛 **4.12, 9:00–12:00 — Villa Lante al Gianicolo безкоштовно.** Вхід без бронювання, останній — 11:45. Passeggiata del Gianicolo 10. Візьміть навушники для аудіогіда.
+
+🌳 **Новий парк Prati dell'Acqua Acetosa** (8,5 га): дитячий майданчик, 4 гігантські гойдалки, fitness, cavea на 300 місць, пікнік. Вхід з via del Foro Italico 501.
+
+🛴 **Bird їде з Риму:** 4 500 самокатів не можна орендувати з 30.11, приберуть до 15.12. Lime і Dott працюють.
+
+🚇 **Метро B:** перший новий потяг — 22–23.12. Інтервал на A вже ~3,5 хв, на B — 5 хв.
+
+🥶 Сухо, вдень 10–12 °C, з 3.12 вночі близько 0 °C.
+
+Деталі: https://ucrainiroma.it/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html
+--- len ---
+963
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import json,urllib.request
+u="https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode&timezone=Europe/Rome&start_date=2026-12-01&end_date=2026-12-09"
+d=json.load(urllib.request.urlopen(u))
+for i,day in enumerate(d['daily']['time']):
+    print(day, d['daily']['temperature_2m_max'][i], d['daily']['temperature_2m_min'][i], d['daily']['precipitation_sum'][i], d['daily']['weathercode'][i])
+EOF
+2026-12-01 12.5 3.9 0.0 45
+2026-12-02 12.1 1.8 0.0 45
+2026-12-03 11.5 -0.2 0.0 45
+2026-12-04 10.7 -0.7 0.0 45
+2026-12-05 9.9 -1.7 0.0 45
+2026-12-06 12.0 0.2 0.0 45
+2026-12-07 10.6 -1.3 0.0 1
+2026-12-08 9.4 -1.4 0.0 45
+2026-12-09 10.4 3.2 4.2 53
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,80p' automation/site.py
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,12p' content/it/2026-12-01-rome-irpef-villa-lante-parco-bird.md && echo "=== tail ===" && tail -8 content/it/2026-12-01-rome-irpef-villa-lante-parco-bird.md
+🏛 **Roma, 1 dicembre: taglio dell'Irpef, Villa Lante gratis e un nuovo parco sul Tevere**
+
+Dicembre si apre con i soldi, una mattina gratuita in una villa rinascimentale, un nuovo parco sulla riva del Tevere e cambiamenti nel noleggio degli scooter. Aggiungiamo la metro e le notti fredde. Ecco cosa sapere oggi.
+
+**💰 Irpef comunale: il Comune annuncia il taglio**
+Lunedì 30 novembre il sindaco Roberto Gualtieri ha presentato il quinto «Rapporto alla città» all'Auditorium Parco della Musica. La notizia pratica più importante: dopo l'uscita dal commissariamento del debito, Roma può ridurre l'addizionale comunale all'Irpef.
+
+Oggi l'addizionale romana è allo 0,9%, il massimo consentito, applicato dal 2011: una delle aliquote più alte tra le grandi città italiane. Secondo Gualtieri, con il taglio Roma passerà «da uno dei valori più alti al secondo più basso tra le città metropolitane».
+
+Attenzione: l'aliquota esatta e la data di entrata in vigore non sono ancora state annunciate. Oggi, 1 dicembre, il sindaco incontra i sindacati per presentare i dettagli, e la decisione passerà dal bilancio. Per ora è un annuncio, non una cifra nuova in busta paga. Come riferimento: nel 2025 era in vigore un'esenzione per i redditi più bassi, fino a 14mila euro.
+
+Cosa fare in pratica: aspettare l'aliquota ufficiale e controllare la propria busta paga a gennaio-febbraio. L'addizionale si paga insieme all'Irpef, quindi la differenza la vedranno i lavoratori dipendenti e i pensionati, non solo chi presenta la dichiarazione.
+=== tail ===
+In pratica: la Roma pre-festiva sarà affollata e un solo treno nuovo non cambierà tutto. Promemoria per venerdì 4 dicembre: sciopero di 24 ore di Atac, Cotral, Metromare e Roma–Nord, con fasce garantite fino alle 08:30 e dalle 17:00 alle 20:00. Ne abbiamo scritto qui: ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+
+**🌡 Meteo**
+Settimana asciutta ma fredda: di giorno 10–12 °C, di notte da 3 dicembre intorno a zero, il 5–6 dicembre fino a −1 °C. Al mattino possibili nebbia e brina sulle auto. Nei prossimi sette giorni non è prevista pioggia.
+
+**In breve:** Irpef — taglio annunciato, aliquota e data non ancora comunicate, dettagli oggi con i sindacati; giovedì il regolamento sugli affitti brevi. 4 dicembre, 9:00–12:00 — Villa Lante al Gianicolo gratis, senza prenotazione. Nuovo parco Prati dell'Acqua Acetosa — 8,5 ettari, ingresso da via del Foro Italico 501. Bird rimuove 4.500 scooter entro il 15 dicembre, Lime e Dott restano. Primo nuovo treno della metro B il 22–23 dicembre. Notti intorno a zero.
+
+Fonti: Corriere Roma (30.11 — quinto Rapporto alla città, dichiarazioni di Gualtieri, 0,9%, metro, 7 miliardi, nuovo treno sulla B il 22–23.12), Adnkronos (30.11 — taglio Irpef, regolamento affitti brevi giovedì, Tevere balneabile 2032), ANSA (30.11 — «ridurremo la quota addizionale dell'Irpef comunale»), MilanoFinanza (30.11 — dettagli del rapporto e incontro con i sindacati l'1.12), Wanted in Rome (1.12 — aliquota 0,9% dal 2011, esenzione fino a 14mila euro), RomaToday (29.11 — completamento del parco Prati dell'Acqua Acetosa; 30.11 — Bird), ANSA Lazio (24.11 — lavori completati nel parco), Turismo Roma (parco d'affaccio, 8,5 ettari, ingresso via del Foro Italico 501), la Repubblica Roma (30.11 — Bird: 4.500 scooter, rimozione entro il 15.12, Lime e Dott), Radio Globo (24.11 — Villa Lante, 4.12, 9:00–12:00, ingresso libero), Funweek/Il Messaggero (26.11 — Villa Lante, date e condizioni), Open-Meteo (previsioni 1–7.12).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "2026-12-01\|2026-11-30-rome-weekend\|ICONS\|def \|icon\":" covers/generate.py | tail -40
+34:        "icon": "wallet",
+43:        "icon": "pin",
+52:        "icon": "doc",
+61:        "icon": "shield",
+70:        "icon": "pin",
+79:        "icon": "metro",
+88:        "icon": "doc",
+97:        "icon": "pin",
+106:        "icon": "doc",
+115:        "icon": "wallet",
+124:        "icon": "wallet",
+133:        "icon": "pin",
+142:        "icon": "doc",
+151:        "icon": "shield",
+160:        "icon": "wallet",
+169:        "icon": "home",
+178:        "icon": "wheel",
+187:        "icon": "frame",
+196:        "icon": "wallet",
+205:        "icon": "pin",
+214:        "icon": "mail",
+223:        "icon": "pin",
+232:        "icon": "pin",
+241:        "icon": "wheel",
+250:        "icon": "frame",
+259:        "icon": "metro",
+268:        "icon": "pin",
+277:        "icon": "frame",
+286:        "icon": "wheel",
+295:        "icon": "wheel",
+304:        "icon": "wheel",
+313:        "icon": "frame",
+316:        "file": "2026-11-30-rome-weekend-free-fairs-ukulele",
+322:        "icon": "wheel",
+325:        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+331:        "icon": "wallet",
+336:def icon(kind: str, accent: str) -> str:
+400:def colosseum(accent: str) -> str:
+410:def cover(c: dict) -> str:
+460:def main() -> None:
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '/2026-12-01/,/^    },/p' covers/generate.py && echo "=== icons ===" && sed -n '/^ICONS/,/^}/p' covers/generate.py | head -60
+"file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["ПОДАТКИ", "І ПАРК НА ТИБРІ"],
+        "sub": "Villa Lante gratis · Bird їде · метро B",
+        "date": "1 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "wallet",
+    },
+=== icons ===
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '310,400p' covers/generate.py
+"sub": "AntropoCine · Più Libri · Auditorium · 6.12",
+        "date": "30 ЛИСТОПАДА",
+        "accent": "#7BD88F",
+        "icon": "frame",
+    },
+    {
+        "file": "2026-11-30-rome-weekend-free-fairs-ukulele",
+        "kicker": "БЕЗКОШТОВНІ ВИХІДНІ",
+        "title": ["ЯРМАРКИ", "Й УКУЛЕЛЕ"],
+        "sub": "Palladium · Fusolab · Unique Mkt · 5–6.12",
+        "date": "2–6 ГРУДНЯ",
+        "accent": "#FFB86B",
+        "icon": "wheel",
+    },
+    {
+        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["ПОДАТКИ", "І ПАРК НА ТИБРІ"],
+        "sub": "Villa Lante gratis · Bird їде · метро B",
+        "date": "1 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "wallet",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+    if kind == "wheel":
+        spokes = []
+        for angle in range(0, 360, 45):
+            import math
+            a = math.radians(angle)
+            x = cx + 74 * math.cos(a)
+            y = cy + 74 * math.sin(a)
+            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+    if kind == "frame":
+        return base + (
+            f'<rect x="{cx-72}" y="{cy-60}" width="144" height="120" rx="6" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<circle cx="{cx-34}" cy="{cy-24}" r="10" fill="{accent}"/>'
+            f'<path d="M{cx-60} {cy+44} L{cx-14} {cy-4} L{cx+18} {cy+26} L{cx+46} {cy-10} L{cx+60} {cy+44} Z" fill="{accent}" opacity="0.85"/>'
+        )
+    if kind == "pin":
+        return base + (
+            f'<path d="M{cx} {cy-78} C{cx-46} {cy-78} {cx-62} {cy-34} {cx-62} {cy-8} C{cx-62} {cy+38} {cx} {cy+82} {cx} {cy+82} C{cx} {cy+82} {cx+62} {cy+38} {cx+62} {cy-8} C{cx+62} {cy-34} {cx+46} {cy-78} {cx} {cy-78} Z" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<circle cx="{cx}" cy="{cy-16}" r="22" fill="{accent}"/>'
+        )
+    if kind == "home":
+        return base + (
+            f'<path d="M{cx-70} {cy+10} L{cx} {cy-62} L{cx+70} {cy+10}" fill="none" stroke="{accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M{cx-52} {cy-2} L{cx-52} {cy+66} L{cx+52} {cy+66} L{cx+52} {cy-2}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<rect x="{cx-16}" y="{cy+22}" width="32" height="44" rx="4" fill="{accent}"/>'
+        )
+    if kind == "wallet":
+        return base + (
+            f'<rect x="{cx-70}" y="{cy-46}" width="140" height="92" rx="14" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<path d="M{cx-70} {cy-16} L{cx+70} {cy-16}" stroke="{accent}" stroke-width="3" stroke-opacity="0.5"/>'
+            f'<rect x="{cx+22}" y="{cy-6}" width="48" height="32" rx="8" fill="{accent}"/>'
+            f'<circle cx="{cx+46}" cy="{cy+10}" r="5" fill="#0A1424"/>'
+        )
+    if kind == "doc":
+        return base + (
+            f'<path d="M{cx-52} {cy-72} L{cx+24} {cy-72} L{cx+56} {cy-40} L{cx+56} {cy+72} L{cx-52} {cy+72} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<path d="M{cx+24} {cy-72} L{cx+24} {cy-40} L{cx+56} {cy-40}" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<line x1="{cx-28}" y1="{cy-16}" x2="{cx+32}" y2="{cy-16}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+            f'<line x1="{cx-28}" y1="{cy+8}" x2="{cx+32}" y2="{cy+8}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+            f'<line x1="{cx-28}" y1="{cy+32}" x2="{cx+12}" y2="{cy+32}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+        )
+    if kind == "shield":
+        return base + (
+            f'<path d="M{cx} {cy-78} L{cx+66} {cy-48} L{cx+66} {cy+4} C{cx+66} {cy+42} {cx+28} {cy+68} {cx} {cy+84} C{cx-28} {cy+68} {cx-66} {cy+42} {cx-66} {cy+4} L{cx-66} {cy-48} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<path d="M{cx-24} {cy} L{cx-6} {cy+20} L{cx+28} {cy-18}" fill="none" stroke="{accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    if kind == "mail":
+        return base + (
+            f'<rect x="{cx-72}" y="{cy-50}" width="144" height="100" rx="12" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<path d="M{cx-64} {cy-40} L{cx} {cy+8} L{cx+64} {cy-40}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<path d="M{cx-64} {cy+40} L{cx-18} {cy-2} M{cx+64} {cy+40} L{cx+18} {cy-2}" stroke="{accent}" stroke-width="3" stroke-opacity="0.6"/>'
+        )
+    # metro
+    return base + (
+        f'<rect x="{cx-64}" y="{cy-52}" width="128" height="104" rx="18" fill="none" stroke="{accent}" stroke-width="4"/>'
+        f'<path d="M{cx-38} {cy+30} L{cx-38} {cy-24} L{cx} {cy+10} L{cx+38} {cy-24} L{cx+38} {cy+30}" fill="none" stroke="{accent}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<line x1="{cx-92}" y1="{cy+78}" x2="{cx+92}" y2="{cy+78}" stroke="{accent}" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>'
+    )
+
+
+def colosseum(accent: str) -> str:
+> build · deepseek-v4.1-flash-free
+Now I have solid fresh material. Let me write the three content files.
+[0m✗ [0mWrite  failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+Now I have a clear picture: the morning post and recent posts already covered free museums, the Dec 4 strike, Più Libri, and weekend free fairs. I'll build tonight's post around genuinely fresh items.
+[0m← [0mWrite content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+Created file successfully: content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWrite  failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWrite  failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+Index: content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+===================================================================
+--- content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
++++ content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+@@ -6,9 +6,9 @@
+ Балет Чайковського в хореографії Пола Чалмера танцюють учні Школи танцю Teatro dell'Opera di Roma. Це не головна сцена Костанці, а Teatro Nazionale на via del Viminale 51 (ріг via Depretis): велика зала колишнього кінотеатру, метро A Repubblica або Termini, 3–5 хвилин пішки.
+ 
+ Покази 2 і 3 грудня починаються о 19:00 — це останні вечірні дати. Ранкові сеанси об 11:00 зарезервовані для шкіл, тому не плутайте. Квитки продають на operaroma.it і через TicketOne; у день вистави залишаються хіба що поодинокі місця, тож краще взяти заздалегідь.
+ 
+-Порада: приходьте за 25–30 хвилин, щоб спокійно здати куртку в гардероб. Для дітей від 6 років це хороший перший балет: історія знайома, музика впізнавана, а вистава йде з антрактом.
++Порада: приходьте за 25–30 хвилин, щоб спокійно здати куртку в гардероб. Для дітей це хороший перший балет: історія знайома, музика впізнавана, а вистава йде з антрактом.
+ 
+ **🪪 5–6 грудня — open day CIE: запис відкривають у п'ятницю**
+ Місто знову відкриває додаткові вікна для carta d'identità elettronica. У суботу 5 грудня працюють:
+ • Municipio III, via Fracchia 45 — 8:00–16:00;
+
+[0m← [0mEdit content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+Index: content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+===================================================================
+--- content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
++++ content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+@@ -16,9 +16,9 @@
+ • колишні PIT: piazza delle Cinque Lune, piazza Sonnino, piazza Santa Maria Maggiore і пункт видачі на via Petroselli 52 — 8:30–16:30.
+ 
+ У неділю 6 грудня: Municipio III — 8:00–17:00, колишні PIT — 8:30–12:30. Municipio V у неділю не вказаний.
+ 
+-Запис обов'язковий і відкривається о 9:00 п'ятниці 4 грудня на prenotazionicie.interno.gov.it — до вичерпання слотів. Найреалістичніше забронювати одразу о 9:00: минулого разу місця розібрали за кілька годин.
++Запис обов'язковий і відкривається о 9:00 п'ятниці 4 грудня на prenotazionicie.interno.gov.it — до вичерпання слотів. Найреалістичніше забронювати одразу о 9:00.
+ 
+ Що взяти: електронну платіжну картку, фотокартку, роздруковане або збережене підтвердження бронювання і попередній документ — навіть прострочений. Нагадування, чому не варто тягнути: за даними Il Messaggero, з 31 січня 2027 року паперове посвідчення не вважатиметься дійсним, навіть якщо термін ще не минув.
+ 
+ **🎄 Natale all'EUR: вхід вільний, працює щодня**
+
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mEdit  failed
+[91m[1mError: [0mTimed out waiting for response data
+[0m✗ [0mEdit  failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+Index: content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+===================================================================
+--- content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
++++ content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+@@ -21,9 +21,9 @@
+ 
+ Що взяти: електронну платіжну картку, фотокартку, роздруковане або збережене підтвердження бронювання і попередній документ — навіть прострочений. Нагадування, чому не варто тягнути: за даними Il Messaggero, з 31 січня 2027 року паперове посвідчення не вважатиметься дійсним, навіть якщо термін ще не минув.
+ 
+ **🎄 Natale all'EUR: вхід вільний, працює щодня**
+-Між viale America і viale Oceania, навколо озера в EUR, до 10 січня працює найбільший безкоштовний різдвяний город Риму. Години — щодня 10:00–23:00, вхід без квитка.
++Між viale America і viale Oceania, навколо озера в EUR, до 10 січня працює один із найбільших безкоштовних різдвяних городів Риму. Години — щодня 10:00–23:00, вхід без квитка.
+ 
+ Всередині: ковзанка, дерев'яні будиночки з їжею й подарунками, вулична кухня, обігріта зона відпочинку, монументальний вертеп і Casa di Babbo Natale з ельфами. Окремо на viale Oceania стоїть колесо огляду City Eye заввишки 50 метрів із 36 кабінами: квиток 12 €, з понеділка по п'ятницю працює 16:00–23:00, у суботу й неділю — 10:00–23:00. Ковзанка та атракції платні, сам вхід — ні.
+ 
+ Як дістатися: метро B до EUR Palasport або EUR Fermi, далі 5–10 хвилин пішки. У будні після 20:00 значно спокійніше, ніж у суботу ввечері. 8 грудня обіцяють урочисте відкриття з більшою програмою — саме тоді буде найбільше людей.
+
+[0m← [0mEdit content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+Index: content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+===================================================================
+--- content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
++++ content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+@@ -37,9 +37,9 @@
+ 
+ **🎁 5–6 грудня — Caro Mercato на Aurelia, вхід вільний**
+ Snodo Roma Aurelia на via della Stazione Aurelia 185 приймає новорічний маркет сучасного формату: незалежні бренди, кераміка, дизайн, винтаж, вініл, різдвяні прикраси й панетоне від невеликих пекарень. Години — 10:00–20:00, вхід безкоштовний.
+ 
+-Для дітей є безкоштовні майстерні й скринька листів для Баббо Натале, для дорослих — гаряче вино й вулична їжа. Ті самі вихідні повторяться 12–13 і 19–20 грудня.
++Для дітей є майстерні й скринька листів для Баббо Натале, для дорослих — гаряче вино й вулична їжа. Ті самі вихідні повторяться 12–13 і 19–20 грудня.
+ 
+ Як дістатися: приміський потяг FL5 до станції Roma Aurelia, далі приблизно 10 хвилин пішки; або автобусом у бік via Aurelia. Перед виїздом перевірте маршрут у застосунку — у вихідні частина автобусів ходить рідше.
+ 
+ **🚇 Транспорт: страйк 4 грудня і безкоштовний проїзд для 16–25**
+
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWrite  failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md
+Created file successfully: content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+Created file successfully: content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+s=open('content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md').read()
+print('len:', len(s))
+"
+len: 1377
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+Wrote file successfully: content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+s=open('content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md').read()
+print('len:', len(s))
+"
+len: 1187
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+Wrote file successfully: content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+s=open('content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md').read()
+print('len:', len(s), 'limit ok:', len(s)<=1024)
+"
+len: 1109 limit ok: False
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+Wrote file successfully: content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+s=open('content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md').read()
+print('len codepoints:', len(s), 'utf16:', len(s.encode('utf-16-le'))//2)
+"
+len codepoints: 992 utf16: 1000
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -329,8 +329,17 @@
+         "date": "1 ГРУДНЯ 2026",
+         "accent": "#5FD3C4",
+         "icon": "wallet",
+     },
++    {
++        "file": "2026-12-01-rome-weekend-cie-eur-tiziano",
++        "kicker": "ВИХІДНІ 5–8 ГРУДНЯ",
++        "title": ["CIE, EUR", "І ТИЦІАН"],
++        "sub": "Лускунчик · ярмарок · страйк 4.12",
++        "date": "2–8 ГРУДНЯ 2026",
++        "accent": "#FFB86B",
++        "icon": "pin",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py 2>&1 | tail -5 && rsvg-convert -w 1080 -h 810 covers/2026-12-01-rome-weekend-cie-eur-tiziano.svg -o covers/2026-12-01-rome-weekend-cie-eur-tiziano.png && ls -la covers/2026-12-01-rome-weekend-cie-eur-tiziano.*
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-29-rome-strike-free-museums-navona.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-30-rome-antropocine-piu-libri-auditorium.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-30-rome-weekend-free-fairs-ukulele.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-01-rome-irpef-villa-lante-parco-bird.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-01-rome-weekend-cie-eur-tiziano.svg
+-rw-r--r--@ 1 terkin  staff  181942 Dec  1 22:39 covers/2026-12-01-rome-weekend-cie-eur-tiziano.png
+-rw-r--r--@ 1 terkin  staff    2774 Dec  1 22:39 covers/2026-12-01-rome-weekend-cie-eur-tiziano.svg
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-01-rome-weekend-cie-eur-tiziano.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 37 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 30 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls docs/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html docs/it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html && python3 -c "
+import re
+s=open('docs/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html').read()
+print('title:', re.search(r'<title>(.*?)</title>',s).group(1))
+print('hreflang it:', 'hreflang=\"it\"' in s)
+print('cover:', '2026-12-01-rome-weekend-cie-eur-tiziano.png' in s)
+"
+docs/it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html
+docs/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html
+title: 🎄 Рим, 2–8 грудня: CIE без черг, безкоштовний EUR і останній Тиціан — Рим для своїх
+hreflang it: True
+cover: True
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -40 && echo "---" && git log --oneline -3
+M automation/candidates.json
+ M automation/logs/2026-12-01-0900-morning.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html
+ M docs/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-01-1904-evening.log
+?? content/channel/2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+?? content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+?? content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md
+?? covers/2026-12-01-rome-weekend-cie-eur-tiziano.png
+?? covers/2026-12-01-rome-weekend-cie-eur-tiziano.svg
+?? docs/covers/2026-12-01-rome-weekend-cie-eur-tiziano.png
+?? docs/it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html
+?? docs/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html
+---
+567387d Пост 1.12: Irpef, Villa Lante, парк Acqua Acetosa, Bird, метро B
+a0b090d Вечірній випуск 30.11: безкоштовні вихідні 2–6 грудня (Palladium, Fusolab, Unique Mkt, Ukulele Festival)
+cd88f75 Пост: Рим 30.11 — безкоштовний AntropoCine, Più Libri, Natale all'Auditorium, неділя без авто (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git diff --stat && git diff docs/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html | head -40
+warning: in the working copy of 'automation/logs/2026-12-01-0900-morning.log', CRLF will be replaced by LF the next time Git touches it
+ automation/candidates.json                         | 376 ++++++++++-----------
+ automation/logs/2026-12-01-0900-morning.log        |  97 ++++++
+ covers/generate.py                                 |   9 +
+ docs/index.html                                    |  11 +-
+ docs/it/index.html                                 |  11 +-
+ ...26-12-01-rome-irpef-villa-lante-parco-bird.html |   2 +-
+ ...26-12-01-rome-irpef-villa-lante-parco-bird.html |   2 +-
+ docs/rss.xml                                       |   7 +
+ docs/sitemap.xml                                   |   2 +
+ 9 files changed, 325 insertions(+), 192 deletions(-)
+diff --git a/docs/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html b/docs/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html
+index 7018b3b..a98037b 100644
+--- a/docs/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html
++++ b/docs/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html
+@@ -180,7 +180,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-bet
+ 
+ Джерела: Corriere Roma (30.11 — п&#x27;ятий Rapporto alla città, цитати Гуальтєрі, 0,9 %, метро, 7 млрд, новий потяг на B 22–23.12), Adnkronos (30.11 — зниження Irpef, регламент affitti brevi у четвер, Tevere balneabile 2032), ANSA (30.11 — «ridurremo la quota addizionale dell&#x27;Irpef comunale»), MilanoFinanza (30.11 — деталі звіту й зустріч із профспілками 1.12), Wanted in Rome (1.12 — ставка 0,9 % з 2011, звільнення до 14 тис. євро), RomaToday (29.11 — завершення парку Prati dell&#x27;Acqua Acetosa; 30.11 — Bird), ANSA Lazio (24.11 — завершені роботи в парку), Turismo Roma (парк d&#x27;affaccio, 8,5 га, вхід via del Foro Italico 501), la Repubblica Roma (30.11 — Bird: 4 500 самокатів, прибирання до 15.12, Lime і Dott), Radio Globo (24.11 — Villa Lante, 4.12, 9:00–12:00, вхід вільний), Funweek/Il Messaggero (26.11 — Villa Lante, дати й умови), Open-Meteo (прогноз 1–7.12).</div>
+   <p style="margin-top:24px"><a class="cta" href="https://t.me/rim_dlia_svoih" rel="noopener">Читати в Telegram →</a></p>
+-  <nav class="pager"><a href="https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html">← 🎶 Рим, 2–6 грудня: безкоштовні ярмарки, укулеле й рок-лекція в Palladium</a></nav>
++  <nav class="pager"><a href="https://ucrainiroma.it/posts/2026-11-30-rome-weekend-free-fairs-ukulele.html">← 🎶 Рим, 2–6 грудня: безкоштовні ярмарки, укулеле й рок-лекція в Palladium</a><a href="https://ucrainiroma.it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html">🎄 Рим, 2–8 грудня: CIE без черг, безкоштовний EUR і останній Тиціан →</a></nav>
+ </div>
+ 
+ </main>
+> build · deepseek-v4.1-flash-free

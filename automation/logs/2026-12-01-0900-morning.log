@@ -2838,3 +2838,100 @@ Index: covers/generate.py
   IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
   SITE_URL: https://ucrainiroma.it
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -m "Пост 1.12: Irpef, Villa Lante, парк Acqua Acetosa, Bird, метро B" 2>&1 | tail -5 && git push origin main 2>&1 | tail -5
+warning: in the working copy of 'automation/logs/2026-12-01-0900-morning.log', CRLF will be replaced by LF the next time Git touches it
+ create mode 100644 covers/2026-12-01-rome-irpef-villa-lante-parco-bird.png
+ create mode 100644 covers/2026-12-01-rome-irpef-villa-lante-parco-bird.svg
+ create mode 100644 docs/covers/2026-12-01-rome-irpef-villa-lante-parco-bird.png
+ create mode 100644 docs/it/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html
+ create mode 100644 docs/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html
+To github.com:terkin/rim-dlia-svoih.git
+   a0b090d..567387d  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-01-rome-irpef-villa-lante-parco-bird-post.md --cover covers/2026-12-01-rome-irpef-villa-lante-parco-bird.png 2>&1 | tail -20
+Пост: 962 символів · 2026-12-01-rome-irpef-villa-lante-parco-bird-post.md · обкладинка 2026-12-01-rome-irpef-villa-lante-parco-bird.png
+  message_id=37
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 20); do s=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | "\(.status) \(.commit) \(.created_at)"' 2>/dev/null); echo "$s"; case "$s" in built*) break;; esac; sleep 10; done
+building 567387d37bf5b6f1688f368864b064eedd8e6bba 2026-12-01T08:05:42Z
+building 567387d37bf5b6f1688f368864b064eedd8e6bba 2026-12-01T08:05:42Z
+built 567387d37bf5b6f1688f368864b064eedd8e6bba 2026-12-01T08:05:42Z
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 67
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+h=sys.stdin.read()
+posts=re.split(r'data-post=\"',h)[1:]
+for p in posts[-2:]:
+    pid=p.split('\"')[0]
+    body=re.sub(r'<[^>]+>',' ',p)
+    body=html.unescape(re.sub(r'\s+',' ',body))
+    print('POST',pid)
+    print(body[:700])
+    print('---')
+"
+POST rim_dlia_svoih/36
+rim_dlia_svoih/36" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6MzYsInQiOjE3OTYxMTIzNzksImgiOiI0OGE4YTI2ZmJkNDJkODdiOTEifQ"> Рим для своїх | Українці в Римі 🎶 Рим, 2–6.12: безкоштовні ярмарки й укулеле 🎸 Ср 2.12, 18:30 — Alex Britti і Giò Alajmo, Teatro Palladium (piazza B. Romano 8, метро B Garbatella). Рок XX ст., вхід вільний до заповнення залу. 🧸 Сб–нд 5–6.12, 10:00–19:30 — Bamboom! у Fusolab (viale della Bella Villa 96, метро C Alessandrino): книжки 0–16, LEGO, настільні ігри, кіно. Квиток: fusolab.net/biglietti 🎁 5–8, 12–13, 19–20.12 — FRA' у Fusolab: усе handmade до 50 €, 10:00–20:00, вхід вільний. Паркінг Ipercoop — 600 безкоштовних місць. 🛍 Вікенди 5–20.12 — Unique Mkt в Industrie Fluvial
+---
+POST rim_dlia_svoih/37
+rim_dlia_svoih/37" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6MzcsInQiOjE3OTYxMTIzNzksImgiOiI4NmUzOTZmOGYwMTliYjg3NzIifQ"> Рим для своїх | Українці в Римі 🏛 Рим, 1.12: Irpef, Villa Lante і парк на Тибрі 💰 Irpef comunale. Гуальтєрі оголосив зниження муніципальної надбавки: Рим платить 0,9% — одну з найвищих у Італії. Ставку й дату ще не назвали, сьогодні мер зустрічається з профспілками. У четвер — нові правила короткострокової оренди. 🏛 4.12, 9:00–12:00 — Villa Lante al Gianicolo безкоштовно. Вхід без бронювання, останній — 11:45. Passeggiata del Gianicolo 10. Візьміть навушники для аудіогіда. 🌳 Новий парк Prati dell'Acqua Acetosa (8,5 га): дитячий майданчик, 4 гігантські гойдалки, fitness, cave
+---
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://ucrainiroma.it/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html" "https://ucrainiroma.it/it/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html" "https://ucrainiroma.it/covers/2026-12-01-rome-irpef-villa-lante-parco-bird.png"; do printf '%s -> ' "$u"; curl -s -o /dev/null -w '%{http_code}\n' "$u"; done
+https://ucrainiroma.it/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html -> 200
+https://ucrainiroma.it/it/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html -> 200
+https://ucrainiroma.it/covers/2026-12-01-rome-irpef-villa-lante-parco-bird.png -> 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://t.me/s/rim_dlia_svoih" -o /tmp/tg.html && python3 - <<'EOF'
+import re
+h=open('/tmp/tg.html').read()
+i=h.find('data-post="rim_dlia_svoih/37"')
+j=h.find('data-post="rim_dlia_svoih/36"')
+seg=h[i:(j if j>i else i+30000)]
+print('photo:', 'tgme_widget_message_photo' in seg)
+m=re.search(r"background-image:url\('([^']+)'\)",seg)
+print('cover:', m.group(1) if m else None)
+print('link:', 'ucrainiroma.it/posts/2026-12-01' in seg)
+EOF
+photo: True
+cover: https://cdn4.telesco.pe/file/BsPzKUcrrSQJRKHaWb_ioL3roSUKXTmnV5aJG8phn-omiT8gZGSeYaNohWRW81ropnFH8yRpooncI7trTBGN5FrDaSbv3roizNba3yqBzTpWzwmAWaDa3gTrtKKka2K1ZWAYLuUzWG4qQS4Y5rrxhECU-1igweEIWymvVc3NUxdXAjq-dIN-Yf1O7W0upOy_SftLWfAPcdJ0FPBAMnmdajmZqCgSojB0wLtMUrkgN4xACgO8AJkuQL5R7I0y7ru13jZGrHkywCq4t6aWdut9sXbKtihmNK4KKCwGaCM_gHVcBX6kgGXJOIOe7eoz-yoqRrnLEo2LYxk7HvlToCrkuQ.jpg
+link: True
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -c "2026-12-01-rome-irpef" docs/sitemap.xml docs/rss.xml docs/index.html docs/it/index.html && curl -s "https://ucrainiroma.it/it/posts/2026-12-01-rome-irpef-villa-lante-parco-bird.html" | grep -o "<title>[^<]*</title>\|hreflang=\"[a-z-]*\"" | head
+docs/sitemap.xml:2
+docs/rss.xml:2
+docs/index.html:4
+docs/it/index.html:4
+<title>🏛 Roma, 1 dicembre: taglio dell&#x27;Irpef, Villa Lante gratis e un nuovo parco sul Tevere — Rim per i nostri</title>
+hreflang="uk"
+hreflang="it"
+hreflang="x-default"
+hreflang="uk"
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 1 грудня опубліковано.
+
+**Що в пості (5 римських тем):**
+1. 💰 **Irpef comunale** — Гуальтєрі анонсував зниження муніципальної надбавки (зараз 0,9%), деталі сьогодні з профспілками; у четвер — регламент короткострокової оренди.
+2. 🏛 **Villa Lante al Gianicolo** — безкоштовний вхід у п’ятницю 4.12, 9:00–12:00, без бронювання.
+3. 🌳 **Prati dell’Acqua Acetosa** — завершено парк на Тибрі: 8,5 га, дитячий майданчик, гойдалки, cavea на 300 місць.
+4. 🛴 **Bird** — 4 500 самокатів прибирають з Риму до 15.12; Lime і Dott працюють.
+5. 🚇 **Метро B** — перший новий потяг у пасажирській експлуатації 22–23.12.
++ погода: сухо, вдень 10–12 °C, ночі близько нуля.
+
+**Файли:**
+- `content/extra/2026-12-01-rome-irpef-villa-lante-parco-bird.md`
+- `content/it/2026-12-01-rome-irpef-villa-lante-parco-bird.md`
+- `content/channel/2026-12-01-rome-irpef-villa-lante-parco-bird-post.md` — 962 символи
+- обкладинка `covers/2026-12-01-rome-irpef-villa-lante-parco-bird.png`
+
+**Публікація та перевірка:**
+- сайт згенеровано, commit `567387d` запушено в `main`;
+- Telegram: `message_id=37`, обкладинка прикріплена;
+- GitHub Pages build — `built`;
+- IndexNow — HTTP 200 (67 URL);
+- живі URL: UA 200, IT 200, обкладинка 200; пост видно на `t.me/s/rim_dlia_svoih`.
+exit=0

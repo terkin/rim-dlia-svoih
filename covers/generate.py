@@ -330,6 +330,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "wallet",
     },
+    {
+        "file": "2026-12-01-rome-weekend-cie-eur-tiziano",
+        "kicker": "ВИХІДНІ 5–8 ГРУДНЯ",
+        "title": ["CIE, EUR", "І ТИЦІАН"],
+        "sub": "Лускунчик · ярмарок · страйк 4.12",
+        "date": "2–8 ГРУДНЯ 2026",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
 ]
 
 
