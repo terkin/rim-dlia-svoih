@@ -339,6 +339,15 @@ COVERS = [
         "accent": "#FFB86B",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-02-rome-chanel-eco-natale-castel",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["CHANEL І", "ЕКО-НЕДІЛЯ"],
+        "sub": "безкоштовні свята · Castel · Roma Nord",
+        "date": "2 ГРУДНЯ 2026",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
 ]
 
 

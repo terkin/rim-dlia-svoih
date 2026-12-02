@@ -1092,3 +1092,37 @@ background-image:url('https://cdn4.telesco.pe/file/LcEh-Z-JsCMm9X6DM0xhkH9O6jk4S
 <h1>🎄 Рим, 2–8 грудня: CIE без черг, безкоштовний EUR і останній Тиціан
  M automation/logs/2026-12-01-1904-evening.log
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add automation/logs/2026-12-01-1904-evening.log && git commit -q -m "Лог вечірнього випуску 1.12" && git push origin main 2>&1 | tail -2 && git log --oneline -2
+To github.com:terkin/rim-dlia-svoih.git
+   7971867..e910aec  main -> main
+e910aec Лог вечірнього випуску 1.12
+7971867 Вечірній випуск 1.12: CIE 5–6.12, Natale all'EUR, Тиціан, Caro Mercato, транспорт (uk+it)
+> build · deepseek-v4.1-flash-free
+Вечірній випуск опубліковано ✅
+
+**Пост:** «Рим, 2–8 грудня: CIE без черг, безкоштовний EUR і останній Тиціан»
+
+Що всередині (без повторів ранкового посту):
+- 🩰 2–3.12, 19:00 — «Лускунчик» у Teatro Nazionale (останні вечірні покази)
+- 🪪 5–6.12 — open day CIE: точні адреси/години, запис з 9:00 п’ятниці 4.12, дедлайн паперових ID — 31.01.2027
+- 🎄 Natale all’EUR — вільний вхід щодня 10:00–23:00 до 10.01, колесо 12 €
+- 🖼 до 8.12 — Тиціан у Galleria Borghese (бронювання обов’язкове)
+- 🎁 5–6.12 — безкоштовний Caro Mercato на Aurelia
+- 🚇 страйк 4.12 + безкоштовний проїзд 16–25 з 8.12 («Natale in tour»)
+- 🌡 сухо, вночі до −2 °C
+
+**Виконано:**
+- `content/extra/…-cie-eur-tiziano.md` (повна укр. версія)
+- `content/it/…-cie-eur-tiziano.md` (італійська)
+- `content/channel/…-post.md` — 991 символ (ліміт 1024)
+- обкладинка 1080×810 згенерована й перевірена
+- `site.py` → commit → push (`7971867`)
+- Telegram: `message_id=38`, обкладинка прикріплена
+- IndexNow: HTTP 200, 69 URL
+- живі сторінки: укр. 200, іт. 200, обкладинка 200
+
+**Посилання:**
+- https://ucrainiroma.it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html
+- https://ucrainiroma.it/it/posts/2026-12-01-rome-weekend-cie-eur-tiziano.html
+- https://t.me/rim_dlia_svoih/38
+exit=1
