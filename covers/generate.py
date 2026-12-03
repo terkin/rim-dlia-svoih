@@ -366,6 +366,15 @@ COVERS = [
         "accent": "#6EC1FF",
         "icon": "metro",
     },
+    {
+        "file": "2026-12-03-rome-weekend-strike-lunapart-gazometro",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["СТРАЙК", "І POP ART"],
+        "sub": "Luna P'Art · Art is Light · безкоштовні ярмарки",
+        "date": "4–6 ГРУДНЯ 2026",
+        "accent": "#F0A868",
+        "icon": "frame",
+    },
 ]
 
 
