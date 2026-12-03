@@ -764,3 +764,60 @@ M automation/candidates.json
 ?? docs/it/posts/2026-12-02-rome-chanel-eco-natale-castel.html
 ?? docs/posts/2026-12-02-rome-chanel-eco-natale-castel.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -m "content: 2 грудня — Chanel, екологічна неділя, безкоштовні свята, Castel" 2>&1 | tail -5 && git push origin main 2>&1 | tail -5
+create mode 100644 covers/2026-12-02-rome-chanel-eco-natale-castel.png
+ create mode 100644 covers/2026-12-02-rome-chanel-eco-natale-castel.svg
+ create mode 100644 docs/covers/2026-12-02-rome-chanel-eco-natale-castel.png
+ create mode 100644 docs/it/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+ create mode 100644 docs/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+To github.com:terkin/rim-dlia-svoih.git
+   e910aec..9f75889  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-02-rome-chanel-eco-natale-castel-post.md --cover covers/2026-12-02-rome-chanel-eco-natale-castel.png --dry-run 2>&1 | tail -20
+Пост: 1022 символів · 2026-12-02-rome-chanel-eco-natale-castel-post.md · обкладинка 2026-12-02-rome-chanel-eco-natale-castel.png
+  [dry-run] sendPhoto · 2026-12-02-rome-chanel-eco-natale-castel.png · підпис 1022 символів
+  message_id=0
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-02-rome-chanel-eco-natale-castel-post.md --cover covers/2026-12-02-rome-chanel-eco-natale-castel.png 2>&1 | tail -10
+Пост: 1022 символів · 2026-12-02-rome-chanel-eco-natale-castel-post.md · обкладинка 2026-12-02-rome-chanel-eco-natale-castel.png
+  message_id=39
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0:4][] | "\(.status) \(.created_at) \(.commit // "")"'
+built 2026-12-02T08:15:29Z 9f75889664236c89f04059b9631d6430da6af478
+built 2026-12-01T21:41:11Z e910aecf7b47aa5491638b4034175e7f3fe9a76c
+built 2026-12-01T21:39:48Z 7971867f28bc75712489471d88750a51edc524e2
+built 2026-12-01T08:05:42Z 567387d37bf5b6f1688f368864b064eedd8e6bba
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -15
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 71
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n \"https://ucrainiroma.it/posts/2026-12-02-rome-chanel-eco-natale-castel.html\",\n \"https://ucrainiroma.it/it/posts/2026-12-02-rome-chanel-eco-natale-castel.html\",\n \"https://ucrainiroma.it/covers/2026-12-02-rome-chanel-eco-natale-castel.png\",\n \"https://t.me/s/rim_dlia_svoih\",\n];\nfor(const u of urls){\n try{\n  const r=await fetch(u,{headers:{'user-agent':'Mozilla/5.0'}});\n  const t=await r.text();\n  console.log(r.status, u, t.length);\n  if(u.includes('t.me')){\n    const i=t.indexOf('Chanel');\n    console.log(t.slice(Math.max(0,i-1500), i+2500).replace(/<[^>]+>/g,' ').replace(/\\s+/g,' '));\n  } else if(u.includes('.html')){\n    console.log((t.match(/<title>[^<]*<\\/title>/)||[])[0]);\n  }\n }catch(e){console.log('ERR',u,e.message)}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih?nocache=1\",{headers:{'user-agent':'Mozilla/5.0'}});\nconst t=await r.text();\nconsole.log('len',t.length);\nconst idx=[...t.matchAll(/Chanel/g)].map(m=>m.index);\nconsole.log('Chanel occurrences',idx.length);\n// extract message texts\nconst msgs=[...t.matchAll(/<div class=\"tgme_widget_message_text[^\"]*\"[^>]*>([\\s\\S]*?)<\\/div>/g)].map(m=>m[1].replace(/<br\\s*\\/?>/g,'\\n').replace(/<[^>]+>/g,'').replace(/&quot;/g,'\"').replace(/&#39;/g,\"'\").replace(/&amp;/g,'&'));\nconsole.log('messages',msgs.length);\nconsole.log('LAST 2:\\n', msgs.slice(-2).join('\\n---\\n').slice(0,2000));\nconst dates=[...t.matchAll(/<time datetime=\"([^\"]+)\"/g)].map(m=>m[1]);\nconsole.log('dates tail',dates.slice(-5));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const checks=[\n [\"https://ucrainiroma.it/\", \"2026-12-02-rome-chanel-eco-natale-castel\"],\n [\"https://ucrainiroma.it/rss.xml\", \"Chanel\"],\n [\"https://ucrainiroma.it/it/\", \"2026-12-02-rome-chanel-eco-natale-castel\"],\n [\"https://ucrainiroma.it/sitemap.xml\", \"2026-12-02-rome-chanel-eco-natale-castel\"],\n];\nfor(const [u,needle] of checks){\n const r=await fetch(u); const t=await r.text();\n console.log(r.status, u, 'contains:', t.includes(needle));\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const q=\"%22Arte+e+Giustizia%22+Castel+Sant%27Angelo+%22incluso+nel+biglietto%22\";\nconst r=await fetch(`https://news.google.com/rss/search?q=${q}&hl=it&gl=IT&ceid=IT:it`);\nconst t=await r.text();\nconst items=[...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6).map(m=>{const b=m[1];return ((b.match(/<pubDate>(.*?)<\\/pubDate>/)||[])[1]||'').slice(0,22)+' | '+((b.match(/<title><!\\[CDATA\\[(.*?)\\]\\]><\\/title>/)||b.match(/<title>(.*?)<\\/title>/))?.[1]||'')});\nconsole.log(items.join('\\n'));"} 
+[0m◈ [0mWeb Search via Tinyfish ""Arte e Giustizia" Castel Sant'Angelo mostra biglietto incluso prezzo ingresso" 
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 2 грудня опубліковано.
+
+**Що в пості (5 римських тем):**
+1. **Chanel Métiers d'Art сьогодні о 20:00** в Palazzo Farnese — до 5 грудня заборонені парковка і зупинка на largo Ottavio Tassoni, via del Banco di Santo Spirito, vicolo di San Celso; увечері центр краще об'їхати.
+2. **Екологічна неділя 6 грудня** — орієнтовно 7:30–12:30 і 16:30–20:30, але через Lazio–Atalanta о 15:00 години можуть змінити; остаточно — в ординарі. Плюс відкриття Casa del Parco у Ченточелле.
+3. **Безкоштовні свята 4–27 грудня** — 25+ концертів у муніципіях (Don Bosco, Остія, Casal de' Pazzi) і Christmas Gala Опери у 15 церквах.
+4. **Castel Sant'Angelo** — «Arte e Giustizia. Volti, Corpi, Simboli» до 4 квітня 2027, 18 € / 2 € для 18–25, 6 грудня вхід безкоштовний.
+5. **Roma Nord** — вечірні скасування потягів у 10 дат, замінюючі автобуси до півночі.
+
+**Публікація:**
+- Сайт UA: https://ucrainiroma.it/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+- Сайт IT: https://ucrainiroma.it/it/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+- Telegram: https://t.me/rim_dlia_svoih (пост від 09:15, `message_id=39`)
+- Обкладинка: `covers/2026-12-02-rome-chanel-eco-natale-castel.png`
+- Текст каналу: 1022 символи (ліміт 1024)
+
+**Технічно:** `collect.py` → Google News RSS → перевірка 2+ джерел → `site.py` → commit `9f75889` → push → білд GitHub Pages `built` → `indexnow.py` HTTP 200 (71 URL) → живі URL і пост у `t.me/s/` перевірені.
+exit=0

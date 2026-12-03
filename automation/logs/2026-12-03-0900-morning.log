@@ -1,0 +1,572 @@
+=== 2026-12-03 09:00:05 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  2 19:54 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  3 08:56 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  2 20:54 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  81 terkin  staff   2592 Dec  2 19:54 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  2 19:54 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra/ | tail -20; echo "---CHANNEL---"; ls -la /Users/terkin/rim-dlia-svoikh/content/channel/ | tail -20; echo "---IT---"; ls -la /Users/terkin/rim-dlia-svoikh/content/it/ | tail -20
+-rw-r--r--@  1 terkin  staff   3255 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff   3737 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff   3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff  10762 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+---CHANNEL---
+-rw-r--r--@  1 terkin  staff  1348 Nov 18 10:48 2026-11-18-rome-newcomer-events-post.md
+-rw-r--r--@  1 terkin  staff  1289 Nov 19 10:19 2026-11-19-shenzhen-berlin-post.md
+-rw-r--r--@  1 terkin  staff  1385 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums-post.md
+-rw-r--r--@  1 terkin  staff  1336 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures-post.md
+-rw-r--r--@  1 terkin  staff  1403 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1-post.md
+-rw-r--r--@  1 terkin  staff  1325 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar-post.md
+-rw-r--r--@  1 terkin  staff  1240 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov-post.md
+-rw-r--r--@  1 terkin  staff  1177 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+-rw-r--r--@  1 terkin  staff  1194 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+-rw-r--r--@  1 terkin  staff  1381 Nov 25 19:57 2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+-rw-r--r--@  1 terkin  staff  1467 Nov 27 09:10 2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+-rw-r--r--@  1 terkin  staff  1444 Nov 27 21:09 2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+-rw-r--r--@  1 terkin  staff  1402 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+-rw-r--r--@  1 terkin  staff  1469 Nov 29 19:55 2026-11-29-rome-strike-free-museums-navona-post.md
+-rw-r--r--@  1 terkin  staff  1386 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+-rw-r--r--@  1 terkin  staff  1362 Nov 30 21:11 2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+-rw-r--r--@  1 terkin  staff  1445 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird-post.md
+-rw-r--r--@  1 terkin  staff  1368 Dec  1 22:39 2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+-rw-r--r--@  1 terkin  staff  1399 Dec  2 09:14 2026-12-02-rome-chanel-eco-natale-castel-post.md
+-rw-r--r--@  1 terkin  staff  1400 Dec  2 19:54 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+---IT---
+-rw-r--r--@  1 terkin  staff  2389 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff  2527 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff  2733 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff  3635 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff  3033 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff  3446 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff  3928 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff  4989 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff  6517 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff  5382 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff  5618 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff  6418 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff  7417 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff  5240 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff  6192 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff  6074 Nov 30 21:10 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  8041 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  7973 Dec  1 22:38 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  7549 Dec  2 09:13 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff  7808 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git log --oneline -10 && git status --short | head -20
+9f75889 content: 2 грудня — Chanel, екологічна неділя, безкоштовні свята, Castel
+e910aec Лог вечірнього випуску 1.12
+7971867 Вечірній випуск 1.12: CIE 5–6.12, Natale all'EUR, Тиціан, Caro Mercato, транспорт (uk+it)
+567387d Пост 1.12: Irpef, Villa Lante, парк Acqua Acetosa, Bird, метро B
+a0b090d Вечірній випуск 30.11: безкоштовні вихідні 2–6 грудня (Palladium, Fusolab, Unique Mkt, Ukulele Festival)
+cd88f75 Пост: Рим 30.11 — безкоштовний AntropoCine, Più Libri, Natale all'Auditorium, неділя без авто (uk+it)
+33631a5 Update evening run log for 29 Nov post
+99ee624 Пост: Рим 30.11–08.12 — страйк 4.12, безкоштовні музеї 6.12, Навона, Rigiocattolo, ялинка (uk+it)
+16f0c84 Пост: Рим 28.11 — Christmas World, Roma Chocolate, FOTONICA (uk+it)
+bf54fb6 Пост: Рим 28–29.11 — дерево Гаррі Поттера, Natale all'Eur, CARME, Kairos, вивіз відходів (uk+it)
+M  automation/candidates.json
+M  automation/logs/2026-12-02-0900-morning.log
+AM automation/logs/2026-12-02-1909-evening.log
+A  content/channel/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+A  content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+A  content/it/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+A  covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.png
+A  covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.svg
+M  covers/generate.py
+A  docs/covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.png
+M  docs/index.html
+M  docs/it/index.html
+M  docs/it/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+A  docs/it/posts/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.html
+M  docs/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+A  docs/posts/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.html
+M  docs/rss.xml
+M  docs/sitemap.xml
+?? automation/logs/2026-12-03-0900-morning.log
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-02-rome-chanel-eco-natale-castel.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status && echo "---LOG---" && cat automation/logs/2026-12-03-0900-morning.log 2>/dev/null | head -50
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   automation/candidates.json
+	modified:   automation/logs/2026-12-02-0900-morning.log
+	new file:   automation/logs/2026-12-02-1909-evening.log
+	new file:   content/channel/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+	new file:   content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+	new file:   content/it/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+	new file:   covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.png
+	new file:   covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.svg
+	modified:   covers/generate.py
+	new file:   docs/covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.png
+	modified:   docs/index.html
+	modified:   docs/it/index.html
+	modified:   docs/it/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+	new file:   docs/it/posts/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.html
+	modified:   docs/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+	new file:   docs/posts/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.html
+	modified:   docs/rss.xml
+	modified:   docs/sitemap.xml
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   automation/logs/2026-12-02-1909-evening.log
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	automation/logs/2026-12-03-0900-morning.log
+
+---LOG---
+=== 2026-12-03 09:00:05 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  2 19:54 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  3 08:56 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  2 20:54 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  81 terkin  staff   2592 Dec  2 19:54 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  2 19:54 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra/ | tail -20; echo "---CHANNEL---"; ls -la /Users/terkin/rim-dlia-svoikh/content/channel/ | tail -20; echo "---IT---"; ls -la /Users/terkin/rim-dlia-svoikh/content/it/ | tail -20
+-rw-r--r--@  1 terkin  staff   3255 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff   3737 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff   3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+> build · deepseek-v4.1-flash-free
+The morning run log shows this is the scheduled 09:00 run. Let me check what the previous evening run left uncommitted, then collect news.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -40 automation/logs/2026-12-02-1909-evening.log
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -40
+M automation/candidates.json
+ M automation/logs/2026-12-02-0900-morning.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+ M docs/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-02-1909-evening.log
+?? content/channel/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+?? content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+?? content/it/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+?? covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.png
+?? covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.svg
+?? docs/covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.png
+?? docs/it/posts/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.html
+?? docs/posts/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.html
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Пост: Рим 3–6 грудня — страйк, Goethe, вертеп, Merkat*" && git push -q origin main && git log --oneline -1
+error: 1Password: agent returned an error
+
+fatal: failed to write commit object
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git commit -q -m "Пост: Рим 3–6 грудня — страйк, Goethe, вертеп, Merkat*" && git log --oneline -1
+Command moved to the background (shell ID: sh_2382522fd001Rsqckshe8o7Gud).
+PID: 87110
+Output is streaming to: /Users/terkin/.local/share/opencode/shell/aa8e047669bdad0a803f2911ad0ce4d18bcf7981/sh_2382522fd001Rsqckshe8o7Gud.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+The commit is waiting on a 1Password signing approval — the earlier attempt returned `error: 1Password: agent returned an error`, and this retry is hanging on the same step.
+
+**Please approve the git signing request in 1Password** (it may be a popup or a fingerprint prompt). I'll continue with push → publish → IndexNow as soon as the commit lands.
+exit=1
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 39 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+items = d if isinstance(d,list) else d.get('items',d)
+for i,x in enumerate(items):
+    print(i, '|', x.get('source'), '|', x.get('title'), '|', x.get('link'))
+" 2>&1 | head -60
+0 | Il Messaggero Roma | La Nazionale Religiosi in visita dal Papa: in dono a Leone uno dei loro palloni firmato da tutti i calciatori | https://www.ilmessaggero.it/roma/metropoli/nazionale_religiosi_incontro_papa_leone_regalo_pallone_firme-9927469.html
+1 | Il Messaggero Roma | Luneur Park, al via il Natale dei Desideri fino al 6 gennaio. Il 19 dicembre in esclusiva lo show di Ninna e Matti | https://www.ilmessaggero.it/roma/eventi/luneur_natale_roma_programma-9927104.html
+2 | Il Messaggero Roma | Reddito di cittadinanza, frode per 5 milioni di euro: cinque arresti, ci sono anche due funzionari dell'Agenzia delle Entrate | https://www.ilmessaggero.it/roma/metropoli/reddito_di_cittadinanza_truffa_rumeni_arrestati_funzionari_agenzia_entrate-9926608.html
+3 | Il Messaggero Roma | Lavinio, esplode una bombola a gas in casa: muore 22enne | https://www.ilmessaggero.it/roma/metropoli/lavinio_esplosione_bombola_gas_morto_22enne_chi_era-9925678.html
+4 | Il Messaggero Roma | Accademia di Frascati, chi è Luigi Miraglia, il fondatore arrestato. «Si rifaceva alla teoria dell'olarrenismo. Io ero un eletto e non avevo via di scampo» | https://www.ilmessaggero.it/roma/metropoli/accademia_frascati_vivarium_novum_luigi_miraglia_fondatore_eta_chi_e_teoria_olarrenismo_cos_e_cosa_significa-9925384.html
+5 | Il Fatto Quotidiano | Eduscopio 2026, la classifica delle migliori scuole d’Italia. Ancora in difficoltà chi fa i quadriennali: “Effetti negativi sulle competenze” | https://www.ilfattoquotidiano.it/2026/12/03/eduscopio-2026-classifica-scuole-quadriennali-notizie/8591249/
+6 | Adnkronos | Scuola, scientifico da Vinci di Jesi è il 'migliore' d’Italia: classifica Eduscopio 2026 sui licei | https://www.adnkronos.com/cronaca/classifica-eduscopio-2026-migliori-licei_17aZxVw6uB1oUXsYRwu4ix
+7 | Il Fatto Quotidiano | Hydra, il pentito fa la lista di tutti gli appalti di Mafia spa in Lombardia: “Dai facchini per le scenografie della Scala ai parchi giochi per bambini” | https://www.ilfattoquotidiano.it/2026/12/03/hydra-pentito-pace-appalti-mafia-scala-lombardia-notizie/8590873/
+8 | Il Fatto Quotidiano | Il Garante della privacy pubblica il codice fiscale di due persone (e poi lo cancella). “Rischio violazione delle regole europee” | https://www.ilfattoquotidiano.it/2026/12/03/garante-privacy-codice-fiscale-fabrizio-corona-notizie/8591005/
+9 | Il Fatto Quotidiano | “Le persone con disabilità sono ancora viste come asessuate, ma tutti abbiamo il diritto di amare e desiderare” | https://www.ilfattoquotidiano.it/2026/12/03/disabilita-affettivita-locatelli-diritti-notizie/8585817/
+10 | Il Fatto Quotidiano | Giornata della disabilità, i diritti restano ancora sulla carta: pensioni sotto i 400 euro e meno di una persona su tre occupata | https://www.ilfattoquotidiano.it/2026/12/03/giornata-della-disabilita-i-diritti-restano-ancora-sulla-carta-pensioni-sotto-i-400-euro-e-meno-di-una-persona-su-tre-occupata/8589603/
+11 | Corriere Roma | «Il lago dei cigni» della compagnia European Classical ballet: 35 professionisti da tutto il mondo in scena al Teatro Orione | https://video.corriere.it/roma/il-lago-dei-cigni-della-compagnia-european-classical-ballet-35-professionisti-da-tutto-il-mondo-in-scena-al-teatro-orione/ea48a24d-0235-4d4c-86e3-8e0699c7axlk
+12 | Corriere Roma | Taglio dell'Irpef comunale, Rocca bacchetta Gualtieri: «Si poteva fare di più, ha avuto il braccino corto» | https://roma.corriere.it/notizie/cronaca/26_dicembre_03/taglio-dell-irpef-comunale-rocca-bacchetta-gualtieri-si-poteva-fare-di-piu-ha-avuto-il-braccino-corto-3f82689e-c485-44c1-9755-c7356633dxlk.shtml
+13 | Il Sole 24 Ore | Disabilità e lavoro, dal 2027 rincari del 13% su esoneri e sanzioni | https://www.ilsole24ore.com/art/disabilita-e-lavoro-2027-rincari-13percento-esoneri-e-sanzioni-AJoEcxZC
+14 | Corriere Roma | Ex deposito Atac, si fa avanti Santa Cecilia: «Non solo aule studio e concerti, ma spazi di inclusione» | https://roma.corriere.it/notizie/cronaca/26_dicembre_03/ex-deposito-atac-si-fa-avanti-santa-cecilia-non-solo-aule-studio-e-concerti-ma-spazi-di-inclusione-a599a1d7-a23f-4904-be20-3fb89ba5exlk.shtml
+15 | Corriere Roma | Traffico, a Natale si cambia: Ztl fino alle 20, più corse metro e tre bus gratuiti | https://roma.corriere.it/notizie/cronaca/26_dicembre_03/traffico-a-natale-si-cambia-ztl-fino-alle-20-piu-corse-metro-e-tre-bus-gratuiti-f07008ea-fdbf-4528-baeb-bef419ea9xlk.shtml
+16 | Il Sole 24 Ore | Von der Leyen da Meloni: i nodi sul tavolo, dal bilancio al futuro della maggioranza Ursula | https://www.ilsole24ore.com/art/von-der-leyen-meloni-nodi-tavolo-bilancio-futuro-maggioranza-ursula-AJMcRnZC
+17 | Il Sole 24 Ore | Treni, alle 21 di stasera scatta lo sciopero di 24 ore: cosa c’è da sapere | https://www.ilsole24ore.com/art/treni-21-stasera-scatta-sciopero-24-ore-cosa-c-e-sapere-AJgj5qZC
+18 | Corriere Roma | Le migliori scuole di Roma nella classifica Eduscopio 2026: medaglia d’oro ai licei Tasso e Righi. Le novità | https://roma.corriere.it/notizie/cronaca/26_dicembre_03/le-migliori-scuole-di-roma-nella-classifica-eduscopio-2026-medaglia-d-oro-ai-licei-tasso-e-righi-le-novita-1da0fd9e-2b66-4d50-9cfa-29522cad6xlk.shtml
+19 | Adnkronos | Missili in grado di 'arrivare' fino a Europa e Usa, l'obiettivo dell'Iran (con lo zampino della Russia) | https://www.adnkronos.com/internazionale/esteri/iran-russia-missili-balistici-usa-europa_3iqbGVlEP4NRLqNS1IUMzo
+20 | Il Sole 24 Ore | Caporalato, indagini verso le procure antimafia: cosa prevede il decreto Cortei | https://www.ilsole24ore.com/art/caporalato-indagini-le-procure-antimafia-cosa-prevede-decreto-cortei-AJVLEGaC
+21 | Adnkronos | Caso Garlasco, doppia inchiesta sul Ris di Parma: nel mirino l'indagine su Stasi | https://www.adnkronos.com/cronaca/caso-garlasco-inchieste-ris-parma-indagini-stasi_37JO1diFiBi6fIQs55Oh3k
+22 | Adnkronos | Caso Garlasco, la rivelazione del Tg1: altre 15 anomalie nelle analisi del Ris del 2007 | https://www.adnkronos.com/cronaca/caso-garlasco-tg1-dna-reperti-lavabo-ris_PQ9SwBX5WBuOblvi3lnCq
+23 | ANSA Lazio | Con Chanel Metiers d'Art sfila l'omaggio di Blazy a Roma | https://www.ansa.it/lazio/notizie/2026/12/02/con-chanel-metiers-dart-sfila-lomaggio-di-blazy-a-roma_1a23d669-bb9f-48c9-881f-ac3c9d69b350.html
+24 | ANSA Lazio | CalcioSociale lancia il Torneo 2026/27, presenti anche Roma e Lazio | https://www.ansa.it/lazio/notizie/2026/12/02/calciosociale-lancia-il-torneo-202627-presenti-anche-roma-e-lazio_f25c2b7b-9e7d-4312-8201-9622cad55314.html
+25 | Il Tempo | Il Giornale d’Italia, 125 anni di informazione libera e indipendente | https://www.iltempo.it/news/italpress/il-giornale-ditalia-125-anni-di-informazione-libera-e-indipendente/
+26 | Il Sole 24 Ore | Tasse sugli stili di vita, gli italiani guardano a Bruxelles: sono i più critici verso l’Ue, ma il 66,3% chiede più intervento sulla salute | https://www.ilsole24ore.com/art/tasse-stili-vita-italiani-guardano-bruxelles-sono-piu-critici-l-ue-ma-663percento-chiede-piu-intervento-salute-AJyPt5ZC
+27 | Il Tempo | Premiati i vincitori del bando 'Luoghi in Comune pazi, competenze e percorsi per i giovani' | https://www.iltempo.it/news/adnkronos/premiati-i-vincitori-del-bando-luoghi-in-comune-pazi-competenze-e-percorsi-per-i-giovani/
+28 | ANSA Lazio | Cortei: Piantedosi, il 12 dicembre altra giornata impegnativa | https://www.ansa.it/lazio/notizie/2026/12/02/cortei-piantedosi-il-12-dicembre-altra-giornata-impegnativa_4b749b05-4853-440c-9689-82b04d918619.html
+29 | ANSA Lazio | Dda Firenze e Caltanissetta procederanno insieme su nuovi elementi stragi | https://www.ansa.it/lazio/notizie/2026/12/02/dda-firenze-e-caltanissetta-procederanno-insieme-su-nuovi-elementi-stragi_044dc563-2c51-478b-a639-8f3db9de8058.html
+30 | Il Tempo | Calcio, scontri in autostrada. Divieto di trasferte per i tifosi di Napoli e Fiorentina | https://www.iltempo.it/news/sport/calcio-scontri-in-autostrada-divieto-di-trasferte-per-i-tifosi-di-napoli-e-fiorentina/
+31 | Il Tempo | Bpco, la giusta terapia personalizzata cambia la vita del paziente | https://www.iltempo.it/news/adnkronos/bpco-la-giusta-terapia-personalizzata-cambia-la-vita-del-paziente/
+32 | Il Tempo | Sindaco di Vasto Menna: "A2A partner strategico per energia, lavoro e futuro del territorio" | https://www.iltempo.it/news/adnkronos/sindaco-di-vasto-menna-a2a-partner-strategico-per-energia-lavoro-e-futuro-del-territorio/
+33 | AGI | I 'Re di Shenzhen' verso Montecitorio nel nuovo murale di TvBoy | https://www.agi.it/cronaca/news/2026-12-02/shenzhen-murale-tvboy-40278575/
+34 | ANSA Lazio | Arriva il Cantamondo 2027, 4 quartieri di Roma nel coro che debutta il 6 gennaio | https://www.ansa.it/lazio/notizie/2026/12/02/arriva-il-cantamondo-2027-4-quartieri-di-roma-nel-coro-che-debutta-il-6-gennaio_4571257d-4db4-4d9b-81a4-671d4bf0d2c6.html
+35 | AGI | Roma, frode da 5 milioni di euro sul reddito di cittadinanza: 4 arresti | https://www.agi.it/cronaca/news/2026-12-02/roma-reddito-cittadinanza-frode-arresti-40275849/
+36 | AGI | Gite fuori porta e mercatini per l'Immacolata, le previsioni meteo: niente pioggia ma atte... | https://www.agi.it/cronaca/news/2026-12-02/meteo-ponte-immacolata-40274060/
+37 | AGI | I lavoratori della sanità privata si incatenano davanti al Ministero: "Vogliamo un impegno concreto" | https://www.agi.it/cronaca/video/2026-12-01/lavoratori-sanita-privata-incatenati-40265638/
+38 | AGI | Emergenza abitativa a Roma, mancano 70mila alloggi | https://www.agi.it/cronaca/news/2026-12-01/piano-casa-roma-emergenza-40264765/
+[0m$ [0mps aux | grep -i "git commit" | grep -v grep | head -5; echo "---"; cd /Users/terkin/rim-dlia-svoikh && git config --get commit.gpgsign
+terkin           51691   0.0  0.5 494799232  86464   ??  S     9:00AM   0:00.53 /Users/terkin/.opencode/bin/opencode run --auto --model opencode/deepseek-v4.1-flash-free --title M-PM^PM-PM-2M-QM^BM-PM->M-PM-?M-PM->M-QM^AM-QM^B morning 2026-12-03-0900 M-PM-"M-PM-8 M-PM-?M-QM^@M-PM-0M-QM^FM-QM^NM-QM^TM-QM^H M-QM^C M-QM^@M-PM-5M-PM-?M-PM->M-PM-7M-PM-8M-QM^BM-PM->M-QM^@M-QM^VM-QM^W /Users/terkin/rim-dlia-svoikh (M-QM^AM-PM-0M-PM-9M-QM^B ucrainiroma.it + Telegram-M-PM-:M-PM-0M-PM-=M-PM-0M-PM-; @rim_dlia_svoih).\012M-PM-!M-PM-?M-PM->M-QM^GM-PM-0M-QM^BM-PM-:M-QM^C M-PM-?M-QM^@M-PM->M-QM^GM-PM-8M-QM^BM-PM-0M-PM-9 README.md M-QM^V M-PM-4M-PM->M-QM^BM-QM^@M-PM-8M-PM-<M-QM^CM-PM-9M-QM^AM-QM^O M-PM->M-PM-?M-PM-8M-QM^AM-PM-0M-PM-=M-PM->M-PM-3M-PM-> M-PM-?M-QM^@M-PM->M-QM^FM-PM-5M-QM^AM-QM^C. M-PM-#M-QM^AM-QM^O M-QM^BM-PM-5M-PM-:M-QM^AM-QM^BM-PM->M-PM-2M-PM-0 M-PM-?M-QM^@M-PM->M-PM-4M-QM^CM-PM-:M-QM^FM-QM^VM-QM^O M-bM^@M^T M-QM^CM-PM-:M-QM^@M-PM-0M-QM^WM-PM-=M-QM^AM-QM^LM-PM-:M-PM->M-QM^N (M-QM^AM-PM-0M-PM-9M-QM^B M-QM^BM-PM-0M-PM-:M-PM->M-PM-6 M-PM-<M-PM-0M-QM^T M-QM^VM-QM^BM-PM-0M-PM-;M-QM^VM-PM-9M-QM^AM-QM^LM-PM-:M-QM^C M-PM-2M-PM-5M-QM^@M-QM^AM-QM^VM-QM^N M-PM-2 content/it/).\012M-PM^]M-QM^VM-PM-:M-PM->M-PM-;M-PM-8 M-PM-=M-PM-5 M-PM-4M-QM^@M-QM^CM-PM-:M-QM^CM-PM-9 M-PM-2M-PM-<M-QM^VM-QM^AM-QM^B .env M-QM^V M-QM^BM-PM->M-PM-:M-PM-5M-PM-=M-PM-8.\012M-PM^SM-PM^^M-PM^[M-PM^^M-PM^RM-PM^]M-PM^U M-PM^_M-P\240M-PM^PM-PM^RM-PM^XM-PM^[M-PM^^ M-PM-$M-PM^^M-PM^ZM-PM-#M-PM-!M-PM-#: M-PM-?M-PM-8M-QM^HM-PM-5M-PM-<M-PM-> M-PM-"M-PM^FM-PM^[M-PM-,M-PM^ZM-PM^X M-PM-?M-QM^@M-PM-> M-P\240M-PM-8M-PM-< M-QM^V M-QM^BM-PM-5, M-QM^IM-PM-> M-PM-1M-PM-5M-PM-7M-PM-?M-PM->M-QM^AM-PM-5M-QM^@M-PM-5M-PM-4M-PM-=M-QM^LM-PM-> M-QM^AM-QM^BM-PM->M-QM^AM-QM^CM-QM^TM-QM^BM-QM^LM-QM^AM-QM^O M-PM-6M-PM-8M-QM^BM-QM^BM-QM^O M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V.\012M-PM^WM-PM^PM-PM^QM-PM^^M-P\240M-PM^^M-PM^]M-PM^UM-PM^]M-PM^^ M-QM^OM-PM-: M-PM-3M-PM->M-PM-;M-PM->M-PM-2M-PM-=M-QM^C M-QM^BM-PM-5M-PM-<M-QM^C: M-QM^AM-PM-2M-QM^VM-QM^BM-PM->M-PM-2M-QM^V M-PM-=M-PM->M-PM-2M-PM-8M-PM-=M-PM-8 (M-QM^AM-PM-0M-PM-<M-QM^VM-QM^BM-PM-8, M-PM-"M-QM^@M-PM-0M-PM-<M-PM-?, M-PM^_M-QM^CM-QM^BM-QM^VM-PM-=, M-PM-!M-QM^V, M-PM-2M-QM^VM-PM-9M-PM-=M-PM-0, M-PM^]M-PM^PM-PM-"M-PM^^, M-PM^QM-QM^@M-QM^NM-QM^AM-QM^AM-PM-5M-PM-;M-QM^L, M-PM^RM-PM-0M-QM^HM-PM-8M-PM-=M-PM-3M-QM^BM-PM->M-PM-=), M-PM-7M-PM-0M-PM-3M-PM-0M-PM-;M-QM^LM-PM-=M-PM->M-QM^CM-PM-:M-QM^@M-PM-0M-QM^WM-PM-=M-QM^AM-QM^LM-PM-:M-QM^V M-QM^BM-PM-0 M-PM-7M-PM-0M-PM-3M-PM-0M-PM-;M-QM^LM-PM-=M-PM->M-QM^VM-QM^BM-PM-0M-PM-;M-QM^VM-PM-9M-QM^AM-QM^LM-PM-:M-QM^V M-PM-=M-PM->M-PM-2M-PM-8M-PM-=M-PM-8, M-QM^OM-PM-:M-QM^IM-PM-> M-PM-2M-PM->M-PM-=M-PM-8 M-PM-=M-PM-5 M-PM-<M-PM-0M-QM^NM-QM^BM-QM^L M-PM-?M-QM^@M-QM^OM-PM-<M-PM->M-QM^W M-PM-?M-QM^@M-PM-0M-PM-:M-QM^BM-PM-8M-QM^GM-PM-=M-PM->M-QM^W M-PM-4M-QM^VM-QM^W M-PM-=M-PM-0 M-PM-;M-QM^NM-PM-4M-PM-8M-PM-=M-QM^C, M-QM^OM-PM-:M-PM-0 M-PM-6M-PM-8M-PM-2M-PM-5 M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V.\012M-PM^_M-PM->M-PM-;M-QM^VM-QM^BM-PM-8M-PM-:M-PM-0 M-bM^@M^T M-PM-;M-PM-8M-QM^HM-PM-5 M-PM-<M-QM^VM-QM^AM-QM^FM-PM-5M-PM-2M-PM-0: M-QM^@M-QM^VM-QM^HM-PM-5M-PM-=M-PM-=M-QM^O Comune di Roma / Regione Lazio, M-QM^OM-PM-:M-QM^V M-PM-7M-PM-<M-QM^VM-PM-=M-QM^NM-QM^NM-QM^BM-QM^L M-PM-?M-QM^@M-PM-0M-PM-2M-PM-8M-PM-;M-PM-0 M-PM-6M-PM-8M-QM^BM-QM^BM-QM^O M-PM-2 M-PM-<M-QM^VM-QM^AM-QM^BM-QM^V (M-QM^BM-QM^@M-PM-0M-PM-=M-QM^AM-PM-?M-PM->M-QM^@M-QM^B, M-QM^BM-PM-0M-QM^@M-PM-8M-QM^DM-PM-8, M-PM-4M-PM->M-PM-7M-PM-2M-PM->M-PM-;M-PM-8, M-QM^GM-PM-5M-QM^@M-PM-3M-PM-8, M-PM-?M-PM->M-QM^AM-PM-;M-QM^CM-PM-3M-PM-8, ZTL, M-PM-1M-QM^CM-PM-4M-QM^VM-PM-2M-PM-=M-PM-8M-QM^FM-QM^BM-PM-2M-PM->, M-PM-?M-PM-0M-QM^@M-PM-:M-PM-8).\012M-PM^TM-PM->M-PM-1M-QM^@M-PM-5 M-PM-?M-QM^VM-PM-4M-QM^EM-PM->M-PM-4M-QM^OM-QM^BM-QM^L: M-PM-?M-PM->M-PM-4M-QM^VM-QM^W M-QM^BM-PM-0 M-PM-2M-PM-8M-QM^AM-QM^BM-PM-0M-PM-2M-PM-:M-PM-8 M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V, M-PM-1M-PM-5M-PM-7M-PM-:M-PM->M-QM^HM-QM^BM-PM->M-PM-2M-PM-=M-QM^V M-PM-<M-PM->M-PM-6M-PM-;M-PM-8M-PM-2M-PM->M-QM^AM-QM^BM-QM^V, M-PM-=M-PM->M-PM-2M-QM^V M-PM-2M-QM^VM-PM-4M-PM-:M-QM^@M-PM-8M-QM^BM-QM^BM-QM^O, M-QM^@M-PM-8M-PM-=M-PM-:M-PM-8, M-QM^AM-QM^BM-QM^@M-PM-0M-PM-9M-PM-:M-PM-8 M-PM-9 M-QM^BM-QM^@M-PM-0M-PM-=M-QM^AM-PM-?M-PM->M-QM^@M-QM^B, M-QM^FM-QM^VM-PM-=M-PM-8/M-QM^BM-PM-0M-QM^@M-PM-8M-QM^DM-PM-8 M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V, M-PM-4M-PM-5M-PM-4M-PM-;M-PM-0M-PM-9M-PM-=M-PM-8 M-PM-4M-PM-;M-QM^O M-QM^@M-PM-5M-PM-7M-PM-8M-PM-4M-PM-5M-PM-=M-QM^BM-QM^VM-PM-2, M-PM-<M-QM^VM-QM^AM-QM^LM-PM-:M-QM^V M-PM-?M-PM->M-QM^AM-PM-;M-QM^CM-PM-3M-PM-8, M-PM-?M-PM->M-PM-3M-PM->M-PM-4M-PM-0/M-PM-5M-PM-:M-PM->M-PM-;M-PM->M-PM-3M-QM^VM-QM^GM-PM-=M-QM^V M-PM-=M-PM-5M-PM-4M-QM^VM-PM-;M-QM^V, M-PM-?M-PM->M-QM^@M-PM-0M-PM-4M-PM-8 M-PM-4M-PM-;M-QM^O M-PM-=M-PM->M-PM-2M-PM-0M-QM^GM-PM-:M-QM^VM-PM-2.\012M-PM-/M-PM-:M-QM^IM-PM-> M-PM-=M-PM->M-PM-2M-PM-8M-PM-=M-PM-0 M-QM^AM-PM-2M-QM^VM-QM^BM-PM->M-PM-2M-PM-0, M-PM-0M-PM-;M-PM-5 M-PM-<M-PM-0M-QM^T M-PM-?M-QM^@M-QM^OM-PM-<M-PM-8M-PM-9 M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-PM-9 M-PM-:M-QM^CM-QM^B (M-PM-=M-PM-0M-PM-?M-QM^@. M-PM-7M-PM-<M-QM^VM-PM-=M-PM-0 M-QM^FM-QM^VM-PM-= M-PM-=M-PM-0 M-PM-?M-PM-0M-PM-;M-QM^LM-PM-=M-PM-5 M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V, M-PM-7M-PM-0M-PM-:M-QM^@M-PM-8M-QM^BM-QM^BM-QM^O M-PM-2M-QM^CM-PM-;M-PM-8M-QM^FM-QM^V M-QM^GM-PM-5M-QM^@M-PM-5M-PM-7 M-QM^AM-PM-0M-PM-<M-QM^VM-QM^B) M-bM^@M^T M-PM-?M-PM->M-PM-4M-PM-0M-PM-2M-PM-0M-PM-9 M-PM-!M-PM^PM-PM^\M-PM^U M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-PM-9 M-PM-:M-QM^CM-QM^B, M-PM-0 M-PM-=M-PM-5 M-QM^AM-PM-0M-PM-<M-QM^C M-QM^AM-PM-2M-QM^VM-QM^BM-PM->M-PM-2M-QM^C M-PM-?M-PM->M-PM-4M-QM^VM-QM^N.\012M-PM^WM-PM-0M-PM-2M-PM-4M-PM-0M-PM-=M-PM-=M-QM^O: M-P\240M-PM^PM-PM^]M-PM^ZM-PM^^M-PM^RM-PM^XM-PM^Y M-PM^RM-PM^XM-PM^_M-PM-#M-PM-!M-PM^Z. M-PM^WM-QM^@M-PM->M-PM-1M-PM-8 M-QM^@M-QM^VM-PM-2M-PM-=M-PM-> M-PM^^M-PM^TM-PM^XM-PM^] M-PM-=M-PM->M-PM-2M-PM-8M-PM-9 M-PM-?M-PM->M-QM^AM-QM^B M-PM-7M-PM-0 M-QM^AM-QM^LM-PM->M-PM-3M-PM->M-PM-4M-PM-=M-QM^V M-bM^@M^T M-PM-?M-QM^@M-PM-> M-P\240M-PM-8M-PM-<.\0121) M-PM^WM-PM-0M-PM-?M-QM^CM-QM^AM-QM^BM-PM-8 python3 automation/collect.py M-QM^V M-PM-?M-PM-5M-QM^@M-PM-5M-PM-3M-PM-;M-QM^OM-PM-=M-QM^L automation/candidates.json (M-PM-4M-PM-6M-PM-5M-QM^@M-PM-5M-PM-;M-PM-0 Il Messaggero Roma, Corriere Roma, RomaToday M-QM^BM-PM->M-QM^IM-PM->).\0122) M-PM^TM-PM->M-PM-4M-PM-0M-QM^BM-PM-:M-PM->M-PM-2M-PM-> M-PM-?M-PM->M-QM^HM-QM^CM-PM-:M-PM-0M-PM-9 M-QM^C Google News RSS M-PM-7M-PM-0M-PM-?M-PM-8M-QM^BM-PM-8 M-PM-=M-PM-0 M-PM-:M-QM^HM-QM^BM-PM-0M-PM-;M-QM^B: M-BM-+Roma oggiM-BM-;, M-BM-+Roma eventi <M-PM-4M-PM-0M-QM^BM-PM-0>M-BM-;, M-BM-+Roma trasporti scioperoM-BM-;, M-BM-+Roma gratisM-BM-;, M-BM-+Roma apertura mostraM-BM-;. M-PM-$M-PM-0M-PM-:M-QM^BM-PM-8 M-PM-?M-QM^VM-PM-4M-QM^BM-PM-2M-PM-5M-QM^@M-PM-4M-PM-6M-QM^CM-PM-9 2+ M-PM-4M-PM-6M-PM-5M-QM^@M-PM-5M-PM-;M-PM-0M-PM-<M-PM-8 M-PM-0M-PM-1M-PM-> M-PM->M-QM^DM-QM^VM-QM^FM-QM^VM-PM-9M-PM-=M-PM-8M-PM-< M-QM^AM-PM-0M-PM-9M-QM^BM-PM->M-PM-<.\0123) M-PM^^M-PM-1M-PM-5M-QM^@M-PM-8 3M-bM^@M^S5 M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-QM^E M-QM^BM-PM-5M-PM-< M-PM-4M-PM-=M-QM^O (M-PM-?M-PM->M-PM-4M-QM^VM-QM^O/M-PM-2M-PM-8M-QM^AM-QM^BM-PM-0M-PM-2M-PM-:M-PM-0, M-PM-1M-PM-5M-PM-7M-PM-:M-PM->M-QM^HM-QM^BM-PM->M-PM-2M-PM-=M-PM-0 M-PM-<M-PM->M-PM-6M-PM-;M-PM-8M-PM-2M-QM^VM-QM^AM-QM^BM-QM^L, M-QM^BM-QM^@M-PM-0M-PM-=M-QM^AM-PM-?M-PM->M-QM^@M-QM^B M-PM-0M-PM-1M-PM-> M-QM^AM-QM^BM-QM^@M-PM-0M-PM-9M-PM-:, M-PM-?M-QM^@M-PM-0M-PM-:M-QM^BM-PM-8M-QM^GM-PM-=M-PM-0 M-PM-4M-QM^@M-QM^VM-PM-1M-PM-=M-PM-8M-QM^FM-QM^O M-PM-4M-PM-;M-QM^O M-PM-=M-PM->M-PM-2M-PM-0M-QM^GM-PM-:M-PM-0) M-QM^V M-PM-?M-PM->M-PM-4M-PM-0M-PM-9 M-PM-:M-PM->M-QM^@M-PM->M-QM^BM-PM-:M-PM-8M-PM-<M-PM-8 M-PM-1M-PM-;M-PM->M-PM-:M-PM-0M-PM-<M-PM-8.\0124) M-PM^]M-PM-5 M-PM-?M-PM->M-PM-2M-QM^BM-PM->M-QM^@M-QM^NM-PM-9 M-QM^BM-PM-5M-PM-<M-PM-8 M-PM-7 content/extra/ M-PM-7M-PM-0 M-PM->M-QM^AM-QM^BM-PM-0M-PM-=M-PM-=M-QM^V 2 M-PM-4M-PM-=M-QM^V.\0125) M-PM-!M-QM^BM-PM-2M-PM->M-QM^@M-PM-8 content/extra/<YYYY-MM-DD-slug>.md (M-PM-?M-PM->M-PM-2M-PM-=M-PM-8M-PM-9 M-QM^BM-PM-5M-PM-:M-QM^AM-QM^B), content/it/<slug>.md (M-QM^VM-QM^BM-PM-0M-PM-;M-QM^VM-PM-9M-QM^AM-QM^LM-PM-:M-PM-8M-PM-9 M-PM-?M-PM-5M-QM^@M-PM-5M-PM-:M-PM-;M-PM-0M-PM-4 M-QM^BM-PM->M-PM-3M-PM-> M-PM-6 M-PM-<M-PM-0M-QM^BM-PM-5M-QM^@M-QM^VM-PM-0M-PM-;M-QM^C), content/channel/<slug>-post.md (M-bM^IM-$1024 M-QM^AM-PM-8M-PM-<M-PM-2M-PM->M-PM-;M-PM-8, M-PM-?M-PM-5M-QM^@M-PM-5M-PM-2M-QM^VM-QM^@ len()).\0126) M-PM^TM-PM->M-PM-4M-PM-0M-PM-9 M-PM-7M-PM-0M-PM-?M-PM-8M-QM^A M-PM->M-PM-1M-PM-:M-PM-;M-PM-0M-PM-4M-PM-8M-PM-=M-PM-:M-PM-8 M-QM^C covers/generate.py (kicker/title/sub/date/accent/icon M-PM-7 M-PM-=M-PM-0M-QM^OM-PM-2M-PM-=M-PM-8M-QM^E), M-PM-7M-PM-3M-PM-5M-PM-=M-PM-5M-QM^@M-QM^CM-PM-9 PNG M-QM^GM-PM-5M-QM^@M-PM-5M-PM-7 python3 covers/generate.py M-QM^BM-PM-0 /opt/homebrew/bin/rsvg-convert -w 1080 -h 810.\0127) M-PM^WM-PM-0M-PM-?M-QM^CM-QM^AM-QM^BM-PM-8 python3 automation/site.py, M-PM-?M-PM->M-QM^BM-QM^VM-PM-< git add -A && git commit && git push origin main.\0128) M-PM^^M-PM-?M-QM^CM-PM-1M-PM-;M-QM^VM-PM-:M-QM^CM-PM-9: python3 publish.py file content/channel/<slug>-post.md --cover covers/<slug>.png\0129) M-PM^TM-PM->M-QM^GM-PM-5M-PM-:M-PM-0M-PM-9M-QM^AM-QM^O M-PM-1M-QM^VM-PM-;M-PM-4M-PM-0 GitHub Pages (gh api repos/terkin/rim-dlia-svoih/pages/builds) M-QM^V M-PM-7M-PM-0M-PM-?M-QM^CM-QM^AM-QM^BM-PM-8 python3 automation/indexnow.py.\01210) M-PM^_M-PM-5M-QM^@M-PM-5M-PM-2M-QM^VM-QM^@ M-PM-?M-PM->M-QM^AM-QM^B M-QM^GM-PM-5M-QM^@M-PM-5M-PM-7 https://t.me/s/rim_dlia_svoih M-QM^V M-PM-6M-PM-8M-PM-2M-QM^V URL M-QM^AM-PM-0M-PM-9M-QM^BM-QM^C.\012M-PM-/M-PM-:M-QM^IM-PM-> M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-QM^E M-PM-=M-PM->M-PM-2M-PM-8M-PM-= M-PM-<M-PM-0M-PM-;M-PM-> M-bM^@M^T M-PM-7M-QM^@M-PM->M-PM-1M-PM-8 M-PM-:M-PM->M-QM^@M-PM-8M-QM^AM-PM-=M-PM-8M-PM-9 evergreen-M-PM-?M-PM->M-QM^AM-QM^B M-PM-4M-PM-;M-QM^O M-PM-=M-PM->M-PM-2M-PM-0M-QM^GM-PM-:M-QM^VM-PM-2 M-QM^C M-P\240M-PM-8M-PM-<M-QM^V (M-PM-1M-PM-5M-PM-7 M-PM-?M-PM->M-PM-2M-QM^BM-PM->M-QM^@M-QM^VM-PM-2). M-PM-!M-PM-2M-QM^VM-QM^BM-PM->M-PM-2M-QM^V M-PM-=M-PM->M-PM-2M-PM-8M-PM-=M-PM-8 M-PM-=M-PM-5 M-PM-?M-QM^CM-PM-1M-PM-;M-QM^VM-PM-:M-QM^CM-PM-9 M-PM-=M-PM-0M-PM-2M-QM^VM-QM^BM-QM^L M-QM^OM-PM-: M-PM-7M-PM-0M-PM-?M-PM-0M-QM^AM-PM-=M-PM-8M-PM-9 M-PM-2M-PM-0M-QM^@M-QM^VM-PM-0M-PM-=M-QM^B.
+---
+true
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"\nconst queries = [\n  \"Roma oggi\",\n  \"Roma eventi 3 dicembre 2026\",\n  \"Roma trasporti sciopero\",\n  \"Roma gratis\",\n  \"Roma apertura mostra\",\n  \"Roma Ztl Natale 2026\",\n  \"Roma scuole Eduscopio 2026\"\n];\nconst out = {};\nfor (const q of queries) {\n  const url = \"https://news.google.com/rss/search?q=\" + encodeURIComponent(q) + \"&hl=it&gl=IT&ceid=IT:it\";\n  try {\n    const r = await fetch(url);\n    const t = await r.text();\n    const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,8).map(m=>{\n      const b=m[1];\n      const g=(tag)=>{const x=b.match(new RegExp(\"<\"+tag+\">([\\\\\\\\s\\\\\\\\S]*?)</\"+tag+\">\"));return x?x[1].replace(/<!\\\\[CDATA\\\\[|\\\\]\\\\]>/g,\"\"):\"\";};\n      return {title:g(\"title\"),date:g(\"pubDate\"),src:(b.match(/<source[^>]*>([\\\\s\\\\S]*?)<\\\\/source>/)||[])[1]||\"\"};\n    });\n    out[q]=items;\n  } catch(e) { out[q]=\"ERR \"+e.message; }\n}\nreturn JSON.stringify(out,null,1);\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"\nconst queries = [\n  \"Roma oggi\",\n  \"Roma eventi 3 dicembre 2026\",\n  \"Roma trasporti sciopero\",\n  \"Roma gratis\",\n  \"Roma apertura mostra\",\n  \"Roma Ztl Natale 2026\",\n  \"Roma scuole Eduscopio 2026\"\n];\nconst out = {};\nfor (const q of queries) {\n  const url = \"https://news.google.com/rss/search?q=\" + encodeURIComponent(q) + \"&hl=it&gl=IT&ceid=IT:it\";\n  try {\n    const r = await fetch(url);\n    const t = await r.text();\n    const parts = t.split(\"<item>\").slice(1, 9);\n    const items = parts.map(p => {\n      const title = (p.match(/<title>([\\s\\S]*?)<\\/title>/) || [])[1] || \"\";\n      const date = (p.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/) || [])[1] || \"\";\n      const src = (p.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/) || [])[1] || \"\";\n      return { title: title.replace(/<[^>]+>/g, \"\"), date, src };\n    });\n    out[q] = items;\n  } catch (e) { out[q] = \"ERR \" + e.message; }\n}\nreturn JSON.stringify(out, null, 1);\n"} 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md 
+[0m⚙ [0mexecute {"code":"\nconst queries = [\n  \"Roma piano mobilita Natale 2026 navette gratuite ZTL\",\n  \"Eduscopio 2026 Roma Tasso Righi\",\n  \"Luneur Park Natale dei Desideri 2026\",\n  \"Cantamondo 2027 Roma quartieri\",\n  \"Roma mostra Lancia 120\"\n];\nconst out = {};\nfor (const q of queries) {\n  const url = \"https://news.google.com/rss/search?q=\" + encodeURIComponent(q) + \"&hl=it&gl=IT&ceid=IT:it\";\n  const r = await fetch(url);\n  const t = await r.text();\n  const parts = t.split(\"<item>\").slice(1, 6);\n  out[q] = parts.map(p => ({\n    title: ((p.match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1]||\"\").replace(/<[^>]+>/g,\"\"),\n    link: (p.match(/<link>([\\s\\S]*?)<\\/link>/)||[])[1]||\"\",\n    date: (p.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1]||\"\",\n    src: (p.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[])[1]||\"\"\n  }));\n}\nreturn JSON.stringify(out,null,1);\n"} 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tinyfish "Luneur Park Natale dei Desideri 2026 programma date" 
+[0m◈ [0mWeb Search via Tinyfish "Roma piano mobilità Natale 2026 navette gratuite ZTL fino alle 20 pass 10 euro" 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://ilquotidianodellazio.it/roma-piano-mobilita-natale-2026-con-10-euro-viaggi-nei-festivi-e-parcheggi-gratis-tornano-anche-i-bus-gratuiti.html 
+[0m% [0mWebFetch https://romamobilita.it/primo-piano/festivita-2026-il-piano-della-mobilita-dal-5-dicembre 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tinyfish "Eduscopio 2026 Roma licei Tasso Righi Visconti Mamiani Cannizzaro classifica" 
+[0m◈ [0mWeb Search via Tinyfish "Cantamondo 2027 Roma coro multiculturale 6 gennaio Auditorium quartieri iscrizioni" 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://ilmessaggero.it/roma/metropoli/eduscopio_2026_classifica_migliori_licei_roma_quali_sono-9927546.html 
+[0m% [0mWebFetch https://ansa.it/lazio/notizie/2026/12/02/arriva-il-cantamondo-2027-4-quartieri-di-roma-nel-coro-che-debutta-il-6-gennaio_4571257d-4db4-4d9b-81a4-671d4bf0d2c6.html 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.luneurpark.it/ 
+[0m◈ [0mWeb Search via Tinyfish "Casina di Raffaello Bruno Munari TOC TOC 1945 mostra gratis orari" 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode&timezone=Europe%2FRome&forecast_days=7 
+[0m% [0mWebFetch https://www.romatoday.it/eventi/toc-toc-bruno-munari-mostra-casina-raffaello.html 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril -e "Luneur" -e "Munari" -e "Eduscopio" -e "Cantamondo" -e "Più Libri" -e "Piu Libri" -e "Christmas Mobility" -e "Free1" -e "Free 1" content/extra content/channel 2>/dev/null | sort
+content/channel/2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+[0m% [0mWebFetch https://askanews.it/2026/11/30/luneur-park-al-via-il-natale-dei-desideri-fino-al-6-gennaio 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/it/2026-12-02-rome-chanel-eco-natale-castel.md [90m[limit=60][0m
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -70 covers/generate.py
+def colosseum(accent: str) -> str:
+    # декоративні арки праворуч знизу
+    parts = [f'<g opacity="0.10" fill="none" stroke="{accent}" stroke-width="4">']
+    for i in range(6):
+        x = 690 + i * 64
+        parts.append(f'<path d="M{x} 790 L{x} 742 Q{x+22} 716 {x+44} 742 L{x+44} 790"/>')
+    parts.append('</g>')
+    return "".join(parts)
+
+
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "^COVERS\|^ICONS\|def icon\|^def \|icon\":" covers/generate.py | head -40; echo "---LAST ENTRIES---"; grep -n "file\": \"2026-12-0" covers/generate.py | tail -8
+8:COVERS = [
+16:        "icon": "home",
+25:        "icon": "metro",
+34:        "icon": "wallet",
+43:        "icon": "pin",
+52:        "icon": "doc",
+61:        "icon": "shield",
+70:        "icon": "pin",
+79:        "icon": "metro",
+88:        "icon": "doc",
+97:        "icon": "pin",
+106:        "icon": "doc",
+115:        "icon": "wallet",
+124:        "icon": "wallet",
+133:        "icon": "pin",
+142:        "icon": "doc",
+151:        "icon": "shield",
+160:        "icon": "wallet",
+169:        "icon": "home",
+178:        "icon": "wheel",
+187:        "icon": "frame",
+196:        "icon": "wallet",
+205:        "icon": "pin",
+214:        "icon": "mail",
+223:        "icon": "pin",
+232:        "icon": "pin",
+241:        "icon": "wheel",
+250:        "icon": "frame",
+259:        "icon": "metro",
+268:        "icon": "pin",
+277:        "icon": "frame",
+286:        "icon": "wheel",
+295:        "icon": "wheel",
+304:        "icon": "wheel",
+313:        "icon": "frame",
+322:        "icon": "wheel",
+331:        "icon": "wallet",
+340:        "icon": "pin",
+349:        "icon": "pin",
+358:        "icon": "pin",
+---LAST ENTRIES---
+325:        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+334:        "file": "2026-12-01-rome-weekend-cie-eur-tiziano",
+343:        "file": "2026-12-02-rome-chanel-eco-natale-castel",
+352:        "file": "2026-12-02-rome-weekend-terra-chiamo-goethe-presepe",
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py [90m[offset=1, limit=20][0m
+[0m→ [0mRead covers/generate.py [90m[offset=336, limit=28][0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -o '"accent": "[^"]*"' covers/generate.py | sort | uniq -c | sort -rn
+7 "accent": "#5FD3C4"
+   6 "accent": "#E5C07B"
+   5 "accent": "#FFB86B"
+   4 "accent": "#6EC1FF"
+   3 "accent": "#7BD88F"
+   2 "accent": "#FFD166"
+   2 "accent": "#FF6B6B"
+   2 "accent": "#A78BFA"
+   1 "accent": "#FFB020"
+   1 "accent": "#FF8A5B"
+   1 "accent": "#F4A261"
+   1 "accent": "#F2C14E"
+   1 "accent": "#F0A868"
+   1 "accent": "#C9A7FF"
+   1 "accent": "#8AB6FF"
+   1 "accent": "#7FB2F0"
+> build · deepseek-v4.1-flash-free
+I have enough verified material. Now I'll write the post (Ukrainian full text).
+[0m← [0mWrite content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md
+Created file successfully: content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-03-rome-natale-mobilita-scuole-munari.md
+Created file successfully: content/it/2026-12-03-rome-natale-mobilita-scuole-munari.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+Created file successfully: content/channel/2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-03-rome-natale-mobilita-scuole-munari-post.md'
+s=open(p,encoding='utf-8').read()
+print('len with trailing:',len(s))
+print('len stripped:',len(s.strip()))
+"
+len with trailing: 1055
+len stripped: 1054
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+Index: content/channel/2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+===================================================================
+--- content/channel/2026-12-03-rome-natale-mobilita-scuole-munari-post.md
++++ content/channel/2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+@@ -1,7 +1,7 @@
+ 🎄 **Рим, 3 грудня: різдвяний транспорт, рейтинг шкіл і Мунарі**
+ 
+-🚇 З 5.12 до 6.01 — безкоштовні шатли до центру: Free1 (Termini–largo Chigi, кожні 10 хв, 9–21), Free2 (Partigiani–largo Chigi, кожні 13 хв, 9–21), лінія 100 (Villa Borghese, 9–20). Проїзний Christmas Mobility Pass — 10 € на 17 святкових днів, з безкоштовними паркінгами перехоплення.
++🚇 З 5.12 до 6.01 — безкоштовні шатли до центру: Free1 (Termini–largo Chigi, кожні 10 хв, 9–21), Free2 (Partigiani–largo Chigi, кожні 13 хв, 9–21), лінія 100 (Villa Borghese, 9–20). Проїзний Christmas Mobility Pass — 10 € на 17 святкових днів.
+ 
+ ZTL Centro Storico і Tridente — 7–26.12, 6:30–20:00 щодня, крім 25.12. Метро підсилене у святкові суботи й свята; 8.12 — до 1:30. 24.12 транспорт до 21:00, 25.12 — 8:30–13:00 і 16:30–21:00, 31.12 — метро до 2:30.
+ 
+ 🎓 Eduscopio 2026: у Римі перші — класичний Tasso і науковий Righi. Повний список — на eduscopio.it.
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-03-rome-natale-mobilita-scuole-munari-post.md'
+s=open(p,encoding='utf-8').read()
+print('len stripped:',len(s.strip()))
+assert len(s.strip())<=1024, 'TOO LONG'
+print('OK')
+"
+len stripped: 1013
+OK
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -356,8 +356,17 @@
+         "date": "3–6 ГРУДНЯ 2026",
+         "accent": "#5FD3C4",
+         "icon": "pin",
+     },
++    {
++        "file": "2026-12-03-rome-natale-mobilita-scuole-munari",
++        "kicker": "РИМ З 5 ГРУДНЯ",
++        "title": ["ПЛАН", "НАТАЛЕ"],
++        "sub": "безкоштовні шатли · ZTL · школи · Мунарі",
++        "date": "3 ГРУДНЯ 2026",
++        "accent": "#6EC1FF",
++        "icon": "metro",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py 2>&1 | tail -3 && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-12-03-rome-natale-mobilita-scuole-munari.svg -o covers/2026-12-03-rome-natale-mobilita-scuole-munari.png && ls -la covers/2026-12-03-rome-natale-mobilita-scuole-munari.*
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-02-rome-chanel-eco-natale-castel.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-03-rome-natale-mobilita-scuole-munari.svg
+-rw-r--r--@ 1 terkin  staff  172633 Dec  3 09:05 covers/2026-12-03-rome-natale-mobilita-scuole-munari.png
+-rw-r--r--@ 1 terkin  staff    2928 Dec  3 09:05 covers/2026-12-03-rome-natale-mobilita-scuole-munari.svg
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-03-rome-natale-mobilita-scuole-munari.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 40 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 33 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free

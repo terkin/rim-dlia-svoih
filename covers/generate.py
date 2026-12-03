@@ -348,6 +348,24 @@ COVERS = [
         "accent": "#E5C07B",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-02-rome-weekend-terra-chiamo-goethe-presepe",
+        "kicker": "ВИХІДНІ 5–6 ГРУДНЯ",
+        "title": ["РИМ НА", "ВИХІДНІ"],
+        "sub": "La Terra chiamò · Goethe · вертеп · страйк",
+        "date": "3–6 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-03-rome-natale-mobilita-scuole-munari",
+        "kicker": "РИМ З 5 ГРУДНЯ",
+        "title": ["ПЛАН", "НАТАЛЕ"],
+        "sub": "безкоштовні шатли · ZTL · школи · Мунарі",
+        "date": "3 ГРУДНЯ 2026",
+        "accent": "#6EC1FF",
+        "icon": "metro",
+    },
 ]
 
 
