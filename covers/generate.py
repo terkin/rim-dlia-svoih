@@ -375,6 +375,15 @@ COVERS = [
         "accent": "#F0A868",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["МУЗЕЇ", "Й КОНЦЕРТ"],
+        "sub": "безкоштовні музеї · Еліза · еко-неділя · холод",
+        "date": "5–6 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "frame",
+    },
 ]
 
 

@@ -1,0 +1,1193 @@
+=== 2026-12-04 09:03:09 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the process.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  3 20:53 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  4 00:17 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  3 20:53 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  85 terkin  staff   2720 Dec  3 20:53 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  3 20:53 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra/ /Users/terkin/rim-dlia-svoikh/content/channel/ /Users/terkin/rim-dlia-svoikh/content/it/ 2>/dev/null | tail -80; date
+-rw-r--r--@  1 terkin  staff  1440 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+-rw-r--r--@  1 terkin  staff  1558 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+
+/Users/terkin/rim-dlia-svoikh/content/extra/:
+total 560
+drwxr-xr-x@ 36 terkin  staff   1152 Dec  3 20:52 .
+drwxr-xr-x@ 11 terkin  staff    352 Nov 10 10:19 ..
+-rw-r--r--@  1 terkin  staff   3656 Nov 10 10:18 2026-11-10-codice-fiscale.md
+-rw-r--r--@  1 terkin  staff   1443 Nov 10 09:31 2026-11-10-events.md
+-rw-r--r--@  1 terkin  staff   1242 Nov 10 14:31 2026-11-10-italy-military-aid.md
+-rw-r--r--@  1 terkin  staff   1521 Nov 10 08:57 2026-11-10-rent.md
+-rw-r--r--@  1 terkin  staff   1924 Nov 11 08:58 2026-11-11-lazio-irpef.md
+-rw-r--r--@  1 terkin  staff   6507 Nov 11 11:01 2026-11-11-rent-long-term.md
+-rw-r--r--@  1 terkin  staff   3129 Nov 12 08:53 2026-11-12-school-alerts.md
+-rw-r--r--@  1 terkin  staff   4274 Nov 13 11:13 2026-11-13-peace-talks-eu.md
+-rw-r--r--@  1 terkin  staff   3064 Nov 13 11:19 2026-11-13-weekend-14-15.md
+-rw-r--r--@  1 terkin  staff   3365 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 terkin  staff   3638 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 terkin  staff   4159 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 terkin  staff   3255 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff   3737 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff   3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff  10762 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  15072 Dec  3 09:04 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff  14057 Dec  3 20:52 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+
+/Users/terkin/rim-dlia-svoikh/content/it/:
+total 416
+drwxr-xr-x@ 36 terkin  staff   1152 Dec  3 20:53 .
+drwxr-xr-x@ 11 terkin  staff    352 Nov 10 10:19 ..
+-rw-r--r--@  1 terkin  staff   2753 Nov 10 10:19 2026-11-10-codice-fiscale.md
+-rw-r--r--@  1 terkin  staff   1162 Nov 10 09:54 2026-11-10-events.md
+-rw-r--r--@  1 terkin  staff    863 Nov 10 14:31 2026-11-10-italy-military-aid.md
+-rw-r--r--@  1 terkin  staff   1151 Nov 10 09:54 2026-11-10-rent.md
+-rw-r--r--@  1 terkin  staff   1419 Nov 11 08:58 2026-11-11-lazio-irpef.md
+-rw-r--r--@  1 terkin  staff   4409 Nov 11 11:01 2026-11-11-rent-long-term.md
+-rw-r--r--@  1 terkin  staff   2025 Nov 12 08:53 2026-11-12-school-alerts.md
+-rw-r--r--@  1 terkin  staff   2719 Nov 13 11:13 2026-11-13-peace-talks-eu.md
+-rw-r--r--@  1 terkin  staff   2320 Nov 13 11:19 2026-11-13-weekend-14-15.md
+-rw-r--r--@  1 terkin  staff   2459 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 terkin  staff   2607 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 terkin  staff   2939 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 terkin  staff   2389 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff   2527 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff   2733 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   3635 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   3033 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   3446 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   3928 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   4989 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   6517 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   5382 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   5618 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   6418 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   7417 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   5240 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   6192 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   6074 Nov 30 21:10 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff   8041 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff   7973 Dec  1 22:38 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff   7549 Dec  2 09:13 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff   7808 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  11241 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff   9554 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+Fri Dec  4 09:03:15 CET 2026
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git log --oneline -10 && git status --short
+4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
+16d9136 Пост: Рим 3.12 — план Натале, Eduscopio, Мунарі, Luneur, Cantamondo (uk+it)
+9f75889 content: 2 грудня — Chanel, екологічна неділя, безкоштовні свята, Castel
+e910aec Лог вечірнього випуску 1.12
+7971867 Вечірній випуск 1.12: CIE 5–6.12, Natale all'EUR, Тиціан, Caro Mercato, транспорт (uk+it)
+567387d Пост 1.12: Irpef, Villa Lante, парк Acqua Acetosa, Bird, метро B
+a0b090d Вечірній випуск 30.11: безкоштовні вихідні 2–6 грудня (Palladium, Fusolab, Unique Mkt, Ukulele Festival)
+cd88f75 Пост: Рим 30.11 — безкоштовний AntropoCine, Più Libri, Natale all'Auditorium, неділя без авто (uk+it)
+33631a5 Update evening run log for 29 Nov post
+99ee624 Пост: Рим 30.11–08.12 — страйк 4.12, безкоштовні музеї 6.12, Навона, Rigiocattolo, ялинка (uk+it)
+ M automation/logs/2026-12-03-1910-evening.log
+?? automation/logs/2026-12-04-0903-morning.log
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -40 automation/logs/2026-12-04-0903-morning.log
+-rw-r--r--@  1 terkin  staff   2459 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 terkin  staff   2607 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 terkin  staff   2939 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 terkin  staff   2389 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff   2527 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff   2733 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   3635 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   3033 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   3446 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   3928 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   4989 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   6517 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   5382 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   5618 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   6418 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   7417 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   5240 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   6192 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   6074 Nov 30 21:10 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff   8041 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff   7973 Dec  1 22:38 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff   7549 Dec  2 09:13 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff   7808 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  11241 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff   9554 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+Fri Dec  4 09:03:15 CET 2026
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git log --oneline -10 && git status --short
+4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
+16d9136 Пост: Рим 3.12 — план Натале, Eduscopio, Мунарі, Luneur, Cantamondo (uk+it)
+9f75889 content: 2 грудня — Chanel, екологічна неділя, безкоштовні свята, Castel
+e910aec Лог вечірнього випуску 1.12
+7971867 Вечірній випуск 1.12: CIE 5–6.12, Natale all'EUR, Тиціан, Caro Mercato, транспорт (uk+it)
+567387d Пост 1.12: Irpef, Villa Lante, парк Acqua Acetosa, Bird, метро B
+a0b090d Вечірній випуск 30.11: безкоштовні вихідні 2–6 грудня (Palladium, Fusolab, Unique Mkt, Ukulele Festival)
+cd88f75 Пост: Рим 30.11 — безкоштовний AntropoCine, Più Libri, Natale all'Auditorium, неділя без авто (uk+it)
+33631a5 Update evening run log for 29 Nov post
+99ee624 Пост: Рим 30.11–08.12 — страйк 4.12, безкоштовні музеї 6.12, Навона, Rigiocattolo, ялинка (uk+it)
+ M automation/logs/2026-12-03-1910-evening.log
+?? automation/logs/2026-12-04-0903-morning.log
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -60 content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md && echo "---CHANNEL---" && head -40 content/channel/2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+🎨 **Рим, 4–6 грудня: страйк у п'ятницю, Pop Art і безкоштовні вихідні**
+
+П'ятниця в Римі буде складною: 24-годинний загальний страйк зачепить транспорт, школи, дитсадки й медицину. Зате на вихідних місто віддає музеї безкоштовно, відкриваються дві великі виставки й працюють безкоштовні ярмарки. Ось що варто знати заздалегідь.
+
+**⚠️ П'ятниця 4 грудня — загальний страйк: транспорт, школи, садочки, лікарні**
+Страйк оголосили Cub, Sgb, Adl, Sbm, Cobas, Sgc, Unicobas, Usb, Orsa та Usi 1912 — він триває всю п'ятницю й охоплює державний і приватний сектор.
+
+**Транспорт.** Автобуси, трамваї, тролейбуси й метро Atac, приватні перевізники та Cotral (разом із Metromare й Roma Nord) їздять лише у «гарантовані вікна»: від початку денного руху до 8:30 і з 17:00 до 20:00. Решту дня — можливі зупинки.
+• Частина станцій метро може бути зачинена. У відкритих не гарантовані ескалатори, ліфти й підйомники для людей з інвалідністю.
+• Квиткові каси в метро можуть не працювати. Купуйте квиток онлайн або карткою в автобусі, трамваї чи на станції.
+• Паркінги перехоплення працюють. Bike box недоступні в усіх станціях, крім кінцевої Ionio на лінії B1.
+• Clicbus Atac може змінювати рейси — перевіряйте бронювання в застосунку.
+• Ніч із четверга на п'ятницю: можливі скасування автобусів «N». Ніч із п'ятниці на суботу — навпаки: «N» їздять, а денні лінії з рейсами після півночі (включно з метро) можуть перериватися.
+
+**Потяги.** Trenitalia, Trenord і Trenitalia Tper страйкують із 21:00 четверга 3 грудня 24 години. Регіональні поїзди гарантовані лише 6:00–9:00 і 18:00–21:00. Міжміські можуть скасовувати — не плануйте пересадку впритул.
+
+**Школи й садочки.** Кожен заклад вирішує сам: можливі скорочення уроків, відсутність частини вчителів і асистентів. Муніципальні ясла й дитсадки (0–6) попередили, що не гарантують ні заняття, ні нагляд, ні харчування, ні шкільний транспорт. Перевірте повідомлення своєї школи чи садочка зранку, перш ніж вирушати.
+
+**Медицина.** ASL Roma 1 попереджає: заплановані візити й аналізи можуть не відбутися. Гарантовані невідкладна допомога, реанімація, інтенсивна терапія, ургентні обстеження й пологовий блок. Віконця CUP можуть працювати повільніше — користуйтеся ReCUP 06 9939 або PagoPA.
+
+**Муніципальні офіси** працюють у мінімальному режимі: гарантовані лише реєстрація термінових актів і термінова допомога вдома. Пожежники не працюють з 9:00 до 13:00.
+
+Практично: перенесіть на інший день усе, що можна перенести, а якщо їхати конче потрібно — виходьте завчасно й майте запасний маршрут пішки.
+
+**🖼 5 грудня — світова прем'єра Luna P'Art у Museo del Genio**
+У Museo del Genio на Lungotevere della Vittoria 31 відкривається виставка, яку організатори називають «парком розваг для мистецтва»: сто оригінальних робіт Енді Воргола, Бенксі, Такасі Муракамі, KAWS, Демієна Герста, Shepard Fairey, Mr. Brainwash, Liu Bolin, TvBoy, Девіда Лашапеля й Марко Лодоли.
+
+Тринадцять просторів побудовані як атракціони: «Тунель кохання» з Муракамі, місто з LEGO поруч із фігурами KAWS, кімната підлітка часів Goldrake, окремий коридор Бенксі, кімната дзеркал, що деформують, ванна з кольоровими кульками й гігантська гірка. Усе майже повністю в приміщенні — гарний варіант на холодний або дощовий день.
+
+Виставка працює до 25 квітня 2027 року: вівторок–п'ятниця 10:00–19:00, субота й неділя 10:00–20:00, понеділок — закрито. Каса зачиняється за годину до кінця. Візит триває близько години. Квитки продають на Fever із прив'язкою до дати й часу; діти 0–3 років — безкоштовно, люди з інвалідністю — пільговий квиток, супровідник безкоштовно. На вихідних і в свята слоти розбирають швидко, тож краще бронювати заздалегідь.
+
+**✨ Art is Light на Gazometro: 80 000 м² світла до 9 січня**
+З п'ятниці 4 грудня Ostiense перетворюється на найбільший світловий майданчик міста: на 80 000 квадратних метрах навколо газгольдера — понад 60 робіт, інсталяції, світлові середовища й інтерактивні зони від більш ніж 20 міжнародних митців, серед них Мікеланджело Пістолетто, Анджело Бонелло, Марко Лодола, Маартен Баас і Альберт Гін.
+
+Головна подія — повернення «Luxometro» Бонелло: двадцять років тому він уперше перетворив газгольдер на світлову скульптуру, тепер його вдягли в понад 10 кілометрів LED, синхронізованих із музикою. Побачити це можна з усього Остієнсе, навіть не заходячи всередину.
+
+Друга причина йти — ковзанка, найбільша мультимедійна в Європі, у формі «Третього раю» Пістолетто: катаючись, відвідувачі самі домальовують «формулу творіння» на льоду. Маршрут поділений на три частини — Gallery, Over Size і Playable, тобто галерея, монументальні роботи й ігрові інсталяції.
+
+Адреса — via del Commercio 9/11, газгольдер Ostiense. Відкриття о 17:00, останній вхід за годину до закриття; працює до 9 січня 2027 року. Квитки — на Boxol, краще брати заздалегідь на вечір п'ятниці чи суботи. Найефектніше, звісно, після темряви.
+
+**🧒 Bamboom! у Fusolab — безкоштовний вікенд для дітей**
+5 і 6 грудня з 10:00 до 19:30 у Fusolab (viale della Bella Villa 96, Casilino) працює «маленький ярмарок для маленьких шибеників»: майстерні з дерева, робототехніки й LEGO, шовкографія, шиття, комікси, настільні й рольові ігри, ретроігри, аквагрим, кіно з попкорном і маркет хендмейду.
+
+Окремо — театр: у суботу «La fuga di Babbo Natale», у неділю «Canto di Natale». Ще одна причина зайти — книжковий куточок із 15 видавництвами: можна погортати книжки разом із дитиною й купити подарунок.
+
+Вхід вільний, але майстерні й вистави безкоштовні лише за бронюванням, максимум дві активності на людину за день; у кожної є мінімальний вік. Бронювати за телефоном або WhatsApp 320 450 6135. Це варіант на кілька годин, без квитків і без потреби їхати в центр.
+
+**🥂 Fiera del Panettone e del Pandoro — безкоштовний вхід в EUR**
+5 і 6 грудня з 10:00 до 20:00 в Hotel Cristoforo Colombo (via Cristoforo Colombo 710, EUR) проходить 19-та національна виставка панетоне й пандоро. Вхід вільний: можна дегустувати й купувати панетоне та пандоро від пекарів за помірними цінами.
+
+Цього року серед нагород — «Il Lievito di Pinocchio» до 200-річчя Карло Коллоді й приз за найкраще пакування. Переможців обирає публіка, голосуючи через QR-код у телефоні. Окрема експозиція — «Il Natale tra Memoria e Futuro»: подорож у різдвяні звички від 1925 до 2050 року.
+
+Практично: це найдешевший спосіб скуштувати десятки панетоне за один похід і взяти додому подарунок. У неділю до обіду людей менше, ніж після 16:00.
+
+**Коротко:** п'ятниця 4.12 — загальний страйк; Atac, приватні перевізники й Cotral їздять до 8:30 і 17:00–20:00; частина метростанцій може бути закрита; регіональні потяги — 6:00–9:00 і 18:00–21:00; ясла й дитсадки 0–6 не гарантують занять, харчування й транспорту; заплановані візити в ASL можуть скасувати. З 5.12 — Luna P'Art у Museo del Genio (Lungotevere della Vittoria 31, вт–пт 10–19, сб–нд 10–20, пн закрито, квитки на Fever). З 4.12 — Art is Light на Gazometro (via del Commercio 9/11, з 17:00 до 9.01, квитки Boxol). 5–6.12 — Bamboom! у Fusolab, вхід вільний, майстерні за броню. 5–6.12 — Fiera del Panettone, Hotel Cristoforo Colombo, 10–20, вхід вільний. Платно, якщо хочеться сцени: «Лускунчик» у Brancaccio (4–5.12 о 20:30, 6.12 о 16:00, від 32 €) і Патті Сміт в Auditorium 6.12. Синоптики обіцяють нову хвилю холоду до Іммаколати — можливий навіть сніг, тож стежте за прогнозом.
+
+Джерела: Roma Capitale (29.11 — офіційне повідомлення про страйк 4.12: 24 години, Atac, приватні перевізники, Cotral із Metromare й Roma Nord, гарантія до 8:30 і 17–20, нічні лінії, Clicbus, доступність станцій, квиткові каси, паркінги, bike box), RomaToday (3.12 — деталі страйку, потяги FS із 21:00 3.12, регіональні вікна 6–9 і 18–21; 3.12 — школи, ясла 0–6, муніципальні послуги, ASL Roma 1, пожежники 9–13; 3.12 — огляд 22 подій вихідних), Radio Roma (3.12 — Usi 1912, Unicobas, перелік постраждалих служб), Museo del Genio та RomaToday (5.12.2026–25.04.2027, Lungotevere della Vittoria 31, 100 робіт, 16 митців, 13 просторів, години, квитки Fever), iMusei di Roma (тривалість візиту, пільги, безкоштовний вхід 0–3), Art is Light і Live Official Rome (4.12.2026–9.01.2027, via del Commercio 9/11, 80 000 м², 60+ робіт, 20+ митців, Luxometro, ковзанка Пістолетто, відкриття о 17:00, квитки Boxol), RomaToday (Bamboom! 5–6.12, Fusolab, viale della Bella Villa 96, 10–19:30, вільний вхід, бронювання, телефон), Ostia TV і Radio Roma (XIX Fiera del Panettone e del Pandoro, Hotel Cristoforo Colombo, via Cristoforo Colombo 710, 5–6.12, 10–20, вільний вхід, нагороди, QR-голосування), Teatro Brancaccio (4–6.12, via Merulana 244, 20:30 і 16:00, квитки), Il Messaggero (3.12 — нова хвиля холоду, можливий сніг на Іммаколату, ординанс Гуальтьєрі).
+---CHANNEL---
+🎨 **Рим, 4–6 грудня: страйк, Pop Art і безкоштовні вихідні**
+
+⚠️ П'ятниця 4.12 — загальний страйк. Atac, приватні перевізники й Cotral їздять лише до 8:30 і 17:00–20:00; частина метростанцій може бути закрита, ліфти й ескалатори не гарантовані. Регіональні потяги — 6:00–9:00 і 18:00–21:00. Ясла й дитсадки 0–6 не гарантують занять, харчування й транспорту; заплановані візити в ASL можуть скасувати.
+
+🖼 З 5.12 — Luna P'Art у Museo del Genio: 100 робіт Воргола, Бенксі, Муракамі, KAWS, Герста. Вт–пт 10–19, сб–нд 10–20, пн закрито, квитки на Fever.
+
+✨ З 4.12 — Art is Light на Gazometro: 80 000 м² світла, Luxometro, ковзанка Пістолетто. З 17:00 до 9.01, квитки Boxol.
+
+🧒 5–6.12 — Bamboom! у Fusolab: майстерні, театр, LEGO. Вхід вільний, майстерні за броню.
+
+🥂 5–6.12 — Fiera del Panettone в EUR: дегустації, вхід вільний, 10–20.
+
+❄️ До Іммаколати синоптики обіцяють нову хвилю холоду — можливий навіть сніг.
+
+Повна версія: https://ucrainiroma.it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py [90m[limit=80][0m
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 37 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+items=d if isinstance(d,list) else d.get('items',d.get('candidates',[]))
+print(type(d), len(items))
+for i,c in enumerate(items):
+    print(i, '|', c.get('source'), '|', c.get('title'), '|', c.get('link','')[:100])
+"
+<class 'dict'> 37
+0 | Il Messaggero Roma | San Lorenzo, 19enne romano tenta di uccidere un 23enne: motivi di gelosia per una ragazza. La fuga e l'arresto | https://www.ilmessaggero.it/roma/centro_storico/san_lorenzo_tentato_omicidio_gelosia_carabinieri_arr
+1 | Il Messaggero Roma | Pizza al Taglio alla Romana, presentato il disciplinare in Senato per valorizzarne storia e autenticità | https://www.ilmessaggero.it/alimentazione/pizza_al_taglio_disciplinare_senato_api_associazione_pizze
+2 | Il Messaggero Roma | Le sagre e le feste nei dintorni di Roma sabato 5 e domenica 6 dicembre: dalla mosciarella al pangiallo, ecco dove andare | https://www.ilmessaggero.it/roma/metropoli/le_sagre_le_feste_dintorni_di_roma_sabato_5_domenica_6_di
+3 | Il Messaggero Roma | Cosa fare a Roma (anche gratis) venerdì 4, sabato 5 e domenica 6 dicembre? Dai musei gratuiti al bazaar per sognatori a Testaccio | https://www.ilmessaggero.it/roma/centro_storico/cosa_fare_roma_gratis_venerdi_4_sabato_5_domenica_6_
+4 | Il Messaggero Roma | Antonio Ranalli: ?Atlante della musica in Italia?: sulle note di Roma e delle altre città italiane | https://www.ilmessaggero.it/roma/eur/antonio_ranalli_atlante_musica_italia_sulle_note_di_roma_delle_
+5 | AGI | Sciopero generale per trasporti e scuola: stop a treni, bus e aerei. Tutti i servizi a ris... | https://www.agi.it/cronaca/news/2026-12-04/sciopero-generale-oggi-treni-scuola-bus-40296695/
+6 | Il Tempo | Sciopero generale trasporti e scuola, solito venerdì di disagi: la situazione | https://www.iltempo.it/news/attualita/sciopero-generale-trasporti-e-scuola-solito-venerdi-di-disagi-
+7 | Corriere Roma | Roma, freddo pungente e rischio ghiaccio: temperature minime di 1 grado, sotto la media stagionale | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/roma-freddo-pungente-e-rischio-ghiaccio-temp
+8 | Il Tempo | Comunicato Stampa: Luca Fossati lancia il Bestseller “Disarmo Interiore” | https://www.iltempo.it/news/press-release/comunicato-stampa-luca-fossati-lancia-il-bestseller-disarm
+9 | Corriere Roma | Tutela animali, nel nuovo regolamento del Comune di Roma c'è l'obbligo di pulire la pipì dei cani | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/tutela-animali-nel-nuovo-regolamento-del-com
+10 | Il Fatto Quotidiano | Arrestati militanti del centro sociale Askatasuna: 14 misure cautelari nell’inchiesta sugli scontri al corteo dopo lo sgombero | https://www.ilfattoquotidiano.it/2026/12/04/askatasuna-arrestati-militanti-scontri-notizie/8592755/
+11 | Corriere Roma | Natale, otto romani su 10 faranno i regali spendendo 213 euro a testa. Ma il 40% vorrebbe evitarli per risparmiare (e per le guerre) | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/natale-otto-romani-su-10-faranno-i-regali-sp
+12 | Adnkronos | Sciopero 4 dicembre, disagi per treni, bus e metro: cortei e manifestazioni – Diretta | https://www.adnkronos.com/internazionale/esteri/sciopero-generale-4-dicembre-2026-diretta_3xInwAQt4W
+13 | Il Fatto Quotidiano | Manovra, altri soldi per gli stadi: per Roma e Venezia in arrivo 55 milioni promessi da Salvini. Ma sono per i collegamenti con le stazioni | https://www.ilfattoquotidiano.it/2026/12/04/stadi-fondi-pubblici-manovra-roma-venezia-pietralata-sta
+14 | Il Fatto Quotidiano | New York, la tassa sulla seconda casa per i super ricchi presenta il conto: quanto pagano Trump, Taylor Swift e Jay-Z | https://www.ilfattoquotidiano.it/2026/12/04/new-york-la-tassa-sulla-seconda-casa-per-i-super-ricchi-
+15 | Il Fatto Quotidiano | Scuola, torna l’emergenza freddo. L’appello di una preside a Torino dopo un guasto: “Venite con sciarpa e guanti” | https://www.ilfattoquotidiano.it/2026/12/04/emergenza-freddo-scuole-proteste-notizie/8592203/
+16 | Il Fatto Quotidiano | In Sicilia arrivano i treni ibridi: come mettere una Ferrari tra le vigne | https://www.ilfattoquotidiano.it/2026/12/04/trasporti-sicilia-treni-crisi-commento/8591863/
+17 | Adnkronos | Caso Garlasco, dal Dna sugli slip alla cavigliera di Chiara: l'elenco dei consulenti di Stasi | https://www.adnkronos.com/cronaca/garlasco-stasi-revisione-consulenti-difesa-tracce-dna_jTnHbsc58pgW
+18 | Corriere Roma | Ponte dell'Immacolata, all’estero o in regione: in 600mila via da Roma, in arrivo turisti e freddo | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/ponte-dell-immacolata-all-estero-o-in-region
+19 | Corriere Roma | Le Pen vuole l'asse con Meloni: «Insieme rifaremo l'Europa». L'incontro tra le due leader ad Atreju | https://www.corriere.it/politica/26_dicembre_04/le-pen-asse-meloni-8a26164b-dfb9-4fde-aa01-f18e66b19
+20 | Il Sole 24 Ore | Legge di bilancio, il conto del semestre Ue italiano: pranzi di gala a 210 euro a persona e camere da 700 euro a notte | https://www.ilsole24ore.com/art/legge-bilancio-conto-semestre-ue-pranzi-gala-210-euro-persona-e-came
+21 | Adnkronos | Scandalo Nvidia, Huang ammette: "Credo che i nostri chip siano finiti in Cina" | https://www.adnkronos.com/internazionale/esteri/nvidia-huang-audizione-senato-rivelazioni_55f7yGQWu7
+22 | Adnkronos | Alex Fontana vince X Factor 2026, secondo posto per i Mad-Dog | https://www.adnkronos.com/spettacoli/x-factor-2026-vince-alex-fontana_1lpgUczNklcQOZsJ2bh5ZM
+23 | Adnkronos | Sciopero oggi 4 dicembre, trasporti a rischio: aerei e treni garantiti | https://www.adnkronos.com/economia/sciopero-4-dicembre-2026-treni-aerei-garantiti_1dnwjAGeoRlh0BmeSx
+24 | ANSA Lazio | Nuove regole per tutela animali a Roma, anche obbligo pulire pipì cani | https://www.ansa.it/lazio/notizie/2026/12/03/nuove-regole-per-tutela-animali-a-roma-anche-obbligo-pu
+25 | Il Sole 24 Ore | Sciopero generale oggi: trasporti, scuole e sanità a rischio. Ecco i servizi minimi garantiti | https://www.ilsole24ore.com/art/sciopero-generale-4-dicembre-trasporti-scuole-e-sanita-rischio-ecco-
+26 | ANSA Lazio | 'Regolamentare l'IA', l'appello dei Premi Nobel dal summit di Roma | https://www.ansa.it/lazio/notizie/2026/12/03/regolamentare-lia-lappello-dei-premi-nobel-dal-summit-d
+27 | Il Tempo | “Flussi Finiti”, a Milano una nuova tappa del Premio Acea Contemporanea | https://www.iltempo.it/news/italpress/flussi-finiti-a-milano-una-nuova-tappa-del-premio-acea-contemp
+28 | Il Tempo | Malattie rare, distrofia muscolare Fshd: a Roma confronto internazionale per nuove cure | https://www.iltempo.it/news/adnkronos/malattie-rare-distrofia-muscolare-fshd-a-roma-confronto-intern
+29 | AGI | Tragico giovedì sulle strade italiane, 4 morti sulla A4. Maxi tamponamento tra 50 mezzi ne... | https://www.agi.it/cronaca/news/2026-12-03/nebbia-ghiacci-maxi-tamponamento-verona-40287314/
+30 | AGI | Tragedia sull'autostrada A4, auto contro un tir: quattro morti | https://www.agi.it/cronaca/news/2026-12-03/incidente-autostrada-torino-trieste-40292049/
+31 | ANSA Lazio | Lazio e Unicef insieme per il "Regalo Sospeso" con Frattesi e Goldoni testimonial | https://www.ansa.it/lazio/notizie/2026/12/03/lazio-e-unicef-insieme-per-il-regalo-sospeso-con-fratte
+32 | ANSA Lazio | Sanità privata, sindacati sospendono presidio, bene 'incontro con Rocca' | https://www.ansa.it/lazio/notizie/2026/12/03/sanita-privata-sindacati-sospendono-presidio-bene-incon
+33 | Il Tempo | Farmaci, Murelli (Lega): "Cittadini ai tavoli, innovazione sia equa e accessibile" | https://www.iltempo.it/news/adnkronos/farmaci-murelli-lega-cittadini-ai-tavoli-innovazione-sia-equa-
+34 | ANSA Lazio | Giuristi cattolici, incontro nazionale a Roma, il 10 dicembre dal Papa | https://www.ansa.it/lazio/notizie/2026/12/03/giuristi-cattolici-incontro-nazionale-a-roma-il-10-dice
+35 | AGI | Sanità, a Roma i droni trasportano sangue, tessuti e dispositivi salvavita (VIDEO) | https://www.agi.it/cronaca/news/2026-12-03/roma-drone-sanita-trasporto-sangue-40286815/
+36 | AGI | Famiglia nel bosco, "uno dei bimbi è stato vittima di bullismo a scuola" | https://www.agi.it/cronaca/news/2026-12-03/famiglia-bosco-bullismo-40287045/
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Roma oggi\",\n  \"Roma eventi 4 dicembre 2026\",\n  \"Roma gratis 5 6 dicembre\",\n  \"Roma regolamento animali cani pipì\",\n  \"Roma sagre 5 6 dicembre\",\n  \"Roma ponte Immacolata trasporti\",\n];\nconst out = [];\nfor (const q of qs) {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  try {\n    const r = await fetch(url);\n    const t = await r.text();\n    const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,8).map(m=>{\n      const b=m[1];\n      const title=(b.match(/<title>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/title>/)||[])[1];\n      const date=(b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1];\n      const link=(b.match(/<link>([\\s\\S]*?)<\\/link>/)||[])[1];\n      return {title,date,link};\n    });\n    out.push({q, items});\n  } catch(e) { out.push({q, error:String(e)}); }\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs=[\"Christmas Mobility Pass Roma abbonamenti parcheggi ZTL\",\"Roma raccolta ingombranti 5 6 dicembre 2026\",\"Via Nola chiusa 4 9 dicembre Acea\",\"Roma luminarie albero piazza di Spagna 4 dicembre\"];\nconst out=[];\nfor(const q of qs){\n  const url=`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  const t=await (await fetch(url)).text();\n  const items=[...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6).map(m=>{\n    const b=m[1];\n    return {\n      title:(b.match(/<title>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/title>/)||[])[1],\n      date:(b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1],\n      src:(b.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[])[1],\n      desc:(b.match(/<description>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/description>/)||[])[1]?.replace(/<[^>]+>/g,' ').slice(0,400)\n    };\n  });\n  out.push({q,items});\n}\nreturn out;"} 
+[0m⚙ [0mexecute {"code":"const urls = [\n \"https://www.romamobilita.it/it/media/news/a-natale-scegli-come-muoverti\",\n \"https://romamobilita.it/it/media/news/a-natale-scegli-come-muoverti\",\n \"https://www.comune.roma.it/web/it/notizia.page?contentId=NVT730163\",\n];\nconst res=[];\nfor (const u of urls){\n  try{const r=await fetch(u); res.push({u,status:r.status,body:(await r.text()).slice(0,1500)});}\n  catch(e){res.push({u,error:String(e)});}\n}\nreturn res;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const links = {\n mobility:\"https://news.google.com/rss/articles/CBMihgFBVV95cUxPeDBQR0VubTFxUkFPYjllNDg4MkFEUUpNbXZCdlZfenR2MV8tZUYxdGlWQ01vZng3aWxzbFRLZ0ZlOW16UGRTeG04ek05d00wZm41SkhJNUY4eG5VSnNva2JqbmluSUhYU1Jjdi1rZzhPWWdYUHRqSzZkekhXMUVGQXRQQ0lHQQ?oc=5\",\n ingombranti:\"https://news.google.com/rss/articles/CBMilgFBVV95cUxOUkNScHA3czVWSzhFcVd1Sk5TemgwUnc3ak5vbW1ua0Q4czE0VG9jejVYWk5OM0tfay1qX3NudG1LOUdwTWpSeXQtQUVSRTQ0c3p3X0pxcVRVdlQxV3lNdnBRUjhPWWJxakR0TWVEM00wM1pSRVJZNW1oa2kwVllTVUc0YnpVR0F0SXd2ZkZiQjRPOEowMkE?oc=5\",\n nola:\"https://news.google.com/rss/articles/CBMie0FVX3lxTE5GZ3pOcUNDMkVsSVV0clpFcUl5MFR4SFkwZXpzemZ5R2prei1vOEtRRjJpZFI5UWVETUhfSG96aGNmRUVHNFVycVpXRmoyUUJwalBaUzBjb3RyMUlhRUZwMzJNSlk0VV9MR09TOEJ5eGc0WFRJX0MwYWJNUQ?oc=5\",\n sagre:\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNWwyQ0dBODdBbWs5OHloT3laaERvVVRYaVNCdDU1bjdhRzlBYmFMN1V3UnJQVGgyUXRlRTlLbDdLMFpVMTJGQ3Nmb1pUM3ZNWll2WmtESVQyYl9yaV9WMF95NHAyRTU1SUczekJjeHp6Nm5QQy1saUV2R2JjOUczTGlyaVZIRDBSMXp3VW0wOUc0d1FjVnA4QkZORktEdThCMHh2NVM2cWhJU2JCekwzTWpfek9wdWNnUlhn0gGzAUFVX3lxTFBSekpyYTZ1SmJYc3FQblp3TG5URGNXc2FORjA0cGV2NmV5ZmVEaDJyNmszQXdiSl9ROWhRY3VCRGtvNmtwU2kzTHBmVXlYZVZ4ZVlHXzJQb3VwcV84cXJ2SExFWjBQZWlzR05KRE8zUWlYYldBTUVuMVVfU285bjBoRFgtb1czT3RfQ2VEY19jb0hVMHFfNmhGeXlkZ0lYNUttR1lScWhpZE1lNDlNRU9nV2ZR?oc=5\",\n albero:\"https://news.google.com/rss/articles/CBMijwFBVV95cUxNd3RuaHJWNEpvNXZkYnZmWHF0LXZibGdoWHo1Mmh2NmVpcDMtMzdnT1R5OVdhSWN4aF9qWVp5Y2otR0tTeFplVzRCU0t1UVNoYms5WjVtZmN2Vmc5TFNHS2h1RXIxRWVodkRndnktSnBydk9lMHN5dWM5NDBfQW1fX1JwY1Fjb19XVWJ2UVcxdw?oc=5\",\n cani:\"https://news.google.com/rss/articles/CBMioAJBVV95cUxPY0dROWNRWGZuYk9TRV94VlJyOUt0OHI4bFp1UDRrRGthV0VKQjNLUlo1Rm9yb19LeFhCTmJiVnRYaTVNX29TSVAtdEpGaHREamY2S3hxZXpueTUyT3J1SlA5d2EzMDByaVZYT19Pa25TYURfV2Vtb3JiZjVFRUZqbTNxLXNidjRPSlBVRU01WTdIR0JSOTl2ZW1XT19hSzZCXzNQRm5iMDF0ZDBkNmVBYXJhSDhRaVowX1VFUGp0anFkYnAyVzBmUXpYUjdQS1FzUzJoSmZPTmx5cU95WHZuQzgxQlJlWlFPaWZ0TUpMamhPdWs3TTgycWJpMHZNNlRvUzBrY2JURUM4dURaT3FRWVlINmJWSnYzN2szanFkN2zSAaYCQVVfeXFMTV9UNUFRWS05RnR2RG9DT0I0RkM3R1pMNmIyWVpITGM2bnpxNkpyLWZEYnFWd3cxM2trRnZBZVpydTZEX3FhV25DZmhpSjFzZEpvQmw0VE90N09pam54QnB2NUc0ekQ4Ukp0Smo4RkhTSWNaMWV1TlZFaEpaTVMzV1ZKbFN0ZEhHcEVtc2o3ZFdzOUdjaUo3cXRqVkNRbklhWjJ5WFJUUXJVLWFEYzhyeXhJQ25CV0kwWFNjb0ZLWFVZY2hZSWFYai1WZVVaVEhlYkZxVXkxa1FGRjlDVElDU2w4ZzE0SEZScDhXTDN1RnVBMWdpWUtCUGZTbGdoMEUwQlBpeW40Qnk4d0liUm0xSHZ4S3Y4ODlPemVlNW04a1BtUmN5NFh3?oc=5\"\n};\nconst out={};\nfor(const [k,u] of Object.entries(links)){\n  try{\n    const r=await fetch(u,{redirect:'follow'});\n    const t=await r.text();\n    out[k]={status:r.status,final:r.url,len:t.length,head:t.slice(0,300)};\n  }catch(e){out[k]={err:String(e)};}\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\"https://www.romatoday.it/\",\"https://www.romatoday.it/cronaca/\",\"https://www.romatoday.it/eventi/\"];\nconst out={};\nfor(const u of urls){\n  try{\n    const r=await fetch(u);\n    const t=await r.text();\n    out[u]={status:r.status,len:t.length,links:[...t.matchAll(/href=\"(https:\\/\\/www\\.romatoday\\.it\\/[^\"]+)\"[^>]*>([^<]{10,140})</g)].slice(0,200).map(m=>({u:m[1],t:m[2].trim()}))};\n  }catch(e){out[u]={err:String(e)};}\n}\n// filter relevant\nconst all=[];\nfor(const k in out){ if(out[k].links) for(const l of out[k].links) all.push(l); }\nconst kw=/mobility|mobilit|ingombrant|nola|sagre|albero|luminarie|can[i]|natale|ztl|parcheggi|metro|bus/i;\nreturn all.filter(l=>kw.test(l.t)||kw.test(l.u)).slice(0,60);"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36" "https://www.romatoday.it/" -o rt.html; ls -la rt.html; head -c 500 rt.html
+-rw-r--r--@ 1 terkin  wheel  914413 Dec  4 09:37 rt.html
+<!DOCTYPE html>
+
+
+
+<html lang="it" data-experiment="b" 
+ 
+ 
+ 
+
+ data-premium--available-plus 
+
+ 
+
+ 
+
+
+
+
+
+data-context="web"  >
+  
+  <head>
+    <script>
+~function(sDomain){sDomain=sDomain?(""+sDomain).trim():"";if(!sDomain)return null;if(location.hostname.split(".").splice(-2).join(".").toLowerCase()==sDomain.split(".").splice(-2).join(".").toLowerCase())return false;location.replace(location.protocol+"//"+sDomain+location.pathname+location.search+(location.search?"&":"?")+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re
+h=open('rt.html',encoding='utf-8',errors='ignore').read()
+links=re.findall(r'href="(https://www\.romatoday\.it/[^"]+)"[^>]*>(.*?)</a>',h,re.S)
+seen=set()
+for u,t in links:
+    t=re.sub('<[^>]+>','',t).strip()
+    if not t or len(t)<10: continue
+    if u in seen: continue
+    seen.add(u)
+    if re.search(r'mobilit|ingombrant|nola|sagre|albero|luminarie|cani|natale|ztl|parcheggi|metro|sciopero',u+t,re.I):
+        print(t[:130],'|',u)
+EOF
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && grep -o 'href="[^"]*"' rt.html | grep -Ei 'mobilit|ingombrant|nola|sagre|albero|luminarie|cani|natale|ztl|sciopero' | head -40
+href="/attualita/sciopero-mezzi-oggi-4-dicembre-2026-roma.html"
+href="/attualita/sciopero-mezzi-oggi-4-dicembre-2026-roma.html"
+href="/attualita/raccolta-rifiuti-ingombranti-roma-5-6-dicembre-2026.html"
+href="/attualita/raccolta-rifiuti-ingombranti-roma-5-6-dicembre-2026.html"
+href="/economia/ragali-natale-romani-confcommercio-crisi-caro-vita-video.html"
+href="/economia/ragali-natale-romani-confcommercio-crisi-caro-vita-video.html"
+href="/economia/ragali-natale-romani-confcommercio-crisi-caro-vita-video.html"
+href="/economia/ragali-natale-romani-confcommercio-crisi-caro-vita-video.html"
+href="/economia/ragali-natale-romani-confcommercio-crisi-caro-vita-video.html"
+href="/zone/montesacro/conca-d-oro/ztl-fascia-verde-varco-aperto-conca-d-oro-cosa-succede.html"
+href="/zone/montesacro/conca-d-oro/ztl-fascia-verde-varco-aperto-conca-d-oro-cosa-succede.html"
+href="/notizie/cecchignola"
+href="/eventi/cultura/eventi-gratuiti-auditorium-roma-natale.html"
+href="/eventi/cultura/eventi-gratuiti-auditorium-roma-natale.html"
+href="/eventi/cultura/natale-spettacoli-gratuiti-roma-onorato-4-27-dicembre-2026.html"
+href="/eventi/cultura/natale-spettacoli-gratuiti-roma-onorato-4-27-dicembre-2026.html"
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for u in "https://www.romatoday.it/attualita/raccolta-rifiuti-ingombranti-roma-5-6-dicembre-2026.html" "https://www.romatoday.it/zone/montesacro/conca-d-oro/ztl-fascia-verde-varco-aperto-conca-d-oro-cosa-succede.html" "https://www.romatoday.it/eventi/cultura/natale-spettacoli-gratuiti-roma-onorato-4-27-dicembre-2026.html"; do n=$(echo "$u" | md5); curl -sL -A "Mozilla/5.0" "$u" -o "art-$n.html"; echo "$u -> art-$n.html $(wc -c < art-$n.html)"; done
+zsh:1: command not found: md5
+https://www.romatoday.it/attualita/raccolta-rifiuti-ingombranti-roma-5-6-dicembre-2026.html -> art-.html   923217
+zsh:1: command not found: md5
+https://www.romatoday.it/zone/montesacro/conca-d-oro/ztl-fascia-verde-varco-aperto-conca-d-oro-cosa-succede.html -> art-.html   921301
+zsh:1: command not found: md5
+https://www.romatoday.it/eventi/cultura/natale-spettacoli-gratuiti-roma-onorato-4-27-dicembre-2026.html -> art-.html   936547
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0" "https://www.romatoday.it/attualita/raccolta-rifiuti-ingombranti-roma-5-6-dicembre-2026.html" -o ing.html && curl -sL -A "Mozilla/5.0" "https://www.romatoday.it/zone/montesacro/conca-d-oro/ztl-fascia-verde-varco-aperto-conca-d-oro-cosa-succede.html" -o ztl.html && curl -sL -A "Mozilla/5.0" "https://www.romatoday.it/eventi/cultura/natale-spettacoli-gratuiti-roma-onorato-4-27-dicembre-2026.html" -o onorato.html && python3 - <<'EOF'
+import re,html
+for f in ['ing.html','ztl.html','onorato.html']:
+    h=open(f,encoding='utf-8',errors='ignore').read()
+    m=re.search(r'<article[\s\S]*?</article>',h)
+    body=m.group(0) if m else h
+    body=re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>','',body)
+    txt=html.unescape(re.sub(r'<[^>]+>','\n',body))
+    lines=[l.strip() for l in txt.split('\n') if l.strip()]
+    print('=====',f)
+    print('\n'.join(lines)[:6000])
+EOF
+===== ing.html
+Attualità
+Castel di Leva
+/ Largo Montanari
+La raccolta dei rifiuti ingombranti a Roma sabato 5 e domenica 6 dicembre
+Nel fine settimana nella Capitale torna l'appuntamento Ama. Ecco tutte le postazioni aperte durante il weekend e di cosa ci si potrà disfare
+Redazione
+03 dicembre 2026 18:05
+Facebook
+WhatsApp
+-->
+Centro di raccolta di rifiuti ingombranti a Roma (foto d'archivio)
+Sabato 5 e domenica 6 dicembre a Roma torna “Ama il Tuo Quartiere – Giornate del Riciclo” la raccolta straordinaria gratuita di rifiuti ingombranti, elettronici e speciali organizzata da Ama in collaborazione con il Tgr Lazio Rai.
+In quali municipi di Roma saranno attive le postazioni di raccolta
+Come riporta il sito di Ama per il fine settimana del 5 e 6 dicembre saranno a disposizione dei cittadini le postazioni dei municipi I, III, IV, VI, VII, IX, X, XII, XIII, XIV e XV. Qui ci si potrà liberare, dalle ore 08:00 alle 12:30, dei rifiuti che non possono essere conferiti nei cassonetti.
+Dove si trovano i punti di raccolta e cosa si può consegnare
+Nella giornata di domenica 6 dicembre i cittadini si potranno disfare di materiali ingombranti, legno, metallo, RAEE, abiti usati, prodotti tessili, accessori di abbigliamento nelle postazioni di via Colleverde (mun IV), via Luigi Lavazza (mun VI), via Anagnina (mun VII), largo Montanari (mun IX), via di Dragone (mun X), via Ildebrando della Giovanna (mun XII), via Superga (mun XIV).
+Sabato 5 dicembre invece si potranno consegnare anche sfalci e potature nei centri di piazza Vittorio Emanuele II (mun I), via Salaria (mun III), via Guglielmo Guasta (mun IX), via Luciano Laurenzi (mun X), via Vezio Crisafulli (mun XIII), via di Grottarossa (mun XV).
+Scegli
+RomaToday
+come fonte preferita su Google News
+Leggi tutte le
+inchieste e gli approfondimenti
+Vuoi navigare
+senza pubblicità
+? Scopri come fare
+© Riproduzione riservata
+Facebook
+Twitter
+WhatsApp
+Email
+Redazione
+03 dicembre 2026 18:05
+Facebook
+WhatsApp
+Si parla di
+raccolta rifiuti ingombranti
+Sullo stesso argomento
+attualita
+Sciopero mezzi a Roma oggi 4 dicembre: bus, metro, Cotral e treni a rischio. I dettagli
+===== ztl.html
+Conca d'oro
+Conca d'Oro
+/ Largo Valtournanche
+Ztl fascia verde, il varco è "aperto" e il quartiere è nel panico per paura delle multe
+Una foto pubblicata sui social ha fatto credere agli automobilisti che il Comune avesse iniziato a elevare multe per chi entra nella Ztl fascia verde con automobili inquinanti
+Matteo Torrioli
+Giornalista RomaToday
+03 dicembre 2026 15:28
+Facebook
+WhatsApp
+-->
+Il varco acceso - Foto FB Conca d'Oro
+È bastato vedere il varco acceso con la scritta “Ztl aperta” per scatenare il panico nel quartiere. C’era chi pensava che, senza avvisare i cittadini, il Comune avesse attivato i controlli elettronici lungo il perimetro della Ztl fascia verde. La realtà, però, è ben diversa: gli automobilisti, anche quelli con auto inquinanti, possono continuare a circolare tranquillamente.
+Panico a Conca d’Oro per il varco acceso
+Una foto pubblicata sui social, specialmente nei gruppi di quartiere, ha scatenato il panico. Siamo su largo Valtournanche, nel quartiere Conca d'oro. Qui, come in tante altre zone di Roma, sono stati posizionati i varchi elettronici che, un domani, controlleranno gli accessi alla Ztl fascia verde.
+LA MAPPA DELLA ZTL FASCIA VERDE
+Attualmente, infatti, in virtù dell’
+ordinanza
+firmata dal sindaco di Roma, Roberto Gualtieri, ha stabilito limitazioni di accesso e di circolazione nella Ztl fascia verde dal 1° novembre 2026 al 31 ottobre 2027. Dal lunedì al sabato, dalle ore 00:00 alle ore 24:00 (quindi per l’intera giornata), esclusi i giorni festivi infrasettimanali, non possono circolare gli autoveicoli alimentati a benzina e a gasolio classificati "pre euro 1", "euro 1" ed "euro 2" e gli autoveicoli alimentati a gasolio pre euro 1, euro 1, euro 2 e euro 3. Divieti anche per ciclomotori e motoveicoli alimentati a benzina e gasolio pre euro 1 ed euro 1. Sono previste diverse deroghe come per i mezzi dotati del contrassegno disabili, mezzi di soccorso o delle forze dell’ordine. La peculiarità, però, di questa ordinanza è che, di fatto, è un provvedimento che non comporta conseguenze per gli automobilisti visto che i varchi elettronici, quelli che dovrebbero sanzionare i transiti con i veicoli più inquinanti, sono, da sempre,
+rimasti spenti
+.
+Varco acceso per il conteggio
+Nella giornata di mercoledì 2 dicembre, invece, a Conca d’Oro è stato notato un varco acceso con la dicitura “Ztl opened”. La foto è stata pubblicata sui social e i residenti si sono scatenati. Sono arrivati centinaia di commenti, la maggior parte dei quali contro il sindaco Gualtieri “colpevole” di voler fare cassa con i cittadini, costringendoli a cambiare la propria auto.
+La realtà, ovviamente, è diversa. Come ha avuto modo di verificare RomaToday, il varco è stato acceso ma non per elevare multe. L’occhio elettronico è in funzione per conteggiare i transiti. Un modo per raccogliere informazioni sulla viabilità del quartiere e per capire, nel prossimo futuro, anche come regolamentare gli accessi nella Ztl fascia verde. Insomma, gli automobilisti possono stare tranquilli (per ora): si può tranquillamente attraversare il varco senza incorrere in sanzioni.
+Scegli
+RomaToday
+come fonte preferita su Google News
+Leggi tutte le
+inchieste e gli approfondimenti
+Vuoi navigare
+senza pubblicità
+? Scopri come fare
+© Riproduzione riservata
+Facebook
+Twitter
+WhatsApp
+Email
+Matteo Torrioli
+Giornalista RomaToday
+03 dicembre 2026 15:28
+Facebook
+WhatsApp
+Si parla di
+ztl fascia verde
+Sullo stesso argomento
+politica
+Ztl fascia verde, Gualtieri firma l'ordinanza con divieti e deroghe: tutte le informazioni
+===== onorato.html
+X Factor quest'anno poteva vincerlo solo Alex Fontana
+Marianna Ciarlante
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && grep -o 'href="[^"]*"' rt.html | grep -Ei 'navett|trasport|mobil|christmas|ztl' | sort -u | head -30
+href="/zone/eur/vitinia-mezzocammino/ampliamento-campus-biomedico-trasporto-pubblico.html"
+href="/zone/montesacro/conca-d-oro/ztl-fascia-verde-varco-aperto-conca-d-oro-cosa-succede.html"
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tinyfish "Roma piano trasporti Natale 2026 navette gratuite metro potenziate Ztl allungata RomaToday" 
+[0m◈ [0mWeb Search via Tinyfish "Roma nuovo regolamento tutela animali 2026 obbligo pulire pipì cani patentino proprietari" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -iE "navett|Free 1|Free 2|ZTL|pass|parcheggi|мобільність|транспорт" content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md | head -30
+1:🎄 **Рим, 3 грудня: різдвяний план транспорту, рейтинг шкіл і Мунарі у Villa Borghese**
+3:З 5 грудня Рим переходить на різдвяний режим: безкоштовні шатли до центру, ZTL до 20:00 і проїзний за 10 євро. Того ж дня у Villa Borghese відкривається виставка-гра про Бруно Мунарі, а Eduscopio опублікував рейтинг шкіл. Ось що варто знати до довгих вихідних.
+5:**🚇 З 5 грудня — різдвяний план транспорту: три безкоштовні автобуси, ZTL до 20:00, проїзний за 10 €**
+15:**Christmas Mobility Pass** — проїзний за 10 € на всю мережу Риму. Діє 17 днів: 5, 6, 8, 12, 13, 19, 20, 24, 25, 26, 27 і 31 грудня, а також 1, 2, 3, 5 і 6 січня. З ним безкоштовні паркувальні майданчики перехоплення. Не діє в Cotral і в потягах Ferrovie.
+17:**ZTL:** з 7 до 26 грудня денні зони Centro Storico і Tridente закриті для неавторизованих з 6:30 до 20:00 — щодня, включно з суботами, неділями й святами. Виняток — 25 грудня, коли в'їзд вільний. Trastevere без змін: 6:30–10:00 з понеділка по суботу.
+21:**Святкові години:** 24 грудня автобуси, трамваї й метро зупиняться о 21:00, нічні лінії nMA, nMB, nMB1, nMC і nME почнуть о 23:30. 25 грудня мережа працює 8:30–13:00 і 16:30–21:00. 26 грудня — святковий графік, метро до 1:30. 31 грудня транспорт зупиниться о 21:00, але 13 ліній (H, 2, 128, 170, 200, 280, 301, 336, 544, 766, 881, 905, n913) їздитимуть до 2:30; метро — до 2:30, далі нічні автобуси до 8:00.
+23:Практично: якщо ви зазвичай заїжджаєте в центр машиною після роботи, з 7 грудня ZTL буде закрита до 20:00 — пізніше, ніж зазвичай. Найпростіше залишити авто на перехоплювальному паркінгу й пересісти на Free1, Free2 або метро. Проїзний за 10 € окупається за два-три дні поїздок у свята.
+70:**Коротко:** з 5.12 до 6.01 — Free1 (Termini–largo Chigi, кожні 10 хв, 9–21), Free2 (Partigiani–largo Chigi, кожні 13 хв, 9–21), лінія 100 (Villa Borghese, 9–20). Christmas Mobility Pass — 10 € на 17 святкових днів, з безкоштовними паркінгами перехоплення; не діє в Cotral і потягах. ZTL Centro Storico і Tridente — 7–26.12, 6:30–20:00 щодня, крім 25.12. Метро підсилене по святкових суботах і святах; 8.12 — до 1:30. 24.12 транспорт до 21:00, 25.12 — 8:30–13:00 і 16:30–21:00, 31.12 — метро до 2:30. Eduscopio: Tasso і Righi — перші серед класичних і наукових ліцеїв Риму. Мунарі в Casina di Raffaello — 5.12–9.05.2027, безкоштовна гра-екскурсія 5.12 о 11:30 і 12:15 (бронь 060608). Luneur Park — до 6.01, 5–8.12 щодня. Cantamondo — безкоштовний хор для дітей 8–11, дебют 6.01 в Auditorium. Ночами до −2 °C, без дощу.
+72:Джерела: Roma Servizi per la Mobilità (2–3.12 — Piano Natale 5.12–6.01: Free1/Free2/100, маршрути й інтервали, Christmas Mobility Pass на 17 днів, ZTL 6:30–20:00, метро й автобуси, графік 24–26.12 і 31.12, паркінги, car sharing), Il Quotidiano del Lazio (2.12 — презентація плану, проїзний 10 €, парковки, ZTL до 20:00), Roma Capitale (2.12 — офіційне повідомлення про план мобільності), RomaToday (2.12 — план перевезень на свята), la Repubblica (2.12 — навєтти, знижки на паркінг, sharing), Agenzia Nova (2.12 — ZTL до 26.12), Abitare a Roma (2.12 — pass 10 € і ZTL), Il Messaggero (3.12 — рейтинг Eduscopio у Римі: Tasso, Righi, Visconti, Mamiani, Cannizzaro, Arangio Ruiz, Matteucci; 3.12 — технічні й приватні школи), Corriere Roma (3.12 — Tasso і Righi перші, деталі по інших напрямках), Sky TG24 (3.12 — Eduscopio 2026, Tasso попереду Visconti й Mamiani), Skuola.net (3.12 — класифікація ліцеїв, технічних і професійних шкіл Риму), Eduscopio/Fondazione Agnelli (платформа eduscopio.it, методологія), RomaToday (30.11 — виставка «Toc Toc. Bruno Munari 1945», дати, години, ціни, бронювання 060608), Casina di Raffaello (програма відкриття 5.12 і освітні активності з 6.12), Agenzia Cult (5.12–9.05.2027, Villa Borghese), Turismo Roma (виставка для дітей), askanews (30.11 — Luneur «Natale dei Desideri», Грінч, шоу, майстер-класи, графік 5–8.12 і 26.12–6.01), Il Messaggero (30.11 — програма Luneur і шоу Ninna & Matti 19.12), Luneur Park (години шоу 12:00 і 15:00, квитки), ANSA (2.12 — Cantamondo 2027, чотири райони, безкоштовна участь, дебют 6.01, диригенти, метод Абреу), Teatro dell'Opera di Roma (2.12 — партнерство Cantamondo), Auditorium Parco della Musica (деталі проєкту), Open-Meteo (прогноз 3–9.12).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for pat in "Testaccio" "Spagna" "Onorato" "ingombrant" "Nola" "собак" "тварин" "ялинк" "luminarie" "sagre" "mosciarella" "pangiallo"; do echo "== $pat"; grep -ril "$pat" content/extra/2026-12-0*.md content/extra/2026-11-2*.md 2>/dev/null | head -5; done
+== Testaccio
+content/extra/2026-11-21-rome-open-day-markets-closures.md
+== Spagna
+content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+content/extra/2026-11-21-rome-weekend-parade-fl1.md
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+== Onorato
+== ingombrant
+== Nola
+== собак
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+== тварин
+content/extra/2026-12-01-rome-irpef-villa-lante-parco-bird.md
+content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+content/extra/2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+== ялинк
+content/extra/2026-11-29-rome-strike-free-museums-navona.md
+== luminarie
+== sagre
+== mosciarella
+== pangiallo
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36" "https://www.comune.roma.it/web/it/notizia/animali-assemblea-approva-nuovo-regolamento-tutela-benessere.page" -o cani.html; python3 - <<'EOF'
+import re,html
+h=open('cani.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>','',h)
+txt=html.unescape(re.sub(r'<[^>]+>','\n',h))
+lines=[l.strip() for l in txt.split('\n') if l.strip()]
+s='\n'.join(lines)
+i=s.find('Assemblea capitolina')
+print(s[i:i+6000] if i>0 else s[:6000])
+EOF
+Assemblea capitolina ha approvato il
+nuovo Regolamento per la tutela e il benessere degli animali
+di Roma Capitale.
+"
+È stato un grande lavoro di squadra e l’ampissimo consenso raccolto in Aula lo dimostra. Ringrazio di cuore il presidente della commissione Ambiente Giammarco Palmieri, il consigliere delegato Rocco Ferraro, il Dipartimento Ambiente, l'assessora Alfonsi e tutti quelli che si sono impegnati in questo atto di grande civiltà, che fa bene alla nostra Capitale, ai tanti animali che la abitano e ai tanti cittadini che chiedono per loro sempre più diritti e rispetto
+" ha dichiarato la
+Garante
+per la tutela e il benessere degli animali di Roma Capitale, Patrizia
+Prestipino
+.
+"
+Tra le novità più significative del nuovo Regolamento c'è l'ampliamento delle tutele e dei diritti, risultato raggiunto grazie ad un confronto serrato con le associazioni, che hanno arricchito il nostro lavoro con il fondamentale punto di vista di quotidianamente si occupa di benessere animale
+" hanno dichiarato Giovanni
+Zannola
+, Giammarco
+Palmieri
+, presidente della commissione Ambiente, Riccardo
+Corbucci
+, presidente della commissione Roma Capitale, Statuto e Innovazione Tecnologica e Antonella
+Melito
+, vicepresidente della stessa commissione.
+RED
+Condividi
+Facebook
+Twitter
+SOCIAL_linkedin
+SOCIAL_whatsapp
+SOCIAL_telegram
+CLOSE
+Ti è stata utile questa pagina?
+Per valutare questa pagina devi essere registrato.
+Roma Capitale
+Contatti
+Piazza del Campidoglio 1
+00186 Roma
+Partita IVA 01057861005
+Codice Fiscale  02438750586
+Direzione Ufficio Stampa e Media
+Chiama Roma 060606
+Responsabile Protezione Dati (RPD/DPO)
+Tutti i contatti
+Trasparenza
+Accesso civico
+Amministrazione Trasparente
+Whistleblowing
+Molestie-Discriminazioni
+Presenze dei consiglieri dell'Assemblea Capitolina
+Progetti PNRR e altri Fondi straordinari
+Sponsorizzazioni
+Albo delle Onorificenze
+Pubblicità legale
+Albo pretorio online
+Pubblicazioni matrimoni
+Atti di notifica
+Notifica unica atti giudiziari
+Servizio notificazione, deposito e pubblicità legale degli atti
+Seguici su
+Facebook
+Twitter
+Youtube
+Instagram
+Linkedin
+Whatsapp
+TikTok
+INFORoMA
+Gestione commissariale
+Poteri sostitutivi
+Servizio civile volontario
+Cral Dipendenti
+I.P.A. Dipendenti
+Marcoaurelio
+Mappa del sito
+Dichiarazione di accessibilità
+Privacy Policy
+Cookie Policy
+Note legali
+Social media policy
+Intranet
+Torna all'inizio del contenuto
+Gestione Preferenze Cookie
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36" "https://www.romatoday.it/attualita/trasporti-natale-2026-roma-informazioni.html" -o mob.html; curl -sL -A "Mozilla/5.0" "https://www.romatoday.it/attualita/raccolta-rifiuti-ingombranti-roma-5-6-dicembre-2026.html" -o ing2.html; echo ok
+ok
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36" "https://roma.corriere.it/notizie/cronaca/26_dicembre_04/tutela-animali-nel-nuovo-regolamento-del-comune-di-roma-c-e-l-obbligo-di-pulire-la-pipi-dei-cani-2d13e75e-cd22-4316-a15a-a504ec8d0xlk.shtml" -o cani_cor.html; curl -sL -A "Mozilla/5.0" "https://www.ansa.it/lazio/notizie/2026/12/03/nuove-regole-per-tutela-animali-a-roma-anche-obbligo-pulire-pipi_43818efe-192a-450e-b326-d3570a3a2523.html" -o cani_ansa.html; python3 - <<'EOF'
+import re,html
+for f in ['cani_cor.html','cani_ansa.html']:
+    h=open(f,encoding='utf-8',errors='ignore').read()
+    h=re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>','',h)
+    txt=html.unescape(re.sub(r'<[^>]+>','\n',h))
+    lines=[l.strip() for l in txt.split('\n') if l.strip()]
+    print('=====',f,len(lines))
+    # find start
+    s='\n'.join(lines)
+    for kw in ['pipì','pipi','Regolamento','regolamento']:
+        i=s.find(kw)
+        if i>0:
+            print(s[max(0,i-500):i+4000]); break
+EOF
+===== cani_cor.html 449
+Tutela animali, nel nuovo regolamento del Comune di Roma c'è l'obbligo di pulire la pipì dei cani | Corriere.it
+In evidenza
+Il Punto
+Corriere TV
+Le Serie TV
+150 anni Corriere
+Digital Edition
+Club Corriere
+Abbonamenti
+Newsletter
+Podcast
+Le Lezioni
+Corriere Giochi
+Archivio Storico
+Le Conversazioni
+Contattaci
+App
+Corriere della Sera - Online
+Corriere della Sera - Edicola
+La Lettura
+Corriere Economia
+EconomiaPRO
+Figli e Genitori
+Corriere Salute
+Corriere Giochi
+Edizioni Locali
+Bari
+Belluno
+Bergamo
+Bologna
+Bolzano
+Brescia
+Caserta
+Catania
+Firenze
+Foggia
+Lecce
+Milano
+Monza
+Napoli
+Padova
+Palermo
+Roma
+Rovigo
+Salerno
+Torino
+Trento
+Treviso
+Veneto
+Venezia
+Verona
+Vicenza
+Scegli la tua città preferita
+Sezioni
+Esteri
+Politica
+Cronache
+Opinioni
+Economia
+Sport
+Spettacoli
+Salute
+Tecnologia
+Cultura
+Dataroom
+7
+27esimaOra
+Buone Notizie
+Motori
+Cook
+Scuola
+Moda
+Pianeta2030
+Animali
+Scienze
+Podcast
+Le Conversazioni del Corriere
+Magazine
+Oroscopo
+Meteo
+Servizi
+Abbonamenti
+Guide ed ebook
+Corsi di inglese
+RCS Academy
+Solferino Libri
+Cairo Libri
+Store Corriere
+Argomenti
+Speciali Studio
+Necrologi
+In Viaggio con Corriere
+Regala Corriere
+Gli eventi del Corriere
+Corsi di francese
+EconomiaPRO
+Fuoriscena Libri
+Dizionari
+Buon per tutti
+YouReporter
+Know how Corriere
+CairoRCS Media
+Più popolari
+Iran
+Elezioni Spagna 2026
+Meloni
+Ucraina-Russia
+Cambiamenti climatici
+Legge di bilancio 2027
+Risultati Midterm 2026
+Home Esteri
+Elezioni Spagna 2026
+Voci dal vicino Oriente di Antonio Ferrari
+Visto da vicino di Maria Serena Natale
+Oriente-Occidente di Federico Rampini
+Video
+Home Politica
+Elezioni
+Palomar di Antonio Polito
+Voci dal Parlamento
+Video
+Home Cronache
+Fotosintesi di Beppe Severgnini
+Video
+In Viaggio con Corriere
+Home Opinioni
+Ultimo Banco di Alessandro D'Avenia
+Lettere al direttore
+Lo dico al Corriere
+Frammenti di Ferruccio de Bortoli
+Il caffè di Massimo Gramellini
+Italians di Beppe Severgnini
+Facce Nuove di Paolo Lepri
+Oriente-Occidente di Federico Rampini
+Padiglione Italia di Aldo Grasso
+Piccole Dosi di Franco Berrino
+La Vignetta di Emilio Giannelli
+Le Firme del Corriere
+Home Economia
+Finanza
+Borsa
+Risparmio
+Tasse
+Consumi
+Casa
+Mutui
+Affitti
+Lavoro
+Trasporti
+Nautica
+Imprese
+Life
+Pensioni
+Chiedi all'Esperto
+Guide
+Calcolatori
+Innovazione
+Opinioni
+Professionisti
+Non solo numeri di Daniele Manca
+Video
+Home Sport
+Calcio
+Serie A
+Serie B
+Champions League
+Europa League
+Coppa Italia
+Calciomercato
+(Non è) Calcio Femminile
+Tennis
+Formula 1
+MotoGP
+Ciclismo
+Un centimetro alla volta di Paolo Condò
+Gare e risultati in tempo reale
+Corri, nuota, pedala
+Video
+Home Spettacoli
+Cinema e Serie Tv
+Festival di Sanremo
+Eurovision
+Oscar
+Festival di Cannes
+Televisioni di Aldo Grasso
+Marilyn di Paolo Baldini
+Video
+Home Salute
+Figli e Genitori
+Cardiologia
+Reumatologia
+Neuroscienze
+Dermatologia
+Nutrizione
+Sportello Cancro
+Il Medico Risponde
+E-health
+Il Tempo della Salute
+Video
+Home Tecnologia
+CampBus
+A scuola con il Corriere
+Mal di tech
+La Scelta Giusta
+Video
+Home Cultura
+laLettura
+Video
+Home Dataroom
+Home 7
+Video
+Home 27esimaOra
+Il Tempo delle Donne
+Video
+Home Buone Notizie
+Video
+Home Motori
+Auto
+Moto
+Move
+Speciali
+Marche di automobili
+Marche di moto
+Video
+Home Cook
+Opinioni
+News
+Ricette
+Healthy
+Vini
+Ristoranti
+Hotel
+Magazine
+Video
+Home Scuola
+Scuole Elementari
+Scuole Medie
+Scuole Superiori
+Università
+Maturità
+A scuola con il Corriere
+Dizionari
+Home Moda
+Video
+Home Pianeta2030
+Video
+Home Animali
+Cani
+Gatti
+Adozioni
+L'Esperto Risponde
+Fauna selvatica
+Mondo marino
+Biodiversità
+Guide
+Opinioni
+Video
+Home Scienze
+Home Podcast
+Home Le Conversazioni del Corriere
+Home Magazine
+IoDonna
+QuiMamme
+DOVE
+Living
+Style
+Home Oroscopo
+Home Meteo
+Logo
+Roma
+CORRIERE DELLA SERA
+Accedi
+Il tuo profilo
+Il tuo profilo
+desktop
+Roma
+Attiva le notifiche
+Le notifiche sono un servizio dedicato agli utenti registrati
+Attiva le notifiche per ricevere un avviso ogni volta che viene pubblicato un nuovo articolo in questa sezione.
+Non hai un account? Registrati in 1 minuto
+Accedi
+Hai attivato le notifiche
+Vuoi modificare le tue preferenze? Visita la tua
+area personale
+Cronaca
+Politica
+Video
+Tempo Libero
+Cultu
+===== cani_ansa.html 922
+Nuove regole per tutela animali a Roma, anche obbligo pulire pipì cani - Notizie - Ansa.it
+CLOSE_CSS_PRELOAD_ALL-->
+CLOSE_JS_PRELOAD_ALL-->
+CLOSE_CSS_ALL-->
+-->
+-->
+Salta al contenuto principale
+Se hai scelto di non accettare i cookie di  profilazione e tracciamento, puoi aderire all’abbonamento "Consentless" a un  costo molto accessibile, oppure scegliere un altro abbonamento per accedere ad ANSA.it.
+Ti invitiamo a leggere le
+Condizioni  Generali di Servizio
+, la
+Cookie Policy
+e l'
+Informativa Privacy
+.
+Accesso Consentless
+-->
+ABBONAMENTO CONSENTLESS
+Puoi leggere tutti i titoli di ANSA.it
+e 10  contenuti ogni 30 giorni
+a €16,99/anno
+Servizio  equivalente a quello accessibile prestando il consenso ai cookie di profilazione pubblicitaria e tracciamento
+Durata annuale (senza rinnovo automatico)
+Un pop-up ti  avvertirà che hai raggiunto i contenuti consentiti in 30 giorni (potrai  continuare a vedere tutti i titoli del sito, ma per aprire altri contenuti  dovrai attendere il successivo periodo di 30 giorni)
+Pubblicità presente ma non profilata o gestibile mediante il pannello delle preferenze
+Iscrizione alle Newsletter tematiche curate dalle redazioni ANSA.
+ALTRI ABBONAMENTI
+Per accedere senza limiti a tutti i contenuti di ANSA.it
+Scegli il piano di  abbonamento più adatto alle tue esigenze.
+Se hai cambiato idea e non ti vuoi abbonare, puoi sempre esprimere il tuo consenso ai cookie di profilazione e tracciamento per leggere tutti i titoli di ANSA.it e 10 contenuti ogni 30 giorni (servizio base):
+ACCETTA I COOKIE E CONTINUA
+Se accetti tutti i cookie di profilazione pubblicitaria e di tracciamento, noi e 750 terze parti selezionate utilizzeremo cookie e tecnologie simili per raccogliere ed  elaborare i tuoi dati personali e fornirti annunci e contenuti personalizzati,  valutare l’interazione con annunci e contenuti, effettuare ricerche di mercato,  migliorare i prodotti e i servizi.Per maggiori  informazioni accedi alla
+Cookie Policy
+e all'
+Informativa Privacy
+.
+Per maggiori informazioni sui servizi di ANSA.it, puoi consultare le nostre risposte alle
+domande più frequenti
+, oppure contattarci inviando una mail a
+register@ansa.it
+o telefonando al numero verde 800 938 881. Il servizio di assistenza clienti è attivo dal lunedì al venerdì dalle ore 09.00 alle ore 18:30, il sabato dalle ore 09:00 alle ore 14:00.
+Salta pubblicità
+ANSA.it
+Meteo
+ANSA Verified
+ANSA Corporate
+Siti
+internazionali
+Siti internazionali
+ANSA.it
+ANSA English
+ANSA Europa-UE
+ANSAMed
+أنسامد
+ANSA America Latina
+ANSA Brasil
+ANSA Nuova Europa
+ANSA China 中国
+ANSA India
+Abbonati
+Ultima ora
+Intesa Mps
+Ucraina
+Warren Buffett
+Cisgiordania
+Crans-Montana
+Temi caldi
+Intesa Mps
+Ucraina
+Warren Buffett
+Cisgiordania
+Crans-Montana
+Donne
+ResponsAbilmente
+Tecnologia
+ANSA Verified
+Motori
+Salute&Benessere
+Scienza
+Lifestyle
+Scuola
+Viaggi
+Terra&Gusto
+Vaticano
+Osservatorio IA
+Canale ANSA2030
+Menu
+Menu
+Ultima ora
+Cronaca
+Politica
+Economia
+Mondo
+Cultura
+Sport
+Canali
+Regioni
+Abbonati
+Ultima ora
+Intesa Mps
+Ucraina
+Warren Buffett
+Cisgiordania
+Crans-Montana
+Temi caldi
+Intesa Mps
+Ucraina
+Warren Buffett
+Cisgiordania
+Crans-Montana
+Donne
+ResponsAbilmente
+Tecnologia
+ANSA Verified
+Motori
+Salute&Benessere
+Scienza
+Lifestyle
+Scuola
+Viaggi
+Terra&Gusto
+Vaticano
+Osservatorio IA
+Canale ANSA2030
+Condividi articolo
+Copia il link dell’articolo o scegli un canale di condivisione.
+Link articolo
+Copia link
+O utilizza
+Facebook
+X
+WhatsApp
+LinkedIn
+Pinterest
+Email
+Stampa articolo
+Salta pubblicità
+/ricerca/ansait/search.shtml?tag=
+Mostra meno
+ANSA
+com
+Contenuti multimediali realizzati in collaborazione con enti o imprese.
+Gruppo Fs, dopo 25 miliardi di cantieri Pnrr partita si sposta sulle città
+In collaborazione con
+FERROVIE DELLO STATO S.P.A
+Natale, l'Italia si accende di magia
+Alex Fontana ha vinto X Factor 2026
+Il restyling di ANSA.it, notizie al centro in una veste più moderna
+Giuseppe Fiorello, 'torno a casa su Rai1 con Una storia più grande di noi' / VIDEO
+Neve e sole ad alta quota, solo il 13% degli adulti protegge la propria pelle
+L'amore di Jackie Kennedy per gli abit
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,html
+for f in ['cani_cor.html','cani_ansa.html']:
+    h=open(f,encoding='utf-8',errors='ignore').read()
+    print('=====',f)
+    for kw in ['Via libera','obbligo di pulire','patentino','commissione etica','microchip']:
+        for m in re.finditer(kw,h):
+            seg=h[max(0,m.start()-300):m.start()+900]
+            seg=re.sub(r'<[^>]+>',' ',seg)
+            seg=html.unescape(re.sub(r'\s+',' ',seg))
+            print('--',kw,':',seg[:1000])
+            break
+EOF
+===== cani_cor.html
+-- Via libera : title>Tutela animali, nel nuovo regolamento del Comune di Roma c'è l'obbligo di pulire la pipì dei cani | Corriere.it <meta property="article:published_time" content="20
+-- obbligo di pulire : =utf-8" /> Tutela animali, nel nuovo regolamento del Comune di Roma c'è l'obbligo di pulire la pipì dei cani | Corriere.it <
+-- patentino : re.it <meta name="organization" 
+-- commissione etica : > <meta name="organization" content="Cor
+===== cani_ansa.html
+-- patentino : w.ansa.it/amp/lazio/notizie/2026/12/03/nuove-regole-per-tutela-animali-a-roma-anche-obbligo-pulire-pipi_43818efe-192a-450e-b326-d3570a3a2523.html"> <meta itemprop="description" content="Dal patentino per i cani di "difficile gestione" al divieto di vendita tra privati, da una commissione etica per le scelte sui singoli animali all'obbligo di lavare la pipì dei propri cani, se fatta fu
+-- commissione etica : e-pipi_43818efe-192a-450e-b326-d3570a3a2523.html"> <meta itempro
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,html
+h=open('cani_ansa.html',encoding='utf-8',errors='ignore').read()
+m=re.search(r'<meta itemprop="description" content="([^"]+)"',h)
+print(html.unescape(m.group(1)) if m else 'none')
+# find articleBody
+m=re.search(r'"articleBody"\s*:\s*"([\s\S]{100,4000}?)"',h)
+print('---BODY---')
+print(m.group(1).encode().decode('unicode_escape')[:3000] if m else 'none')
+EOF
+Dal patentino per i cani di "difficile gestione" al divieto di vendita tra privati, da una commissione etica per le scelte sui singoli animali all'obbligo di lavare la pipì dei propri cani, se fatta fuori da aiuole e aree verdi. (ANSA)
+---BODY---
+none
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36" "https://leggo.it/italia/roma/03_dicembre_2026_cani_gatti_nuove_regole_animali_domestici_roma_patentino_microchip-9929621.html" -o cani_leggo.html; curl -sL -A "Mozilla/5.0" "https://ilmessaggero.it/roma/metropoli/roma_regole_cani_cosa_cambia-9929800.html" -o cani_mess.html; python3 - <<'EOF'
+import re,html
+for f in ['cani_leggo.html','cani_mess.html']:
+    h=open(f,encoding='utf-8',errors='ignore').read()
+    print('=====',f,len(h))
+    m=re.search(r'<meta (?:name|property)="(?:description|og:description)" content="([^"]+)"',h)
+    print('DESC:',html.unescape(m.group(1)) if m else 'none')
+    for kw in ['patentino','pipì','microchip','commissione etica','vendita']:
+        idx=h.find(kw)
+        if idx>0:
+            seg=h[max(0,idx-400):idx+1200]
+            seg=re.sub(r'<[^>]+>',' ',seg); seg=html.unescape(re.sub(r'\s+',' ',seg))
+            print('--',kw,':',seg[:1200])
+EOF
+===== cani_leggo.html 377877
+DESC: Una delle modifiche più significative riguarda i felini domestici: i proprietari avranno infatti l'obbligo di far applicare ai propri gatti il microchip identificativo
+-- patentino :  Cani e gatti, il nuovo regolamento: dal microchip al patentino e le visite obbligatorie, tutte le novità <link rel="preconnect" href="//adservice.google.com" crossorigin="use-cred
+-- microchip :  Cani e gatti, il nuovo regolamento: dal microchip al patentino e le visite obbligatorie, tutte le novità <link rel="preconnect" href="//adservice.google.com" crossori
+===== cani_mess.html 320008
+DESC: Stretta sui proprietari: i nuovi obblighi decisi dal Campidoglio per il decoro urbano. Tutti in strada con la bottiglietta d’acqua, in caso contrario si rischiano sanzioni salate
+-- patentino : ministrazione promette di «intervenire in caso di certificato sovraffollamento di animali nello spazio di abitazioni e luoghi privati». Ma solo dopo una valutazione attenta dell’Asl veterinaria e dell’Ufficio Benessere degli Animali. A quel punto «potrà essere predisposto il sequestro degli animali e lo sgombero dei locali, per ripristinare le condizioni igieniche». Tra le altre novità, arriva un patentino per i “morsicatori”, cani che hanno già manifestato comportamenti aggressivi. Per i loro proprietari sarà obbligatorio frequentare appositi corsi, mentre per tutti gli altri padroni sono previsti percorsi formativi su base volontaria. Il regolamento introduce anche la possibilità di dare in adozione gli animali sottoposti a sequestro dopo 60 giorni, qualora venga accertata l’impossibilità per il proprietario di riprenderli. Si tratta di situazioni limite, come nel caso di padroni detenuti o ricoverati in strutture psichiatriche, che non possono quindi occuparsi dei propri animali. Alcune disposizioni riguardano anche le botticelle. Il nuovo testo recepisce infatti l’ultima ordinanza del sindaco sul tema, emanata durante l’estate, che stabilisce fasce orarie di riposo per gli anim
+-- pipì :  strutturati: NewsArticle --> { "@context":"http://schema.org", "@type":"NewsArticle", "mainEntityOfPage":{ "@type":"WebPage", "@id":"https://www.ilmessaggero.it/roma/metropoli/roma_regole_cani_cosa_cambia-9929800.html" }, "name":"Roma, cambiano le regole per i cani: «Obbligatorio pulire anche la pipì». Ecco tutte le novità", "inLanguage": "it_IT", "headline":"Roma, cambiano le regole per i cani: «Obbligatorio pulire anche la pipì». Ecco tutte le novità", "description":"Raccogliere le feci del proprio amico a quattro zampe non è soltanto una regola di buona...", "keywords":"cani, roma, roma regole cani", "articleSection":"Roma", "datePublished":"2026-12-04T00:15:51+0100", "dateModified":"2026-12-04T00:15:51+0100", "image": [ { "@type": "ImageObject", "url": "https://statics.cedscdn.it/photos/MED_HIGH/2026/12/03/9929800_03214741_surprising_media_girl_5087960_1920.jpg", "width":1280, "height":701 }, { "@type": "ImageObject", "url": "https://statics.cedscdn.it/photos/PANORAMA_HIGH/2026/12/03/9929800_03214741_surprising_media_girl_5087960_1920.jpg", "width": 1280, "height": 440 }, { "@type": "ImageObject", "url": "https://statics.cedscdn.it/photos/MED/2026/12/03/9929800_03214741
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,html,json
+h=open('cani_mess.html',encoding='utf-8',errors='ignore').read()
+m=re.search(r'"articleBody"\s*:\s*"([\s\S]*?)",\s*"',h)
+if m:
+    body=m.group(1)
+    body=body.encode().decode('unicode_escape',errors='ignore')
+    body=re.sub(r'<[^>]+>',' ',body)
+    print(html.unescape(re.sub(r'\s+',' ',body))[:5000])
+else:
+    print('no body')
+EOF
+Raccogliere le feci del proprio amico a quattro zampe non Ã¨ soltanto una regola di buona educazione, ma un obbligo previsto dal regolamento comunale (oltre che dalle norme nazionali sul decoro urbano). Ma nelle prossime settimane, tra le vie della Capitale, la stessa accortezza dovrÃ essere adottata anche per lâurina dei cani. In primis Â«deve essere agevolata la minzione nei pressi di spazi verdi, nelle tazze degli alberi presenti sui marciapiedi o sul manto stradale, sotto il ciglio dei marciapiediÂ». Ma qualora il cane Â«per esigenze fisiologiche imprescindibiliÂ» non riuscisse a trattenerla, Â«Ã¨ ammessa la minzione in altri luoghiÂ» con un obbligo ben preciso: quello di ripulire tutto, rimuovendo lâurina. Come? Â«Provvedendo al lavaggio delle aree interessate con acqua pulitaÂ». In pratica, i proprietari dovranno portare con sÃ© sempre una bottiglietta dâacqua. Ã una delle novitÃ introdotte nel nuovo Regolamento per la tutela e il benessere animale di Roma Capitale, approvato ieri mattina dallâAssemblea capitolina. Un atto che arriva a 21 anni dal precedente regolamento, varato nel lontano 2005. Il nuovo atto Â«recepisce gli interventi normativi arrivati in questi anni, in particolare lâimportantissima riforma del 2022 che ha inserito l'ambiente, la biodiversitÃ e gli ecosistemi nella nostra CostituzioneÂ», hanno commentato in una nota i consiglieri Giovanni Zannola, Giammarco Palmieri, Riccardo Corbucci e Antonella Melito. Il regolamento aggiornato ha richiesto Â«un lungo lavoro di concertazione tra associazioni e istituzioni, avviato tre anni e mezzo faÂ», commenta Palmieri, presidente della Commissione Ambiente. Un provvedimento che punta anche a Â«cogliere la sempre maggiore sensibilitÃ dei cittadini su questi temi, confermata dal fatto che oltre il 60% delle famiglie romane ha sotto al proprio tetto un animale domesticoÂ».Â Sulla disposizione relativa alla minzione dei cani, il consigliere sottolinea che una cittÃ Â«davvero a misura di animaleÂ» passa anche dal rispetto delle regole di decoro, in linea con Â«la visione biocentrica della cittÃ portata avanti dallâamministrazioneÂ». Lâobiettivo, spiega, Ã¨ fare in modo che Â«la vita del cane sia integrata il piÃ¹ possibile con quella dei cittadiniÂ». Dunque, per chi non rispetterÃ questa nuova disposizione Â«saranno previste sanzioniÂ». Ma il nuovo regolamento interviene anche su altri aspetti. Tra le novitÃ , lâintroduzione di misure per contrastare lâanimal hoarding, ovvero lâaccumulo patologico di animali, noto anche come âsindrome di NoÃ¨â. Lâamministrazione promette di Â«intervenire in caso di certificato sovraffollamento di animali nello spazio di abitazioni e luoghi privatiÂ». Ma solo dopo una valutazione attenta dellâAsl veterinaria e dellâUfficio Benessere degli Animali. A quel punto Â«potrÃ essere predisposto il sequestro degli animali e lo sgombero dei locali, per ripristinare le condizioni igienicheÂ». Tra le altre novitÃ , arriva un patentino per i âmorsicatoriâ, cani che hanno giÃ manifestato comportamenti aggressivi. Per i loro proprietari sarÃ obbligatorio frequentare appositi corsi, mentre per tutti gli altri padroni sono previsti percorsi formativi su base volontaria. Il regolamento introduce anche la possibilitÃ di dare in adozione gli animali sottoposti a sequestro dopo 60 giorni, qualora venga accertata lâimpossibilitÃ per il proprietario di riprenderli. Si tratta di situazioni limite, come nel caso di padroni detenuti o ricoverati in strutture psichiatriche, che non possono quindi occuparsi dei propri animali. Alcune disposizioni riguardano anche le botticelle. Il nuovo testo recepisce infatti lâultima ordinanza del sindaco sul tema, emanata durante lâestate, che stabilisce fasce orarie di riposo per gli animali nelle ore piÃ¹ calde. Â«Esprimo tutta la mia soddisfazione personale e di tutto l'ufficio del garante, che ha contribuito per la sua parte di competenza al raggiungimento di questo importante risultato â ha commentato la Garante degli animali, Patrizia Prestipino â ringrazio lâassessora Alfonsi e tutti quelli che si sono impegnati in questo atto di grande civiltÃ , che fa bene alla nostra capitale, ai tanti animali che la abitano e ai tanti cittadini che chiedono per loro sempre piÃ¹ diritti e rispettoÂ».
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0" "https://www.romatoday.it/attualita/via-nola-chiusa-traffico-4-9-dicembre-lavori-acea.html" -o nola.html; wc -c nola.html; python3 - <<'EOF'
+import re,html
+h=open('nola.html',encoding='utf-8',errors='ignore').read()
+h2=re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>','',h)
+txt=html.unescape(re.sub(r'<[^>]+>','\n',h2))
+lines=[l.strip() for l in txt.split('\n') if l.strip()]
+s='\n'.join(lines)
+i=s.find('Nola')
+print(s[max(0,i-200):i+3000])
+EOF
+477407 nola.html
+Forse intendevi... su RomaToday
+Forse intendevi...?
+Attualità
+- /attualita/
+Torna alla HomePage
+Link utili
+Registrati
+Contatti
+Cerca nel sito
+© 2026 Citynews SpA - P.IVA 10786801000
+Termini e Condizioni
+Condizioni particolari
+Privacy Policy
+Modello 231 e Codice Etico
+RomaToday
+è in caricamento
+, ma ha bisogno di JavaScript
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mCan't reach opencode.ai. Check the network connection. (getaddrinfo ENOTFOUND opencode.ai)
+exit=1

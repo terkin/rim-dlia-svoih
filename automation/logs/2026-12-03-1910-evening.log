@@ -800,3 +800,45 @@ docs/it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html:<title>🎨
 https://ucrainiroma.it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
 https://ucrainiroma.it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки" && git push origin main 2>&1 | tail -5 && git log --oneline -1
+To github.com:terkin/rim-dlia-svoih.git
+   16d9136..4e6918e  main -> main
+4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md --cover covers/2026-12-03-rome-weekend-strike-lunapart-gazometro.png 2>&1 | tail -10
+Пост: 1008 символів · 2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md · обкладинка 2026-12-03-rome-weekend-strike-lunapart-gazometro.png
+  message_id=41
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 30); do code=$(curl -s -o /dev/null -w "%{http_code}" https://ucrainiroma.it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html); echo "$i $code"; if [ "$code" = "200" ]; then break; fi; sleep 15; done
+1 404
+2 404
+3 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s -o /dev/null -w "IT %{http_code}\n" https://ucrainiroma.it/it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html && python3 automation/indexnow.py 2>&1 | tail -6
+IT 200
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 77
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconsole.log(\"status\", r.status, \"len\", t.length);\nconst texts = [...t.matchAll(/class=\"tgme_widget_message_text[^\"]*\"[^>]*>([\\s\\S]*?)<\\/div>/g)].map(m=>m[1].replace(/<br\\/?>/g,\"\\n\").replace(/<[^>]+>/g,\"\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&#39;/g,\"'\"));\nconsole.log(\"messages:\", texts.length);\nconsole.log(\"---- LAST ----\");\nconsole.log(texts[texts.length-1]?.slice(0,700));\nconst imgs=[...t.matchAll(/background-image:url\\('([^']+)'\\)/g)].map(m=>m[1]);\nconsole.log(\"last img:\", imgs[imgs.length-1]);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconst blocks = t.split('tgme_widget_message_wrap').slice(-2);\nfor (const b of blocks) {\n  const id = (b.match(/data-post=\"rim_dlia_svoih\\/(\\d+)\"/)||[])[1];\n  const photo = /tgme_widget_message_photo_wrap/.test(b);\n  const link = (b.match(/https:\\/\\/ucrainiroma\\.it\\/posts\\/[^\"<]+/)||[])[0];\n  console.log({id, photo, link});\n}"} 
+> build · deepseek-v4.1-flash-free
+Готово. Вечірній випуск опубліковано.
+
+**Пост:** «Рим, 4–6 грудня: страйк у п'ятницю, Pop Art і безкоштовні вихідні» — message_id 41, з обкладинкою.
+
+**Що всередині (5 тем, усі — Рим):**
+1. ⚠️ П'ятниця 4.12 — загальний страйк: вікна Atac/Cotral 8:30 і 17:00–20:00, закриті станції метро, регіональні потяги 6–9 і 18–21, ясла й дитсадки 0–6, ASL (заплановані візити можуть скасувати), муніципальні офіси, пожежники 9–13.
+2. 🖼 Luna P'Art у Museo del Genio — світова прем'єра 5.12: Воргол, Бенксі, Муракамі, KAWS, Герст; 13 просторів, години, квитки Fever.
+3. ✨ Art is Light на Gazometro — з 4.12: 80 000 м², Luxometro, ковзанка Пістолетто.
+4. 🧒 Bamboom! у Fusolab — 5–6.12, безкоштовно, майстерні за броню.
+5. 🥂 Fiera del Panettone e del Pandoro — 5–6.12 в EUR, вхід вільний.
+
+**Перевірки:**
+- Дублікатів із ранковим постом немає (той був про Piano Natale, Eduscopio, Мунарі, Luneur).
+- Канал: 1008 символів (ліміт 1024).
+- UA + IT сторінки живі: `/posts/...` і `/it/posts/...` → 200, hreflang на місці.
+- Commit `4e6918e` запушено, IndexNow → HTTP 200 (77 URL), пост видно на t.me/s/rim_dlia_svoih з фото й лінком.
+exit=0

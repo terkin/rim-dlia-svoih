@@ -1,0 +1,1818 @@
+=== 2026-12-04 19:00:01 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  3 20:53 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  4 00:17 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  4 09:03 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  85 terkin  staff   2720 Dec  3 20:53 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  3 20:53 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra | tail -20; echo "---"; ls -la /Users/terkin/rim-dlia-svoikh/content/channel | tail -10; echo "---"; ls /Users/terkin/rim-dlia-svoikh/content/it | tail -10; echo "---"; date
+-rw-r--r--@  1 terkin  staff   3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff  10762 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  15072 Dec  3 09:04 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff  14057 Dec  3 20:52 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+---
+-rw-r--r--@  1 terkin  staff  1402 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+-rw-r--r--@  1 terkin  staff  1469 Nov 29 19:55 2026-11-29-rome-strike-free-museums-navona-post.md
+-rw-r--r--@  1 terkin  staff  1386 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+-rw-r--r--@  1 terkin  staff  1362 Nov 30 21:11 2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+-rw-r--r--@  1 terkin  staff  1445 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird-post.md
+-rw-r--r--@  1 terkin  staff  1368 Dec  1 22:39 2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+-rw-r--r--@  1 terkin  staff  1399 Dec  2 09:14 2026-12-02-rome-chanel-eco-natale-castel-post.md
+-rw-r--r--@  1 terkin  staff  1400 Dec  2 19:54 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+-rw-r--r--@  1 terkin  staff  1440 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+-rw-r--r--@  1 terkin  staff  1558 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+---
+2026-11-28-rome-christmas-world-chocolate-fotonica.md
+2026-11-29-rome-strike-free-museums-navona.md
+2026-11-30-rome-antropocine-piu-libri-auditorium.md
+2026-11-30-rome-weekend-free-fairs-ukulele.md
+2026-12-01-rome-irpef-villa-lante-parco-bird.md
+2026-12-01-rome-weekend-cie-eur-tiziano.md
+2026-12-02-rome-chanel-eco-natale-castel.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+---
+Fri Dec  4 19:30:37 CET 2026
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -30
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git log --oneline -8 && echo "---" && ls content/extra | grep 2026-12 && echo "---" && cat automation/candidates.json | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+for c in d[:40]:
+    print(c.get('source'),'|',c.get('title'),'|',c.get('link'))
+"
+4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
+16d9136 Пост: Рим 3.12 — план Натале, Eduscopio, Мунарі, Luneur, Cantamondo (uk+it)
+9f75889 content: 2 грудня — Chanel, екологічна неділя, безкоштовні свята, Castel
+e910aec Лог вечірнього випуску 1.12
+7971867 Вечірній випуск 1.12: CIE 5–6.12, Natale all'EUR, Тиціан, Caro Mercato, транспорт (uk+it)
+567387d Пост 1.12: Irpef, Villa Lante, парк Acqua Acetosa, Bird, метро B
+a0b090d Вечірній випуск 30.11: безкоштовні вихідні 2–6 грудня (Palladium, Fusolab, Unique Mkt, Ukulele Festival)
+cd88f75 Пост: Рим 30.11 — безкоштовний AntropoCine, Più Libri, Natale all'Auditorium, неділя без авто (uk+it)
+---
+2026-12-01-rome-irpef-villa-lante-parco-bird.md
+2026-12-01-rome-weekend-cie-eur-tiziano.md
+2026-12-02-rome-chanel-eco-natale-castel.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+---
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    for c in d[:40]:
+             ~^^^^^
+KeyError: slice(None, 40, None)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d), list(d)[:5] if isinstance(d,dict) else len(d))
+items = d.get('items') or d.get('candidates') or []
+for c in items[:40]:
+    print('-', c.get('source'),'|',c.get('title'),'|',c.get('link'))
+"
+<class 'dict'> ['generated_at', 'count', 'items']
+- Il Messaggero Roma | Cortei Roma domani, ecco le strade chiuse e i bus deviati: la mappa della viabilità | https://www.ilmessaggero.it/roma/metropoli/cortei_roma_domani_strade_chiuse_quali_sono-9931861.html
+- Il Messaggero Roma | Gemelli, una giornata speciale con i piccoli pazienti per sostenere Fondazione Heal | https://www.ilmessaggero.it/roma/eventi/policlinico_gemelli_broker_coldwell_regali_bambini_fondazione_heal-9931831.html
+- Il Messaggero Roma | Roma, la Chanukkià torna a brillare in Piazza Barberini | https://www.ilmessaggero.it/roma/centro_storico/chanukkia_torna_brillare_piazza_barberini-9931773.html
+- Il Messaggero Roma | Ostia, bimba di 8 mesi in arresto cardiaco: la corsa disperata in ospedale al Gianicolo e la staffetta nel traffico che le ha salvato la vita | https://www.ilmessaggero.it/roma/ostia/bambina_arresto_cardiaco_ostia_salvata-9931787.html
+- Il Messaggero Roma | San Lorenzo, 19enne romano tenta di uccidere un 23enne: motivi di gelosia per una ragazza. La fuga e l'arresto | https://www.ilmessaggero.it/roma/centro_storico/san_lorenzo_tentato_omicidio_gelosia_carabinieri_arresto-9931108.html
+- Il Fatto Quotidiano | Addio a Camilla Ritelli, la ragazzina entrata in campo con Jannik Sinner agli Internazionali di Roma | https://www.ilfattoquotidiano.it/2026/12/04/camilla-ritelli-sinner-internazionali-notizie/8593463/
+- Il Fatto Quotidiano | Christine Lagarde nominata presidente del Forum economico mondiale | https://www.ilfattoquotidiano.it/2026/12/04/lagarde-presidente-forum-economico-mondiale-notizie/8593457/
+- Adnkronos | Con 'Art Is Light' si accende il Gazometro Eni, tra arte, cultura e partecipazione | https://www.adnkronos.com/economia/con-art-is-light-si-accende-il-gazometro-eni-tra-arte-cultura-e-partecipazione_2P4ET29wWtxi6qJMNIOwgd
+- Adnkronos | Serie A, oggi Bologna-Roma: orario, probabili formazioni e dove vederla in tv | https://www.adnkronos.com/sport/serie-a-oggi-bologna-roma-orario-dove-vederla-tv-probabili-formazioni_4GaFZqrEefXnzer4Vrd8Xw
+- Adnkronos | "Israele nazista": scritte antisemite nel quartiere ebraico a Roma | https://www.adnkronos.com/cronaca/scritte-antisemite-quartiere-ebraico-roma_6MDEV9AnUXNN7GPIfAiIRD
+- AGI | Automedica tampona un'auto, gli occupanti scendono e picchiano i sanitari | https://www.agi.it/cronaca/news/2026-12-04/automedica-tampona-auto-picchiati-40304997/
+- Corriere Roma | Amianto in ospedale, la Regione condannata a pagare 865mila euro alla famiglia dell'operaio morto di mesotelioma pleurico | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/amianto-in-ospedale-la-regione-condannata-a-pagare-865mila-euro-alla-famiglia-dell-operaio-morto-di-mesotelioma-pleurico-390669dc-e034-411a-969e-a8f572ce6xlk.shtml
+- Il Sole 24 Ore | Christine Lagarde nominata presidente del Wef con voto unanime, incarico da marzo | https://www.ilsole24ore.com/art/wef-offerta-all-unanimita-presidenza-lagarde-avvio-seconda-meta-marzo-AJy3lZcC
+- Corriere Roma | «Lady Wine», l'enoteca davanti al Parlamento: valorizzare i prodotti del Lazio e l'imprenditoria giovanile | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/lady-wine-l-enoteca-davanti-al-parlamento-valorizzare-i-prodotti-del-lazio-e-l-imprenditoria-giovanile-758527c7-7ca1-4717-a749-1e368be93xlk.shtml
+- Corriere Roma | Roma, si accende l'albero di Natale in piazza di Spagna. Gualtieri: «Illuminiamo anche le periferie» | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/roma-si-accende-l-albero-di-natale-in-piazza-di-spagna-gualtieri-illuminiamo-anche-le-periferie-074a03b5-e8ce-4d41-9155-00ce5f11exlk.shtml
+- ANSA Lazio | Dai grandi concerti a Roma 4,6 miliardi di euro in 5 anni, 2026 da record | https://www.ansa.it/lazio/notizie/2026/12/04/dai-grandi-concerti-a-roma-46-miliardi-di-euro-in-5-anni-2026-da-record_47fd0df0-6592-4771-b243-66f662fd8556.html
+- Il Tempo | Scuola, Valditara in India: “Diffondiamo l’italiano e portiamo a Nuova Delhi il modello 4+2 | https://www.iltempo.it/news/general/scuola-valditara-in-india-diffondiamo-litaliano-e-portiamo-a-nuova-delhi-il-modello-42/
+- ANSA Lazio | Scritte antisemite a Roma, denunciato un 19enne | https://www.ansa.it/lazio/notizie/2026/12/04/scritte-antisemite-a-roma-denunciato-un-19enne_27038d69-5de5-4b76-985c-0b2e6a9faba6.html
+- ANSA Lazio | Inaugurata la Scuola interforze per i droni, 'l'uomo rimane al centro' | https://www.ansa.it/lazio/notizie/2026/12/04/inaugurata-la-scuola-interforze-per-i-droni-luomo-rimane-al-centro_87f39faa-0159-4491-9558-3df674cf89e0.html
+- ANSA Lazio | Rocca, 'candidato di FnV a Roma? Non lavorerà più in Regione' | https://www.ansa.it/lazio/notizie/2026/12/04/rocca-candidato-di-fnv-a-roma-non-lavorera-piu-in-regione_b95c5f80-17a2-4079-a079-0cd1aa71579a.html
+- ANSA Lazio | Regione Lazio, parte la riorganizzazione della riabilitazione territoriale | https://www.ansa.it/lazio/notizie/2026/12/04/regione-lazio-parte-la-riorganizzazione-della-riabilitazione-territoriale_6f6f90aa-7dfa-4bc4-8685-552aa4d889a3.html
+- Il Sole 24 Ore | Al via Atreju, attesa per Meloni e Le Pen: debutta l’asse delle «eurodestre» | https://www.ilsole24ore.com/art/al-via-atreju-attesa-meloni-e-pen-debutta-l-asse-eurodestre-AJAv9EcC
+- Il Fatto Quotidiano | La Russia torna ad attaccare l’Europa per una presunta chiamata tra Macron e Burnham: “Vogliono la guerra fino al 2029 e isolare Kaliningrad” | https://www.ilfattoquotidiano.it/2026/12/04/telefonata-macron-burnham-russia-negoziati-notizie/8593176/
+- Il Tempo | Economia, l’Ocse taglia le stime sul Pil dell’Italia: crescita allo 0,6% il prossimo anno | https://www.iltempo.it/news/economia/economia-locse-taglia-le-stime-sul-pil-dellitalia-crescita-allo-06-il-prossimo-anno/
+- Adnkronos | Ravenna, 80enne travolto e ucciso da auto pirata: automobilista in fuga | https://www.adnkronos.com/cronaca/ravenna-travolto-ucciso-luciano-chiodarelli_7z8UJsRFCS17GgVvbSKda3
+- Corriere Roma | Passaporti russi e visti per l'Ue, cosa cambia? Restrizioni sui rilasci per turismo, no a soldati ed ex soldati, stop ai documenti non biometrici | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/passaporti-russi-visti-ue-cosa-cambia-restrizioni-turismo-a700bc67-1347-4528-8e94-e947c8ffaxlk.shtml
+- Il Fatto Quotidiano | Leggere ci rende davvero persone migliori? Licia Troisi smonta un luogo comune e spiega perché insistere sui benefici della lettura non funziona con bambini e adolescenti | https://www.ilfattoquotidiano.it/2026/12/04/leggere-ci-rende-davvero-persone-migliori-licia-troisi-smonta-un-luogo-comune-e-spiega-perche-insistere-sui-benefici-della-lettura-non-funziona-con-bambini-e-adolescenti/8593260/
+- Il Fatto Quotidiano | Il Servizio Sanitario Nazionale siamo noi. Perché andare in piazza il 5 dicembre | https://www.ilfattoquotidiano.it/2026/12/04/sciopero-sanita-pubblica-roma-5-dicembre-ragioni-analisi/8592806/
+- Corriere Roma | Esercito, inaugurata la prima scuola militare per pilotaggio droni. Il generale Masiello: «Ma sempre sotto il controllo umano» | https://roma.corriere.it/notizie/cronaca/26_dicembre_04/esercito-inaugurata-la-prima-scuola-militare-per-pilotaggio-droni-il-generale-masiello-ma-sempre-sotto-il-controllo-umano-0f1fce7f-0f23-4400-a5bc-ee7b880f4xlk.shtml
+- Il Tempo | Caso Eshkol Nevo, Giuli tuona: “Esclusione incomprensibile”. La strampalata difesa di Palazzo San Lorenzo | https://www.iltempo.it/news/attualita/caso-eshkol-nevo-giuli-tuona-esclusione-incomprensibile-la-strampalata-difesa-di-palazzo-san-lorenzo/
+- Adnkronos | Valdagno, donna incinta e la figlia di un anno travolte sulle strisce pedonali: rintracciato pirata della strada, ha 83 anni | https://www.adnkronos.com/cronaca/valdagno-mamma-figlia-travolte-rintracciato-anziano_3xHwWNCBrTV2DKZQKAtP2j
+- Il Sole 24 Ore | Alta Velocità Roma-Napoli, circolazione sospesa dal 18 gennaio al 1° febbraio | https://www.ilsole24ore.com/art/alta-velocita-roma-napoli-circolazione-sospesa-18-gennaio-1-febbraio-rischio-ritardi-fino-90-minuti-AJ4W2KcC
+- Il Tempo | Battaglia (Fism): "Ricerca su Sm modello per altre malattie neurodegenerative" | https://www.iltempo.it/news/adnkronos/battaglia-fism-ricerca-su-sm-modello-per-altre-malattie-neurodegenerative/
+- Il Sole 24 Ore | Vannacci punta su Daniele Giannini, chi è il candidato sindaco di Futuro Nazionale a Roma | https://www.ilsole24ore.com/art/vannacci-punta-daniele-giannini-chi-e-candidato-sindaco-futuro-nazionale-roma-AJPmKCcC
+- Il Tempo | Garlasco, “quando Chiara moriva, Stasi non poteva essere a casa Poggi”. La strategia della difesa | https://www.iltempo.it/news/attualita/garlasco-quando-chiara-moriva-alberto-non-poteva-essere-a-casa-poggi-la-strategia-della-difesa/
+- Il Sole 24 Ore | Imu 2026: forti disparità tra capoluoghi, da 3.499 euro a Roma a 391 euro a Palermo | https://www.ilsole24ore.com/art/imu-costo-varia-base-citta-3499-euro-roma-391-euro-palermo-AJF9bBcC
+- AGI | Scontri vicino a piazza della Signoria a Firenze | https://www.agi.it/cronaca/video/2026-12-04/sciopero-scontri-firenze-40300246/
+- AGI | Sciopero generale per trasporti e scuola: stop a treni, bus e aerei. Tutti i servizi a ris... | https://www.agi.it/cronaca/news/2026-12-04/sciopero-generale-oggi-treni-scuola-bus-40296695/
+- AGI | Tragico giovedì sulle strade italiane, 4 morti sulla A4. Maxi tamponamento tra 50 mezzi ne... | https://www.agi.it/cronaca/news/2026-12-03/nebbia-ghiacci-maxi-tamponamento-verona-40287314/
+- AGI | Tragedia sull'autostrada A4, auto contro un tir: quattro morti | https://www.agi.it/cronaca/news/2026-12-03/incidente-autostrada-torino-trieste-40292049/
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Roma+eventi+domani" "Roma+weekend" "Roma+sciopero+trasporti"; do echo "== $q"; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in r.iter('item'):
+    t=it.findtext('title'); l=it.findtext('link'); p=it.findtext('pubDate')
+    print(p[:22],'|',t)
+" | head -12; done
+== Roma+eventi+domani
+Sat, 21 Nov 2026 08:00 | Weekend a Roma: 20 eventi da non perdere sabato 21 e domenica 22 novembre - RomaToday
+Thu, 03 Dec 2026 16:33 | La scherma in pedana per la Giornata Internazionale delle Persone con Disabilità 2026: oggi incontro presso l’Associazione Stampa Estera a Roma, domani un grande evento inclusivo al Maxxi - Federscherma
+Sun, 22 Nov 2026 08:00 | Sito Istituzionale | Christmas Parade, Roma si unisce per il Bambino Gesù - Roma Capitale
+Sat, 14 Nov 2026 08:00 | Weekend a Roma: 25 eventi da non perdere sabato 14 e domenica 15 novembre - RomaToday
+Thu, 08 Oct 2026 14:56 | Roma d'autunno - Manifestazioni in programma dal 9 al 22 ottobre - Oggi Roma
+Sun, 04 Oct 2026 07:00 | Weekend a Roma con i bambini: 19 eventi sabato 3 e domenica 4 ottobre 2026 - Roma 03
+Mon, 09 Nov 2026 08:00 | Sito Istituzionale | Domenica ecologica, eventi e stop al traffico - Roma Capitale
+Fri, 28 Aug 2026 12:04 | Via Roma: inizia una nuova storia - Comune di Torino
+Tue, 22 Sep 2026 06:45 | Weekend 25-26-27 settembre: cosa fare a Roma tra storia, cultura e tanti eventi - Roma.Com
+Tue, 03 Nov 2026 08:00 | L’Italia di Domani: incontriamoci a Roma il 14 e 15 novembre (anche in streaming) - Domani
+Thu, 29 Oct 2026 16:46 | 30 ottobre: corteo USB ed eventi istituzionali protagonisti della scena dell’ordine pubblico. Tavolo tecnico in Questura per illustrare il piano di sicurezza. - Questura di Roma | Polizia di Stato - Polizia di Stato – Questure sul web
+Sat, 10 Oct 2026 07:00 | Weekend a Roma: 18 eventi da non perdere sabato 10 e domenica 11 ottobre - RomaToday
+== Roma+weekend
+Fri, 04 Dec 2026 17:57 | Sito Istituzionale | Mobilità e trasporti, weekend 5 e 6 dicembre - Roma Capitale
+Fri, 04 Dec 2026 17:02 | Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday
+Fri, 04 Dec 2026 07:26 | Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio - Il Messaggero
+Fri, 04 Dec 2026 08:18 | Roma, cosa fare questo weekend: dalla Fiera del Panettone ai musei gratis, ecco tutti gli eventi - Leggo.it
+Thu, 03 Dec 2026 15:16 | Che fare a Roma e Litorale romano nel weekend dal 4 al 6 dicembre: dove si entra gratis - Canale 10
+Fri, 04 Dec 2026 16:16 | Le strade chiuse a Roma sabato 5 e domenica 6 dicembre 2026 - RomaToday
+Fri, 04 Dec 2026 17:02 | La raccolta dei rifiuti ingombranti a Roma sabato 5 e domenica 6 dicembre 2026 - RomaToday
+Fri, 04 Dec 2026 03:00 | Roma, weekend tra musei gratis, Patti Smith e Natale - Italia Informa
+Tue, 01 Dec 2026 09:26 | Weekend 4-5-6 dicembre: cosa fare a Roma e dintorni tra Più libri più liberi, Patti Smith e i musei gratis - Roma.Com
+Fri, 04 Dec 2026 17:22 | ROMA | Sole e freddo nel weekend, possibili gelate su tutta la regione - Mondoreale
+Fri, 04 Dec 2026 07:01 | Weekend dell'8 dicembre 2026 a Roma: cosa fare in città - Moveo by Telepass
+Tue, 01 Dec 2026 20:50 | Cosa fare a Roma nel weekend 5-8 dicembre, musei gratis e clima - Vivere Roma
+== Roma+sciopero+trasporti
+Fri, 04 Dec 2026 05:04 | Sciopero mezzi a Roma oggi 4 dicembre: bus, metro, Cotral e treni a rischio. I dettagli - RomaToday
+Fri, 04 Dec 2026 15:26 | Sciopero a Roma del 4 dicembre, disagi per i trasporti: chiusa la metro A, rallentata la linea B. Guasto alla Metromare: indagini - Corriere Roma
+Fri, 04 Dec 2026 17:00 | Roma, sciopero dei mezzi: venerdì 4 dicembre metro e bus a rischio. Orari e fasce di garanzia - RomaToday
+Sun, 29 Nov 2026 18:25 | Sito Istituzionale | Sciopero venerdì 4 dicembre, TPL a rischio - Roma Capitale
+Fri, 04 Dec 2026 06:31 | Roma, sciopero dei trasporti: a rischio bus, metro e rete notturna Atac. Ecco le fasce garantite - - Quotidiano La Voce
+Fri, 04 Dec 2026 12:03 | Sciopero generale dei sindacati di base, disagi dalla scuola ai trasporti - ANSA
+Fri, 04 Dec 2026 17:42 | Sciopero 4 dicembre 2026, bus-metro caos: fasce di garanzia Roma, Milano, Napoli, Torino, Bologna, Palermo. Stop anche ai treni - Il Gazzettino
+Fri, 04 Dec 2026 05:02 | Sciopero generale oggi a Roma: stop mezzi Atac, treni e aerei. Orari e fasce garantite - Moveo by Telepass
+Fri, 04 Dec 2026 06:37 | Sciopero generale 4 dicembre, dai treni a metro e aerei: orari e fasce di garanzia da Milano a Roma e Napoli - Virgilio
+Fri, 04 Dec 2026 08:34 | Sciopero oggi 4 dicembre a Roma, metro chiuse e fasce Atac - Vivere Roma
+Fri, 04 Dec 2026 12:21 | Sit-in al Ministero dei Trasporti a Roma, bruciato biglietto del treno gigante - RaiNews
+Fri, 04 Dec 2026 05:01 | Sciopero generale di 24 ore: disagi a livello nazionale su trasporti, scuola e sanità - RaiNews
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://news.google.com/rss/search?q=Roma+eventi+domani&hl=it&gl=IT&ceid=IT:it" >/dev/null; python3 - <<'EOF'
+import urllib.request, xml.etree.ElementTree as ET, re
+q="https://news.google.com/rss/search?q=Roma+musei+gratis+6+dicembre&hl=it&gl=IT&ceid=IT:it"
+r=ET.fromstring(urllib.request.urlopen(q).read())
+for it in list(r.iter('item'))[:10]:
+    print(it.findtext('pubDate')[:22],'|',it.findtext('title'))
+    print('   ',it.findtext('link'))
+EOF
+Fri, 04 Dec 2026 17:34 | Musei gratis domenica 6 dicembre: tutte le mostre in programma e visitabili - RomaToday
+    https://news.google.com/rss/articles/CBMiigFBVV95cUxOYmYyLTE4LUdRYjRYc0NwVURmbzBodlNmQkloWmtkVGgxREk5YWV2RTFCaTFkak9STGJDNEI1T3RQT1NWeFpqYUdKcV8ya09VeGVFUHdNbHRaRDZhN0F5eUg2VDRaZ3N6dUJSMTZqY3R4NUVMdzNrMGp6b1hUWEp4NWZVbEZuLWNhVFE?oc=5
+Fri, 04 Dec 2026 07:28 | Cosa fare a Roma (anche gratis) venerdì 4, sabato 5 e domenica 6 dicembre? Dai musei gratuiti al bazaar per sognatori a Testaccio - Il Messaggero
+    https://news.google.com/rss/articles/CBMivgFBVV95cUxQaC04LTZVcFlWdHpQWFJDNjZvU01PQ1VGWU80MFU4SVB1S18yWmJaOFlSVUtqdmliN3FrMFpkTGZXRWlWeGxESHVRUUh6TFlaSmZESDVFSEZnNEUwTDNINzRLa1NOQU1yVGxUT0RNajhGWUY1TlVVV3FMa0owam5MSkFuSHhFYjBqU1FtUnlOd2V5SUdXUmlGcVM3YjhDdGJteFAtX0tBR2MyRkppN1JQV2V2MmJTM0VIT3RkQ1FB0gGvAUFVX3lxTFBySU90cUlQWFZSbHlaYkNCeThTN2NFNUloVlNmX2YxZE1lVE1KakNxLWM2R1pYTnVLekMzS0hUZVB0Q0x4dF9FLXdnYUZuQ2RXbFZsb0NwQ1NXMUhoOTY5ZTJacjgtUFNaSzVydGhFU2JRbXQxUGlhMWVOQ3ptQTdhTWh6TkJkQmluMjUwdXFVaGlNSFZaQ0Vnb1dLSzNyaDRvZ1hKT0VMdk53R0JjaUU?oc=5
+Fri, 04 Dec 2026 09:11 | Musei gratis a Roma il 6 dicembre 2026, prima domenica del mese - Vivere Roma
+    https://news.google.com/rss/articles/CBMirAFBVV95cUxPcTA4X21jbktSeWJyc3IzdTlFM2ZnS3RHRkhlYl9kbV9Lemp6bnFhU2t4V1hra2tFYlZfWHBncWQ1LVRMbTNGOXdGemJXUGl3eTItOTZ0ekwzeEkwc2NuX1J6ajlRZkdsa3VITWtyYlF5UzFkTnRWb0Y3MGRqclF0X2NZRk1ESmlZT2FnTkFJTzNsc0NHTHhqX2s5b0JpVzRlc2hjWmhxNHRMb0VE?oc=5
+Fri, 04 Dec 2026 14:29 | Il 6 dicembre i musei civici di Roma aprono gratis - inITALY
+    https://news.google.com/rss/articles/CBMilgFBVV95cUxOVHJUOTVkRU0wbC14aVAzYV84TG5vbkxEdTJ4b1g0QXBnS3p0ZkRyVWZDVktwdl90YkRJSUpibXczNUozOHNGemhmYzB3d1FzVG1sVHdvLWNUUDAwX0h1bi1XV3hLNFdLbExCZWNSc1JJbmo4SFBFZHYyQjMtSUtraEQwamlyN3lfa0tUUUdrWUFSb2RaRHc?oc=5
+Fri, 04 Dec 2026 03:00 | Roma, weekend tra musei gratis, Patti Smith e Natale - Italia Informa
+    https://news.google.com/rss/articles/CBMibEFVX3lxTE83TnJxVXUwSUpUVmE4ckFoblpkY3ZiTnRuZjZ3S1IyRHVkMXF3emFickt0d1hJVzYtTW8ybE0ybkw3cU9WTU5PRWU5cGgxRFk3NWh1M1Y3VTNIR04wT2FPdEZfekcxRmYtWW1xTA?oc=5
+Fri, 04 Dec 2026 17:02 | Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday
+    https://news.google.com/rss/articles/CBMigwFBVV95cUxOSHZGM0FPc0Y5dVhqWW5qcFA2djFlX1BZQy1tanVROUtTU2hkMXRYVzZZRGZ1RTA4Nzg5U3ZDbzN6Zno1eXp5OFF6ZDVrek5LYWVoU09abmhLM01JSF9oSmltYUlxb1ljaHU1X0lFUlF1bG9SdTJDYzlGYTNwV21rQW9vcw?oc=5
+Tue, 01 Dec 2026 09:26 | Weekend 4-5-6 dicembre: cosa fare a Roma e dintorni tra Più libri più liberi, Patti Smith e i musei gratis - Roma.Com
+    https://news.google.com/rss/articles/CBMifEFVX3lxTFBIcEdocFk4NWM5TjNwSkFNbkRyd1dKZ2hIUzlpdi0tekpUb1J3Ymk4b0RNSS1KMldBa2tnZzVrbEUxV1NaTEZvZWxEMkYwZG1TMVB4NG5lbGplUW56dF9vbzhFdU90UmJlOTU1ekRsbjBnUVdBTFAtZEtFZjA?oc=5
+Thu, 03 Dec 2026 14:03 | Domenica 6 dicembre torna l’appuntamento con musei gratuiti di Roma Capitale - Radio Globo - Solo le Migliori
+    https://news.google.com/rss/articles/CBMipwFBVV95cUxQU3owb2RuRHh6TWFzQ3VmbnlnR2lhdGVqWHN6RkF1OEdHSGI1SVVORnNYSlVFek1WNFJIb0JHQ0gyZERoUXc4TzRTVlB1R0JKaGVoSmYxRnQzMEZqRkJ3UXZrUENNSXNtZWJYVkRqYnhtVVVpUlphRk04NkRUY3lmc2dCbnU3eWs2MEl5dS1rWTFvNThnUVBReGJ0OUJuOG9uRFYyNEM4RQ?oc=5
+Fri, 04 Dec 2026 16:43 | Weekend nel Lazio, dove andare il 4, 5 e 6 dicembre: sagre, borghi di Natale, mercatini e musei gratis - Il Quotidiano del Lazio
+    https://news.google.com/rss/articles/CBMingFBVV95cUxPN2xTc3NheldoV3l3LTJYUWl6Tk9DbTZYUHBmbTdpaVBrZHBsYUZmS3lZZ19qekdqQ0VuaXctemF0V0gyNWJDbW81MjYxLTBLVER4SFNEV1RTWlVSZXlWM0ZnTU9DX3Rpc21Cc3FHZ0VIc0JPdUdCcXI4ZWd5ZEM4M2dEUDY4YzBPTTlCMFpsNGllcFB2REJFd21wUkZNUQ?oc=5
+Thu, 03 Dec 2026 09:22 | Musei gratis domenica 6 dicembre: tutte le mostre in programma - ViterboToday
+    https://news.google.com/rss/articles/CBMiogFBVV95cUxQcmcweGF3V3R3b2ZmSmtzaWFXUFJBb0ZzamJsQnhzckVnUzAzZUZ0aEtmMHZpUktDQ1FFdVMtRF81MkF2MkFDbUZOeHVPcnhjTmw1Y1dldlA2Nnd2Y1Uydk11MUZQVVRub1BsXzNnOUxWdmw3TDlGLU1XZVZOZTV3RGFrU1g2Z05jNUhQc0R5MFRkU3FvY1pfMEVjN3JFNGh1amc?oc=5
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import urllib.request, xml.etree.ElementTree as ET
+for q in ["https://news.google.com/rss/search?q=Elisa+piazza+del+Popolo+5+dicembre&hl=it&gl=IT&ceid=IT:it",
+          "https://news.google.com/rss/search?q=Christmas+World+Villa+Borghese+2026&hl=it&gl=IT&ceid=IT:it"]:
+    print("==")
+    r=ET.fromstring(urllib.request.urlopen(q).read())
+    for it in list(r.iter('item'))[:6]:
+        print(it.findtext('pubDate')[:22],'|',it.findtext('title'))
+        print('   ',it.findtext('link'))
+EOF
+==
+Fri, 04 Dec 2026 07:26 | Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio - Il Messaggero
+    https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLXBTQV92UlljMEtJRmxoRzJzcC0wSGFmbXVQZGZ2bHRGTUt6c2lCOWYxSTVlTFRMVTBrX0FOQ3otdkg4RVdFd1owcUx0VWlRQWpuM3g0MjZtY0J5dFZJOHRwaWxjQmw2bVFkUUNQUzA1b3c5TnBycENlaWJEQ0FfT3JfVnpZOVVnTG9iWUxTRXNKTDJTRmpNdkVpMXI2ekkwLU9RM0lQLWRVWFNOaWc4bEc5S3Y3dXJPRGVSREdjSmJsd2_SAbcBQVVfeXFMT0tHMmpXWmh4Mm9Uakxaa2cxdHZiZzV2bVNMTndNYzJFVUR1dzVPSllYajhoNHROcVQzcy1PZjJFR2FMVUJaYXVocTlxWGNWX0FrdFY2bS04eGswb3dwREtlTE9TZ1A3UFZva2pwOFA1Zk14ZkhBTkdjZHVFaGZlQ2hjYzlCYllYd3FudW9BeGNhb0ZZX01GNFVDcTBWWTBWelhiZnRrZF9tb3paM0dKdUtzMzFia2Nn?oc=5
+Fri, 04 Dec 2026 12:48 | La Terra chiamò, sabato 5 dicembre manifestazione nazionale per il clima a Roma - Eco dalle Città
+    https://news.google.com/rss/articles/CBMioAFBVV95cUxOMnY3a2taWUtZaWNYaXJnN1hHaWxxaUVMTW45WXdYZE8wYk85R2lrRUlTWDFBRDQwNGpXMWViaGpiMEhKbnVMbnI1aF82VGNpWDZheW9reC1rNTNOVGtIWEEtY09LS2ZHMDBaN1BjLVVNemFWMjJBMGlNQVQ2Vm1xaVp6T0FzSDhSczlwS2VES0lZLXU1MC1ldkZKLTNQbTRa?oc=5
+Mon, 30 Nov 2026 07:55 | La Terra chiamò, Piazza del Popolo il 5 dicembre per il clima - Vivere Roma
+    https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNDR2MWRHRm9mVHNQamo1SVhrcGFGcndRQkdIeWZZU2NFdnZhS1plMDhvMk9oSFdMRDdYc09NMHJ3am9nbC1lRmo0S1Z0Ync2dkNfSUZidE42SnN6TnhnU0tTX2VuY1NQUVl6LW82cWVnMG14YTROZVl2RTllNk1HZDY2eF9tVjNLQkkzNEhCZHBvcExmREFIczRtQkk3OEk2OC1ySWRfY3A?oc=5
+Tue, 01 Dec 2026 09:51 | Clima, sondaggio SWG-La Terra chiamò - WWF Italia
+    https://news.google.com/rss/articles/CBMiakFVX3lxTFAzNmlkSy0xeGJYT0RZTndKM1FCMkN5amdPZ0JJalltSDJiZ2lIaTRqV3NPdnNueUVvM0xwVGV6bFIza2pLT29vSGU4T3ZwVEQxNjJIRHF5MkozY0RqZlNwVmZmckhwSzd2NUE?oc=5
+Wed, 02 Dec 2026 11:36 | La Terra chiamò: insieme per il clima - La Rivista della Natura
+    https://news.google.com/rss/articles/CBMiW0FVX3lxTE1hUjNxM0g2NWQ2WkptcTVIc1hPa0drM2JnUGdQYjgzY2tNYm9VNm9NM0U3WTlQQzliZ2Rsdk9ZQjZlNmxSZFJiRzJqeVFjNFVFTmF1OElkVnZFYTQ?oc=5
+Wed, 02 Dec 2026 16:11 | VIDEO | A Roma la piazza torna a riempirsi per il clima, maxi evento sabato. Gassmann: "Chiediamo ai governi di intervenire" - Agenzia Dire
+    https://news.google.com/rss/articles/CBMi7gFBVV95cUxQQzhxOEYxT250bWZKTVNlQ0c1VFZEdm1sV3pxTUpLeG82WS10Q0VNZmkwOHVVS21vV3hXRGNXY0FUOW8ycVNEQ3U3WTIyaXlEMWNmQTVOVHNBMDhjb3FwTUE1VEJROFFnZEJTZWR3dmNXLUU3Y2k5OEVIenZiRWtfeW04WE9pNlptWncxUGJaWTNONGVYbHllaVNzdnZ3YXJvd1g0T0lVcnFIZWhTd3puNWk2VUpxOXRfV3lWblJDNjNpanNQa1VUZFR4UGhxMlYyMWhoYTlBV2pCNERETnFNMEM3OEhidVNUUzc1MHpn?oc=5
+==
+Fri, 04 Dec 2026 16:30 | Cosa fare a Natale a Roma, mercatini, concerti e novità per il 2026 - Idealista
+    https://news.google.com/rss/articles/CBMi0wFBVV95cUxPZ25wVkZoTzJNemVqaEZ0Xy1pTjZOM2g2S3NEZ0hLZGZ4V3NtdzZIaVlfYWJJYU81NE9XaWI3eVd0SmNhZGtDMnNHd2ZwMUVwQk50VE50bGxMandIOGYyM0VJS2dFcDFLUG9NYlZhaFkyQkZwMUZhXy13TFFEaUlvSVh3TWlqN2NQWU8tb2dqTVdUXzB5X1R2LUNKcDF0M1A0dzdXcVU0VzFHTHBnRTlCcDktZnZ4Y0pKOWpoOERTNTVGTjZjQS0ybW1ycDN2R1ZVQWpN0gHYAUFVX3lxTE9wUnNlUUE1Z05nTW5tUkliZFY5RWFIZ2QydndSUEstd25FSkk3aDhMbTk5S3E1MTNVd2VHT3ZvNUY0Wkdxa3VWd3FlRUhLWWRYTjhsenJsVUwwQW9ZcmgyNU5xTjRERnlnR1VibVp3S1gwaTl0d2I5RWNIODFtNi1NTHFzd3pxWlZxQ2FKaDlGeGxkOVo3UGZqdno2emhZZXJ5MFZoRlJsUnNDTk1IZ2dMcWlOSEwtdHFudGJfNElYd3NFUXFzdVI2LWR6ek5RMHhPU1pTRTRadQ?oc=5
+Sat, 28 Nov 2026 04:05 | Christmas World 2026 - Turismo Roma
+    https://news.google.com/rss/articles/CBMiaEFVX3lxTFBaa085VkFXM29ncFdoekFVZU1ONW5uYXZJUjJPSVFvSG5qSUh0SnJTbmlBME5lM2FsUFRQdS1XNnF2eTVFR0U2LUk4czF6NzRnWHJuZ0RkUXozLVN1bFo2TTRFZ3JCbGdw?oc=5
+Mon, 23 Nov 2026 08:00 | Christmas World a Villa Borghese, dal 28 novembre la magia del Natale conquista Roma - Sky TG24
+    https://news.google.com/rss/articles/CBMiggFBVV95cUxNWFZ2VmMzS25QMDVkZmJjVGhLZ2syYTd4djY4MFhDUlIxdEZiLV9DRDNjUGZGNGd5RS1XTTFDY0NZbDUwWXNEZWlobjZmVTk3MmIyM3NqUERZZk1UcjVVVzFPbk9sVkNnZHFSUXdNMEMxdW1iYVUtY3I0bTFuZU95VGhR?oc=5
+Fri, 04 Dec 2026 07:26 | Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio - Il Messaggero
+    https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLXBTQV92UlljMEtJRmxoRzJzcC0wSGFmbXVQZGZ2bHRGTUt6c2lCOWYxSTVlTFRMVTBrX0FOQ3otdkg4RVdFd1owcUx0VWlRQWpuM3g0MjZtY0J5dFZJOHRwaWxjQmw2bVFkUUNQUzA1b3c5TnBycENlaWJEQ0FfT3JfVnpZOVVnTG9iWUxTRXNKTDJTRmpNdkVpMXI2ekkwLU9RM0lQLWRVWFNOaWc4bEc5S3Y3dXJPRGVSREdjSmJsd2_SAbcBQVVfeXFMT0tHMmpXWmh4Mm9Uakxaa2cxdHZiZzV2bVNMTndNYzJFVUR1dzVPSllYajhoNHROcVQzcy1PZjJFR2FMVUJaYXVocTlxWGNWX0FrdFY2bS04eGswb3dwREtlTE9TZ1A3UFZva2pwOFA1Zk14ZkhBTkdjZHVFaGZlQ2hjYzlCYllYd3FudW9BeGNhb0ZZX01GNFVDcTBWWTBWelhiZnRrZF9tb3paM0dKdUtzMzFia2Nn?oc=5
+Sun, 08 Nov 2026 08:00 | Christmas World 2026 a Villa Borghese: date e novità del villaggio di Natale più grande d'Europa - Corriere Roma
+    https://news.google.com/rss/articles/CBMipwJBVV95cUxNRDV3YlNiMWswc0hjRDVXdC1ySWZsTjVVTlhvOXB4TFVySW1tYnJwSHhVNXliTTRDdk45dlRnNEE5d0lIc0lLWGFYZWN6ZktoOXdjc25tdGQ2Yk1Jd3k2Vi1PMm4wdEowMklLY0IzX3VWMWNUNVhHMnRNeU1oazRPSFN4NzZSdGJvMWtKdW4xWjZXTkQxcDNsY2d2bTIycE9mYVplemJqY0FHVkpvelU5VGc5RURhbUlNTUhDRURlUTA0ZHdkQzlOdm8zSmxIc3lXOHpmODhnQ1dDSTExWGQxN2s1ZVRGMDg3VHc3Mk4zQ1BiS2poUTlybzlzTUpRN1MyZGFMZVdyZnpuQmY1QUxUNlZXZEJGcXMwLWV0UnFlOXhCMXBUTFYw0gGsAkFVX3lxTE9aemVNdXZrbGxtN2JSeV9hS3AwdXhTZlRkNmI3bF9xS2pjLXU3TVVUTl9ycWlqcjB2N0xIOXFrMEVqVk4zQ1F6RGJYMnJXYnhjLXEzRE4xWTgtSEltcnJPN05BYk84RWFGOXptaGt2aDFTRmJVTF9JTGR5dzJVc0Y4VmNPdUk4TVh1Y3FLS3RYUzB4bEhJQUp2U3FRRV8wdjRXc3lDeG1CUWhFVlc4X1A4UWRxelgxU1BDNHdvbFBqYUk4QUhFQ1B2WS1lLWxXRlphUTdaNjlsQk1qR3EzWHR4R1BSNG01ODJ2cTh1NHlDay03TnVPRWkxR2c5c0dya1lrSGNhN05xemtjNU9PekJZbEFHZkVIZUx0aUh1enp3bjUzYnFmMm1yNU03VQ?oc=5
+Fri, 06 Nov 2026 08:00 | Christmas World a Villa Borghese - RomaToday
+    https://news.google.com/rss/articles/CBMijAFBVV95cUxON0NMdER0S0FkU0VNanFETVZobGtpYzZoWU56elRWLS1zWWpTRVVJOTJvQWF5blJMZS0wcjZvSkp2MzB2ck5tczZrSWs2MzQ1RGxrMzBsN2JKZlRpLS10WWUyMUpCb2VlMWZxN3JraVp1OFJaRjA3N1c3TmRuaGUySjJuSkZmclJoZUNWUQ?oc=5
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSHZGM0FPc0Y5dVhqWW5qcFA2djFlX1BZQy1tanVROUtTU2hkMXRYVzZZRGZ1RTA4Nzg5U3ZDbzN6Zno1eXp5OFF6ZDVrek5LYWVoU09abmhLM01JSF9oSmltYUlxb1ljaHU1X0lFUlF1bG9SdTJDYzlGYTNwV21rQW9vcw?oc=5" -o /tmp/a1.html -w "%{http_code} %{url_effective}\n"; ls -la /tmp/a1.html
+429 https://news.google.com/rss/articles/CBMigwFBVV95cUxOSHZGM0FPc0Y5dVhqWW5qcFA2djFlX1BZQy1tanVROUtTU2hkMXRYVzZZRGZ1RTA4Nzg5U3ZDbzN6Zno1eXp5OFF6ZDVrek5LYWVoU09abmhLM01JSF9oSmltYUlxb1ljaHU1X0lFUlF1bG9SdTJDYzlGYTNwV21rQW9vcw?oc=5
+-rw-r--r--@ 1 terkin  wheel  1103 Dec  4 19:31 /tmp/a1.html
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://www.comune.roma.it/web/it/notizia.page?contentId=NOT404972" -o /tmp/rm.html -w "%{http_code}\n"; curl -s "https://romatoday.it/eventi/weekend-roma-5-6-dicembre-2026.html" -o /tmp/rt.html -w "%{http_code}\n"; ls -la /tmp/rt.html
+404
+308
+-rw-r--r--@ 1 terkin  wheel  164 Dec  4 19:31 /tmp/rt.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.romatoday.it/eventi/" -o /tmp/rtev.html -w "%{http_code}\n"; python3 - <<'EOF'
+import re
+h=open('/tmp/rtev.html',encoding='utf-8',errors='ignore').read()
+print(len(h))
+for m in re.findall(r'href="([^"]*(?:weekend|musei|natale|dicembre)[^"]*)"[^>]*>([^<]{10,120})<',h,re.I)[:25]:
+    print(m)
+EOF
+200
+877657
+('//www.today.it/opinioni/carcere-suicidi-nordio-3-dicembre.html', '\n            ')
+('//www.today.it/opinioni/carcere-suicidi-nordio-3-dicembre.html', '\n          ')
+('/eventi/tema/natale/', '\n          Natale        ')
+('/eventi/data/dicembre-2026/', '\n            Calendario\n            ')
+('/eventi/tema/natale/', '\n          ')
+('/eventi/giftlandino-2026-market-natale.html', '\n                ')
+('/eventi/pan-de-toni-spirits-roma-8-dicembre-2026.html', '\n                ')
+('/eventi/unique-market-natale-26.html', '          \n          ')
+('/eventi/unique-market-natale-26.html', '\n                ')
+('/eventi/avengers-doomdsday-evento-roma-6-dicembre-2026.html', '\n                ')
+('/eventi/arisa-teatro-brancaccio-7-dicembre-2026.html', '\n                ')
+('/eventi/accensione-albero-natale-auditorium-6-dicembre-2026.html', '\n                ')
+('/eventi/patti-smith-auditorium-parco-musica-6-dicembre-2026.html', '\n                ')
+('/eventi/lucio-corsi-palazzo-dello-sport-5-dicembre-2026.html', '          \n          ')
+('/eventi/lucio-corsi-palazzo-dello-sport-5-dicembre-2026.html', '\n                ')
+('/eventi/tiberinalia-isola-tiberina-8-dicembre-2026.html', '          \n          ')
+('/eventi/tiberinalia-isola-tiberina-8-dicembre-2026.html', '\n                ')
+('/eventi/roma-si-illumina-piazza-di-spagna-4-dicembre-2026.html', '          \n          ')
+('/eventi/roma-si-illumina-piazza-di-spagna-4-dicembre-2026.html', '\n                ')
+('/eventi/sagra-mosciarella-capranica-prenestina-6-dicembre-2026.html', '          \n          ')
+('/eventi/sagra-mosciarella-capranica-prenestina-6-dicembre-2026.html', '\n                ')
+('/eventi/notte-lanterne-saracinesco-5-dicembre-2026.html', '          \n          ')
+('/eventi/notte-lanterne-saracinesco-5-dicembre-2026.html', '\n                ')
+('/eventi/fiera-nazionale-panettone-pandoro-5-6-dicembre-2026.html', '          \n          ')
+('/eventi/fiera-nazionale-panettone-pandoro-5-6-dicembre-2026.html', '\n                ')
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.comune.roma.it/web/it/notizie.page" -o /tmp/rmn.html -w "%{http_code}\n"; python3 - <<'EOF'
+import re
+h=open('/tmp/rmn.html',encoding='utf-8',errors='ignore').read()
+print(len(h))
+for m in re.findall(r'href="([^"]*notizia[^"]*)"[^>]*>\s*([^<]{10,140})',h)[:40]:
+    print(m)
+EOF
+200
+318140
+('/web/it/notizia/domenica-ecologica-6-dicembre-2026.page', ' \t      \t\t')
+('/web/it/notizia/domenica-ecologica-6-dicembre-2026.page', 'Fascia Verde, il 6 dicembre torna la domenica ecologica')
+('/web/it/notizia/domenica-ecologica-6-dicembre-2026.page', '\t\t\t\t\t\t\t\t\t\t')
+('/web/it/notizia/domenica-ecologica-6-dicembre-2026.page', 'Fascia Verde, il 6 dicembre torna la domenica ecologica')
+('/web/it/notizia/natale-roma-luminarie-centro-municipi-2026.page', ' \t      \t\t')
+('/web/it/notizia/natale-roma-luminarie-centro-municipi-2026.page', 'Natale, &quot;Roma si illumina&quot; dal Centro ai Municipi')
+('/web/it/notizia/natale-roma-luminarie-centro-municipi-2026.page', '\t\t\t\t\t\t\t\t\t\t')
+('/web/it/notizia/natale-roma-luminarie-centro-municipi-2026.page', 'Natale, &quot;Roma si illumina&quot; dal Centro ai Municipi')
+('/web/it/notizia/domenica-6-dicembre-musei-siti-archeologici-gratuiti.page', ' \t      \t\t')
+('/web/it/notizia/domenica-6-dicembre-musei-siti-archeologici-gratuiti.page', 'Domenica 6 dicembre musei e siti archeologici gratuiti')
+('/web/it/notizia/domenica-6-dicembre-musei-siti-archeologici-gratuiti.page', '\t\t\t\t\t\t\t\t\t\t')
+('/web/it/notizia/domenica-6-dicembre-musei-siti-archeologici-gratuiti.page', 'Domenica 6 dicembre musei e siti archeologici gratuiti')
+('/web/it/notizia/giunta-capitolina-completamento-cittadella-pmi.page', 'Giunta Capitolina, ok a completamento Cittadella della PMI')
+('/web/it/notizia/ordinanza-rischio-neve-ghiaccio-2026-2027.page', "Rischio neve e ghiaccio, firmata l'ordinanza")
+('/web/it/notizia/roma-prima-in-italia-per-megaconcerti-nel-2025.page', 'Roma prima in Italia per megaconcerti ospitati nel 2025')
+('/web/it/notizia/natale-roma-luminarie-centro-municipi-2026.page', 'Natale, &quot;Roma si illumina&quot; dal Centro ai Municipi')
+('/web/it/notizia/ponte-matteotti-conclusa-seconda-fase-lavori.page', 'Ponte Matteotti conclusa la seconda fase di lavori')
+('/web/it/notizia/almone-presentato-progetto-riqualificazione-sponde-fienile.page', 'Almone, presentato il progetto per la riqualificazione delle sponde')
+('/web/it/notizia/mobilita-trasporti-5-6-dicembre-2026.page', 'Mobilit&agrave; e trasporti, weekend 5 e 6 dicembre')
+('/web/it/notizia/scuole-aperte-pomeriggio-cfp-corviale-primavalle.page', '&quot;Scuole Aperte il pomeriggio&quot; si estende nei CFP Corviale e Primavalle')
+('/web/it/notizia/mun01-progetto-mani-sanno-2026.page', 'Municipio I, il progetto &quot;Le mani sanno&quot;')
+('/web/it/notizia/casale-nei-giunta-approva-progetto-centro-civico-parco-sport.page', 'Casale Nei, Giunta approva progetto centro civico e parco per lo sport')
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in domenica-ecologica-6-dicembre-2026 mobilita-trasporti-5-6-dicembre-2026 domenica-6-dicembre-musei-siti-archeologici-gratuiti; do echo "===== $u"; curl -sL --max-time 25 "https://www.comune.roma.it/web/it/notizia/$u.page" -o /tmp/$u.html -w "%{http_code}\n"; python3 - "$u" <<'EOF'
+import sys,re,html
+u=sys.argv[1]
+h=open(f'/tmp/{u}.html',encoding='utf-8',errors='ignore').read()
+# extract main content text
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+t=re.sub(r'<[^>]+>','\n',h)
+t=html.unescape(t)
+lines=[x.strip() for x in t.split('\n') if x.strip()]
+# find start around title
+out=[]
+for i,l in enumerate(lines):
+    if len(l)>60: out.append(l)
+print('\n'.join(out[:60]))
+EOF
+done
+===== domenica-ecologica-6-dicembre-2026
+200
+Roma Capitale | Sito Istituzionale | Fascia Verde, il 6 dicembre torna la domenica ecologica
+We take no responsibility for the accuracy of the translation.
+Servizio notificazione, deposito e pubblicità legale degli atti
+Servizio notificazione, deposito e pubblicità legale degli atti
+Il motore di ricerca utilizza l’intelligenza artificiale per l'indicizzazione dei contenuti, la comprensione delle domande, la restituzione dei risultati e la generazione della risposta di sintesi
+Le altre domeniche programmate, come previsto dal calendario 2026-2027 approvato dalla Giunta capitolina, sono il
+Servizio notificazione, deposito e pubblicità legale degli atti
+===== mobilita-trasporti-5-6-dicembre-2026
+200
+Roma Capitale | Sito Istituzionale | Mobilità e trasporti, weekend 5 e 6 dicembre
+We take no responsibility for the accuracy of the translation.
+Servizio notificazione, deposito e pubblicità legale degli atti
+Servizio notificazione, deposito e pubblicità legale degli atti
+Il motore di ricerca utilizza l’intelligenza artificiale per l'indicizzazione dei contenuti, la comprensione delle domande, la restituzione dei risultati e la generazione della risposta di sintesi
+Nel prossimo fine settimana sono in programma manifestazioni, eventi sportivi, culturali e la seconda domenica ecologica del calendario 2026-2027. Ecco come cambia la viabilità e le modifiche al trasporto pubblico locale nelle giornate di
+. Fino al 6 gennaio 2027 previsto il potenziamento metro e TPL, tre linee bus gratuite, abbonamenti e sconti sharing.
+. Sul versante della viabilità, divieti di sosta in via del Circo Massimo tra piazzale Ugo La Malfa e via dell’Ara Massima di Ercole e via dei Cerchi tra piazza di Porta Capena e via di San Teodoro. Deviazioni a vista, incluse le linee di pubblico trasporto.
+. La ZTLT sarà in vigore il sabato e la domenica, dalle 7:00 alle 19:00, per tutto l'anno (ad eccezione del mese di agosto), i tre punti di controllo elettronico si trovano all'ingresso di via Appia Antica (da via delle Mura Latine), all'intersezione via Appia Antica-via Appia Pignatelli e all'accesso di via Ardeatina (da via delle Sette Chiese).
+. Dalle 15 alle 19 circa sfilerà tra via dello Statuto, via Merulana, piazza di Santa Maria Maggiore, via Liberiana, piazza dell’Esquilino, via Cavour e largo Corrado Ricci. Possibili limitazioni o deviazioni per le linee 514, 16, 51, 70, 71, 75, 85, 87, 105, 117, 118, 360, 590, 649, 714 e C3. Inoltre, per l’allestimento di un palco all’altezza di San Pietro in Carcere, dalle 11 sempre di sabato via dei Fori Imperiali sarà chiusa anche ai bus nel tratto compreso tra piazza Venezia e largo Corrado Ricci, in entrambe le direzioni. Le linee bus 51, 75, 85, 87 e 118 saranno deviate.
+, davanti all’università "Sapienza". Questo secondo corteo, tra le 17 e le 20, percorrerà via Principe Eugenio, viale Manzoni, via Giovanni Giolitti, via di Santa Bibiana, piazza di Porta San Lorenzo, piazzale Tiburtino, via Tiburtina e via dei Marrucini. Saranno possibili temporanee chiusure al traffico e rallentamenti o deviazioni per le linee 514, 71, 105, 360, 492, 590, 649, C2 e C3.
+"La Terra chiamò-insieme per il clima". All’iniziativa è prevista la partecipazione di 6mila persone. Possibili rallentamenti o modifiche per la viabilità nelle strade circostanti.
+. L'ordinanza prevede la limitazione della circolazione dei veicoli a motore nell'area della ZTL "Fascia Verde" dalle 7.30 alle 12.30 e dalle 17.30 all 20.30.
+. Previsto un circuito di poco più di 3 km da ripetere tre volte e che interesserà: lungotevere di Pietra Papa, via Enrico Fermi, via Avicenna, via Roberto Marcolongo, via Pietro Blaserna, viale Guglielmo Marconi, via Antonio Pacinotti e il lungotevere Vittorio Gassman. Qui le informazioni sulla viabilità e le modifiche al trasporto pubblico locale.
+. Saranno possibili chiusure nell’area tra via del Mar Arabico e via Mar dei Coralli, con conseguenti possibili rallentamenti, o temporanee deviazioni, per le linee di bus 05, 05P e 05B.
+Servizio notificazione, deposito e pubblicità legale degli atti
+===== domenica-6-dicembre-musei-siti-archeologici-gratuiti
+200
+Roma Capitale | Sito Istituzionale | Domenica 6 dicembre musei e siti archeologici gratuiti
+We take no responsibility for the accuracy of the translation.
+Servizio notificazione, deposito e pubblicità legale degli atti
+Servizio notificazione, deposito e pubblicità legale degli atti
+Il motore di ricerca utilizza l’intelligenza artificiale per l'indicizzazione dei contenuti, la comprensione delle domande, la restituzione dei risultati e la generazione della risposta di sintesi
+, promosso da Roma Capitale, Sovrintendenza Capitolina ai Beni Culturali e organizzato da Zètema Progetto Cultura.
+l’ingresso gratuito al Visitor Center CARME - Centro Archeologico Monumentale
+, il nuovo spazio di via dei Cerchi che, attraverso installazioni digitali, videomapping e contenuti multimediali, racconta l'area archeologica centrale della città e ne offre una lettura unitaria. Sarà inoltre possibile cogliere l'opportunità di visitare due importanti novità recentemente aperte al pubblico:
+uno degli ambienti più straordinari e meno conosciuti dei Fori Imperiali, restituito alla città con un nuovo allestimento multimediale, e il
+nuovo percorso multimediale dell’Area Sacra di Largo Argentina.
+Entrambe le esperienze sono accessibili con tariffazione ordinaria e prenotazione e offrono un'occasione unica per approfondire la conoscenza di due luoghi di grande valore storico e archeologico.
+sul Campidoglio, che consentiranno di accedere ad ambienti normalmente non visitabili, come la Sala dell'Arazzo e la Sala delle Bandiere. Le visite, in lingua italiana, promosse da Roma Capitale e dalla Sovrintendenza Capitolina ai Beni Culturali, sono gratuite con prenotazione obbligatoria allo 060608 (prenotazioni da giovedì 3 dicembre alle ore 16.00). Sono previsti quattro turni, alle ore 10.00, 11.30, 15.00 e 16.30 per una durata di circa 75 minuti.
+all’area archeologica del Circo Massimo, alla Villa di Massenzio, ai Fori Imperiali e all’ Area Sacra di largo Argentina.
+saranno inoltre visitabili le collezioni permanenti e le numerose mostre temporanee in corso. Ai Musei Capitolini quattro esposizioni: Il non finito. Percorsi tra forma e materia; Angeli. Messaggeri, custodi e viandanti; I Colori dell'Antico. Marmi Santarelli ai Musei Capitolini e il nuovo focus espositivo Dedica dei Vigili ai Severi. Dalla riscoperta al restauro virtuale, dedicato a una delle più importanti testimonianze epigrafiche delle collezioni capitoline.
+è in corso la mostra GAM 100. Un secolo di Galleria comunale 1925-2025, oltre 120 opere riunite in un percorso espositivo che ripercorre le tappe fondamentali della Galleria nel centenario della sua fondazione.
+nel Casino dei Principi, continua la mostra Elisa Montessori. Nel corso del tempo, un ampio percorso dedicato alla grande artista romana. Nei percorsi permanenti del museo è inoltre possibile ammirare le opere della Scuola Romana, tra le più significative testimonianze artistiche del Novecento italiano conservate nelle collezioni capitoline.
+in esposizione The Thin Line, mostra fotografica di Alessio Romenzi e Christian Tasso, un viaggio tra le emergenze umanitarie al fianco di Intersos, e Fulco Pratesi. Acquerelli Pionieri, dedicata alle opere artistiche del fondatore del WWF Italia, figura centrale della cultura ambientalista italiana. Nelle Sale del Pianoforte, Amore mio, mostra di Valentina Vannicola. Un progetto fotografico nato dall’incontro tra l’artista e un gruppo di giovani donne rom dell’insediamento di Salone.
+prosegue Il barocco italiano a Dresda, mostra che riunisce una significativa selezione di capolavori del disegno architettonico europeo del XVIII secolo.
+- Aranciera di Villa Borghese Lee Gil Rae: The Road to Eternity from Millennium Pine Tree, prima importante mostra monografica romana dedicata all’autorevole maestro della scultura contemporanea asiatica.
+Le stratificazioni del tempo e della memoria. Opere di Marina Baciocchi.
+è aperta la mostra Il corpo delle donne, progetto performativo site-specific ideato dall'artista Francesca Chialà.
+è allestita l’esposizione Dove il cielo mette radici. Risonanze artistiche, un ascolto comune, progetto espositivo che mette in dialogo le opere di Liu Wanming e Andrea Lelario.
+Fanno eccezione alla gratuità (ingresso a tariffazione ordinaria, con tariffa ridotta per i possessori della MIC Card):
+La mostra è dedicata a una delle figure più riconoscibili del secondo Novecento: un artista che ha trasformato la linea in linguaggio pubblico, la strada in arte alta e l'immagine in messaggio universale.
+Il potere del ritratto. Egitto e Roma. I volti del Fayum al Museo dell'Ara Pacis.
+l’esposizione dedicata al dialogo tra i celebri ritratti funerari dell'Egitto romano e la tradizione ritrattistica del mondo antico.
+Diego Rivera e la costruzione dell’arte moderna in Messico nel XX secolo
+(Musei Capitolini, Villa Caffarelli), un viaggio tra i colori del Messico nell’intensa retrospettiva dedicata al celebre pittore e muralista, la cui opera rappresenta una cerniera tra tradizione e futuro, capace di dare vita a un linguaggio visivo autonomo e distintivo dell’arte moderna messicana.
+(Casino Nobile, Villa Torlonia) un nuovo percorso espositivo che documenta la storia del Bunker, e che, attraverso un’esperienza multimediale immersiva, permette di rivivere i momenti drammatici delle incursioni aeree durante la Seconda guerra mondiale. Prenotazione obbligatoria per singoli e gruppi.
+visita immersiva del Circo Massimo in realtà aumentata e virtuale dalle 10:00 alle 16:00 (ogni 15 min. – ultimo ingresso alle ore 14:50).
+Tutte le informazioni e gli aggiornamenti sono disponibili su
+e sui canali social dei Musei in Comune e della Sovrintendenza Capitolina ai Beni Culturali.
+Servizio notificazione, deposito e pubblicità legale degli atti
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+for u in ['domenica-ecologica-6-dicembre-2026','mobilita-trasporti-5-6-dicembre-2026']:
+    h=open(f'/tmp/{u}.html',encoding='utf-8',errors='ignore').read()
+    h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+    # paragraphs and list items only
+    parts=re.findall(r'<(p|li|h2|h3)[^>]*>(.*?)</\1>',h,flags=re.S)
+    print('='*20,u)
+    for tag,inner in parts:
+        t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip()
+        t=re.sub(r'\s+',' ',t)
+        if len(t)>25 and 'notificazione' not in t and 'motore di ricerca' not in t:
+            print(f'[{tag}]',t)
+EOF
+==================== domenica-ecologica-6-dicembre-2026
+[li] Roma Capitale | Sito Istituzionale | Fascia Verde, il 6 dicembre torna la domenica ecologica Vai al Contenuto
+[li] Vai alla navigazione del sito
+[p] Use Google to translate the web site.We take no responsibility for the accuracy of the translation.
+[li] Amministrazione Organi Politici Sindaco
+[li] Organi politici dei Municipi
+[li] Organizzazione Organigramma
+[li] Enti e società del Gruppo Roma Capitale
+[li] Atti e normativa Statuto e Ordinamento di Roma Capitale
+[li] Deliberazioni, atti e regolamenti
+[li] Pubblicità legale Albo pretorio online
+[li] Notifica unica atti giudiziari
+[li] Trasparenza Accesso civico
+[li] Amministrazione Trasparente
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Dati e statistiche Roma statistica Analisi e Dati statistici
+[li] Comunicazione Censimenti Istat
+[li] Geoportale Geoportale di Roma Capitale
+[li] Servizi Dettaglio scheda servizi
+[li] Attualità Notizie ed eventi Tutte le notizie
+[li] Informazioni di servizio Tutte le informazioni di servizio
+[li] Bandi, avvisi e concorsi Tutti i bandi, avvisi e concorsi
+[li] Media di Roma Capitale INFORoMA - News radio
+[li] Gallerie multimediali storiche
+[li] Partecipa Iniziative Progetti Partecipati
+[li] Albo della cittadinanza attiva
+[li] Di' la tua Iniziative Popolari e Referendum
+[li] Strumenti Norme e regolamenti
+[li] PEC, posta elettronica certificata
+[li] Relazioni con i cittadini URP - Uffici Relazioni con il Pubblico
+[li] URP online - FAQ servizi e attività
+[li] URC, Ufficio per i Rapporti con i Cittadini
+[li] Corpo di Polizia locale Comando Generale
+[li] Numeri utili Direzione Ufficio Stampa e Media
+[li] Responsabile Protezione Dati (RPD/DPO)
+[li] Municipi Trova il tuo Municipio
+[li] Amministrazione Organi Politici Sindaco
+[li] Organi politici dei Municipi
+[li] Organizzazione Organigramma
+[li] Enti e società del Gruppo Roma Capitale
+[li] Atti e normativa Statuto e Ordinamento di Roma Capitale
+[li] Deliberazioni, atti e regolamenti
+[li] Pubblicità legale Albo pretorio online
+[li] Notifica unica atti giudiziari
+[li] Trasparenza Accesso civico
+[li] Amministrazione Trasparente
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Dati e statistiche Roma statistica Analisi e Dati statistici
+[li] Comunicazione Censimenti Istat
+[li] Geoportale Geoportale di Roma Capitale
+[li] Attualità Notizie ed eventi Tutte le notizie
+[li] Informazioni di servizio Tutte le informazioni di servizio
+[li] Bandi, avvisi e concorsi Tutti i bandi, avvisi e concorsi
+[li] Media di Roma Capitale INFORoMA - News radio
+[li] Gallerie multimediali storiche
+[li] Partecipa Iniziative Progetti Partecipati
+[li] Albo della cittadinanza attiva
+[li] Di' la tua Iniziative Popolari e Referendum
+[li] Strumenti Norme e regolamenti
+[li] PEC, posta elettronica certificata
+[li] Relazioni con i cittadini URP - Uffici Relazioni con il Pubblico
+[li] URP online - FAQ servizi e attività
+[li] URC, Ufficio per i Rapporti con i Cittadini
+[li] Corpo di Polizia locale Comando Generale
+[li] Numeri utili Direzione Ufficio Stampa e Media
+[li] Responsabile Protezione Dati (RPD/DPO)
+[li] Municipi Trova il tuo Municipio
+[li] Deliberazioni, atti e regolamenti
+[li] 5° RAPPORTO ALLA CITTÀ 2026
+[li] SOSTITUZIONE CARTE IDENTITA' CARTACEE
+[h2] Fascia Verde, il 6 dicembre torna la domenica ecologica
+[p] Tematica: Ambiente - Mobilità e Trasporti
+[p] Domenica 6 dicembre 2026 torna la Domenica Ecologica, la seconda prevista dal calendario 2026-2027.
+[p] L'ordinanza prevede la limitazione della circolazione dei veicoli a motore nell'area della ZTL "Fascia Verde" dalle 7.30 alle 12.30 e dalle 17.30 all 20.30.
+[p] Tutti i dettagli e le deroghe nell'Ordinanza del Sindaco 158 del 2 dicembre 2026.
+[p] Le altre domeniche programmate, come previsto dal calendario 2026-2027 approvato dalla Giunta capitolina, sono il 24 gennaio, 21 febbraio e 21 marzo 2027.
+[li] Roma Capitale Contatti Piazza del Campidoglio 1 00186 Roma Partita IVA 01057861005
+[li] Codice Fiscale 02438750586
+[li] Direzione Ufficio Stampa e Media
+[li] Responsabile Protezione Dati (RPD/DPO)
+[li] Amministrazione Trasparente
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Notifica unica atti giudiziari
+[li] Servizio civile volontario
+[li] Dichiarazione di accessibilità
+==================== mobilita-trasporti-5-6-dicembre-2026
+[li] Roma Capitale | Sito Istituzionale | Mobilità e trasporti, weekend 5 e 6 dicembre Vai al Contenuto
+[li] Vai alla navigazione del sito
+[p] Use Google to translate the web site.We take no responsibility for the accuracy of the translation.
+[li] Amministrazione Organi Politici Sindaco
+[li] Organi politici dei Municipi
+[li] Organizzazione Organigramma
+[li] Enti e società del Gruppo Roma Capitale
+[li] Atti e normativa Statuto e Ordinamento di Roma Capitale
+[li] Deliberazioni, atti e regolamenti
+[li] Pubblicità legale Albo pretorio online
+[li] Notifica unica atti giudiziari
+[li] Trasparenza Accesso civico
+[li] Amministrazione Trasparente
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Dati e statistiche Roma statistica Analisi e Dati statistici
+[li] Comunicazione Censimenti Istat
+[li] Geoportale Geoportale di Roma Capitale
+[li] Servizi Dettaglio scheda servizi
+[li] Attualità Notizie ed eventi Tutte le notizie
+[li] Informazioni di servizio Tutte le informazioni di servizio
+[li] Bandi, avvisi e concorsi Tutti i bandi, avvisi e concorsi
+[li] Media di Roma Capitale INFORoMA - News radio
+[li] Gallerie multimediali storiche
+[li] Partecipa Iniziative Progetti Partecipati
+[li] Albo della cittadinanza attiva
+[li] Di' la tua Iniziative Popolari e Referendum
+[li] Strumenti Norme e regolamenti
+[li] PEC, posta elettronica certificata
+[li] Relazioni con i cittadini URP - Uffici Relazioni con il Pubblico
+[li] URP online - FAQ servizi e attività
+[li] URC, Ufficio per i Rapporti con i Cittadini
+[li] Corpo di Polizia locale Comando Generale
+[li] Numeri utili Direzione Ufficio Stampa e Media
+[li] Responsabile Protezione Dati (RPD/DPO)
+[li] Municipi Trova il tuo Municipio
+[li] Amministrazione Organi Politici Sindaco
+[li] Organi politici dei Municipi
+[li] Organizzazione Organigramma
+[li] Enti e società del Gruppo Roma Capitale
+[li] Atti e normativa Statuto e Ordinamento di Roma Capitale
+[li] Deliberazioni, atti e regolamenti
+[li] Pubblicità legale Albo pretorio online
+[li] Notifica unica atti giudiziari
+[li] Trasparenza Accesso civico
+[li] Amministrazione Trasparente
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Dati e statistiche Roma statistica Analisi e Dati statistici
+[li] Comunicazione Censimenti Istat
+[li] Geoportale Geoportale di Roma Capitale
+[li] Attualità Notizie ed eventi Tutte le notizie
+[li] Informazioni di servizio Tutte le informazioni di servizio
+[li] Bandi, avvisi e concorsi Tutti i bandi, avvisi e concorsi
+[li] Media di Roma Capitale INFORoMA - News radio
+[li] Gallerie multimediali storiche
+[li] Partecipa Iniziative Progetti Partecipati
+[li] Albo della cittadinanza attiva
+[li] Di' la tua Iniziative Popolari e Referendum
+[li] Strumenti Norme e regolamenti
+[li] PEC, posta elettronica certificata
+[li] Relazioni con i cittadini URP - Uffici Relazioni con il Pubblico
+[li] URP online - FAQ servizi e attività
+[li] URC, Ufficio per i Rapporti con i Cittadini
+[li] Corpo di Polizia locale Comando Generale
+[li] Numeri utili Direzione Ufficio Stampa e Media
+[li] Responsabile Protezione Dati (RPD/DPO)
+[li] Municipi Trova il tuo Municipio
+[li] Deliberazioni, atti e regolamenti
+[li] 5° RAPPORTO ALLA CITTÀ 2026
+[li] SOSTITUZIONE CARTE IDENTITA' CARTACEE
+[h2] Mobilità e trasporti, weekend 5 e 6 dicembre
+[p] Tematica: Viabilità - Mobilità e Trasporti - Trasporto Pubblico Locale
+[p] Nel prossimo fine settimana sono in programma manifestazioni, eventi sportivi, culturali e la seconda domenica ecologica del calendario 2026-2027. Ecco come cambia la viabilità e le modifiche al trasporto pubblico locale nelle giornate di sabato 5 e domenica 6 dicembre.
+[p] Parte da sabato 5 dicembre il piano natalizio del trasporto pubblico capitolino. Fino al 6 gennaio 2027 previsto il potenziamento metro e TPL, tre linee bus gratuite, abbonamenti e sconti sharing. Leggi qui l'articolo dedicato.Fino al 13 dicembre evento presso il Circo Massimo. Sul versante della viabilità, divieti di sosta in via del Circo Massimo tra piazzale Ugo La Malfa e via dell’Ara Massima di Ercole e via dei Cerchi tra piazza di Porta Capena e via di San Teodoro. Deviazioni a vista, incluse le linee di pubblico trasporto.
+[p] Continua la sperimentazione dei varchi elettronici dedicati al controllo degli accessi nella nuova Zona a Traffico Limitato Territoriale (ZTLT) "Appia Antica". La ZTLT sarà in vigore il sabato e la domenica, dalle 7:00 alle 19:00, per tutto l'anno (ad eccezione del mese di agosto), i tre punti di controllo elettronico si trovano all'ingresso di via Appia Antica (da via delle Mura Latine), all'intersezione via Appia Antica-via Appia Pignatelli e all'accesso di via Ardeatina (da via delle Sette Chiese).
+[p] SABATO 5In Centro è in programma una manifestazione con corteo tra piazza Vittorio e via dei Fori Imperiali. Dalle 15 alle 19 circa sfilerà tra via dello Statuto, via Merulana, piazza di Santa Maria Maggiore, via Liberiana, piazza dell’Esquilino, via Cavour e largo Corrado Ricci. Possibili limitazioni o deviazioni per le linee 514, 16, 51, 70, 71, 75, 85, 87, 105, 117, 118, 360, 590, 649, 714 e C3. Inoltre, per l’allestimento di un palco all’altezza di San Pietro in Carcere, dalle 11 sempre di sabato via dei Fori Imperiali sarà chiusa anche ai bus nel tratto compreso tra piazza Venezia e largo Corrado Ricci, in entrambe le direzioni. Le linee bus 51, 75, 85, 87 e 118 saranno deviate.Un'altra manifestazione con corteo prevista da piazza Vittorio e fino a piazzale Aldo Moro, davanti all’università "Sapienza". Questo secondo corteo, tra le 17 e le 20, percorrerà via Principe Eugenio, viale Manzoni, via Giovanni Giolitti, via di Santa Bibiana, piazza di Porta San Lorenzo, piazzale Tiburtino, via Tiburtina e via dei Marrucini. Saranno possibili temporanee chiusure al traffico e rallentamenti o deviazioni per le linee 514, 71, 105, 360, 492, 590, 649, C2 e C3.Dalle 12:30 a piazza del Popolo manifestazione "La Terra chiamò-insieme per il clima". All’iniziativa è prevista la partecipazione di 6mila persone. Possibili rallentamenti o modifiche per la viabilità nelle strade circostanti.DOMENICA 6Torna la Domenica Ecologica. L'ordinanza prevede la limitazione della circolazione dei veicoli a motore nell'area della ZTL "Fascia Verde" dalle 7.30 alle 12.30 e dalle 17.30 all 20.30. Nella notizia dedicata tutti i dettagli. Tra le 8 e le 11 a Marconi è in programma una manifestazione podistica. Previsto un circuito di poco più di 3 km da ripetere tre volte e che interesserà: lungotevere di Pietra Papa, via Enrico Fermi, via Avicenna, via Roberto Marcolongo, via Pietro Blaserna, viale Guglielmo Marconi, via Antonio Pacinotti e il lungotevere Vittorio Gassman. Qui le informazioni sulla viabilità e le modifiche al trasporto pubblico locale. Dalle 17:30 allo stadio “Giannattasio” di Ostia è in programma l’incontro di calcio di Lega Pro tra Ostiamare e Pineto. Saranno possibili chiusure nell’area tra via del Mar Arabico e via Mar dei Coralli, con conseguenti possibili rallentamenti, o temporanee deviazioni, per le linee di bus 05, 05P e 05B.
+[p] Info e aggiornamenti sulle pagine dei siti Atac e Roma Servizi per la Mobilità.
+[li] Roma Capitale Contatti Piazza del Campidoglio 1 00186 Roma Partita IVA 01057861005
+[li] Codice Fiscale 02438750586
+[li] Direzione Ufficio Stampa e Media
+[li] Responsabile Protezione Dati (RPD/DPO)
+[li] Amministrazione Trasparente
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Notifica unica atti giudiziari
+[li] Servizio civile volontario
+[li] Dichiarazione di accessibilità
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+h=open('/tmp/mobilita-trasporti-5-6-dicembre-2026.html',encoding='utf-8',errors='ignore').read()
+for m in re.findall(r'href="([^"]+)"[^>]*>([^<]{5,120})<',h):
+    if any(k in m[1].lower() for k in ['natale','trasport','musei','domenica','leggi']):
+        print(m)
+EOF
+('/web/it/notizie.page?temat=mobilit_e_trasporti', 'Mobilità e Trasporti')
+('/web/it/notizie.page?temat=trasporto_pubblico_locale', 'Trasporto Pubblico Locale')
+('/web/it/notizia/piano-interventi-mobilita-festivita-natalizie-2026-2027.page', "Leggi qui l'articolo dedicato")
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.romatoday.it/eventi/lucio-corsi-palazzo-dello-sport-5-dicembre-2026.html" -o /tmp/lc.html -w "%{http_code}\n"; curl -sL --max-time 25 "https://www.romatoday.it/eventi/accensione-albero-natale-auditorium-6-dicembre-2026.html" -o /tmp/al.html -w "%{http_code}\n"
+200
+200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+for f in ['/tmp/lc.html','/tmp/al.html']:
+    h=open(f,encoding='utf-8',errors='ignore').read()
+    h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+    parts=re.findall(r'<(p|h1|h2)[^>]*>(.*?)</\1>',h,flags=re.S)
+    print('='*15,f)
+    n=0
+    for tag,inner in parts:
+        t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+        if len(t)>50 and 'cookie' not in t.lower():
+            print(f'[{tag}]',t); n+=1
+        if n>12: break
+EOF
+=============== /tmp/lc.html
+[p] Venerdì, 4 Dicembre 2026 Sereno 9° Venti 1.5 nodi NE Probabilità di pioggia 0 % --> Abbonati Aggiorna piano Accedi Notizie Cosa fare in città Zone Dossier X Factor quest'anno poteva vincerlo solo Alex Fontana Marianna Ciarlante Anche in carcere si muore di solitudine (e il sovraffollamento non aiuta) Marco Crepaldi Eventi / Concerti Lucio Corsi in concerto al Palazzo dello Sport Dove Palazzo dello Sport Piazzale Pier Luigi Nervi, 1
+[p] Lucio Corsi è pronto per la sua nuova avventura live con il “Tour Europeo 2026” che lo porterà a esibirsi per la prima volta sui palchi dei club delle principali città europee e con “Lucio Corsi - Palasport 2026”, il suo primo tour nei palazzetti italiani.
+[p] Il cantautore farà tappa anche nella Capitale e sarà in concerto al Palazzo dello Sport di Roma il 5 dicembre 2026.
+[p] Con oltre 40 concerti nel 2025 tra club e principali festival estivi, nel 2026 Lucio Corsi con il tour europeo e il tour nei palasport aggiunge due nuovi ed importanti tasselli live alla sua carriera, che arrivano in seguito a grandi riconoscimenti ottenuti nel corso del 2025, tra cui la vittoria di due Targhe Tenco per le categorie “Miglior canzone” e “Migliore album in assoluto” con il singolo e il disco “Volevo essere un duro”.
+[p] Pubblicato per Sugar Music il 21 marzo su tutte le piattaforme digitali e il 4 aprile nei formati fisici vinili e CD, l’album è attualmente certificato disco d’oro. Ha inoltre conquistato il sesto posto della Top Album Debut Global di Spotify del weekend 21-23 marzo, oltre al primo posto della classifica FIMI degli album e della classifica CD, vinili e musicassette più venduti nella settimana di pubblicazione.
+[p] Il 2025, inoltre, si è concluso con un altro significativo riconoscimento: Lucio Corsi è il personaggio e artista più cercato su Google Italia nelle classifiche di “Un anno di ricerche 2025”, l’analisi che ogni anno raccoglie le parole che hanno caratterizzato le ricerche degli italiani (su Google Trends e Google Italy Blog).
+[p] A dicembre è uscito anche il singolo “Notte di Natale”, scritto da Lucio Corsi e Tommaso Ottomano. Il brano descrive la dimensione più intima e malinconica delle festività natalizie, riflettendo sul tempo che passa, il bisogno di vicinanza e la solitudine che, spesso in queste occasioni, si fa più presente. Con una scrittura poetica e cinematografica che da sempre lo contraddistingue, Lucio riscalda gli animi con versi di rinascita, raccontati attraverso i piccoli gesti delle persone che ci circondano.
+[h2] Natale all'Eur: villaggio sul lago, ruota panoramica e luminarie
+[h2] La porta dorata dell’Abruzzo – Il valico di Forca D’Acero
+[h2] “Il Bosco Stregato delle Zucche” nel cuore dei Castelli Romani
+[h2] Il Volo - Christmas Nights: concerto al Palazzo dello Sport
+[h2] Dialoghi sinfonici "Dietro l’ascolto" alla Nuvola dell’Eur
+=============== /tmp/al.html
+[p] Venerdì, 4 Dicembre 2026 Sereno 9° Venti 1.5 nodi NE Probabilità di pioggia 0 % --> Abbonati Aggiorna piano Accedi Notizie Cosa fare in città Zone Dossier X Factor quest'anno poteva vincerlo solo Alex Fontana Marianna Ciarlante Anche in carcere si muore di solitudine (e il sovraffollamento non aiuta) Marco Crepaldi Eventi / Inaugurazioni Accensione dell'Albero di Natale all'Auditorium Parco della Musica Dove Cavea - Auditorium Parco della Musica Ennio Morricone Via Pietro de Coubertin, 30
+[p] Entra nel vivo il Natale all'Auditorium Parco della Musica: domenica 6 dicembre, alle 18, in Cavea sarà acceso il grande albero di Natale, dando il via a un mese di iniziative, musica e spettacoli aperti a tutta la città.
+[h2] Cosa accadrà il 6 dicembre all'Auditorium Parco della Musica
+[p] Nella serata inaugurerà Auditorium Christmas Lights, il progetto di illuminazione scenografica che accompagnerà il pubblico fino al 6 gennaio, trasformando i Giardini Pensili in un suggestivo percorso immersivo di luce. Sulla cupola della Sala Sinopoli, inoltre, un video mapping show darà vita a un racconto visivo fatto di immagini, colori e suggestioni natalizie.
+[p] Ad accompagnare il momento dell’accensione saranno le voci di The Sweet Inspirations, coro gospel protagonista di un concerto gratuito in Cavea. Una grande festa collettiva che segna l’inizio di un programma pensato per coinvolgere famiglie, bambini e spettatori di tutte le età.
+[p] L'accensione dell'Albero di Natale darà ufficialmente inizio a Natale sotto l’Albero, la rassegna di appuntamenti gratuiti che animerà la Cavea dell’Auditorium durante tutte le festività. Un calendario che attraversa generi e tradizioni musicali differenti: dal gospel al jazz, dalla musica popolare alle marching band, con concerti, cori e parate che porteranno nello spazio all’aperto dell’Auditorium tutta l’energia e la convivialità del Natale.
+[h2] Natale all'Eur: villaggio sul lago, ruota panoramica e luminarie
+[h2] La porta dorata dell’Abruzzo – Il valico di Forca D’Acero
+[h2] “Il Bosco Stregato delle Zucche” nel cuore dei Castelli Romani
+[h2] Il Volo - Christmas Nights: concerto al Palazzo dello Sport
+[h2] Dialoghi sinfonici "Dietro l’ascolto" alla Nuvola dell’Eur
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.comune.roma.it/web/it/notizia/piano-interventi-mobilita-festivita-natalizie-2026-2027.page" -o /tmp/xmas.html -w "%{http_code}\n"; python3 - <<'EOF'
+import re,html
+h=open('/tmp/xmas.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+parts=re.findall(r'<(p|li|h2|h3)[^>]*>(.*?)</\1>',h,flags=re.S)
+seen=set()
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip()
+    t=re.sub(r'\s+',' ',t)
+    if len(t)>35 and 'notificazione' not in t and 'motore di ricerca' not in t and t not in seen and 'Organi' not in t and 'Amministrazione' not in t:
+        seen.add(t); print(f'[{tag}]',t)
+EOF
+200
+[li] Roma Capitale | Sito Istituzionale | Festività natalizie, presentato il piano mobilità Vai al Contenuto
+[p] Use Google to translate the web site.We take no responsibility for the accuracy of the translation.
+[li] Enti e società del Gruppo Roma Capitale
+[li] Atti e normativa Statuto e Ordinamento di Roma Capitale
+[li] Pubblicità legale Albo pretorio online
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Dati e statistiche Roma statistica Analisi e Dati statistici
+[li] Geoportale Geoportale di Roma Capitale
+[li] Attualità Notizie ed eventi Tutte le notizie
+[li] Informazioni di servizio Tutte le informazioni di servizio
+[li] Bandi, avvisi e concorsi Tutti i bandi, avvisi e concorsi
+[li] Media di Roma Capitale INFORoMA - News radio
+[li] Partecipa Iniziative Progetti Partecipati
+[li] Di' la tua Iniziative Popolari e Referendum
+[li] Relazioni con i cittadini URP - Uffici Relazioni con il Pubblico
+[li] URC, Ufficio per i Rapporti con i Cittadini
+[li] Corpo di Polizia locale Comando Generale
+[li] Numeri utili Direzione Ufficio Stampa e Media
+[li] Responsabile Protezione Dati (RPD/DPO)
+[li] SOSTITUZIONE CARTE IDENTITA' CARTACEE
+[h2] Festività natalizie, presentato il piano mobilità
+[p] Tre linee bus completamente gratuite verso il Centro Storico, un massiccio potenziamento delle corse metropolitane e di superficie nei fine settimana e nei giorni festivi, un abbonamento speciale a 10 euro con parcheggi di scambio inclusi, sconti sullo sharing e l'estensione pomeridiana delle ZTL.
+[p] È il Piano di Mobilità per le Festività Natalizie 2026 predisposto da Roma Capitale, in collaborazione con Roma Servizi per la Mobilità e Atac, per incentivare l'uso del trasporto pubblico e agevolare gli spostamenti verso i poli commerciali, culturali, turistici e religiosi della città dal 5 dicembre 2026 al 6 gennaio 2027.
+[p] "Con il Piano Natale 2026 mettiamo in campo anche quest’anno un sistema integrato e concreto per offrire a romani e turisti un'alternativa reale, comoda ed economica all'auto privata durante il periodo più intenso dell'anno. L'obiettivo è duplice: da un lato rendere il Centro Storico e i luoghi dello shopping e della cultura facilmente accessibili grazie al trasporto pubblico potenziato e gratuito; dall'altro tutelare la vivibilità, la sicurezza e la qualità dell'aria della città, favorendo l'intermodalità tra parcheggi di scambio, bus, metro e mobilità condivisa. Ogni misura, dalle linee Free al Christmas Mobility Pass fino all'estensione delle ZTL, passando per il potenziamento di bus e metro, è pensata per accompagnare le persone verso una mobilità più sostenibile e fluida. A tutto ciò si affianca una capillare campagna informativa per accompagnare cittadini e visitatori passo dopo passo" ha dichiarato l’assessore alla Mobilità, Eugenio Patanè.
+[p] “Il centro storico è un luogo da vivere: per chi ci abita, per i romani che scelgono di venirci a passeggiare e fare acquisti, per i turisti che lo scoprono e per chi ogni giorno vi lavora e tiene aperta un’attività. Con il Piano di Natale 2026 lavoriamo per trovare il giusto punto d’incontro tra queste esigenze, rendendo la città più accogliente, accessibile e vivibile in un periodo così importante per il commercio e per l’economia cittadina. Vogliamo che godersi Roma durante le feste sia più semplice e piacevole, tutelando la qualità della vita dei residenti e sostenendo le attività commerciali. Il potenziamento del trasporto pubblico, le agevolazioni tariffarie nei parcheggi convenzionati e di scambio e l’estensione degli orari delle ZTL del Centro Storico e del Tridente vanno in questa direzione, insieme all’attenzione al decoro urbano e alla tutela del patrimonio storico. Rendere più agevoli gli spostamenti e più fruibili le strade e le piazze significa anche valorizzare il commercio e il suo ruolo fondamentale per la vitalità dei nostri quartieri” ha dichiarato l’assessora alle Attività Produttive e alle attività di coordinamento in materia di politiche e decoro del Centro Storico, Valeria Baglio.
+[p] Fino al 6 gennaio 2027 saranno in strada, tra le 9 e le 21, le navette gratuite Free 1 e Free 2, con partenza da Termini e piazza dei Partigiani, per raggiungere la zona di largo Chigi/via del Corso. Gratuita, dal 5 dicembre al 6 gennaio, sarà anche la linea elettrica 100, tra Villa Borghese e piazza Cavour, che estenderà il servizio ai giorni festivi e sarà attiva tra le 9 e le 20.
+[p] Tra l'8 dicembre e il 6 gennaio, il sabato e nelle giornate festive, dalle 10:30 alle 20:30, saranno inoltre potenziate le principali linee di superficie dirette verso il Centro, i poli commerciali, i luoghi di culto e le attrazioni culturali. Sempre dal 5 dicembre al 6 gennaio, anche in questo caso il sabato e nelle giornate festive, sarà intensificato il servizio delle linee A, B e C della metropolitana. L'8 dicembre, per agevolare il deflusso dalla partita in calendario allo stadio Olimpico (calcio d'inizio alle 21), le ultime partenze dei treni saranno all'1:30.
+[p] 24 dicembre - Le linee di superficie e la metropolitana termineranno il servizio alle 21. Percorrenza regolare per le linee notturne, ad eccezione di nMA, nMB, nMB1, nMC e nME che inizieranno alle 23:30.
+[p] 25 dicembre - Linee di superficie e metropolitane saranno attive tra le 8 e le 13 e tra le 16,30 e le 21.
+[p] Notte di Capodanno - Le metropolitane saranno in servizio fino alle 2,30 del mattino. Successivamente, fino alle 8, saranno in strada i bus notturni sostitutivi. I bus saranno invece attivi fino alle 21, ad eccezione di alcune linee di adduzione alla metro che saranno operative fino alle 2:30.
+[p] In occasione delle feste natalizie, per incentivare l'utilizzo del trasporto pubblico, dal 5 dicembre al 6 gennaio sarà attivo un abbonamento al costo di 10 euro, valido il sabato e nelle giornate festive sulla rete capitolina. I possessori del titolo potranno utilizzare gratuitamente i parcheggi di scambio.
+[p] Sempre in tema di sosta, agevolazioni sono previste anche per gli utenti del trasporto pubblico che lasceranno l'auto nei seguenti parcheggi:
+[li] Parcheggio FS "Piastra Termini": sarà gratuita la prima ora.
+[li] Parcheggio Atac di piazza dei Partigiani: 0,80 centesimi orari e 5 euro al giorno.
+[li] Parcheggio Saba di Villa Borghese: sarà gratuita la prima ora.
+[p] Per quanto riguarda il Car Sharing Roma, a chi sottoscriverà un nuovo abbonamento durante il periodo natalizio sarà riconosciuto un bonus di 50 euro da usare sui futuri noleggi.
+[p] Chi ha già attivo un contratto individuale o famiglia beneficerà invece, sempre in occasione delle Feste, di:
+[li] una riduzione del 20% sul costo totale;
+[li] un'ulteriore agevolazione, per i viaggi dai 5 euro in poi, pari al 50% della corsa (l'importo sarà accreditato nel wallet e utilizzabile per i viaggi futuri).
+[p] I veicoli Car Sharing Roma potranno sostare gratuitamente nei parcheggi di piazza dei Partigiani e Villa Borghese negli stalli riservati (riconoscibili dal logo esposto). Particolari agevolazioni saranno praticate anche dagli operatori privati di biciclette, monopattini e scooter sharing operanti sul territorio di Roma Capitale.
+[p] Dal 7 al 26 dicembre la ZTL del Centro Storico e quella del Tridente saranno in vigore fino alle 20 anche nelle giornate festive.
+[p] L’8 dicembre, in occasione della partita di Champions League Roma-Sporting Lisbona, i possessori del biglietto dello stadio avranno la possibilità di viaggiare gratuitamente su tutta la rete del trasporto pubblico. Chi ha il biglietto della partita riceverà via mail le istruzioni per scaricare il titolo di viaggio.
+[p] Altre informazioni sul sito di Roma Servizi per la Mobilità.
+[li] Roma Capitale Contatti Piazza del Campidoglio 1 00186 Roma Partita IVA 01057861005
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.romatoday.it/eventi/elisa-piazza-del-popolo-5-dicembre-2026.html" -o /tmp/el.html -w "%{http_code}\n"; python3 - <<'EOF'
+import re,html
+h=open('/tmp/el.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+parts=re.findall(r'<(p|h1|h2)[^>]*>(.*?)</\1>',h,flags=re.S)
+n=0
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+    if len(t)>40 and 'cookie' not in t.lower():
+        print(f'[{tag}]',t); n+=1
+    if n>14: break
+EOF
+200
+[p] Venerdì, 4 Dicembre 2026 Sereno 9° Venti 1.5 nodi NE Probabilità di pioggia 0 % --> Abbonati Aggiorna piano Accedi Notizie Cosa fare in città Zone Dossier X Factor quest'anno poteva vincerlo solo Alex Fontana Marianna Ciarlante Anche in carcere si muore di solitudine (e il sovraffollamento non aiuta) Marco Crepaldi Eventi Cinema Dove Mangiare Shopping Eventi a Roma Questa settimana Oggi venerdì 4 dicembre Domani sabato 5 dicembre Weekend 5 dicembre - 6 dicembre Questa settimana 30 novembre - 6 dicembre Prossima settimana 7 dicembre - 13 dicembre Questo mese 1 dicembre - 31 dicembre Tipologia Tutti Tipologia Teatri Mostre Concerti Manifestazioni Incontri Mercatini Cinema Turismo Escursioni Sagre Cibo E Vino Hobby Disco Feste Inaugurazioni Sport Moda Fiere Promozioni Età ideale Evento per Bambini Tema Natale Halloween Applica filtri Segnala Evento Filtra Calendario Speciale Weekend
+[h2] Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre
+[h2] EVOOTRENDS 2026, l’extravergine tra qualità, salute e nuove opportunità
+[h2] GIFTLANDino: il market per i regali di Natale arriva nell'ex marmificio a Ostiense-Marconi
+[h2] Bollicine Wine Fest 2026, a Roma una giornata dedicata agli spumanti italiani e internazionali
+[h2] Roma, l’8 dicembre arriva una festa dedicata al panettone artigianale: oltre 50 gusti e degustazioni di spirits
+[h2] Natale a Roma, tre weekend di Unique Market: artigianato, vintage, design e workshop in una location d'eccezione
+[h2] A Roma un'agorà civica con spazio di pensiero: le grandi rassegne e i cicli culturali tra i palcoscenici di Argentina, Valle e Torlonia
+[h2] Tre storie, tre sguardi sull'esistenza: il teatro racconta identità, guerra e sentimenti
+[h2] "Avengers:Doomsday" a Roma: il fan event alle Terme di Caracalla
+[h2] Accensione dell'Albero di Natale all'Auditorium Parco della Musica
+[h2] Patti Smith, omaggio a San Francesco d'Assisi all'Auditorium Parco della Musica
+[h2] Lucio Corsi in concerto al Palazzo dello Sport
+[h2] "Tiberinalia": evento in onore di Tiberino, dio del Tevere
+[h2] Roma si illumina: accensione di luminarie e albero di Natale in piazza di Spagna
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.romatoday.it/eventi/christmas-world-villa-borghese-2026.html" -o /tmp/cw.html -w "%{http_code}\n"; python3 - <<'EOF'
+import re,html
+h=open('/tmp/cw.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+parts=re.findall(r'<(p|h1|h2)[^>]*>(.*?)</\1>',h,flags=re.S)
+n=0
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+    if len(t)>40 and 'cookie' not in t.lower():
+        print(f'[{tag}]',t); n+=1
+    if n>14: break
+EOF
+200
+[p] Venerdì, 4 Dicembre 2026 Sereno 9° Venti 1.5 nodi NE Probabilità di pioggia 0 % --> Abbonati Aggiorna piano Accedi Notizie Cosa fare in città Zone Dossier X Factor quest'anno poteva vincerlo solo Alex Fontana Marianna Ciarlante Anche in carcere si muore di solitudine (e il sovraffollamento non aiuta) Marco Crepaldi Eventi Cinema Dove Mangiare Shopping Eventi a Roma Questa settimana Oggi venerdì 4 dicembre Domani sabato 5 dicembre Weekend 5 dicembre - 6 dicembre Questa settimana 30 novembre - 6 dicembre Prossima settimana 7 dicembre - 13 dicembre Questo mese 1 dicembre - 31 dicembre Tipologia Tutti Tipologia Teatri Mostre Concerti Manifestazioni Incontri Mercatini Cinema Turismo Escursioni Sagre Cibo E Vino Hobby Disco Feste Inaugurazioni Sport Moda Fiere Promozioni Età ideale Evento per Bambini Tema Natale Halloween Applica filtri Segnala Evento Filtra Calendario Speciale Weekend
+[h2] Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre
+[h2] EVOOTRENDS 2026, l’extravergine tra qualità, salute e nuove opportunità
+[h2] GIFTLANDino: il market per i regali di Natale arriva nell'ex marmificio a Ostiense-Marconi
+[h2] Bollicine Wine Fest 2026, a Roma una giornata dedicata agli spumanti italiani e internazionali
+[h2] Roma, l’8 dicembre arriva una festa dedicata al panettone artigianale: oltre 50 gusti e degustazioni di spirits
+[h2] Natale a Roma, tre weekend di Unique Market: artigianato, vintage, design e workshop in una location d'eccezione
+[h2] A Roma un'agorà civica con spazio di pensiero: le grandi rassegne e i cicli culturali tra i palcoscenici di Argentina, Valle e Torlonia
+[h2] Tre storie, tre sguardi sull'esistenza: il teatro racconta identità, guerra e sentimenti
+[h2] "Avengers:Doomsday" a Roma: il fan event alle Terme di Caracalla
+[h2] Accensione dell'Albero di Natale all'Auditorium Parco della Musica
+[h2] Patti Smith, omaggio a San Francesco d'Assisi all'Auditorium Parco della Musica
+[h2] Lucio Corsi in concerto al Palazzo dello Sport
+[h2] "Tiberinalia": evento in onore di Tiberino, dio del Tevere
+[h2] Roma si illumina: accensione di luminarie e albero di Natale in piazza di Spagna
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "weekend-roma-5-6-dicembre-2026" "christmas-world-villa-borghese-2026-2027" "christmas-world-villa-borghese"; do echo "== $u"; curl -sL --max-time 20 "https://www.romatoday.it/eventi/$u.html" -o /tmp/t.html -w "%{http_code} %{url_effective}\n"; python3 -c "
+import re,html
+h=open('/tmp/t.html',encoding='utf-8',errors='ignore').read()
+m=re.search(r'<title>(.*?)</title>',h,re.S)
+print(html.unescape(m.group(1)).strip() if m else 'no title')
+"; done
+== weekend-roma-5-6-dicembre-2026
+200 https://www.romatoday.it/eventi/
+Tutti gli eventi a Roma
+== christmas-world-villa-borghese-2026-2027
+200 https://www.romatoday.it/eventi/
+Tutti gli eventi a Roma
+== christmas-world-villa-borghese
+200 https://www.romatoday.it/eventi/
+Tutti gli eventi a Roma
+[0m◈ [0mWeb Search via Tavily "Elisa concerto piazza del Popolo Roma 5 dicembre 2026 orario" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "Roma weekend 5 6 dicembre 2026 meteo freddo gelate temperature" 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://www.turismoroma.it/it/eventi/christmas-world-2026" "https://www.romatoday.it/eventi/musei-gratis-domenica-6-dicembre-2026.html"; do echo "== $u"; curl -sL --max-time 25 "$u" -o /tmp/z.html -w "%{http_code} %{url_effective}\n"; python3 -c "
+import re,html
+h=open('/tmp/z.html',encoding='utf-8',errors='ignore').read()
+m=re.search(r'<title>(.*?)</title>',h,re.S); print(html.unescape(m.group(1)).strip() if m else 'no title')
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+parts=re.findall(r'<(p|h1|h2)[^>]*>(.*?)</\1>',h,flags=re.S)
+n=0
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+    if len(t)>50 and 'cookie' not in t.lower():
+        print(f'[{tag}]',t); n+=1
+    if n>10: break
+"; done
+== https://www.turismoroma.it/it/eventi/christmas-world-2026
+200 https://www.turismoroma.it/it/eventi/christmas-world-2026
+Christmas World 2026 | Turismo Roma
+[p] La più famosa delle fontane romane: un gioiello di acqua e di pietra
+[p] Secondo la leggenda, la storia di Roma comincia proprio da qui
+[p] Un’opportunità imperdibile per progettare il proprio futuro nel campo della Moda
+[p] Roma è una meta perfetta per il turismo e in particolare per il settore di visite e viaggi scolastici
+[p] Il patrimonio artistico di Roma la rende meta privilegiata per gli studenti universitari
+[p] Roma è la scelta perfetta per un matrimonio romantico e raffinato, arricchito da una storia millenaria
+[p] Tradizione, maestria sartoriale e tecnologie innovative in un contesto unico al mondo
+[p] Glamour, mito e bellezza: una città dove anche la moda è leggenda
+[p] Bellezza e arte, magnifiche spettatrici di una storia millenaria
+[p] Roma è la destinazione ideale per il turismo Business
+[p] Come e dove vivere in diretta le emozioni degli eventi sportivi
+== https://www.romatoday.it/eventi/musei-gratis-domenica-6-dicembre-2026.html
+200 https://www.romatoday.it/eventi/
+Tutti gli eventi a Roma
+[p] Venerdì, 4 Dicembre 2026 Sereno 9° Venti 1.5 nodi NE Probabilità di pioggia 0 % --> Abbonati Aggiorna piano Accedi Notizie Cosa fare in città Zone Dossier X Factor quest'anno poteva vincerlo solo Alex Fontana Marianna Ciarlante Anche in carcere si muore di solitudine (e il sovraffollamento non aiuta) Marco Crepaldi Eventi Cinema Dove Mangiare Shopping Eventi a Roma Questa settimana Oggi venerdì 4 dicembre Domani sabato 5 dicembre Weekend 5 dicembre - 6 dicembre Questa settimana 30 novembre - 6 dicembre Prossima settimana 7 dicembre - 13 dicembre Questo mese 1 dicembre - 31 dicembre Tipologia Tutti Tipologia Teatri Mostre Concerti Manifestazioni Incontri Mercatini Cinema Turismo Escursioni Sagre Cibo E Vino Hobby Disco Feste Inaugurazioni Sport Moda Fiere Promozioni Età ideale Evento per Bambini Tema Natale Halloween Applica filtri Segnala Evento Filtra Calendario Speciale Weekend
+[h2] Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre
+[h2] EVOOTRENDS 2026, l’extravergine tra qualità, salute e nuove opportunità
+[h2] GIFTLANDino: il market per i regali di Natale arriva nell'ex marmificio a Ostiense-Marconi
+[h2] Bollicine Wine Fest 2026, a Roma una giornata dedicata agli spumanti italiani e internazionali
+[h2] Roma, l’8 dicembre arriva una festa dedicata al panettone artigianale: oltre 50 gusti e degustazioni di spirits
+[h2] Natale a Roma, tre weekend di Unique Market: artigianato, vintage, design e workshop in una location d'eccezione
+[h2] A Roma un'agorà civica con spazio di pensiero: le grandi rassegne e i cicli culturali tra i palcoscenici di Argentina, Valle e Torlonia
+[h2] Tre storie, tre sguardi sull'esistenza: il teatro racconta identità, guerra e sentimenti
+[h2] "Avengers:Doomsday" a Roma: il fan event alle Terme di Caracalla
+[h2] Accensione dell'Albero di Natale all'Auditorium Parco della Musica
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+h=open('/tmp/domenica-6-dicembre-musei-siti-archeologici-gratuiti.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+# get article body region after h2
+i=h.find('Domenica 6 dicembre musei')
+body=h[i:i+30000]
+parts=re.findall(r'<(p|li|h2|h3|strong)[^>]*>(.*?)</\1>',body,flags=re.S)
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+    if len(t)>3: print(f'[{tag}]',t)
+EOF
+[li] Vai al Contenuto
+[li] Vai alla navigazione del sito
+[p] Use Google to translate the web site.We take no responsibility for the accuracy of the translation.
+[li] Facebook
+[li] Instagram
+[li] Linkedin
+[li] TikTok
+[li] Twitter
+[li] Youtube
+[li] Whatsapp
+[li] Amministrazione Organi Politici Sindaco
+[li] Giunta Capitolina
+[li] Assemblea Capitolina
+[li] Organi politici dei Municipi
+[li] Organizzazione Organigramma
+[li] Articolazione Uffici
+[li] Relazioni internazionali
+[li] Enti e società del Gruppo Roma Capitale
+[li] Atti e normativa Statuto e Ordinamento di Roma Capitale
+[li] Deliberazioni, atti e regolamenti
+[li] Pubblicità legale Albo pretorio online
+[li] Pubblicazioni matrimoni
+[li] Atti di notifica
+[li] Notifica unica atti giudiziari
+[li] Servizio notificazione, deposito e pubblicità legale degli atti
+[li] Trasparenza Accesso civico
+[li] Amministrazione Trasparente
+[li] Whistleblowing
+[li] Molestie-Discriminazioni
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Sponsorizzazioni
+[li] Albo delle Onorificenze
+[li] Dati e statistiche Roma statistica Analisi e Dati statistici
+[li] I numeri di Roma Capitale
+[li] Pubblicazioni
+[li] Biblioteca di statistica
+[li] Statistiche 060606
+[li] Dati aperti Open data
+[li] Comunicazione Censimenti Istat
+[li] Indagini Istat
+[li] Geoportale Geoportale di Roma Capitale
+[li] Servizi Dettaglio scheda servizi
+[li] Tutti i servizi online
+[li] Galleria Video Tutorial
+[li] Attualità Notizie ed eventi Tutte le notizie
+[li] Tutti gli eventi
+[li] Le decisioni della Giunta
+[li] Informazioni di servizio Tutte le informazioni di servizio
+[li] Bandi, avvisi e concorsi Tutti i bandi, avvisi e concorsi
+[li] Media di Roma Capitale INFORoMA - News radio
+[li] INFORoMA - Newsletter
+[li] INFORoMA - Web TV
+[li] I Podcast
+[li] Gallerie multimediali
+[li] Gallerie multimediali storiche
+[li] Social media
+[li] Partecipa Iniziative Progetti Partecipati
+[li] Eventi di partecipazione
+[li] Consulte
+[li] Forum
+[li] Osservatori
+[li] Beni Comuni
+[li] Albo della cittadinanza attiva
+[li] Di' la tua Iniziative Popolari e Referendum
+[li] Sondaggi e questionari
+[li] Invia la tua idea
+[li] Processi partecipativi
+[li] I Quartieri di Roma
+[li] Strumenti Norme e regolamenti
+[li] Portale Open Data
+[li] Luoghi di partecipazione
+[li] Scuola Diffusa
+[li] Contatti Rubrica Uffici
+[li] PEC, posta elettronica certificata
+[li] Relazioni con i cittadini URP - Uffici Relazioni con il Pubblico
+[li] URP online - FAQ servizi e attività
+[li] Sportello conciliazione
+[li] URC, Ufficio per i Rapporti con i Cittadini
+[li] Corpo di Polizia locale Comando Generale
+[li] Gruppi sul territorio
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+h=open('/tmp/z.html',encoding='utf-8',errors='ignore').read()
+# search Christmas World content on turismoroma page
+for kw in ['Christmas World','Villa Borghese','28 novembre','ingresso','biglietti']:
+    for m in re.finditer(kw,h):
+        s=max(0,m.start()-300); e=m.start()+500
+        t=html.unescape(re.sub(r'<[^>]+>',' ',h[s:e])); t=re.sub(r'\s+',' ',t)
+        print('...',t[:600]); break
+EOF
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+h=open('/tmp/domenica-6-dicembre-musei-siti-archeologici-gratuiti.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+i=h.rfind('Domenica 6 dicembre musei e siti archeologici gratuiti')
+body=h[i:i+26000]
+body=re.sub(r'<(script|style).*?</\1>','',body,flags=re.S)
+parts=re.findall(r'<(p|li|h2|h3)[^>]*>(.*?)</\1>',body,flags=re.S)
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+    if len(t)>3 and 'notificazione' not in t and 'motore di ricerca' not in t:
+        print(f'[{tag}]',t)
+EOF
+[p] Tematica: Cultura - Eventi ad ingresso libero - Musei - Mostre - Musei Civici - Monumenti
+[p] 3 dicembre 2026
+[p] Domenica 6 dicembre torna l'appuntamento con l'ingresso gratuito nei Musei Civici di Roma Capitale e in alcune delle principali aree archeologiche della città, promosso da Roma Capitale, Sovrintendenza Capitolina ai Beni Culturali e organizzato da Zètema Progetto Cultura.
+[p] Tra le novità di questa edizione, l’ingresso gratuito al Visitor Center CARME - Centro Archeologico Monumentale, il nuovo spazio di via dei Cerchi che, attraverso installazioni digitali, videomapping e contenuti multimediali, racconta l'area archeologica centrale della città e ne offre una lettura unitaria. Sarà inoltre possibile cogliere l'opportunità di visitare due importanti novità recentemente aperte al pubblico: la Biblioteca Occidentale del Foro di Traiano uno degli ambienti più straordinari e meno conosciuti dei Fori Imperiali, restituito alla città con un nuovo allestimento multimediale, e il nuovo percorso multimediale dell’Area Sacra di Largo Argentina. Entrambe le esperienze sono accessibili con tariffazione ordinaria e prenotazione e offrono un'occasione unica per approfondire la conoscenza di due luoghi di grande valore storico e archeologico.
+[p] In programma anche le visite guidate gratuite a Palazzo Senatorio, sul Campidoglio, che consentiranno di accedere ad ambienti normalmente non visitabili, come la Sala dell'Arazzo e la Sala delle Bandiere. Le visite, in lingua italiana, promosse da Roma Capitale e dalla Sovrintendenza Capitolina ai Beni Culturali, sono gratuite con prenotazione obbligatoria allo 060608 (prenotazioni da giovedì 3 dicembre alle ore 16.00). Sono previsti quattro turni, alle ore 10.00, 11.30, 15.00 e 16.30 per una durata di circa 75 minuti.L’ingresso sarà gratuito anche al Museo della Forma Urbis nel Parco Archeologico del Celio, all’area archeologica del Circo Massimo, alla Villa di Massenzio, ai Fori Imperiali e all’ Area Sacra di largo Argentina.
+[p] Nei Musei Civici saranno inoltre visitabili le collezioni permanenti e le numerose mostre temporanee in corso. Ai Musei Capitolini quattro esposizioni: Il non finito. Percorsi tra forma e materia; Angeli. Messaggeri, custodi e viandanti; I Colori dell'Antico. Marmi Santarelli ai Musei Capitolini e il nuovo focus espositivo Dedica dei Vigili ai Severi. Dalla riscoperta al restauro virtuale, dedicato a una delle più importanti testimonianze epigrafiche delle collezioni capitoline.
+[p] Alla Galleria d’Arte Moderna è in corso la mostra GAM 100. Un secolo di Galleria comunale 1925-2025, oltre 120 opere riunite in un percorso espositivo che ripercorre le tappe fondamentali della Galleria nel centenario della sua fondazione.
+[p] Ai Musei di Villa Torlonia, nel Casino dei Principi, continua la mostra Elisa Montessori. Nel corso del tempo, un ampio percorso dedicato alla grande artista romana. Nei percorsi permanenti del museo è inoltre possibile ammirare le opere della Scuola Romana, tra le più significative testimonianze artistiche del Novecento italiano conservate nelle collezioni capitoline.
+[p] Al Museo di Roma in Trastevere in esposizione The Thin Line, mostra fotografica di Alessio Romenzi e Christian Tasso, un viaggio tra le emergenze umanitarie al fianco di Intersos, e Fulco Pratesi. Acquerelli Pionieri, dedicata alle opere artistiche del fondatore del WWF Italia, figura centrale della cultura ambientalista italiana. Nelle Sale del Pianoforte, Amore mio, mostra di Valentina Vannicola. Un progetto fotografico nato dall’incontro tra l’artista e un gruppo di giovani donne rom dell’insediamento di Salone.
+[p] Al Museo Napoleonico prosegue Il barocco italiano a Dresda, mostra che riunisce una significativa selezione di capolavori del disegno architettonico europeo del XVIII secolo. Al Museo Carlo Bilotti - Aranciera di Villa Borghese Lee Gil Rae: The Road to Eternity from Millennium Pine Tree, prima importante mostra monografica romana dedicata all’autorevole maestro della scultura contemporanea asiatica. Al Museo delle Mura Correnti Sotterranee. Le stratificazioni del tempo e della memoria. Opere di Marina Baciocchi. Nella Villa di Massenzio è aperta la mostra Il corpo delle donne, progetto performativo site-specific ideato dall'artista Francesca Chialà.Al Museo Pietro Canonica a Villa Borghese è allestita l’esposizione Dove il cielo mette radici. Risonanze artistiche, un ascolto comune, progetto espositivo che mette in dialogo le opere di Liu Wanming e Andrea Lelario.
+[p] Fanno eccezione alla gratuità (ingresso a tariffazione ordinaria, con tariffa ridotta per i possessori della MIC Card):· Keith Haring al Museo di Roma a Palazzo Braschi. La mostra è dedicata a una delle figure più riconoscibili del secondo Novecento: un artista che ha trasformato la linea in linguaggio pubblico, la strada in arte alta e l'immagine in messaggio universale. · Il potere del ritratto. Egitto e Roma. I volti del Fayum al Museo dell'Ara Pacis. l’esposizione dedicata al dialogo tra i celebri ritratti funerari dell'Egitto romano e la tradizione ritrattistica del mondo antico. · Diego Rivera e la costruzione dell’arte moderna in Messico nel XX secolo (Musei Capitolini, Villa Caffarelli), un viaggio tra i colori del Messico nell’intensa retrospettiva dedicata al celebre pittore e muralista, la cui opera rappresenta una cerniera tra tradizione e futuro, capace di dare vita a un linguaggio visivo autonomo e distintivo dell’arte moderna messicana. · Bunker e i rifugi antiaerei di Villa Torlonia, (Casino Nobile, Villa Torlonia) un nuovo percorso espositivo che documenta la storia del Bunker, e che, attraverso un’esperienza multimediale immersiva, permette di rivivere i momenti drammatici delle incursioni aeree durante la Seconda guerra mondiale. Prenotazione obbligatoria per singoli e gruppi. · Circo Maximo Experience, visita immersiva del Circo Massimo in realtà aumentata e virtuale dalle 10:00 alle 16:00 (ogni 15 min. – ultimo ingresso alle ore 14:50).
+[p] Tutte le informazioni e gli aggiornamenti sono disponibili su museiincomuneroma.it e sui canali social dei Musei in Comune e della Sovrintendenza Capitolina ai Beni Culturali.
+[li] Facebook
+[li] Twitter
+[li] SOCIAL_linkedin
+[li] SOCIAL_whatsapp
+[li] SOCIAL_telegram
+[li] CLOSE
+[li] Roma Capitale Contatti Piazza del Campidoglio 1 00186 Roma Partita IVA 01057861005
+[li] Codice Fiscale 02438750586
+[li] Direzione Ufficio Stampa e Media
+[li] Chiama Roma 060606
+[li] Responsabile Protezione Dati (RPD/DPO)
+[li] Tutti i contatti
+[h2] Trasparenza
+[li] Accesso civico
+[li] Amministrazione Trasparente
+[li] Whistleblowing
+[li] Molestie-Discriminazioni
+[li] Presenze dei consiglieri dell'Assemblea Capitolina
+[li] Progetti PNRR e altri Fondi straordinari
+[li] Sponsorizzazioni
+[li] Albo delle Onorificenze
+[h2] Pubblicità legale
+[li] Albo pretorio online
+[li] Pubblicazioni matrimoni
+[li] Atti di notifica
+[li] Notifica unica atti giudiziari
+[h2] Seguici su
+[li] Facebook
+[li] Twitter
+[li] Youtube
+[li] Instagram
+[li] Linkedin
+[li] Whatsapp
+[li] TikTok
+[li] INFORoMA
+[li] Gestione commissariale
+[li] Poteri sostitutivi
+[li] Servizio civile volontario
+[li] Cral Dipendenti
+[li] I.P.A. Dipendenti
+[li] Marcoaurelio
+[li] Mappa del sito
+[li] Dichiarazione di accessibilità
+[li] Privacy Policy
+[li] Cookie Policy
+[li] Note legali
+[li] Social media policy
+[li] Intranet
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://www.christmasworld.it/" "https://www.christmasworld.it/info" "https://www.christmasworld.it/biglietti"; do echo "== $u"; curl -sL --max-time 20 "$u" -o /tmp/cw2.html -w "%{http_code} %{url_effective}\n"; python3 -c "
+import re,html
+h=open('/tmp/cw2.html',encoding='utf-8',errors='ignore').read()
+m=re.search(r'<title>(.*?)</title>',h,re.S); print(html.unescape(m.group(1)).strip() if m else 'no title')
+h2=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+t=html.unescape(re.sub(r'<[^>]+>','\n',h2)); t=re.sub(r'\n\s*\n+','\n',t)
+for l in t.split('\n'):
+    l=l.strip()
+    if len(l)>35 and any(k in l.lower() for k in ['villa borghese','orari','bigliet','ingress','novembre','gennaio','dicembre']): print(l[:300])
+" | head -15; done
+== https://www.christmasworld.it/
+200 https://www.agribrianza.it/pages/christmas-world/
+Reparto Natale Christmas World - Agri Brianza
+in un luogo spesso affollato e pieno di oggetti fragili, all’interno del Christmas World l’ingresso ai cani è consentito solo:
+ai cani fino a 15 kg adagiati nel passeggino che si può noleggiare gratis all’ingresso del Christmas World.
+lun-ven 9-12.30 / 14.30-19 ; sab e dom orario continuato 9-19
+: tutti i giorni orario continuato 9-19
+il 25 e 26 Dicembre, 1, 4, 5 e 6 Gennaio il negozio rimarrà CHIUSO.
+Il Christmas World chiuderà il 5 gennaio ore 19.
+Posso saltare la fila all'ingresso del Christmas World?
+Nei momenti di maggiore afflusso al Christmas World (sabato, domenica e festivi di novembre) potresti trovare la fila per entrare in Agri Brianza. Puoi prenotare l'ingresso in anticipo e saltarla, presentandoti direttamente all'ingresso del Christmas World.
+all’ingresso della pista di pattinaggio.
+Sei pronto per un viaggio incredibile? All’ingresso del Christmas World è atterrata la slitta di Babbo Natale! Sali a bordo del simulatore di volo e indossa il visore: farai la conoscenza di D.A.S.H., l’aiutante di Babbo Natale che ti porterà in un meraviglioso viaggio!
+Ingresso (per chi indossa il visore)
+ingresso al villaggio è completamente gratuito
+tutti i giorni con orario continuato (solitamente dalle 9:00 alle 19:00)
+, comprese le domeniche. Eventuali variazioni o aperture straordinarie nei giorni festivi (come il 24 o il 31 dicembre) vengono comunicate tempestivamente sul nostro sito ufficiale.
+== https://www.christmasworld.it/info
+200 https://www.agribrianza.it/pages/christmas-world/
+Reparto Natale Christmas World - Agri Brianza
+in un luogo spesso affollato e pieno di oggetti fragili, all’interno del Christmas World l’ingresso ai cani è consentito solo:
+ai cani fino a 15 kg adagiati nel passeggino che si può noleggiare gratis all’ingresso del Christmas World.
+lun-ven 9-12.30 / 14.30-19 ; sab e dom orario continuato 9-19
+: tutti i giorni orario continuato 9-19
+il 25 e 26 Dicembre, 1, 4, 5 e 6 Gennaio il negozio rimarrà CHIUSO.
+Il Christmas World chiuderà il 5 gennaio ore 19.
+Posso saltare la fila all'ingresso del Christmas World?
+Nei momenti di maggiore afflusso al Christmas World (sabato, domenica e festivi di novembre) potresti trovare la fila per entrare in Agri Brianza. Puoi prenotare l'ingresso in anticipo e saltarla, presentandoti direttamente all'ingresso del Christmas World.
+all’ingresso della pista di pattinaggio.
+Sei pronto per un viaggio incredibile? All’ingresso del Christmas World è atterrata la slitta di Babbo Natale! Sali a bordo del simulatore di volo e indossa il visore: farai la conoscenza di D.A.S.H., l’aiutante di Babbo Natale che ti porterà in un meraviglioso viaggio!
+Ingresso (per chi indossa il visore)
+ingresso al villaggio è completamente gratuito
+tutti i giorni con orario continuato (solitamente dalle 9:00 alle 19:00)
+, comprese le domeniche. Eventuali variazioni o aperture straordinarie nei giorni festivi (come il 24 o il 31 dicembre) vengono comunicate tempestivamente sul nostro sito ufficiale.
+== https://www.christmasworld.it/biglietti
+200 https://www.agribrianza.it/pages/christmas-world/
+Reparto Natale Christmas World - Agri Brianza
+in un luogo spesso affollato e pieno di oggetti fragili, all’interno del Christmas World l’ingresso ai cani è consentito solo:
+ai cani fino a 15 kg adagiati nel passeggino che si può noleggiare gratis all’ingresso del Christmas World.
+lun-ven 9-12.30 / 14.30-19 ; sab e dom orario continuato 9-19
+: tutti i giorni orario continuato 9-19
+il 25 e 26 Dicembre, 1, 4, 5 e 6 Gennaio il negozio rimarrà CHIUSO.
+Il Christmas World chiuderà il 5 gennaio ore 19.
+Posso saltare la fila all'ingresso del Christmas World?
+Nei momenti di maggiore afflusso al Christmas World (sabato, domenica e festivi di novembre) potresti trovare la fila per entrare in Agri Brianza. Puoi prenotare l'ingresso in anticipo e saltarla, presentandoti direttamente all'ingresso del Christmas World.
+all’ingresso della pista di pattinaggio.
+Sei pronto per un viaggio incredibile? All’ingresso del Christmas World è atterrata la slitta di Babbo Natale! Sali a bordo del simulatore di volo e indossa il visore: farai la conoscenza di D.A.S.H., l’aiutante di Babbo Natale che ti porterà in un meraviglioso viaggio!
+Ingresso (per chi indossa il visore)
+ingresso al villaggio è completamente gratuito
+tutti i giorni con orario continuato (solitamente dalle 9:00 alle 19:00)
+, comprese le domeniche. Eventuali variazioni o aperture straordinarie nei giorni festivi (come il 24 o il 31 dicembre) vengono comunicate tempestivamente sul nostro sito ufficiale.
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+h=open('/tmp/z.html',encoding='utf-8',errors='ignore').read()
+print(len(h))
+# look for json-ld or main content
+for m in re.finditer(r'(Christmas World|Villa Borghese|Galoppatoio)',h):
+    s=max(0,m.start()-200); e=m.start()+400
+    t=html.unescape(re.sub(r'<[^>]+>',' ',h[s:e])); t=re.sub(r'\s+',' ',t)
+    print('>>',t[:450])
+    print()
+EOF
+877702
+[0m◈ [0mWeb Search via Tavily "Christmas World Villa Borghese Roma 2026 orari biglietti ingresso Galoppatoio" 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md 
+[0m→ [0mRead content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md [90m[limit=40][0m
+[0m→ [0mRead content/it/2026-12-03-rome-natale-mobilita-scuole-munari.md [90m[limit=30][0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -i "еколог\|Fascia\|неділ" content/extra/2026-12-02-rome-chanel-eco-natale-castel.md | head -20; echo "---"; grep -n -i "музе\|musei" content/extra/2026-12-0*.md | head -20
+1:🏛 **Рим, 2 грудня: Chanel у центрі, екологічна неділя і безкоштовні свята**
+3:Сьогодні центр міста належить Chanel, у неділю — пішоходам і велосипедам, а весь грудень — безкоштовним концертам у районах. Додаємо нову виставку в Castel Sant'Angelo, вечірні зміни на Roma Nord і холодні ночі. Ось що варто знати.
+12:**🚗 Неділя 6 грудня — екологічна: авто не їдуть, але години ще можуть змінити**
+13:6 грудня — друга екологічна неділя сезону 2026/2027. У межах ZTL Fascia Verde зупиняють приватні авто з двигунами внутрішнього згоряння. Орієнтовні години — 7:30–12:30 і 16:30–20:30, але через матч Lazio–Atalanta о 15:00 на Олімпійському стадіоні розклад можуть переглянути. Остаточні години й винятки будуть в ординарі мера; перед виїздом у неділю перевірте її на сайті Roma Capitale.
+17:Того ж дня мер відкриває «Casa del Parco» в Ченточелле — колишню покинуту заправку, яку місто викупило за 400 тис. євро. Там будуть інформаційна стійка, бар і тераса понад 100 кв. м. Наступні екологічні неділі: 24 січня, 21 лютого і 21 березня 2027 року.
+34:Виставка працює до 4 квітня 2027 року. Музей відкритий з вівторка по неділю, 9:00–19:30, останній вхід о 18:30; понеділок — закрито. Квиток — 18 €, для громадян ЄС віком 18–25 років — 2 €, до 18 років — безкоштовно. Виставка входить у квиток музею.
+36:Порада: 6 грудня — перша неділя місяця, тому державні музеї, включно з Castel Sant'Angelo, працюють безкоштовно. Але саме 6 грудня в Римі ще й екологічна неділя та матч, тож до замку краще йти зранку.
+46:**Коротко:** сьогодні о 20:00 Chanel у Palazzo Farnese — до 5 грудня заборонена парковка на largo Ottavio Tassoni, via del Banco di Santo Spirito і vicolo di San Celso. 6 грудня — екологічна неділя, орієнтовно 7:30–12:30 і 16:30–20:30, остаточні години в ординарі. Безкоштовні свята 4–27 грудня: Don Bosco 5–6.12, Остія 7.12, Max Giusti 8.12, Christmas Gala у 15 церквах. Castel Sant'Angelo — «Arte e Giustizia» до 4.04.2027, 18 € / 2 € / безкоштовно до 18; 6.12 вхід безкоштовний. Roma Nord — вечірні скасування 1, 3, 8, 10, 14, 16, 19, 21.12 і 8, 10.01. Ночами до −2 °C.
+48:Джерела: Corriere Roma (21.11 — показ Chanel 2.12 у Palazzo Farnese, заборона парковки 23.11–5.12 на трьох вулицях, дозвіл фургонам у пішохідних зонах), L'Officiel Italia (30.11 — час показу 20:00), ANSA (30.11 — показ Métiers d'Art у Римі), Il Messaggero (1.12 — Chanel і центр), RomaToday (1.12 — екологічна неділя 6.12, орієнтовні години, винятки, Casa del Parco; 1.12 — 25+ безкоштовних свят і Christmas Gala; 30.11 — вечірні зміни Roma Nord), Civonline (1.12 — Lazio–Atalanta змінює години блоку), LazioPress (1.12 — очікування ординарі), Quotidiano Motori (години 7:30–12:30 і 16:30–20:30), ANSA (1.12 — понад 25 безкоштовних спектаклів), RomaDailyNews (1.12 — програма свят), Arte.it (2.12–4.04.2027, куратори, години, Lungotevere Castello 50), inITALY (2.12 — твори й учасники виставки), Hot-News (30.11 — графік музею, безкоштовна перша неділя 6.12), Direzione Musei nazionali Roma (квиток 18 € з 1.07.2026, пільги), Radio Globo (1.12 — автобуси замість потягів Roma Nord), Open-Meteo (прогноз 2–8.12).
+---
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:32:Останній тиждень виставки «Tiziano. Dialoghi tra Sacro e Profano»: «Благовіщення» з собору Тревізо вперше виставлене поруч із тиціанівськими полотнами з колекції музею, зокрема «Amor Sacro e Amor Profano».
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:36:Практично: найдіть слоти на сайті galleriaborghese.cultura.gov.it заздалегідь — останні дні завжди викуповують. Якщо хочете безкоштовно, 6 грудня державні музеї відкриті без квитка, але бронювання все одно обов'язкове, і безкоштовні слоти розбирають задовго до дати.
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md:32:У музеї Castel Sant'Angelo відкривається виставка «Arte e Giustizia. Volti, Corpi, Simboli» — про те, як мистецтво дві тисячі років осмислює злочин, покарання, владу й гідність людини. Куратори — Костантіно Д'Ораціо та Лука Меркурі. Експозицію відкрив президент Серджо Маттарелла; серед творів — «В'язниці» Піранезі, роботи Арнольфо ді Камбіо, Гвідо Рені, Гверчіно, а також сучасні інсталяції в старих в'язницях замку.
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md:34:Виставка працює до 4 квітня 2027 року. Музей відкритий з вівторка по неділю, 9:00–19:30, останній вхід о 18:30; понеділок — закрито. Квиток — 18 €, для громадян ЄС віком 18–25 років — 2 €, до 18 років — безкоштовно. Виставка входить у квиток музею.
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md:36:Порада: 6 грудня — перша неділя місяця, тому державні музеї, включно з Castel Sant'Angelo, працюють безкоштовно. Але саме 6 грудня в Римі ще й екологічна неділя та матч, тож до замку краще йти зранку.
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md:48:Джерела: Corriere Roma (21.11 — показ Chanel 2.12 у Palazzo Farnese, заборона парковки 23.11–5.12 на трьох вулицях, дозвіл фургонам у пішохідних зонах), L'Officiel Italia (30.11 — час показу 20:00), ANSA (30.11 — показ Métiers d'Art у Римі), Il Messaggero (1.12 — Chanel і центр), RomaToday (1.12 — екологічна неділя 6.12, орієнтовні години, винятки, Casa del Parco; 1.12 — 25+ безкоштовних свят і Christmas Gala; 30.11 — вечірні зміни Roma Nord), Civonline (1.12 — Lazio–Atalanta змінює години блоку), LazioPress (1.12 — очікування ординарі), Quotidiano Motori (години 7:30–12:30 і 16:30–20:30), ANSA (1.12 — понад 25 безкоштовних спектаклів), RomaDailyNews (1.12 — програма свят), Arte.it (2.12–4.04.2027, куратори, години, Lungotevere Castello 50), inITALY (2.12 — твори й учасники виставки), Hot-News (30.11 — графік музею, безкоштовна перша неділя 6.12), Direzione Musei nazionali Roma (квиток 18 € з 1.07.2026, пільги), Radio Globo (1.12 — автобуси замість потягів Roma Nord), Open-Meteo (прогноз 2–8.12).
+content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md:24:Адреса: via del Corso 18, біля Piazza del Popolo. Відкрито з вівторка по неділю, 10:00–18:00, останній вхід о 17:30; понеділок — закрито. Квиток — 6 €, пільговий — 5 €. Щонеділі о 11:00 і 16:00 екскурсія італійською входить у квиток. Виставка триває до 4 квітня 2027 року, але музей закритий 24–26 грудня і 29 грудня — 1 січня.
+content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md:26:Порада: музей маленький, на 1–1,5 години. Це хороший варіант для практики італійської: тексти короткі, є постери й цифрова гра про подорож Гете.
+content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md:40:**Коротко:** четвер 3.12 з 21:00 — страйк потягів FS до 21:00 п’ятниці; п’ятниця 4.12 — страйк Atac/Cotral, гарантія до 8:29 і 17:00–19:59, нічні «N» у ніч на п’ятницю не ходять. Субота 5.12, 12:30 — La Terra chiamò на Piazza del Popolo, безкоштовно. З 4.12 — Goethe у Casa di Goethe, 6 €/5 €, вт–нд 10:00–18:00. Неділя 6.12, 17:00–20:00 — живий вертеп у Vigne Nuove, безкоштовно. Сб–нд — Merkat* у Трастевере, 10:00–20:00, вільно. Неділя 6.12 — екологічна неділя і безкоштовні державні музеї; деталі — в ранковому пості: https://ucrainiroma.it/posts/2026-12-02-rome-chanel-eco-natale-castel.html
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:3:П'ятниця в Римі буде складною: 24-годинний загальний страйк зачепить транспорт, школи, дитсадки й медицину. Зате на вихідних місто віддає музеї безкоштовно, відкриваються дві великі виставки й працюють безкоштовні ярмарки. Ось що варто знати заздалегідь.
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:57:Джерела: Roma Capitale (29.11 — офіційне повідомлення про страйк 4.12: 24 години, Atac, приватні перевізники, Cotral із Metromare й Roma Nord, гарантія до 8:30 і 17–20, нічні лінії, Clicbus, доступність станцій, квиткові каси, паркінги, bike box), RomaToday (3.12 — деталі страйку, потяги FS із 21:00 3.12, регіональні вікна 6–9 і 18–21; 3.12 — школи, ясла 0–6, муніципальні послуги, ASL Roma 1, пожежники 9–13; 3.12 — огляд 22 подій вихідних), Radio Roma (3.12 — Usi 1912, Unicobas, перелік постраждалих служб), Museo del Genio та RomaToday (5.12.2026–25.04.2027, Lungotevere della Vittoria 31, 100 робіт, 16 митців, 13 просторів, години, квитки Fever), iMusei di Roma (тривалість візиту, пільги, безкоштовний вхід 0–3), Art is Light і Live Official Rome (4.12.2026–9.01.2027, via del Commercio 9/11, 80 000 м², 60+ робіт, 20+ митців, Luxometro, ковзанка Пістолетто, відкриття о 17:00, квитки Boxol), RomaToday (Bamboom! 5–6.12, Fusolab, viale della Bella Villa 96, 10–19:30, вільний вхід, бронювання, телефон), Ostia TV і Radio Roma (XIX Fiera del Panettone e del Pandoro, Hotel Cristoforo Colombo, via Cristoforo Colombo 710, 5–6.12, 10–20, вільний вхід, нагороди, QR-голосування), Teatro Brancaccio (4–6.12, via Merulana 244, 20:30 і 16:00, квитки), Il Messaggero (3.12 — нова хвиля холоду, можливий сніг на Іммаколату, ординанс Гуальтьєрі).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for k in "Christmas World" "Auditorium" "Giftlandino" "Unique Market" "Avengers" "Tiberinalia" "Piazza di Spagna" "ялинк" "La Terra" "Еліз"; do echo "== $k"; grep -ril "$k" content/extra content/channel content/it 2>/dev/null | tail -4; done
+== Christmas World
+content/channel/2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+content/it/2026-11-25-rome-weekend-cie-christmas-chocolate.md
+content/it/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+content/it/2026-11-10-events.md
+== Auditorium
+content/it/2026-12-03-rome-natale-mobilita-scuole-munari.md
+content/it/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+content/it/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+content/it/2026-11-13-weekend-14-15.md
+== Giftlandino
+== Unique Market
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md
+content/it/2026-11-30-rome-weekend-free-fairs-ukulele.md
+== Avengers
+== Tiberinalia
+== Piazza di Spagna
+content/extra/2026-11-21-rome-weekend-parade-fl1.md
+content/channel/2026-11-21-rome-weekend-parade-fl1-post.md
+content/it/2026-11-21-rome-weekend-parade-fl1.md
+== ялинк
+content/extra/2026-11-29-rome-strike-free-museums-navona.md
+content/channel/2026-11-29-rome-strike-free-museums-navona-post.md
+== La Terra
+content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+content/channel/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+content/it/2026-11-30-rome-weekend-free-fairs-ukulele.md
+content/it/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+== Еліз
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.romatoday.it/eventi/giftlandino-2026-market-natale.html" -o /tmp/gl.html -w "%{http_code}\n"; python3 - <<'EOF'
+import re,html
+h=open('/tmp/gl.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+parts=re.findall(r'<(p|h1|h2)[^>]*>(.*?)</\1>',h,flags=re.S)
+n=0
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+    if len(t)>50 and 'cookie' not in t.lower() and 'Venerdì, 4 Dicembre' not in t:
+        print(f'[{tag}]',t); n+=1
+    if n>10: break
+EOF
+200
+[p] Trovare un regalo che sappia sorprendere, sostenere la creatività indipendente e, allo stesso tempo, trascorrere qualche ora in un luogo diverso dal solito: il periodo che precede il Natale può diventare l'occasione per scoprire mercatini, progetti artigianali e iniziative pensate per condividere momenti speciali.
+[p] A Roma, un appuntamento in programma per tre weekend di dicembre unisce shopping alternativo, intrattenimento e attività per grandi e piccoli, all'interno di una location ricca di storia.
+[h2] GIFTLANDino, il market di Natale firmato Vintage Market Roma
+[p] Il 7 e 8 dicembre, il 12 e 13 e infine il 19 e 20 dicembre 2026, torna a Roma l'appuntamento natalizio ideato da Vintage Market Roma. Quest'anno l'iniziativa prende il nome di GIFTLANDino e propone un'esperienza che va oltre il tradizionale mercatino delle feste: l'obiettivo è far incontrare il pubblico con realtà indipendenti, artigiani e creativi provenienti da diverse parti d'Italia.
+[p] A ospitare la manifestazione sarà L'Opificio Italiacamp, in via Luigi Pierantoni 2A, nel quadrante Ostiense-Marconi. Durante ciascuna giornata, dalle 10:00 alle 20:00, i visitatori potranno curiosare tra 80 espositori, per un totale di 240 realtà coinvolte nell'intera rassegna. Le proposte cambieranno a ogni appuntamento, offrendo nuove occasioni di scoperta anche a chi deciderà di tornare più volte.
+[h2] Vintage Market Roma sceglie una location dal fascino industriale
+[p] Una parte importante dell'esperienza sarà proprio la location. L'Opificio Italiacamp si trova all'interno di un ex marmificio dei primi del Novecento, un luogo che conserva tracce della sua storia e testimonianze dell'antica lavorazione del marmo. Qui, a partire dal 1929, hanno avuto sede i laboratori della Ditta Medici, realtà legata a una tradizione artigianale di grande prestigio.
+[p] Gli ambienti industriali, le opere antiche e i marmi rari faranno da cornice alle giornate organizzate da Vintage Market Roma, creando un incontro tra memoria storica e creatività contemporanea. Per l'occasione, gli spazi saranno allestiti a tema natalizio: all'esterno ci sarà un'area accompagnata da selezioni musicali e dalla possibilità di gustare un vin brulé, mentre gli ambienti interni ospiteranno il market e i laboratori. Dal piano superiore sarà inoltre possibile ammirare una suggestiva vista sul Gazometro di Roma.
+[h2] GIFTLANDino e Vintage Market Roma: cosa trovare tra gli espositori
+[p] Il market sarà un'occasione per scoprire idee regalo lontane dalle proposte più commerciali e dai circuiti di distribuzione tradizionali. Tra gli stand si potranno trovare creazioni di artigianato, illustrazioni, ceramiche, oggetti di design, decorazioni per la casa e accessori vintage.
+[p] Non mancheranno abbigliamento, vinili, libri, giochi per bambini, prodotti di cosmesi biologica, piante e fiori. Per chi ama preparare la casa in vista delle feste ci saranno anche decorazioni natalizie e ghirlande, mentre gli appassionati di dolci potranno lasciarsi tentare da panettoni artigianali e specialità delle festività.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.romatoday.it/eventi/avengers-doomdsday-evento-roma-6-dicembre-2026.html" -o /tmp/av.html -w "%{http_code}\n"; python3 - <<'EOF'
+import re,html
+h=open('/tmp/av.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+parts=re.findall(r'<(p|h1|h2)[^>]*>(.*?)</\1>',h,flags=re.S)
+n=0
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+    if len(t)>50 and 'cookie' not in t.lower() and 'Venerdì, 4 Dicembre' not in t:
+        print(f'[{tag}]',t); n+=1
+    if n>8: break
+EOF
+200
+[p] L’esperienza totalmente gratuita nella Capitale, unica tappa promozionale europea del film insieme a Londra, sarà divisa in due parti fra il The Space Cinema Moderno e le Terme di Caracalla. Presso il cinema di piazza della Repubblica si potrà assistere (dalle 15:30) a una presentazione e proiezione di alcune immagine inedite di Avengers: Doomdsday. Al termine gli ospiti riceveranno un pass per accedere al servizio di trasporto alle Terme di Caracalla e assistere (dalle 18:00) ad uno show ispirato al mondo del film con una speciale sorpresa.
+[p] Per parteciperà bisognerà prenotarsi sul sito di The Space Cinema Moderno alla pagina dedicata (questo il link). I posti sono limitati e le registrazioni si chiuderanno una volta raggiunta la massima capienza disponibile.
+[h2] Natale all'Eur: villaggio sul lago, ruota panoramica e luminarie
+[h2] La porta dorata dell’Abruzzo – Il valico di Forca D’Acero
+[h2] “Il Bosco Stregato delle Zucche” nel cuore dei Castelli Romani
+[h2] Il Volo - Christmas Nights: concerto al Palazzo dello Sport
+[h2] Dialoghi sinfonici "Dietro l’ascolto" alla Nuvola dell’Eur
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -sL --max-time 25 "https://www.romatoday.it/eventi/unique-market-natale-26.html" -o /tmp/um.html -w "%{http_code}\n"; python3 - <<'EOF'
+import re,html
+h=open('/tmp/um.html',encoding='utf-8',errors='ignore').read()
+h=re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)
+parts=re.findall(r'<(p|h1|h2)[^>]*>(.*?)</\1>',h,flags=re.S)
+n=0
+for tag,inner in parts:
+    t=html.unescape(re.sub(r'<[^>]+>','',inner)).strip(); t=re.sub(r'\s+',' ',t)
+    if len(t)>50 and 'cookie' not in t.lower() and 'Venerdì, 4 Dicembre' not in t:
+        print(f'[{tag}]',t); n+=1
+    if n>6: break
+EOF
+200
+[p] Se quest'anno l'idea di trascorrere ore tra centri commerciali, negozi affollati e regali scelti frettolosamente non vi entusiasma, c'è un'alternativa che merita una visita. A dicembre Unique Market torna ad animare gli spazi di Industrie Fluviali, in via del Porto Fluviale 35, con tre weekend interamente dedicati alla creatività indipendente, all'artigianato e alla ricerca del regalo giusto.
+[p] Non un semplice mercatino natalizio, ma un percorso tra oggetti, persone, storie e piccole produzioni che difficilmente si incontrano nei circuiti dello shopping tradizionale. Gli appuntamenti sono in programma il 5 e 6, il 12 e 13 e il 19 e 20 dicembre. Ogni weekend porterà con sé espositori e proposte differenti, offrendo ogni volta nuove occasioni di scoperta.
+[h2] Una location da scoprire, tra archeologia industriale e atmosfere cinematografiche
+[p] Uno degli elementi che rendono Unique Market un appuntamento particolare è proprio la sua sede. Industrie Fluviali è uno spazio di circa 2.000 metri quadrati ricavato da un'ex struttura industriale, recuperata e trasformata in un ambiente contemporaneo, suggestivo e ricco di carattere. Tre livelli, grandi ambienti, terrazze e scorci architettonici che conservano il fascino della struttura originaria, mescolando archeologia industriale e design.
+[p] Una location che ha anche un piccolo legame con il cinema: proprio la sua terrazza è stata utilizzata da Ferzan Özpetek per le riprese del film “Le fate ignoranti”. Un dettaglio che aggiunge un ulteriore motivo di curiosità a una visita che può diventare anche l'occasione per scoprire uno degli spazi più particolari del quartiere Ostiense.
+[p] Passeggiare tra i diversi livelli di Industrie Fluviali significa attraversare ambienti differenti, incontrare espositori e creazioni sempre nuove e concedersi una pausa in un luogo decisamente lontano dall'atmosfera dei tradizionali mercatini natalizi.
+[h2] Cinquanta espositori e un mondo di idee per regali davvero speciali
+[0m◈ [0mWeb Search via Tavily "Lazio Atalanta 6 dicembre 2026 orario Stadio Olimpico" 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,80p' publish.py
+#!/usr/bin/env python3
+"""
+Публікація постів у Telegram-канал «Рим для своїх» через Bot API.
+
+Підготовка (один раз):
+  1. Створіть бота в @BotFather → отримайте токен.
+  2. Додайте бота адміністратором каналу з правами:
+     Post messages, Edit messages, Change channel info.
+  3. Створіть файл .env поруч із цим скриптом:
+        TELEGRAM_BOT_TOKEN=123456:ABC...
+        TELEGRAM_CHANNEL=@rim_dlia_svoih
+     і виконайте: chmod 600 .env
+
+Команди:
+  python3 publish.py check
+  python3 publish.py setup
+  python3 publish.py pinned
+  python3 publish.py post 3
+  python3 publish.py all
+  python3 publish.py pin 123
+  python3 publish.py post 3 --dry-run
+
+Токен нікуди не надсилається, крім api.telegram.org.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ENV_FILE = ROOT / ".env"
+DEFAULT_CHANNEL = "@rim_dlia_svoih"
+
+# 0-based індекси постів → обкладинки (тепер є в кожного поста)
+COVERS = {
+    0: ROOT / "covers/2026-11-09-intro.png",
+    1: ROOT / "covers/2026-11-10-transport.png",
+    2: ROOT / "covers/2026-11-11-kids.png",
+    3: ROOT / "covers/2026-11-12-exhibitions.png",
+    4: ROOT / "covers/2026-11-13-money.png",
+    5: ROOT / "covers/2026-11-14-weekend.png",
+    6: ROOT / "covers/2026-11-15-digest.png",
+}
+
+DESCRIPTION = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+
+
+def load_env() -> None:
+    if not ENV_FILE.exists():
+        return
+    for raw in ENV_FILE.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def token() -> str:
+    value = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not value:
+        sys.exit(
+            "Немає TELEGRAM_BOT_TOKEN. Створіть .env поруч зі скриптом:\n"
+            "  TELEGRAM_BOT_TOKEN=123456:ABC...\n"
+            "  TELEGRAM_CHANNEL=@rim_dlia_svoih"
+        )
+    return value
+
+
+def channel() -> str:
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,120p' automation/site.py
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+
+STEPS = {
+    "uk": [
+        ("1", "Відкрийте канал", "Натисніть кнопку «Відкрити в Telegram» — канал публічний, читати можна без акаунта у вебверсії."),
+        ("2", "Підпишіться", "Один дайджест на тиждень. Нічого зайвого: лише те, що стосується життя в Римі."),
+        ("3", "Повертайтеся", "Якщо загубили пост — усі матеріали зібрані на цьому сайті."),
+    ],
+    "it": [
+        ("1", "Apri il canale", "Premi «Apri in Telegram»: il canale è pubblico, si legge anche senza account nella versione web."),
+        ("2", "Iscriviti", "Un digest a settimana. Niente di superfluo: solo ciò che riguarda la vita a Roma."),
+        ("3", "Torna quando vuoi", "Se hai perso un post, tutti i materiali sono raccolti su questo sito."),
+    ],
+}
+
+FAQ = {
+    "uk": [
+        ("Це офіційний канал?", "Ні. Це незалежний дайджест для українців, які нещодавно переїхали до Риму. Ми не установа й не посередник."),
+        ("Скільки коштує підписка?", "Нічого. Канал безкоштовний, без реклами й без платних підписок."),
+        ("Звідки беруться новини?", "З відкритих джерел: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano та офіційних сайтів."),
+        ("Чи можна писати вам?", "Так, у коментарях під постами. Питання й пропозиції допомагають робити дайджест кориснішим."),
+    ],
+    "it": [
+        ("È un canale ufficiale?", "No. È un digest indipendente per gli ucraini arrivati da poco a Roma. Non siamo un ente né un intermediario."),
+        ("Quanto costa l'iscrizione?", "Niente. Il canale è gratuito, senza pubblicità e senza abbonamenti."),
+        ("Da dove arrivano le notizie?", "Da fonti aperte: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano e siti istituzionali."),
+        ("Si può scrivervi?", "Sì, nei commenti sotto i post. Domande e proposte aiutano a rendere il digest più utile."),
+    ],
+}
+
+TEXT = {
+    "uk": {
+        "badge": "🇺🇦🇮🇹 Телеграм-канал для українців у Римі",
+        "h1": "Рим для своїх — щотижневий дайджест для українців у Римі",
+        "lead": "Події, транспорт, житло, робота, здоров'я й безпека. Коротко, з джерелами, без паніки. Для тих, хто нещодавно переїхав до Риму або вже живе тут.",
+        "cta": "Відкрити в Telegram →",
+        "cta2": "Останні пости",
+        "meta": ["📅 Один дайджест на тиждень", "🔗 Джерела в кожному пості", "🆓 Безкоштовно"],
+        "topics_h2": "Що всередині",
+        "topics_sub": "Шість рубрик, які закривають перші місяці життя в Римі.",
+        "posts_h2": "Останні пости",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "EXTRA\|def parse\|first line\|read_text" automation/site.py | head -30 && sed -n '/def load_extra/,/def /p' automation/site.py | head -80
+34:EXTRA = ROOT / "content/extra"
+181:    text = path.read_text(encoding="utf-8")
+186:    return {path.stem for path in EXTRA.glob("*.md")}
+261:        path.stem: path.read_text(encoding="utf-8").strip()
+263:        if path.read_text(encoding="utf-8").strip()
+310:    for path in sorted(EXTRA.glob("*.md")):
+314:        text = path.read_text(encoding="utf-8").strip()
+818:        value = KEY_FILE.read_text(encoding="utf-8").strip()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '170,210p' automation/site.py && sed -n '250,340p' automation/site.py
+},
+}
+
+MONTHS = {
+    1: "січня", 2: "лютого", 3: "березня", 4: "квітня",
+    5: "травня", 6: "червня", 7: "липня", 8: "серпня",
+    9: "вересня", 10: "жовтня", 11: "листопада", 12: "грудня",
+}
+
+
+def code_blocks(path: Path) -> list[str]:
+    text = path.read_text(encoding="utf-8")
+    return [block.strip("\n") for block in re.findall(r"```\n(.*?)\n```", text, re.S)]
+
+
+def extra_stems() -> set[str]:
+    return {path.stem for path in EXTRA.glob("*.md")}
+
+
+def cover_files() -> list[Path]:
+    planned = extra_stems()
+    return [path for path in sorted(COVERS.glob("2026-*.png")) if path.stem not in planned]
+
+
+def slug_from_cover(cover: Path) -> str:
+    return cover.stem
+
+
+def post_date(cover: Path) -> datetime:
+    return datetime.strptime(cover.name[:10], "%Y-%m-%d")
+
+
+def human_date(value: datetime) -> str:
+    return f"{value.day} {MONTHS[value.month]} {value.year}"
+
+
+def first_line(text: str) -> str:
+    line = next((line.strip() for line in text.splitlines() if line.strip()), "Без назви")
+    return line.replace("**", "")
+
+
+        else:
+            out.append(safe)
+        first_done = True
+    return "\n".join(out)
+
+
+def italian_texts() -> dict[str, str]:
+    """Переклади постів: content/it/<slug>.md → текст."""
+    if not IT_CONTENT.exists():
+        return {}
+    return {
+        path.stem: path.read_text(encoding="utf-8").strip()
+        for path in sorted(IT_CONTENT.glob("*.md"))
+        if path.read_text(encoding="utf-8").strip()
+    }
+
+
+def load_posts() -> list[dict]:
+    texts = code_blocks(CONTENT)
+    covers = cover_files()
+    if len(texts) != len(covers):
+        raise SystemExit(
+            f"Постів {len(texts)}, обкладинок {len(covers)} — кількість має збігатися."
+        )
+    translations = italian_texts()
+    posts = []
+    for text, cover in zip(texts, covers):
+        posts.append(make_post(text, cover, translations.get(cover.stem)))
+    posts.extend(extra_posts(translations))
+    posts.sort(key=lambda post: (post["date"], post["slug"]))
+    unknown = set(translations) - {post["slug"] for post in posts}
+    if unknown:
+        raise SystemExit(
+            "Переклад без відповідного поста: " + ", ".join(sorted(unknown))
+        )
+    return posts
+
+
+def make_post(text: str, cover: Path, text_it: str | None = None) -> dict:
+    slug = slug_from_cover(cover)
+    post = {
+        "text": text,
+        "cover": cover,
+        "slug": slug,
+        "date": post_date(cover),
+        "title": first_line(text),
+        "excerpt": body_excerpt(text),
+        "url": f"{SITE_URL}/posts/{slug}.html",
+        "text_it": text_it or "",
+        "title_it": first_line(text_it) if text_it else "",
+        "excerpt_it": body_excerpt(text_it) if text_it else "",
+        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+    }
+    return post
+
+
+def extra_posts(translations: dict[str, str] | None = None) -> list[dict]:
+    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+    translations = translations or {}
+    posts = []
+    for path in sorted(EXTRA.glob("*.md")):
+        cover = COVERS / f"{path.stem}.png"
+        if not cover.exists():
+            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+        text = path.read_text(encoding="utf-8").strip()
+        if not text:
+            continue
+        posts.append(make_post(text, cover, translations.get(path.stem)))
+    return posts
+
+
+CSS = """
+:root{
+  --bg:#faf7f2;--paper:#fff;--ink:#1c1917;--ink2:#57534e;--line:#e7e1d8;
+  --accent:#b45309;--accent2:#0f766e;--ua:#0057b7;--ua2:#ffd700;
+  --radius:14px;--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:rgba(250,247,242,.9);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+header.site .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+header.site img{width:38px;height:38px;border-radius:50%}
+header.site .brand{font-weight:700;letter-spacing:-.01em}
+header.site nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+> build · deepseek-v4.1-flash-free
+Now I have the key facts. Let me write the Ukrainian article, Italian translation, and channel post.
+[0m← [0mWrite content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+Created file successfully: content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+Created file successfully: content/it/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+Created file successfully: content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md'
+t=open(p).read().rstrip('\n')
+print('chars:',len(t))
+"
+chars: 1049
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+Index: content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+===================================================================
+--- content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
++++ content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+@@ -1,7 +1,7 @@
+ 🎄 **Рим, 5–6 грудня: музеї безкоштовно, Еліза на площі й неділя без авто**
+ 
+-🏛 Неділя 6.12 — безкоштовний вхід у муніципальні музеї та археозони: Musei Capitolini, Villa Torlonia, GAM, Museo di Roma in Trastevere, Circo Massimo, Fori Imperiali, Largo Argentina. Новинка — CARME на via dei Cerchi. Екскурсії в Palazzo Senatorio — безкоштовно, бронюйте 060608 (10:00, 11:30, 15:00, 16:30). Платно: Keith Haring, Fayum в Ara Pacis, Diego Rivera, бункер Villa Torlonia.
++🏛 Неділя 6.12 — безкоштовний вхід у муніципальні музеї та археозони: Musei Capitolini, Villa Torlonia, GAM, Museo di Roma in Trastevere, Circo Massimo, Fori Imperiali, Largo Argentina. Новинка — CARME на via dei Cerchi. Екскурсії в Palazzo Senatorio — безкоштовно, бронюйте 060608 (10:00, 11:30, 15:00, 16:30). Платно: Keith Haring, Fayum, Diego Rivera, бункер.
+ 
+ 🚗 Неділя — еко-неділя: у Fascia Verde не їздити 7:30–12:30 і 17:30–20:30. О 15:00 Lazio–Atalanta, метро A і трамвай 2 будуть переповнені.
+ 
+ 🎤 Субота 5.12 — безкоштовний концерт «La Terra chiamò» на Piazza del Popolo: площа з 12:30, сцена з 14:30, Еліза, Пістолетто, Lillo. Центр перекритий: ходи 15:00–19:00 і 17:00–20:00, автобуси об’їжджають.
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md'
+t=open(p).read().rstrip('\n')
+print('chars:',len(t))
+print('lines:',t.count(chr(10))+1)
+"
+chars: 1022
+lines: 13
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -374,8 +374,17 @@
+         "date": "4–6 ГРУДНЯ 2026",
+         "accent": "#F0A868",
+         "icon": "frame",
+     },
++    {
++        "file": "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday",
++        "kicker": "ВИХІДНІ В РИМІ",
++        "title": ["МУЗЕЇ", "Й КОНЦЕРТ"],
++        "sub": "безкоштовні музеї · Еліза · еко-неділя · холод",
++        "date": "5–6 ГРУДНЯ 2026",
++        "accent": "#5FD3C4",
++        "icon": "frame",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh/covers && python3 generate.py >/dev/null && rsvg-convert -w 1080 -h 810 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.svg -o 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png && ls -la 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+-rw-r--r--@ 1 terkin  staff  187894 Dec  4 19:38 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 42 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 35 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html docs/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png && python3 - <<'EOF'
+import re,html
+for f in ['docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html','docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html']:
+    h=open(f).read()
+    t=re.search(r'<title>(.*?)</title>',h,re.S)
+    print(f, '|', html.unescape(t.group(1)).strip())
+    print('hreflang it:', 'hreflang="it"' in h, '| cover:', '2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png' in h)
+EOF
+-rw-r--r--@ 1 terkin  staff  187894 Dec  4 19:38 docs/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+-rw-r--r--@ 1 terkin  staff   18484 Dec  4 19:38 docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+-rw-r--r--@ 1 terkin  staff   21968 Dec  4 19:38 docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html | 🏛 Рим, 5–6 грудня: безкоштовні музеї, Еліза на площі й неділя без авто — Рим для своїх
+hreflang it: True | cover: True
+docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html | 🏛 Roma, 5–6 dicembre: musei gratis, Elisa in piazza e domenica senza auto — Rim per i nostri
+hreflang it: True | cover: True
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -40 && echo "---count---" && git status --short | wc -l
+M automation/candidates.json
+ M automation/logs/2026-12-03-1910-evening.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
+ M docs/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-04-0903-morning.log
+?? automation/logs/2026-12-04-1900-evening.log
+?? content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+?? content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+?? content/it/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+?? covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+?? covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.svg
+?? docs/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+?? docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+?? docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+---count---
+      19
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la automation/logs/2026-12-04-*.log && echo "=== morning tail ===" && tail -40 automation/logs/2026-12-04-0903-morning.log && echo "=== evening tail ===" && tail -40 automation/logs/2026-12-04-1900-evening.log
+-rw-r--r--  1 terkin  staff   88614 Dec  4 11:05 automation/logs/2026-12-04-0903-morning.log
+-rw-r--r--  1 terkin  staff  155880 Dec  4 19:38 automation/logs/2026-12-04-1900-evening.log
+=== morning tail ===
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0" "https://www.romatoday.it/attualita/via-nola-chiusa-traffico-4-9-dicembre-lavori-acea.html" -o nola.html; wc -c nola.html; python3 - <<'EOF'
+import re,html
+h=open('nola.html',encoding='utf-8',errors='ignore').read()
+h2=re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>','',h)
+txt=html.unescape(re.sub(r'<[^>]+>','\n',h2))
+lines=[l.strip() for l in txt.split('\n') if l.strip()]
+s='\n'.join(lines)
+i=s.find('Nola')
+print(s[max(0,i-200):i+3000])
+EOF
+477407 nola.html
+Forse intendevi... su RomaToday
+Forse intendevi...?
+Attualità
+- /attualita/
+Torna alla HomePage
+Link utili
+Registrati
+Contatti
+Cerca nel sito
+© 2026 Citynews SpA - P.IVA 10786801000
+Termini e Condizioni
+Condizioni particolari
+Privacy Policy
+Modello 231 e Codice Etico
+RomaToday
+è in caricamento
+, ma ha bisogno di JavaScript
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mCan't reach opencode.ai. Check the network connection. (getaddrinfo ENOTFOUND opencode.ai)
+exit=1
+=== evening tail ===
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html docs/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png && python3 - <<'EOF'
+import re,html
+for f in ['docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html','docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html']:
+    h=open(f).read()
+    t=re.search(r'<title>(.*?)</title>',h,re.S)
+    print(f, '|', html.unescape(t.group(1)).strip())
+    print('hreflang it:', 'hreflang="it"' in h, '| cover:', '2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png' in h)
+EOF
+-rw-r--r--@ 1 terkin  staff  187894 Dec  4 19:38 docs/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+-rw-r--r--@ 1 terkin  staff   18484 Dec  4 19:38 docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+-rw-r--r--@ 1 terkin  staff   21968 Dec  4 19:38 docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html | 🏛 Рим, 5–6 грудня: безкоштовні музеї, Еліза на площі й неділя без авто — Рим для своїх
+hreflang it: True | cover: True
+docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html | 🏛 Roma, 5–6 dicembre: musei gratis, Elisa in piazza e domenica senza auto — Rim per i nostri
+hreflang it: True | cover: True
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -40 && echo "---count---" && git status --short | wc -l
+M automation/candidates.json
+ M automation/logs/2026-12-03-1910-evening.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
+ M docs/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-04-0903-morning.log
+?? automation/logs/2026-12-04-1900-evening.log
+?? content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+?? content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+?? content/it/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+?? covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+?? covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.svg
+?? docs/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+?? docs/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+?? docs/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+---count---
+      19
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git diff --stat automation/logs/2026-12-03-1910-evening.log && git diff automation/logs/2026-12-03-1910-evening.log | head -20
+automation/logs/2026-12-03-1910-evening.log | 42 +++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+diff --git a/automation/logs/2026-12-03-1910-evening.log b/automation/logs/2026-12-03-1910-evening.log
+index 1e0342e..320df2c 100644
+--- a/automation/logs/2026-12-03-1910-evening.log
++++ b/automation/logs/2026-12-03-1910-evening.log
+@@ -800,3 +800,45 @@ docs/it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html:<title>🎨
+ https://ucrainiroma.it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
+ https://ucrainiroma.it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html
+ > build · deepseek-v4.1-flash-free
++[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки" && git push origin main 2>&1 | tail -5 && git log --oneline -1
++To github.com:terkin/rim-dlia-svoih.git
++   16d9136..4e6918e  main -> main
++4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
++> build · deepseek-v4.1-flash-free
++[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md --cover covers/2026-12-03-rome-weekend-strike-lunapart-gazometro.png 2>&1 | tail -10
++Пост: 1008 символів · 2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md · обкладинка 2026-12-03-rome-weekend-strike-lunapart-gazometro.png
++  message_id=41
++> build · deepseek-v4.1-flash-free
++[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 30); do code=$(curl -s -o /dev/null -w "%{http_code}" https://ucrainiroma.it/posts/2026-12-03-rome-weekend-strike-lunapart-gazometro.html); echo "$i $code"; if [ "$code" = "200" ]; then break; fi; sleep 15; done
++1 404
++2 404
+> build · deepseek-v4.1-flash-free
