@@ -384,6 +384,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-05-rome-ponte-immacolata-sette-sale",
+        "kicker": "ДОВГІ ВИХІДНІ",
+        "title": ["РИМ ДО", "ІММАКОЛАТИ"],
+        "sub": "Sette Sale · Art is Light · 8 грудня",
+        "date": "6–8 ГРУДНЯ 2026",
+        "accent": "#8FD3FF",
+        "icon": "pin",
+    },
 ]
 
 

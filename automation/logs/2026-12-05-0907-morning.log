@@ -1,0 +1,562 @@
+=== 2026-12-05 09:07:36 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  4 19:38 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  4 23:17 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  4 19:40 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  87 terkin  staff   2784 Dec  4 19:38 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  4 19:38 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la content/extra | tail -20 && echo "---IT---" && ls -la content/it | tail -10 && echo "---CHANNEL---" && ls -la content/channel | tail -10
+-rw-r--r--@  1 terkin  staff   4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff  10762 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  15072 Dec  3 09:04 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff  14057 Dec  3 20:52 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-rw-r--r--@  1 terkin  staff  10316 Dec  4 19:37 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+---IT---
+-rw-r--r--@  1 terkin  staff   5240 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   6192 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   6074 Nov 30 21:10 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff   8041 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff   7973 Dec  1 22:38 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff   7549 Dec  2 09:13 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff   7808 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  11241 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff   9554 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-rw-r--r--@  1 terkin  staff   7750 Dec  4 19:38 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+---CHANNEL---
+-rw-r--r--@  1 terkin  staff  1469 Nov 29 19:55 2026-11-29-rome-strike-free-museums-navona-post.md
+-rw-r--r--@  1 terkin  staff  1386 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+-rw-r--r--@  1 terkin  staff  1362 Nov 30 21:11 2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+-rw-r--r--@  1 terkin  staff  1445 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird-post.md
+-rw-r--r--@  1 terkin  staff  1368 Dec  1 22:39 2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+-rw-r--r--@  1 terkin  staff  1399 Dec  2 09:14 2026-12-02-rome-chanel-eco-natale-castel-post.md
+-rw-r--r--@  1 terkin  staff  1400 Dec  2 19:54 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+-rw-r--r--@  1 terkin  staff  1440 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+-rw-r--r--@  1 terkin  staff  1558 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+-rw-r--r--@  1 terkin  staff  1448 Dec  4 19:38 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d))
+items = d if isinstance(d,list) else d.get('items',d)
+print(len(items))
+for i,it in enumerate(items):
+    print(i, '|', it.get('source'), '|', it.get('title'), '|', it.get('published','')[:16])
+"
+<class 'dict'>
+40
+0 | Il Messaggero Roma | A Gospel Night in Rome: il Castagnole Community Choir accende il Natale con Fabrizio Bosso | ven, 04 dic 2026
+1 | Il Messaggero Roma | Bimba di 8 mesi in arresto cardiaco, salvata con la scorta della Finanza | ven, 04 dic 2026
+2 | Il Messaggero Roma | Aggredisce la ex fidanzata, condannato ai domiciliari e picchia la nuova compagna | ven, 04 dic 2026
+3 | Il Messaggero Roma | Cortei Roma oggi, ecco le strade chiuse e i bus deviati: la mappa della viabilità | ven, 04 dic 2026
+4 | Il Messaggero Roma | Roma, la Chanukkià torna a brillare in Piazza Barberini | ven, 04 dic 2026
+5 | Il Fatto Quotidiano | Carta docente, ancora nessuna certezza sul bonus nazionale: la Sardegna vara un contributo da 250 euro a insegnante | 2026-12-05T07:59
+6 | Il Fatto Quotidiano | Fondo per i mutui prima casa prorogato fino al 2029. Ecco i requisiti e le percentuali di copertura in base all’Isee | 2026-12-05T07:59
+7 | Il Fatto Quotidiano | Allarme crittografia, i rischi e la corsa di banche e Stati per proteggere dati essenziali. “L’Europa guarda al 2030, ma il 2028 può essere tardi” | 2026-12-05T07:53
+8 | Il Fatto Quotidiano | Tra i giovani africani crolla la voglia di emigrare: più partenze temporanee per studiare e lavorare. Gli Usa restano la meta preferita | 2026-12-05T07:53
+9 | Adnkronos | Trump nomina Mike Waltz nuovo portavoce della Casa Bianca | 2026-12-05T06:59
+10 | Il Sole 24 Ore | Droni sempre più ad alta tecnologia, la Difesa apre a Frosinone una scuola per formare i militari | 2026-12-05T06:55
+11 | Il Fatto Quotidiano | Piazza Fontana, serve una risposta democratica a chi vuole riscrivere la storia | 2026-12-05T06:32
+12 | Il Sole 24 Ore | Autostrada A4, Salvini va avanti sull’affidamento in house a Cav. Stefani: «Atto storico» | 2026-12-05T06:19
+13 | AGI | Sciopero generale per trasporti e scuola: stop a treni, bus e aerei. Tutti i servizi a ris... | 2026-12-05T06:08
+14 | Corriere Roma | Zuncheddu chiede i danni allo Stato: 16 milioni di euro per i 32 anni di ingiusta detenzione in carcere | 2026-12-05T05:49
+15 | Corriere Roma | Gli abusi nell’Accademia a Frascati: riti in latino e la «prostituta sacra» | 2026-12-05T05:40
+16 | Adnkronos | Meloni-Le Pen, nuova alleanza ad Atreju? Il Telegraph: "Mettono da parte le differenze per ridisegnare l'Europa" | 2026-12-04T23:10
+17 | Adnkronos | Ponte Immacolata, traffico in aumento: oggi possibili criticità | 2026-12-04T23:09
+18 | Adnkronos | Sviluppo di testate nucleari e non solo: di cosa si occupa il centro russo di Sarov dove un incendio ha ucciso 5 persone | 2026-12-04T23:08
+19 | ANSA Lazio | Prima sconfitta per la Roma in campionato, ko a Bologna | 2026-12-04T22:17
+20 | ANSA Lazio | Lanciò la monetina con Sinner, Camilla morta di tumore a 14 anni | 2026-12-04T22:14
+21 | ANSA Lazio | Con l'albero di Natale in piazza di Spagna parte 'Roma si illumina' | 2026-12-04T22:14
+22 | Adnkronos | Roma, Gasperini: "Abbiamo buttato la partita. Dybala? Qualcosa manca, ma la prestazione c'è" | 2026-12-04T22:09
+23 | Il Tempo | La Roma perde l’imbattibilità al Dall’Ara, Pobega dà la vittoria al Bologna | 2026-12-04T21:51
+24 | Corriere Roma | Cultura, il Premio «Franco Cuomo International Award» 2026 a Ozpetek, Gianrico Carofiglio e al Corriere della Sera | 2026-12-04T21:06
+25 | AGI | Roma si illumina per Natale: la festa a piazza di Spagna | 2026-12-04T20:12
+26 | Corriere Roma | Roma terza in Europa per i concerti. Giro d'affari di 4,6 miliardi in cinque anni | 2026-12-04T20:02
+27 | ANSA Lazio | La Cna Viterbo con un convegno festeggia i suoi 70 anni | 2026-12-04T19:50
+28 | Il Tempo | Webuild, timori dei fornitori per finanziamento opere pubbliche in Italia | 2026-12-04T19:41
+29 | Corriere Roma | Roma, apre al pubblico la Cisterna delle Sette Sale. Imponente serbatoio idrico che alimentava le Terme di Traiano | 2026-12-04T18:46
+30 | Il Tempo | Arte, cultura e partecipazione al Gazometro Eni di Roma con “Art Is Light” | 2026-12-04T18:07
+31 | AGI | Automedica tampona un'auto, gli occupanti scendono e picchiano i sanitari | 2026-12-04T17:34
+32 | Il Sole 24 Ore | Christine Lagarde nominata presidente del Wef con voto unanime, incarico da marzo | 2026-12-04T17:32
+33 | ANSA Lazio | Dai grandi concerti a Roma 4,6 miliardi di euro in 5 anni, 2026 da record | 2026-12-04T17:07
+34 | Il Tempo | Scuola, Valditara in India: “Diffondiamo l’italiano e portiamo a Nuova Delhi il modello 4+2 | 2026-12-04T17:06
+35 | Il Sole 24 Ore | Al via Atreju, attesa per Meloni e Le Pen: debutta l’asse delle «eurodestre» | 2026-12-04T16:53
+36 | Il Tempo | Economia, l’Ocse taglia le stime sul Pil dell’Italia: crescita allo 0,6% il prossimo anno | 2026-12-04T16:10
+37 | Il Sole 24 Ore | Alta Velocità Roma-Napoli, circolazione sospesa dal 18 gennaio al 1° febbraio | 2026-12-04T15:10
+38 | AGI | Scontri vicino a piazza della Signoria a Firenze | 2026-12-04T12:04
+39 | AGI | Tragico giovedì sulle strade italiane, 4 morti sulla A4. Maxi tamponamento tra 50 mezzi ne... | 2026-12-03T16:59
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Roma oggi\",\n  \"Roma eventi 5 dicembre 2026\",\n  \"Roma trasporti sciopero 5 dicembre\",\n  \"Roma gratis dicembre\",\n  \"Roma apertura mostra dicembre 2026\",\n  \"Roma Cisterna Sette Sale\",\n];\nconst out = [];\nfor (const q of qs) {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  try {\n    const r = await fetch(url);\n    const t = await r.text();\n    out.push({q, len: t.length, head: t.slice(0, 4000)});\n  } catch(e) { out.push({q, err: String(e)}); }\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mexecute Unknown failed
+[91m[1mError: [0mTimed out waiting for response data
+[0m✗ [0m failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Roma oggi\",\n  \"Roma eventi 5 dicembre 2026\",\n  \"Roma gratis dicembre\",\n  \"Roma apertura mostra dicembre 2026\",\n  \"Roma Cisterna Sette Sale\",\n  \"Roma piazza di Spagna albero Natale 2026\",\n  \"Roma mercatini Natale 2026\",\n  \"Roma nuove regole dicembre 2026\",\n];\nfunction parse(xml){\n  const items=[];\n  const re=/<item>([\\s\\S]*?)<\\/item>/g; let m;\n  while((m=re.exec(xml))){\n    const b=m[1];\n    const g=(tag)=>{const mm=b.match(new RegExp(`<${tag}[^>]*>([\\\\s\\\\S]*?)</${tag}>`));return mm?mm[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'\"').replace(/&#39;/g,\"'\").trim():'';};\n    items.push({title:g('title'),date:g('pubDate'),src:g('source')});\n  }\n  return items;\n}\nconst out=[];\nfor (const q of qs){\n  const url=`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  const t=await (await fetch(url)).text();\n  const items=parse(t).slice(0,15);\n  out.push({q,items});\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = {\n  cisterna_romaToday: \"https://www.romatoday.it/cronaca/cisterna-sette-sale-apertura-colle-oppio.html\",\n  cisterna_finestre: \"https://www.finestresullarte.info/opere-e-artisti/cisterna-delle-sette-sale-riapre-al-pubblico-colle-oppio-roma\",\n  cani_romatoday: \"https://www.romatoday.it/cronaca/nuove-regole-cani-roma-patentino-obbligo-pulire-pipì.html\",\n  ingombranti: \"https://www.romatoday.it/attualita/raccolta-rifiuti-ingombranti-roma-5-6-dicembre-2026.html\",\n};\nconst res={};\nfor (const [k,u] of Object.entries(urls)){\n  try{\n    const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n    const t=await r.text();\n    res[k]={status:r.status, len:t.length, text:t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\\s+/g,' ').slice(0,3000)};\n  }catch(e){res[k]={err:String(e)}}\n}\nreturn res;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs=[\n \"Cisterna delle Sette Sale aperture orari biglietti Colle Oppio\",\n \"Carta identità elettronica open day 5 6 dicembre 2026 Roma\",\n];\nconst out={};\nfor(const q of qs){\n  try{\n    const r=await fetch(\"https://html.duckduckgo.com/html/?q=\"+encodeURIComponent(q),{headers:{\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36\"}});\n    const t=await r.text();\n    const links=[...t.matchAll(/result__a[^>]*href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,8).map(m=>({href:decodeURIComponent(m[1].replace(/^\\/\\/duckduckgo.com\\/l\\/\\?uddg=/,'').split('&rut=')[0]),title:m[2].replace(/<[^>]+>/g,'')}));\n    const snips=[...t.matchAll(/result__snippet[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,8).map(m=>m[1].replace(/<[^>]+>/g,'').replace(/\\s+/g,' '));\n    out[q]={links,snips};\n  }catch(e){out[q]={err:String(e)}}\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls={\n cie_official:\"https://www.comune.roma.it/web/it/notizia/cie-open-day-5-6-dicembre-2026.page\",\n cie_romatoday:\"https://www.romatoday.it/attualita/carta-identita-elettronica-roma-open-day-5-6-dicembre-2026.html\",\n cisterna_rt:\"https://www.romatoday.it/attualita/cisterna-sette-sale-terme-traiano-apertura.html\",\n cisterna_cap:\"https://www.lacapitale.it/articolo/roma-colle-oppio-cisterna-sette-sale-apertura-pubblico-terme-traiano\",\n cani_ansa:\"https://www.ansa.it/lazio/notizie/2026/12/03/nuove-regole-per-tutela-animali-a-roma-anche-obbligo-pulire-pipì-cani_0b5a4c2f-4b9a-4d3e-9c9c-3f0b6f1e3c11.html\",\n romasiillumina:\"https://www.comune.roma.it/web/it/notizia/natale-roma-si-illumina-dal-centro-ai-municipi.page\",\n};\nconst res={};\nawait Promise.allSettled(Object.entries(urls).map(async([k,u])=>{\n try{\n  const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36\"}});\n  const t=await r.text();\n  res[k]={status:r.status,len:t.length,text:t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/&igrave;/g,'ì').replace(/&ograve;/g,'ò').replace(/&ugrave;/g,'ù').replace(/&amp;/g,'&').replace(/&#039;|&apos;/g,\"'\").replace(/&quot;/g,'\"').replace(/\\s+/g,' ').slice(0,4500)};\n }catch(e){res[k]={err:String(e)}}\n}));\nreturn res;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs=[\n \"Bryan Adams mostra Roma 6 dicembre 2026 museo\",\n \"nuove regole cani Roma patentino pulire pipì regolamento dicembre 2026\",\n \"Roma si illumina albero piazza di Spagna luminarie Tridente 2026\",\n \"Cisterna delle Sette Sale biglietto prezzo\",\n];\nconst out={};\nfor(const q of qs){\n  try{\n    const r=await fetch(\"https://html.duckduckgo.com/html/?q=\"+encodeURIComponent(q),{headers:{\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36\"}});\n    const t=await r.text();\n    const links=[...t.matchAll(/result__a[^>]*href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,6).map(m=>({href:decodeURIComponent(m[1].replace(/^\\/\\/duckduckgo.com\\/l\\/\\?uddg=/,'').split('&rut=')[0]).replace(/&amp;/g,'&'),title:m[2].replace(/<[^>]+>/g,'')}));\n    const snips=[...t.matchAll(/result__snippet[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,6).map(m=>m[1].replace(/<[^>]+>/g,'').replace(/&#x27;/g,\"'\").replace(/\\s+/g,' '));\n    out[q]={links,snips};\n  }catch(e){out[q]={err:String(e)}}\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls={\n adams_wegil:\"https://wegil.it/attivita/bryan-adams-mostra-shotbyadams/\",\n adams_turismo:\"https://www.turismoroma.it/en/events/bryan-adams-mostra-shotbyadams\",\n cani_rep:\"https://roma.repubblica.it/cronaca/2026/12/04/news/cani_nuove_regole_obbligo_pulire_pipi_patentino_regolamento_animali-425770868/\",\n cani_ansa:\"https://www.ansa.it/lazio/notizie/2026/12/03/nuove-regole-per-tutela-animali-a-roma-anche-obbligo-pulire-pipi_43818efe-192a-450e-b326-d3570a3a2523.html\",\n romaillumina_rt:\"https://www.romatoday.it/eventi/cultura/roma-si-illumina-natale-luminarie-municipi.html\",\n};\nconst res={};\nawait Promise.allSettled(Object.entries(urls).map(async([k,u])=>{\n try{\n  const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36\"}});\n  const t=await r.text();\n  let txt=t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/&igrave;/g,'ì').replace(/&ograve;/g,'ò').replace(/&ugrave;/g,'ù').replace(/&amp;/g,'&').replace(/&#039;|&apos;/g,\"'\").replace(/&quot;/g,'\"').replace(/&#8217;/g,'’').replace(/\\s+/g,' ');\n  res[k]={status:r.status,len:t.length,text:txt.slice(0,6000)};\n }catch(e){res[k]={err:String(e)}}\n}));\nreturn res;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.comune.roma.it/web/it/notizia/cie-open-day-5-6-dicembre-2026.page\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nlet txt=t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/&igrave;/g,'ì').replace(/&ograve;/g,'ò').replace(/&ugrave;/g,'ù').replace(/&amp;/g,'&').replace(/&#039;|&apos;/g,\"'\").replace(/&quot;/g,'\"').replace(/\\s+/g,' ');\nconst i=txt.indexOf(\"Nuovo open day dedicato\");\nreturn {idx:i, body: txt.slice(i, i+3000)};"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs=[\n \"CIE costo 22,21 euro 2026\",\n \"regolamento animali Roma 2026 entrata in vigore multe pipì\",\n \"Cisterna Sette Sale visita prenotazione costo biglietto sovraintendenza\",\n];\nconst out={};\nfor(const q of qs){\n  try{\n    const r=await fetch(\"https://html.duckduckgo.com/html/?q=\"+encodeURIComponent(q),{headers:{\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36\"}});\n    const t=await r.text();\n    const links=[...t.matchAll(/result__a[^>]*href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,6).map(m=>({href:decodeURIComponent(m[1].replace(/^\\/\\/duckduckgo.com\\/l\\/\\?uddg=/,'').split('&rut=')[0]).replace(/&amp;/g,'&'),title:m[2].replace(/<[^>]+>/g,'')}));\n    const snips=[...t.matchAll(/result__snippet[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,6).map(m=>m[1].replace(/<[^>]+>/g,'').replace(/&#x27;/g,\"'\").replace(/\\s+/g,' '));\n    out[q]={links,snips};\n  }catch(e){out[q]={err:String(e)}}\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Exa "carta identità elettronica costo 22,21 euro Comune di Roma 2026" 
+[0m◈ [0mWeb Search via Exa "regolamento animali Roma approvato 3 dicembre 2026 entrata in vigore multa pipì cani 500 euro" 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/it/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md 
+[0m→ [0mRead content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -80 covers/generate.py && echo "---HEAD---" && head -40 covers/generate.py
+f'<path d="M{cx-64} {cy-40} L{cx} {cy+8} L{cx+64} {cy-40}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<path d="M{cx-64} {cy+40} L{cx-18} {cy-2} M{cx+64} {cy+40} L{cx+18} {cy-2}" stroke="{accent}" stroke-width="3" stroke-opacity="0.6"/>'
+        )
+    # metro
+    return base + (
+        f'<rect x="{cx-64}" y="{cy-52}" width="128" height="104" rx="18" fill="none" stroke="{accent}" stroke-width="4"/>'
+        f'<path d="M{cx-38} {cy+30} L{cx-38} {cy-24} L{cx} {cy+10} L{cx+38} {cy-24} L{cx+38} {cy+30}" fill="none" stroke="{accent}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<line x1="{cx-92}" y1="{cy+78}" x2="{cx+92}" y2="{cy+78}" stroke="{accent}" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>'
+    )
+
+
+def colosseum(accent: str) -> str:
+    # декоративні арки праворуч знизу
+    parts = [f'<g opacity="0.10" fill="none" stroke="{accent}" stroke-width="4">']
+    for i in range(6):
+        x = 690 + i * 64
+        parts.append(f'<path d="M{x} 790 L{x} 742 Q{x+22} 716 {x+44} 742 L{x+44} 790"/>')
+    parts.append('</g>')
+    return "".join(parts)
+
+
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+---HEAD---
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n '"file"' covers/generate.py | tail -12 && echo "---icons---" && grep -n 'if kind ==\|elif kind ==\|kind ==' covers/generate.py
+289:        "file": "2026-11-28-rome-christmas-world-chocolate-fotonica",
+298:        "file": "2026-11-29-rome-strike-free-museums-navona",
+307:        "file": "2026-11-30-rome-antropocine-piu-libri-auditorium",
+316:        "file": "2026-11-30-rome-weekend-free-fairs-ukulele",
+325:        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+334:        "file": "2026-12-01-rome-weekend-cie-eur-tiziano",
+343:        "file": "2026-12-02-rome-chanel-eco-natale-castel",
+352:        "file": "2026-12-02-rome-weekend-terra-chiamo-goethe-presepe",
+361:        "file": "2026-12-03-rome-natale-mobilita-scuole-munari",
+370:        "file": "2026-12-03-rome-weekend-strike-lunapart-gazometro",
+379:        "file": "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday",
+516:        path = OUT / f'{c["file"]}.svg'
+---icons---
+393:    if kind == "wheel":
+403:    if kind == "frame":
+409:    if kind == "pin":
+414:    if kind == "home":
+420:    if kind == "wallet":
+427:    if kind == "doc":
+435:    if kind == "shield":
+440:    if kind == "mail":
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py [90m[offset=370, limit=80][0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,120p' automation/site.py
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+
+STEPS = {
+    "uk": [
+        ("1", "Відкрийте канал", "Натисніть кнопку «Відкрити в Telegram» — канал публічний, читати можна без акаунта у вебверсії."),
+        ("2", "Підпишіться", "Один дайджест на тиждень. Нічого зайвого: лише те, що стосується життя в Римі."),
+        ("3", "Повертайтеся", "Якщо загубили пост — усі матеріали зібрані на цьому сайті."),
+    ],
+    "it": [
+        ("1", "Apri il canale", "Premi «Apri in Telegram»: il canale è pubblico, si legge anche senza account nella versione web."),
+        ("2", "Iscriviti", "Un digest a settimana. Niente di superfluo: solo ciò che riguarda la vita a Roma."),
+        ("3", "Torna quando vuoi", "Se hai perso un post, tutti i materiali sono raccolti su questo sito."),
+    ],
+}
+
+FAQ = {
+    "uk": [
+        ("Це офіційний канал?", "Ні. Це незалежний дайджест для українців, які нещодавно переїхали до Риму. Ми не установа й не посередник."),
+        ("Скільки коштує підписка?", "Нічого. Канал безкоштовний, без реклами й без платних підписок."),
+        ("Звідки беруться новини?", "З відкритих джерел: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano та офіційних сайтів."),
+        ("Чи можна писати вам?", "Так, у коментарях під постами. Питання й пропозиції допомагають робити дайджест кориснішим."),
+    ],
+    "it": [
+        ("È un canale ufficiale?", "No. È un digest indipendente per gli ucraini arrivati da poco a Roma. Non siamo un ente né un intermediario."),
+        ("Quanto costa l'iscrizione?", "Niente. Il canale è gratuito, senza pubblicità e senza abbonamenti."),
+        ("Da dove arrivano le notizie?", "Da fonti aperte: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano e siti istituzionali."),
+        ("Si può scrivervi?", "Sì, nei commenti sotto i post. Domande e proposte aiutano a rendere il digest più utile."),
+    ],
+}
+
+TEXT = {
+    "uk": {
+        "badge": "🇺🇦🇮🇹 Телеграм-канал для українців у Римі",
+        "h1": "Рим для своїх — щотижневий дайджест для українців у Римі",
+        "lead": "Події, транспорт, житло, робота, здоров'я й безпека. Коротко, з джерелами, без паніки. Для тих, хто нещодавно переїхав до Риму або вже живе тут.",
+        "cta": "Відкрити в Telegram →",
+        "cta2": "Останні пости",
+        "meta": ["📅 Один дайджест на тиждень", "🔗 Джерела в кожному пості", "🆓 Безкоштовно"],
+        "topics_h2": "Що всередині",
+        "topics_sub": "Шість рубрик, які закривають перші місяці життя в Римі.",
+        "posts_h2": "Останні пости",
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "cover\|slug\|extra\|channel" publish.py | head -60
+8:     Post messages, Edit messages, Change channel info.
+43:    0: ROOT / "covers/2026-11-09-intro.png",
+44:    1: ROOT / "covers/2026-11-10-transport.png",
+45:    2: ROOT / "covers/2026-11-11-kids.png",
+46:    3: ROOT / "covers/2026-11-12-exhibitions.png",
+47:    4: ROOT / "covers/2026-11-13-money.png",
+48:    5: ROOT / "covers/2026-11-14-weekend.png",
+49:    6: ROOT / "covers/2026-11-15-digest.png",
+80:def channel() -> str:
+168:            "chat_id": channel(),
+187:            "chat_id": channel(),
+199:    chat = api("getChat", {"chat_id": channel()})
+203:    member = api("getChatMember", {"chat_id": channel(), "user_id": me["id"]})
+210:    api("setChatDescription", {"chat_id": channel(), "description": DESCRIPTION})
+217:        {"chat_id": channel()},
+234:            {"chat_id": channel(), "message_id": message_id, "disable_notification": True},
+248:    cover = COVERS.get(index)
+249:    if cover and cover.exists():
+250:        message_id = send_photo(text, cover, args.dry_run)
+258:    print(f"Публікую {len(posts)} постів у {channel()}…")
+283:    cover = Path(args.cover) if args.cover else ROOT / "covers" / f"{path.stem}.png"
+284:    if not cover.is_absolute():
+285:        cover = ROOT / cover
+286:    if not cover.exists():
+287:        sys.exit(f"Немає обкладинки: {cover}")
+288:    print(f"Пост: {len(text)} символів · {path.name} · обкладинка {cover.name}")
+291:    message_id = send_photo(text, cover, args.dry_run)
+302:            "chat_id": channel(),
+339:    p_file.add_argument("--cover", help="шлях до обкладинки (типово covers/<назва>.png)")
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short && git log --oneline -5 && git remote -v
+M automation/candidates.json
+ D automation/logs/2026-11-20-0940-test.log
+ M automation/logs/2026-12-04-1900-evening.log
+?? automation/logs/2026-12-05-0907-morning.log
+564ce0b Пост: Рим 5–6 грудня — безкоштовні музеї, Еліза, еко-неділя (uk+it)
+4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
+16d9136 Пост: Рим 3.12 — план Натале, Eduscopio, Мунарі, Luneur, Cantamondo (uk+it)
+9f75889 content: 2 грудня — Chanel, екологічна неділя, безкоштовні свята, Castel
+e910aec Лог вечірнього випуску 1.12
+origin	git@github.com:terkin/rim-dlia-svoih.git (fetch)
+origin	git@github.com:terkin/rim-dlia-svoih.git (push)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -30 automation/logs/2026-12-05-0907-morning.log && echo "---GITIGNORE---" && cat .gitignore
+210:    api("setChatDescription", {"chat_id": channel(), "description": DESCRIPTION})
+217:        {"chat_id": channel()},
+234:            {"chat_id": channel(), "message_id": message_id, "disable_notification": True},
+248:    cover = COVERS.get(index)
+249:    if cover and cover.exists():
+250:        message_id = send_photo(text, cover, args.dry_run)
+258:    print(f"Публікую {len(posts)} постів у {channel()}…")
+283:    cover = Path(args.cover) if args.cover else ROOT / "covers" / f"{path.stem}.png"
+284:    if not cover.is_absolute():
+285:        cover = ROOT / cover
+286:    if not cover.exists():
+287:        sys.exit(f"Немає обкладинки: {cover}")
+288:    print(f"Пост: {len(text)} символів · {path.name} · обкладинка {cover.name}")
+291:    message_id = send_photo(text, cover, args.dry_run)
+302:            "chat_id": channel(),
+339:    p_file.add_argument("--cover", help="шлях до обкладинки (типово covers/<назва>.png)")
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short && git log --oneline -5 && git remote -v
+M automation/candidates.json
+ D automation/logs/2026-11-20-0940-test.log
+ M automation/logs/2026-12-04-1900-evening.log
+?? automation/logs/2026-12-05-0907-morning.log
+564ce0b Пост: Рим 5–6 грудня — безкоштовні музеї, Еліза, еко-неділя (uk+it)
+4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
+16d9136 Пост: Рим 3.12 — план Натале, Eduscopio, Мунарі, Luneur, Cantamondo (uk+it)
+9f75889 content: 2 грудня — Chanel, екологічна неділя, безкоштовні свята, Castel
+e910aec Лог вечірнього випуску 1.12
+origin	git@github.com:terkin/rim-dlia-svoih.git (fetch)
+origin	git@github.com:terkin/rim-dlia-svoih.git (push)
+> build · deepseek-v4.1-flash-free
+---GITIGNORE---
+.env
+.env.local
+__pycache__/
+*.pyc
+.DS_Store
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "def parse\|title\|first" automation/site.py | head -40
+33:CONTENT = ROOT / "content/01-first-week.md"
+138:        "title_index": "Рим для своїх — телеграм-канал для українців у Римі",
+168:        "title_index": "Ucraini a Roma — eventi, trasporti, casa e lavoro | Rim per i nostri",
+206:def first_line(text: str) -> str:
+241:    first_done = False
+248:        if not first_done and "<strong>" not in safe:
+252:        first_done = True
+295:        "title": first_line(text),
+299:        "title_it": first_line(text_it) if text_it else "",
+401:    title: str,
+429:<title>{esc(title)}</title>
+434:<meta property="og:title" content="{esc(title)}">
+440:<meta name="twitter:title" content="{esc(title)}">
+443:<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME[lang])}" href="{SITE_URL}/rss.xml">
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+518:    <h3><a href="{(p['url'] if lang == 'uk' else p['url_it'])}">{esc(p['title'] if lang == 'uk' else p['title_it'])}</a></h3>
+529:  <h3>{esc(title)}</h3>
+532:        for icon, title, text in TOPICS[lang]
+538:  <h3>{esc(title)}</h3>
+541:        for n, title, text in STEPS[lang]
+558:                "name": p["title"] if lang == "uk" else p["title_it"],
+656:        t["title_index"],
+672:    title = post["title_it"] if it else post["title"]
+678:    post_title = lambda p: p["title_it"] if it else p["title"]
+682:        pager.append(f'<a href="{post_url(prev)}">← {esc(post_title(prev))}</a>')
+686:        pager.append(f'<a href="{post_url(nxt)}">{esc(post_title(nxt))} →</a>')
+691:        "headline": title,
+714:  <h1>{esc(title)}</h1>
+717:    <img src="{SITE_URL}/covers/{post['cover'].name}" alt="{esc(title)}" width="1080" height="810">
+725:        f"{title} — {BRAND[lang]}",
+774:      <title>{xml_escape(p['title'])}</title>
+785:    <title>{xml_escape(CHANNEL_TITLE)}</title>
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Exa "Cisterna delle Sette Sale biglietti prezzo ingresso 2026 sovraintendenzaroma visite" 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWrite  failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+exit=1

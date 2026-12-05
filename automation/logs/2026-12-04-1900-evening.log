@@ -1816,3 +1816,108 @@ index 1e0342e..320df2c 100644
 +1 404
 +2 404
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Пост: Рим 5–6 грудня — безкоштовні музеї, Еліза, еко-неділя (uk+it)" && git push origin main 2>&1 | tail -5 && git log --oneline -1
+warning: in the working copy of 'automation/logs/2026-12-04-0903-morning.log', CRLF will be replaced by LF the next time Git touches it
+To github.com:terkin/rim-dlia-svoih.git
+   4e6918e..564ce0b  main -> main
+564ce0b Пост: Рим 5–6 грудня — безкоштовні музеї, Еліза, еко-неділя (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md --cover covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png 2>&1 | tail -10
+Пост: 1022 символів · 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md · обкладинка 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png
+  message_id=42
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 40); do code=$(curl -s -o /dev/null -w "%{http_code}" https://ucrainiroma.it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html); codeit=$(curl -s -o /dev/null -w "%{http_code}" https://ucrainiroma.it/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html); echo "$i $code $codeit"; if [ "$code" = "200" ] && [ "$codeit" = "200" ]; then break; fi; sleep 15; done
+1 404 404
+2 200 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://t.me/s/rim_dlia_svoih | python3 - <<'EOF'
+import sys,re,html
+h=sys.stdin.read()
+# extract last few messages
+msgs=re.findall(r'data-post="rim_dlia_svoih/(\d+)"',h)
+print('last message ids:', msgs[-6:] if msgs else 'none')
+i=h.rfind('data-post="rim_dlia_svoih/42"')
+if i==-1: i=h.rfind('data-post="rim_dlia_svoih/41"')
+chunk=h[i:i+4000]
+t=html.unescape(re.sub(r'<[^>]+>',' ',chunk)); t=re.sub(r'\s+',' ',t)
+print(t[:900])
+EOF
+File "<stdin>", line 5
+    <title>Рим для своїх | Українці в Римі – Telegram</title>
+                                           ^
+SyntaxError: invalid character '–' (U+2013)
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -15
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 79
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://t.me/s/rim_dlia_svoih -o /tmp/tg.html && python3 - <<'EOF'
+import re,html
+h=open('/tmp/tg.html',encoding='utf-8',errors='ignore').read()
+ids=re.findall(r'data-post="rim_dlia_svoih/(\d+)"',h)
+print('last ids:', ids[-8:])
+for mid in ['42','41']:
+    i=h.rfind(f'data-post="rim_dlia_svoih/{mid}"')
+    if i!=-1:
+        chunk=h[i:i+6000]
+        t=html.unescape(re.sub(r'<[^>]+>',' ',chunk)); t=re.sub(r'\s+',' ',t)
+        print('---',mid,'---')
+        print(t[:700])
+EOF
+last ids: ['35', '36', '37', '38', '39', '40', '41', '42']
+--- 42 ---
+data-post="rim_dlia_svoih/42" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6NDIsInQiOjE3OTY0MDk1OTgsImgiOiIyNmQxOTQxMDg2MTc5NWEwZmYifQ"> Рим для своїх | Українці в Римі 🎄 Рим, 5–6 грудня: музеї безкоштовно, Еліза на площі й неділя без авто 🏛 Неділя 6.12 — безкоштовний вхід у муніципальні музеї та археозони: Musei Capitolini, Villa Torlonia, GAM, Museo di Roma in Trastevere, Circo Massimo, Fori Imperiali, Largo Argentina. Новинка — CARME на via dei Cerchi. Екскурсії в Palazzo Senatorio — безкоштовно, бронюйте 060608 (10:00, 11:30, 15:00, 16:30). Платно: Keith Haring, Fayum, Diego Rivera, бункер. 🚗 Неділя — еко-неділя: у Fascia Verde не їздити 7:30–12:30 і 17:30–20:30. О 15:00 Lazio–Atalanta, метро A
+--- 41 ---
+data-post="rim_dlia_svoih/41" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6NDEsInQiOjE3OTY0MDk1OTgsImgiOiIxZmMzMmRkNTU1YjllNTJhMmEifQ"> Рим для своїх | Українці в Римі 🎨 Рим, 4–6 грудня: страйк, Pop Art і безкоштовні вихідні ⚠️ П'ятниця 4.12 — загальний страйк. Atac, приватні перевізники й Cotral їздять лише до 8:30 і 17:00–20:00; частина метростанцій може бути закрита, ліфти й ескалатори не гарантовані. Регіональні потяги — 6:00–9:00 і 18:00–21:00. Ясла й дитсадки 0–6 не гарантують занять, харчування й транспорту; заплановані візити в ASL можуть скасувати. 🖼 З 5.12 — Luna P'Art у Museo del Genio: 100 робіт Воргола, Бенксі, Муракамі, KAWS, Герста. Вт–пт 10–19, сб–нд 10–20, пн закрито, квитки на Fe
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && echo "cover: $(curl -s -o /dev/null -w '%{http_code}' https://ucrainiroma.it/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png)"; echo "uk: $(curl -s -o /dev/null -w '%{http_code}' https://ucrainiroma.it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html)"; echo "it: $(curl -s -o /dev/null -w '%{http_code}' https://ucrainiroma.it/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html)"; curl -s https://ucrainiroma.it/sitemap.xml | grep -c "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday"; curl -s https://ucrainiroma.it/ | grep -c "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday"; python3 - <<'EOF'
+import re
+h=open('/tmp/tg.html',encoding='utf-8',errors='ignore').read()
+i=h.rfind('data-post="rim_dlia_svoih/42"')
+chunk=h[i-3000:i+8000]
+print('photo in post:', 'tgme_widget_message_photo_wrap' in chunk)
+m=re.search(r'background-image:url\(&#39;([^&]+)&#39;\)',chunk)
+print('photo url:', m.group(1) if m else 'not found')
+EOF
+cover: 200
+uk: 200
+it: 200
+2
+4
+photo in post: True
+photo url: not found
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -10; echo "---"; git log --oneline -2
+M automation/logs/2026-12-04-1900-evening.log
+---
+564ce0b Пост: Рим 5–6 грудня — безкоштовні музеї, Еліза, еко-неділя (uk+it)
+4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
+> build · deepseek-v4.1-flash-free
+Готово — вечірній випуск опубліковано.
+
+**Пост:** «Рим, 5–6 грудня: музеї безкоштовно, Еліза на площі й неділя без авто»
+
+Що всередині:
+- **Неділя 6.12** — безкоштовні муніципальні музеї та археозони, новий Visitor Center CARME, безкоштовні екскурсії Palazzo Senatorio за бронюванням 060608; перелік платних винятків.
+- **Неділя 6.12** — екологічна неділя: остаточні години Fascia Verde 7:30–12:30 і 17:30–20:30 (ординанс №158 від 2.12), плюс матч Lazio–Atalanta о 15:00.
+- **Субота 5.12** — безкоштовний концерт «La Terra chiamò» на Piazza del Popolo (Еліза, Пістолетто, Lillo), з практичними перекриттями центру й відхиленнями автобусів.
+- **Неділя 18:00** — запалення ялинки в Auditorium і безкоштовний госпел The Sweet Inspirations.
+- Погода, різдвяні шатли Free1/Free2/100 і проїзний 10 €.
+
+**Файли:**
+- `content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md`
+- `content/it/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md`
+- `content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md` — 1022 символи
+- `covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.png`
+
+**Публікація:**
+- Telegram: `message_id=42`, з обкладинкою — https://t.me/rim_dlia_svoih/42
+- UA: https://ucrainiroma.it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+- IT: https://ucrainiroma.it/it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+- Commit: `564ce0b`, push у `main` виконано
+- Pages: обидві сторінки й обкладинка віддають `200`
+- IndexNow: `HTTP 200`, 79 URL
+
+Ранковий запуск сьогодні впав через мережу (`ENOTFOUND opencode.ai`), тому дубля ранкового поста не було.
+exit=0
