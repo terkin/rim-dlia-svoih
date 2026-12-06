@@ -393,6 +393,15 @@ COVERS = [
         "accent": "#8FD3FF",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-06-rome-adams-belvedere-artigiano",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["ADAMS", "І ЯРМАРОК"],
+        "sub": "WeGil · Belvedere · Mercato Centrale · Ostia",
+        "date": "6 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
 ]
 
 

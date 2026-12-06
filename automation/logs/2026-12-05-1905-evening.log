@@ -2083,3 +2083,89 @@ docs/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html
 2026-12-05-rome-ponte-immacolata-sette-sale.html
 2026-12-05-rome-ponte-immacolata-sette-sale.png
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -m "Пост: Рим 6–8 грудня — Sette Sale, Art is Light, безкоштовні ринки, Іммаколата (uk+it)" -q && git push origin main 2>&1 | tail -5
+To github.com:terkin/rim-dlia-svoih.git
+   564ce0b..1741b06  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-05-rome-ponte-immacolata-sette-sale-post.md --cover covers/2026-12-05-rome-ponte-immacolata-sette-sale.png 2>&1 | tail -10
+Пост: 1022 символів · 2026-12-05-rome-ponte-immacolata-sette-sale-post.md · обкладинка 2026-12-05-rome-ponte-immacolata-sette-sale.png
+  message_id=43
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 30); do code=$(curl -s -o /dev/null -w "%{http_code}" "https://ucrainiroma.it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html?cachebust=$i"); echo "try $i: $code"; if [ "$code" = "200" ]; then break; fi; sleep 10; done
+try 1: 404
+try 2: 404
+try 3: 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 81
+  HTTP 200
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://ucrainiroma.it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html" "https://ucrainiroma.it/it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html" "https://ucrainiroma.it/covers/2026-12-05-rome-ponte-immacolata-sette-sale.png" "https://ucrainiroma.it/sitemap.xml"; do echo "$u -> $(curl -s -o /dev/null -w '%{http_code}' "$u")"; done
+https://ucrainiroma.it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html -> 200
+https://ucrainiroma.it/it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html -> 200
+https://ucrainiroma.it/covers/2026-12-05-rome-ponte-immacolata-sette-sale.png -> 200
+https://ucrainiroma.it/sitemap.xml -> 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+msgs=re.findall(r'data-post=\"([^\"]+)\"',t)
+print('last posts:', msgs[-6:])
+# print text near last message
+m=re.findall(r'<div class=\"tgme_widget_message_text[^>]*>(.*?)</div>',t,re.S)
+if m:
+    last=m[-1]
+    last=re.sub(r'<br\s*/?>','\n',last)
+    last=re.sub(r'<[^>]+>','',last)
+    print(html.unescape(last)[:900])
+"
+last posts: ['rim_dlia_svoih/38', 'rim_dlia_svoih/39', 'rim_dlia_svoih/40', 'rim_dlia_svoih/41', 'rim_dlia_svoih/42', 'rim_dlia_svoih/43']
+🏛 Рим, 6–8 грудня: Sette Sale, безкоштовні ринки й Іммаколата
+
+🏛 Неділя 6.12 — Cisterna delle Sette Sale на Colle Oppio вперше для публіки: 9 залів, 8 млн літрів для терм Траяна. Екскурсії італ. 10:00–15:15, 20 осіб, квиток платний, бронювання 060608; якщо місць нема — 12–13.12.
+
+✨ Art is Light на Gazometro до 9.01, щодня 17:00–24:00: 60+ робіт, Luxometro, ковзанка Пістолетто. 18 € пн–чт, 22 € пт–нд і свята + 10%; 10, 14–16, 21, 24 і 31.12 квитків немає.
+
+🎭 8.12 безкоштовно: Tiberinalia (Isola Tiberina, 11:00), Green Market (Hacienda біля Tiburtina, 10:30–19:30), Bosco Parrasio (Gianicolo, 11:00–17:00), Pan de Toni (Ostiense, 16:00–24:00).
+
+🏛 8.12 музеї працюють за звичайними цінами; Barberini і Corsini — 7–8.12, закриті 9.12. ⛪ «100 Presepi» під колонадою Берніні — вхід вільний.
+
+🚇 8.12 метро до 1:30 через Roma–Sporting; ZTL Centro і Tridente 6:30–20:00 до 26.12.
+
+🌡 Сонячно, 11–12°, вно
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re
+t=sys.stdin.read()
+i=t.rfind('data-post=\"rim_dlia_svoih/43\"')
+seg=t[i:i+4000]
+print('photo:', 'tgme_widget_message_photo_wrap' in seg)
+m=re.search(r'background-image:url\(&#39;([^&]+)&#39;\)',seg)
+print('img:', m.group(1) if m else None)
+"
+photo: True
+img: None
+> build · deepseek-v4.1-flash-free
+✅ Вечірній випуск опубліковано.
+
+**Пост:** «Рим, 6–8 грудня: Sette Sale, безкоштовні ринки й Іммаколата» — фокус суто римський, без повтору вчорашнього поста про 5–6 грудня. Ранковий запуск сьогодні впав з таймаутом (лог `2026-12-05-0907-morning.log`), тож це єдиний пост за день.
+
+**Що всередині:**
+- **Cisterna delle Sette Sale** на Colle Oppio — уперше відкрита для публіки, екскурсії сб–нд 10:00–15:15, 20 осіб, бронювання 060608/vivaticket (нова тема, раніше не висвітлювалася).
+- **Art is Light** на Gazometro — практичні години, ціни, дні без квитків, як дістатися.
+- **8 грудня безкоштовно:** Tiberinalia на Isola Tiberina, The Green Market, Bosco Parrasio, Pan de Toni & Spirits.
+- **Музеї 8.12** — працюють за звичайними цінами, Barberini/Corsini відкриті 7–8.12.
+- **«100 Presepi»** під колонадою Берніні — вільний вхід.
+- **Транспорт:** метро до 1:30 через Roma–Sporting, ZTL Centro/Tridente 6:30–20:00 до 26.12.
+- **Погода:** сонячно, 11–12 °C, заморозки за містом.
+
+**Файли:** `content/extra/…-sette-sale.md`, `content/it/…-sette-sale.md`, `content/channel/…-post.md` (1022 символи), обкладинка `covers/…png`.
+
+**Публікація:** Telegram message_id **43** (з фото). Сайт задеплоєно, IndexNow — 81 URL, HTTP 200.
+
+**Живі URL:**
+- https://ucrainiroma.it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html
+- https://ucrainiroma.it/it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html
+- https://t.me/rim_dlia_svoih/43
+exit=0

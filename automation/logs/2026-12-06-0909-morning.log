@@ -1,0 +1,768 @@
+=== 2026-12-06 09:09:08 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the repository structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  5 19:26 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  4 23:17 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  5 19:26 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  89 terkin  staff   2848 Dec  5 19:26 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  5 19:26 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra | tail -20; echo "---"; ls /Users/terkin/rim-dlia-svoikh/content/it | tail -10; echo "---"; ls /Users/terkin/rim-dlia-svoikh/content/channel | tail -10
+-rw-r--r--@  1 terkin  staff   4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff  10762 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  15072 Dec  3 09:04 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff  14057 Dec  3 20:52 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-rw-r--r--@  1 terkin  staff  10316 Dec  4 19:37 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+-rw-r--r--@  1 terkin  staff  12524 Dec  5 19:25 2026-12-05-rome-ponte-immacolata-sette-sale.md
+---
+2026-11-30-rome-antropocine-piu-libri-auditorium.md
+2026-11-30-rome-weekend-free-fairs-ukulele.md
+2026-12-01-rome-irpef-villa-lante-parco-bird.md
+2026-12-01-rome-weekend-cie-eur-tiziano.md
+2026-12-02-rome-chanel-eco-natale-castel.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+---
+2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+2026-12-01-rome-irpef-villa-lante-parco-bird-post.md
+2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+2026-12-02-rome-chanel-eco-natale-castel-post.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+2026-12-05-rome-ponte-immacolata-sette-sale-post.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -30
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 39 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead automation/candidates.json 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -60 content/extra/2026-12-05-rome-ponte-immacolata-sette-sale.md; echo "======"; head -40 content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+🏛 **Рим, 6–8 грудня: Sette Sale, безкоштовні ринки й Іммаколата**
+
+Попереду три дні поспіль — неділя, понеділок і свято 8 грудня. Місто відкриває те, що роками було зачинене, і додає кілька безкоштовних приводів вийти з дому. Ось що варто встигнути.
+
+**🏛 Неділя 6.12 — Cisterna delle Sette Sale: уперше для публіки**
+На Colle Oppio, у парку над Колізеєм, відкрили для відвідувачів гігантську цистерну часів Траяна — ту саму, що живила його терми. Всередині дев'ять залів завдовжки 30–40 метрів, які вміщали понад вісім мільйонів літрів води. Донедавна туди не пускали взагалі.
+
+Екскурсії італійською проводять лише в суботу та неділю: сеанси о 10:00, 10:30, 11:15, 11:45, 12:30, 13:00, 13:45, 14:15, 15:00 і 15:15. Група — максимум 20 осіб, тривалість 45 хвилин. Квиток платний за звичайним тарифом, це не безкоштовна перша неділя. Бронювання — на museiincomuneroma.vivaticket.it або через 060608.
+
+Практично: на 6 грудня частина слотів уже могла розійтися, бо першої неділі місяця бронювання відкривають лише онлайн із четверга. Якщо місць немає — ті самі екскурсії будуть 12 і 13 грудня. Всередині прохолодно й волого, беріть теплу куртку; взуття має бути зручним, бо йтимете кам'яною підлогою.
+
+**✨ Art is Light на Gazometro — до 9 січня**
+Газометр в Ostiense перетворили на величезну світлову виставку: 80 тисяч квадратних метрів, понад 60 робіт і більш ніж 20 художників. Головне — новий Luxometro Анджело Бонелло: конструкцію обгорнули десятьма кілометрами LED, і вона світиться в ритмі музики. Видно з усієї Остієнсе.
+
+Всередині є й те, що подобається дітям: ковзанка у формі «Третього раю» Мікеланджело Пістолетто. Покататися — 35 хвилин, 6,60 € за патіни онлайн разом із квитком або 8 € на місці.
+
+Години: щодня з 17:00 до півночі, останній вхід о 23:00. Квитки: 18 € з понеділка по четвер і 22 € з п'ятниці по неділю та у свята, плюс 10% збору. Тобто онлайн виходить 19,80 € або 24,20 €. У дні 10, 14, 15, 16, 21, 24 і 31 грудня квитків не продають — там приватні події.
+
+Практично: у будні дешевше більш ніж на 4 € з людини. Дістатися найлегше на метро B до Piramide або Garbatella, далі 15 хвилин пішки. Увечері на території холодно, одягайтеся як на прогулянку, а не як у музей.
+
+**🏛 Вівторок 8.12 — музеї працюють, попри свято**
+8 грудня — державне свято, але державні музеї відчинені за звичайним графіком і звичайними цінами. Кілька установ навіть перенесли щотижневий вихідний, щоб прийняти більше людей.
+
+Palazzo Barberini і Galleria Corsini працюють і в понеділок 7-го, і у вівторок 8-го з 10:00 до 19:00 (каса до 18:00), а закриті в середу 9-го. Будинки-музеї Andersen, Boncompagni Ludovisi і Mario Praz відкриті 7 і 8 грудня, закриті 9-го. Пантеон працює щодня. Castel Sant'Angelo — звичайний квиток 18 €.
+
+Terme di Caracalla, Museo Nazionale Etrusco di Villa Giulia, Villa d'Este і Villa Adriana у Тіволі приймають за звичайним графіком; у Тіволі останній вхід близько 15:30–16:00, тож виїжджати треба зранку.
+
+Практично: не плутайте — безкоштовні музеї були в неділю 6-го. 8-го платите як завжди, зате людей трохи менше, ніж у неділю.
+
+**🎭 8.12 безкоштовно: чотири різні приводи**
+**Tiberinalia** — об 11:00 на Isola Tiberina. Історична реконструкція вшановування Тіберіна, бога Тибру: жерці, преторіанці, сенатори й родини відтворюють церемонію часів імперського Риму. Безкоштовно, просто приходьте на острів.
+
+**The Green Market** — з 10:30 до 19:30 в Hacienda, via dei Cluniacensi 68, кілька хвилин від станції Tiburtina. Понад 50 незалежних майстрів: кераміка, прикраси, рослини, натуральна косметика, речі для дому. Вхід за довільний внесок, більшість простору під дахом — гарний варіант, якщо холодно.
+
+**Bosco Parrasio** — з 11:00 до 17:00 на Gianicolo, Salita del Bosco Parrasio 5. Бранч під живу музику, маркет від La Domenica Vintage, різдвяні майстерні (на них треба записатися) і аперитив із видом на місто. Вхід вільний.
+
+**Pan de Toni & Spirits** — з 16:00 до півночі в Circolo degli Illuminati, via Giuseppe Libetta 1, в Остієнсе. Десять пекарень, понад 50 смаків панетоне і 25 брендів дистилятів. Вхід вільний; дегустаційний набір — 18 €, якщо хочете все скуштувати.
+
+**⛪ 100 Presepi у Ватикані — з 8 грудня**
+Під колонадою Берніні на Piazza San Pietro відкривається виставка «100 Presepi»: вертепи з десятків країн, зроблені вручну з дерева, кераміки, скла й навіть перероблених матеріалів. Триває до 8 січня. Вхід вільний, бронювання не потрібне; години роботи перевіряйте на 100presepi.va.
+
+Практично: у вихідні та на свята під колонадою людно. Найспокійніше — будній ранок, одразу після відкриття.
+
+**🚇 Транспорт і ZTL на 8 грудня**
+8-го діє святковий графік. З 10:30 до 20:30 більше рейсів на 17 лініях, зокрема 38, 44, 53, 60, 70, 74, 80, 83, 85, 96, 160, 170, 301, 492, 781, 916F і 990.
+
+Увечері на Олімпійському грають Roma — Sporting у Лізі чемпіонів, матч о 21:00. Через це метро A, B/B1 і C працює довше: останній рейс з кінцевих — о 1:30.
+
+ZTL Centro Storico і Tridente з 7 до 26 грудня закриті для неавторизованих щодня з 6:30 до 20:00 — включно з неділями й святами, крім 25 грудня. Christmas Mobility Pass за 10 € діє 17 святкових днів, серед них 8 грудня, і дає безкоштовні паркінги перехоплення.
+
+Практично: 8-го після 18:00 центр, метро B і зона біля Олімпійського будуть забиті. Якщо їдете на матч або в центр — додайте 20–30 хвилин запасу.
+
+**🌡 Погода: сонце й справжній холод**
+До середи в Римі сонячно й сухо. Максимум 11–12 °C, уночі 2–3 °C, за містом заморозки. З Іммаколати стане ще трохи холодніше.
+
+Практично: вдень у центрі комфортно в теплій куртці, але вранці й після заходу сонця потрібні шапка й рукавички. У Sette Sale та ввечері на Gazometro — волого й холодно, це найменш приємні місця без термобілизни.
+
+**Коротко:**
+• Неділя 6.12 — Cisterna delle Sette Sale, екскурсії 10:00–15:15, 20 осіб, квиток платний, бронювання vivaticket/060608; якщо місць немає — 12–13.12.
+• Art is Light на Gazometro до 9.01, щодня 17:00–24:00; 18 € пн–чт, 22 € пт–нд і свята + 10%; 10, 14–16, 21, 24 і 31.12 квитків немає.
+======
+🏛 **Рим, 5–6 грудня: безкоштовні музеї, Еліза на площі й неділя без авто**
+
+На вихідних Рим віддає муніципальні музеї безкоштовно, двічі за неділю закриває Fascia Verde для авто і кличе на площу дель Пополо на безкоштовний концерт. Плюс — ялинка в Auditorium, різдвяні шатли й перший справжній холод. Ось як спланувати суботу й неділю.
+
+**🏛 Неділя 6 грудня — безкоштовні музеї та археозони**
+6 грудня — перша неділя місяця, тож муніципальні музеї Риму працюють без квитка. Це найдешевший день, щоб зайти в Musei Capitolini, Galleria d'Arte Moderna, Musei di Villa Torlonia, Museo di Roma in Trastevere, Museo Napoleonico, Museo Carlo Bilotti, Museo Pietro Canonica і Museo delle Mura.
+
+Новинка цього разу — безкоштовний вхід у Visitor Center CARME на via dei Cerchi: цифрові інсталяції та відеомепінг розповідають історію центральної археологічної зони. Також безкоштовні Museo della Forma Urbis на Celio, зона Circo Massimo, Villa di Massenzio, Fori Imperiali і Area Sacra di Largo Argentina.
+
+Окремо — безкоштовні екскурсії Palazzo Senatorio на Капітолії, де зазвичай закриті Sala dell'Arazzo і Sala delle Bandiere. Сеанси о 10:00, 11:30, 15:00 і 16:30, тривалість близько 75 хвилин, мова — італійська. Бронювання обов'язкове за номером 060608, лінія відкривається 3 грудня о 16:00.
+
+Платно залишаються окремі виставки: Keith Haring у Palazzo Braschi, «Fayum» в Ara Pacis, Diego Rivera у Villa Caffarelli, бункер у Villa Torlonia (потрібне бронювання) і Circo Maximo Experience (10:00–16:00, кожні 15 хвилин, останній вхід о 14:50).
+
+Практично: у Musei Capitolini найбільше людей після 11:00. Якщо хочете і музеї, і екскурсію, беріть ранковий сеанс. Державні музеї теж безкоштовні за першою неділею, але там часто потрібне бронювання — перевіряйте сайт конкретного музею.
+
+**🚗 Неділя 6 грудня — екологічна неділя: Fascia Verde закрита**
+Друга екологічна неділя сезону 2026/2027. У ZTL Fascia Verde заборонено рух приватних авто з 7:30 до 12:30 і з 17:30 до 20:30 — це остаточні години з ординансу мера №158 від 2 грудня. У попередньому календарі вечірній блок був 16:30–20:30, тепер він починається пізніше.
+
+Винятки прописані в ординансі: громадський транспорт, таксі й NCC, електромобілі, авто з дозволами мешканців, служби екстреної допомоги тощо. Якщо не впевнені, чи ваш автомобіль під виняток, не ризикуйте: камери на в'їздах у Fascia Verde працюють.
+
+Практично: залиште авто за межами зони або на перехоплювальному паркінгу й пересядьте на метро чи автобус. О 15:00 на Олімпійському грають Lazio–Atalanta, тож після обіду буде людно в метро A, на трамваї 2 і біля Flaminio. Найспокійніше гуляти центром пішки.
+
+**🎤 Субота 5 грудня — безкоштовний концерт на Piazza del Popolo**
+Piazza del Popolo приймає «La Terra chiamò» — національну маніфестацію за клімат, але для мешканця це насамперед безкоштовний концерт просто неба. Площа відкривається о 12:30, сцена починає о 14:30, фінал — на заході сонця.
+
+Серед учасників — Elisa, Michelangelo Pistoletto, Anna Foglietta, Lillo, Maurizio de Giovanni, Eugenio in Via Di Gioia, Giovanni Caccamo, Cristiano Godano, Max Casacci, Luca Parmitano і Dacia Maraini. Вхід вільний, квитків немає.
+
+Через подію центр буде перекритий. З 15:00 до 19:00 — хода від Piazza Vittorio через via Merulana, Santa Maria Maggiore, Esquilino і via Cavour до Largo Corrado Ricci. З 11:00 via dei Fori Imperiali закрита для автобусів між Piazza Venezia і Largo Corrado Ricci; лінії 51, 75, 85, 87 і 118 об'їжджають. Друга хода — з 17:00 до 20:00 від Piazza Vittorio до Sapienza (via Principe Eugenio, viale Manzoni, Giolitti, Santa Bibiana, Porta San Lorenzo, Tiburtina, Marrucini); можливі зміни для 514, 71, 105, 360, 492, 590, 649, C2 і C3.
+
+Практично: якщо їдете на площу, краще вийти на Flaminio (метро A) або Spagna і йти пішки. Автобуси через центр у суботу після обіду — лотерея.
+
+**🎄 Неділя 18:00 — ялинка в Auditorium і безкоштовний госпел**
+6 грудня о 18:00 у Cavea Auditorium Parco della Musica запалюють велику ялинку. На відкриття безкоштовно виступить госпел-хор The Sweet Inspirations, а з 6 грудня до 6 січня працює Auditorium Christmas Lights — світловий маршрут у Giardini Pensili і відеомепінг на куполі Sala Sinopoli.
+
+Це частина «Natale sotto l'Albero» — серії безкоштовних концертів у Cavea протягом свят. Приходьте за 20–30 хвилин: місця просто неба, а вечір буде холодним (близько 3–5 °C). Дістатися: метро A до Flaminio, далі трамвай 2 або пішки.
+
+**🌡 Погода: сонце, але холодно**
+Синоптики обіцяють суху сонячну суботу й неділю: максимум 11–13 °C, мінімум у місті 1–3 °C, у передмісті близько нуля й заморозки. Вдень у центрі комфортно, але зранку й увечері потрібні шапка та тепла куртка. З 8 грудня приходить волога й холодна маса: дощ, вітер, в Апеннінах сніг на 600–800 м. Тож довгі прогулянки краще планувати саме на вихідні.
+
+**🚇 Нагадування про транспорт**
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Roma+oggi\",\n  \"Roma+eventi+6+dicembre\",\n  \"Roma+mostra+apertura\",\n  \"Roma+gratis\",\n  \"Roma+trasporti\",\n  \"Roma+musei\",\n];\nconst out = {};\nfor (const q of qs) {\n  try {\n    const r = await fetch(`https://news.google.com/rss/search?q=${q}&hl=it&gl=IT&ceid=IT:it`);\n    const t = await r.text();\n    const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,12).map(m=>{\n      const b=m[1];\n      const g=(tag)=>{const x=b.match(new RegExp(`<${tag}>(.*?)</${tag}>`));return x?x[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\"):\"\"};\n      return {t:g(\"title\"),d:g(\"pubDate\"),l:g(\"link\")};\n    });\n    out[q]=items;\n  } catch(e){ out[q]=String(e); }\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n \"https://www.ansa.it/lazio/notizie/2026/12/05/al-wegil-di-roma-al-via-la-mostra-fotografica-di-bryan-adams_4d88e32f-3fdd-4a46-9f14-bc882b927edc.html\",\n \"https://www.ansa.it/lazio/notizie/2026/12/05/le-biblioteche-di-roma-diventano-rifugi-antiviolenza_3c488bde-09a5-4134-ab84-9793faca4075.html\",\n \"https://www.ansa.it/lazio/notizie/2026/12/05/contributo-taxi-per-disabili-pubblicata-la-graduatoria-dei-primi-beneficiari_d91a00c7-0c9b-4dab-b7bf-fcafa5e704d6.html\"\n];\nfor (const u of urls){\n  try{\n    const r = await fetch(u);\n    const t = await r.text();\n    const txt = t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \");\n    console.log(\"URL\", u, \"STATUS\", r.status);\n    console.log(txt.slice(0, 2600));\n    console.log(\"\\n-----\\n\");\n  }catch(e){console.log(u, \"ERR\", String(e));}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function extract(html){\n  const body = html.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \");\n  const ps = [...body.matchAll(/<p[^>]*>([\\s\\S]*?)<\\/p>/g)].map(m=>m[1].replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&rsquo;/g,\"'\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&igrave;/g,\"ì\").replace(/&ograve;/g,\"ò\").replace(/&ugrave;/g,\"ù\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/\\s+/g,\" \").trim()).filter(x=>x.length>60);\n  return ps;\n}\nconst urls = [\n \"https://www.ilmessaggero.it/roma/ostia/ostia_film_festival_italiano_al_via_la_sesta_edizione-9933555.html\",\n \"https://www.ansa.it/lazio/notizie/2026/12/05/al-wegil-di-roma-al-via-la-mostra-fotografica-di-bryan-adams_4d88e32f-3fdd-4a46-9f14-bc882b927edc.html\",\n];\nfor (const u of urls){\n  try{\n    const r=await fetch(u); const t=await r.text();\n    console.log(\"###\",u,r.status);\n    console.log(extract(t).slice(0,12).join(\"\\n\"));\n  }catch(e){console.log(\"ERR\",u,String(e));}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Bryan+Adams+WeGil+Roma\",\n  \"Natale+Artigiano+Mercato+Centrale+Roma\",\n  \"biblioteche+Roma+rifugi+antiviolenza\",\n  \"Chiostro+del+Bramante+Food+orari+Natale\",\n  \"Roma+presepe+mostra+dicembre+2026\",\n  \"Roma+mercato+Natale+dicembre+2026\",\n];\nfor (const q of qs){\n  const r=await fetch(`https://news.google.com/rss/search?q=${q}&hl=it&gl=IT&ceid=IT:it`);\n  const t=await r.text();\n  const items=[...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,8).map(m=>{\n    const b=m[1];const g=(tag)=>{const x=b.match(new RegExp(`<${tag}>(.*?)</${tag}>`));return x?x[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\"):\"\"};\n    return `${g(\"pubDate\")} | ${g(\"title\")} | ${g(\"link\")}`;\n  });\n  console.log(\"=== \"+q);\n  console.log(items.join(\"\\n\"));\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function ps(html){\n  const body=html.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \");\n  return [...body.matchAll(/<p[^>]*>([\\s\\S]*?)<\\/p>/g)].map(m=>m[1].replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&rsquo;/g,\"'\").replace(/&agrave;/g,\"à\").replace(/&egrave;/g,\"è\").replace(/&igrave;/g,\"ì\").replace(/&ograve;/g,\"ò\").replace(/&ugrave;/g,\"ù\").replace(/&quot;/g,'\"').replace(/&amp;/g,\"&\").replace(/&#39;/g,\"'\").replace(/\\s+/g,\" \").trim()).filter(x=>x.length>50);\n}\nconst urls=[\n \"https://news.google.com/rss/articles/CBMikgFBVV95cUxQdGhjMEJrano0d3hUN3FjSFMzLWVhWDJCMl9fMlRRWnpTWGE5RlU5N1FrTFJIY3hSd3F3dktsSGFReFUtcVJIX015QUN5czRDYmxZQnA0S3hHakpybVNDeHNTTUUyNW1TVHpENmlKWjBBdzhSTUl5eW9HLUVLTUVhVGZ4VjBrbjlGcFhNZUFERmxQUQ?oc=5\",\n \"https://news.google.com/rss/articles/CBMiyAFBVV95cUxObTBpQWh5b1AtajIzNnVUMkE1TDZMSXRxSWhoOENkbDRDZnYxbklmVEtYYWlnRXZfcDZmYldBVkp1MGQ3d1Q2M0wzZlFtSnlwT09TcHlkYnpLM3MyRUZGc1lRa0ZQajNxX3RDdDZQZUhzazRHUkx5VjhhM2dVVElfc3RCTGxjcWlKS3hUcVpHV1h6LUk1Mnd1RkZnZ2NwbzJ1WmYydy01QmpjdHRRX2VTUEF6c05NeVlzZGxxZW5NMmhPaEdUMzI4cg?oc=5\",\n \"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQOFdTb2xoQWNrb0MwcnNpaHZrTWhZYlJoNGlhSG4wY3VnV0RmN0tQSlNDd3BjNkpxekQ0Wldxb3JrTWpKOHowQUpGZ0JlUjZZbFRXQ3hMeExudlBRUlBzVUVlU0YzQ1lENFp6XzNQVWgxcTY4a0xuSFJYU21acnNLSExwcnlKSG5hRzZnNjcwSEQ2WEZWV0ZIcGR2djhjdEtONkVGZ0lMWVcydw?oc=5\"\n];\nfor(const u of urls){\n  try{\n    const r=await fetch(u,{redirect:\"follow\"});\n    const t=await r.text();\n    console.log(\"### status\",r.status,\"final\",r.url);\n    console.log(ps(t).slice(0,8).join(\"\\n\"));\n  }catch(e){console.log(\"ERR\",String(e));}\n  console.log(\"\\n=====\\n\");\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Exa "Palazzo Silvestri Rivaldi Giardino Belvedere apertura gratuita Natale 2026" 
+[0m◈ [0mWeb Search via Exa ""Natale Artigiano" Mercato Centrale Roma dicembre 2026 orari" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Exa "Bryan Adams #shotbyadams WeGil Roma orari ingresso gratuito 6 dicembre 2026" 
+[0m◈ [0mWeb Search via Exa "Roma Capitale mobilità trasporti weekend 5 6 dicembre 2026 metro chiusure" 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -l -i "Free1\|Free 1\|navett" content/extra/*.md | tail -5; echo "---"; grep -n -i "Free1\|Free2\|navett\|Bryan\|WeGil\|Silvestri\|Mercato Centrale\|Artigiano\|Ostia Film" content/extra/2026-12-0*.md content/extra/2026-12-05*.md | head -40
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+---
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:9:• **Free1** — від piazza dei Cinquecento (Termini, MA/MB/FS) через via Nazionale, via del Traforo і via del Tritone до largo Chigi. Кожні 10 хвилин, з 9:00 до 21:00.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:10:• **Free2** — від piazzale dei Partigiani (FS Ostiense) через Piramide (MB/Metromare), Circo Massimo (MB), Bocca della Verità, piazza Venezia і via del Corso до largo Chigi. Кожні 13 хвилин, з 9:00 до 21:00.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:13:Усі три працюють з 5 грудня до 6 січня. Free1 дає першу годину безкоштовної парковки на Piastra Termini, Free2 — парковку Atac Partigiani за 0,80 €/год або 5 € за день, лінія 100 — першу годину безкоштовно в Saba Villa Borghese.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:23:Практично: якщо ви зазвичай заїжджаєте в центр машиною після роботи, з 7 грудня ZTL буде закрита до 20:00 — пізніше, ніж зазвичай. Найпростіше залишити авто на перехоплювальному паркінгу й пересісти на Free1, Free2 або метро. Проїзний за 10 € окупається за два-три дні поїздок у свята.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:70:**Коротко:** з 5.12 до 6.01 — Free1 (Termini–largo Chigi, кожні 10 хв, 9–21), Free2 (Partigiani–largo Chigi, кожні 13 хв, 9–21), лінія 100 (Villa Borghese, 9–20). Christmas Mobility Pass — 10 € на 17 святкових днів, з безкоштовними паркінгами перехоплення; не діє в Cotral і потягах. ZTL Centro Storico і Tridente — 7–26.12, 6:30–20:00 щодня, крім 25.12. Метро підсилене по святкових суботах і святах; 8.12 — до 1:30. 24.12 транспорт до 21:00, 25.12 — 8:30–13:00 і 16:30–21:00, 31.12 — метро до 2:30. Eduscopio: Tasso і Righi — перші серед класичних і наукових ліцеїв Риму. Мунарі в Casina di Raffaello — 5.12–9.05.2027, безкоштовна гра-екскурсія 5.12 о 11:30 і 12:15 (бронь 060608). Luneur Park — до 6.01, 5–8.12 щодня. Cantamondo — безкоштовний хор для дітей 8–11, дебют 6.01 в Auditorium. Ночами до −2 °C, без дощу.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:72:Джерела: Roma Servizi per la Mobilità (2–3.12 — Piano Natale 5.12–6.01: Free1/Free2/100, маршрути й інтервали, Christmas Mobility Pass на 17 днів, ZTL 6:30–20:00, метро й автобуси, графік 24–26.12 і 31.12, паркінги, car sharing), Il Quotidiano del Lazio (2.12 — презентація плану, проїзний 10 €, парковки, ZTL до 20:00), Roma Capitale (2.12 — офіційне повідомлення про план мобільності), RomaToday (2.12 — план перевезень на свята), la Repubblica (2.12 — навєтти, знижки на паркінг, sharing), Agenzia Nova (2.12 — ZTL до 26.12), Abitare a Roma (2.12 — pass 10 € і ZTL), Il Messaggero (3.12 — рейтинг Eduscopio у Римі: Tasso, Righi, Visconti, Mamiani, Cannizzaro, Arangio Ruiz, Matteucci; 3.12 — технічні й приватні школи), Corriere Roma (3.12 — Tasso і Righi перші, деталі по інших напрямках), Sky TG24 (3.12 — Eduscopio 2026, Tasso попереду Visconti й Mamiani), Skuola.net (3.12 — класифікація ліцеїв, технічних і професійних шкіл Риму), Eduscopio/Fondazione Agnelli (платформа eduscopio.it, методологія), RomaToday (30.11 — виставка «Toc Toc. Bruno Munari 1945», дати, години, ціни, бронювання 060608), Casina di Raffaello (програма відкриття 5.12 і освітні активності з 6.12), Agenzia Cult (5.12–9.05.2027, Villa Borghese), Turismo Roma (виставка для дітей), askanews (30.11 — Luneur «Natale dei Desideri», Грінч, шоу, майстер-класи, графік 5–8.12 і 26.12–6.01), Il Messaggero (30.11 — програма Luneur і шоу Ninna & Matti 19.12), Luneur Park (години шоу 12:00 і 15:00, квитки), ANSA (2.12 — Cantamondo 2027, чотири райони, безкоштовна участь, дебют 6.01, диригенти, метод Абреу), Teatro dell'Opera di Roma (2.12 — партнерство Cantamondo), Auditorium Parco della Musica (деталі проєкту), Open-Meteo (прогноз 3–9.12).
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:41:З 5 грудня діє різдвяний план. Безкоштовні Free1 (Termini → Largo Chigi, кожні 10 хвилин, 9:00–21:00), Free2 (piazzale dei Partigiani → центр, кожні 13 хвилин) і лінія 100 (Villa Borghese – piazza Cavour, 9:00–20:00). Метро A, B і C підсилені по суботах і святах. Проїзний Christmas Mobility Pass — 10 € на вихідні й святкові дні, з безкоштовними паркінгами перехоплення. З 7 грудня ZTL Centro Storico і Tridente працюють до 20:00.
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:50:Джерела: Roma Capitale (3.12 — безкоштовні музеї 6.12: CARME, Museo della Forma Urbis, Circo Massimo, Villa di Massenzio, Fori Imperiali, Largo Argentina, екскурсії Palazzo Senatorio, 060608, платні винятки; 4.12 — Fascia Verde 6.12, ординанс №158 від 2.12, години 7:30–12:30 і 17:30–20:30; 4.12 — вихідна мобільність 5–6.12: ходи, закриття via dei Fori Imperiali, відхилення автобусів, забіг у Marconi, Ostiamare–Pineto; 3.12 — Piano Natale 2026: Free1, Free2, лінія 100, проїзний 10 €, ZTL до 20:00), Kyoto Club (23.11 — «La Terra chiamò» 5.12 на Piazza del Popolo, відкриття 12:30, сцена з 14:30, Elisa та гості), RomaToday (4.12 — запалення ялинки в Auditorium 6.12 о 18:00, безкоштовний госпел The Sweet Inspirations, Auditorium Christmas Lights до 6.01), Dizona (Christmas World 28.11–10.01, Villa Borghese, Galoppatoio, 10:00–20:00), Centrometeoitaliano (1.12 — прогноз 5–6.12: мінімум 1–3 °C, максимум 11–13 °C, заморозки за містом), 3Bmeteo і RomaToday (4.12 — дощ і холод 8.12, сніг в Апеннінах 600–800 м), Corriere dello Sport (30.11 — Lazio–Atalanta 6.12 о 15:00 на Олімпійському).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -i "Appia\|via Nola\|Christmas World\|Keith Haring\|Rifugi" content/extra/*.md | tail -20
+content/extra/2026-11-10-events.md:16:**З 27.11 · Christmas World**
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:1:🎄 **Рим, 26–29 листопада: безкоштовна неділя у Ватикані, шоколад біля Сан-П'єтро й відкриття Christmas World**
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:26:**🎄 Christmas World у Віллі Боргезе: відкривається 28 листопада**
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:45:**Коротко:** 27.11 з 9:00 — запис на CIE; 28–29.11 — open day у 5 муніципіях і центрах (сб 8:30–16:30, нд 8:30–12:30); 27–29.11 — Roma Chocolate, piazza Risorgimento, 10–23, безкоштовно; з 28.11 — Christmas World у Віллі Боргезе, 10–20, від 12,50 €; 29.11 — безкоштовні Музеї Ватикану 9–14; вихідні сухі, але холодні.
+content/extra/2026-11-25-rome-weekend-cie-christmas-chocolate.md:47:Джерела: Roma Capitale (24.11 — open day CIE, адреси, години, запис з 27.11, перехід на CIE з 31.01.2027), Il Messaggero (24–25.11 — деталі open day), RomaToday (23–25.11 — Roma Chocolate, CIE), Corriere Roma (25.11 — Roma Chocolate, 10–23, вільний вхід), Christmas World / Turismo Roma (26.11 — дати 28.11–10.01, години, вхід з piazzale delle Canestre), LiveOfficialRome (24.11 — ціни off peak / standard / peak, доплата в касі), Roma.Com (23.11 — відкриття 28.11, безкоштовна неділя у Ватикані 9–14, останній вхід 12:30), 3BMeteo і MeteoPop (25.11 — прогноз на 28–29.11, температура й вітер).
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md:1:🎄 **Рим, 28 листопада: Christmas World, шоколад біля Ватикану й останній день FOTONICA**
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md:5:**🎄 Christmas World у Віллі Боргезе: відкриття сьогодні**
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md:6:З 28 листопада до 10 січня у Віллі Боргезе працює Christmas World — різдвяне місто на понад 40 000 м². Вхід із Piazzale delle Canestre, основна зона — Viale del Galoppatoio. Години: щодня 10:00–20:00, останній вхід о 19:00. 24 і 31 грудня — до 18:00, 25 грудня — з 14:00.
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md:39:• **Субота й неділя, 7:00–19:00** — ZTLT Appia Antica: три камери на via Appia Antica, via Appia Pignatelli і via Ardeatina.
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md:50:**Коротко:** сб — відкриття Christmas World у Віллі Боргезе (10:00–20:00, від 12,50 €); до нд — безкоштовний Roma Chocolate на piazza Risorgimento (10:00–23:00); сб — останній день FOTONICA у MAM (виставка 11:00–19:00, вечірні сети, 16,35 €); нд 11:00–20:00 — Panettone Maximo в EUR (15 € онлайн до сб, 20 € на вході); сб 14:30–20:00 — марш і об'їзди; FL1 не ходить до нд; погода суха, 7–15 °C.
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md:52:Джерела: RomaToday (26.11 — програма вихідних, Christmas World, Roma Chocolate, Panettone Maximo; 23.11 — Roma Chocolate, вхід вільний, 10–23; 20.11 — Panettone Maximo, ціни й години), christmasworld.net (28.11–10.01, 10:00–20:00, вхід з Piazzale delle Canestre, ціни й умови), Romeing (17.11 — 40 000 м², 300 артистів, ковзанка 900 м², атракції), Turismo Roma і Teatrionline (FOTONICA, MAM, Corso d'Italia 37/D, Hypermedia 11–19, live 28.11), fotonicafestival.com (квиток 16,35 €), Roma Servizi per la Mobilità (23.11 — марш 14:30–20:00, Borgo Santo Spirito, ZTLT Appia Antica, FL1 до 29.11), Dimensione Suono Roma (27.11 — недільні обмеження в Acilia й Ostia, Roma–Monza), Open-Meteo (28.11 — прогноз на вихідні).
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:12:Платно залишаються окремі виставки: Keith Haring у Palazzo Braschi, «Fayum» в Ara Pacis, Diego Rivera у Villa Caffarelli, бункер у Villa Torlonia (потрібне бронювання) і Circo Maximo Experience (10:00–16:00, кожні 15 хвилин, останній вхід о 14:50).
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:50:Джерела: Roma Capitale (3.12 — безкоштовні музеї 6.12: CARME, Museo della Forma Urbis, Circo Massimo, Villa di Massenzio, Fori Imperiali, Largo Argentina, екскурсії Palazzo Senatorio, 060608, платні винятки; 4.12 — Fascia Verde 6.12, ординанс №158 від 2.12, години 7:30–12:30 і 17:30–20:30; 4.12 — вихідна мобільність 5–6.12: ходи, закриття via dei Fori Imperiali, відхилення автобусів, забіг у Marconi, Ostiamare–Pineto; 3.12 — Piano Natale 2026: Free1, Free2, лінія 100, проїзний 10 €, ZTL до 20:00), Kyoto Club (23.11 — «La Terra chiamò» 5.12 на Piazza del Popolo, відкриття 12:30, сцена з 14:30, Elisa та гості), RomaToday (4.12 — запалення ялинки в Auditorium 6.12 о 18:00, безкоштовний госпел The Sweet Inspirations, Auditorium Christmas Lights до 6.01), Dizona (Christmas World 28.11–10.01, Villa Borghese, Galoppatoio, 10:00–20:00), Centrometeoitaliano (1.12 — прогноз 5–6.12: мінімум 1–3 °C, максимум 11–13 °C, заморозки за містом), 3Bmeteo і RomaToday (4.12 — дощ і холод 8.12, сніг в Апеннінах 600–800 м), Corriere dello Sport (30.11 — Lazio–Atalanta 6.12 о 15:00 на Олімпійському).
+[0m◈ [0mWeb Search via Exa "Ostia Film Festival Italiano 2026 ingresso gratuito programma 9 10 11 dicembre Teatro del Lido" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Exa "Palazzo Silvestri Rivaldi indirizzo ingresso giardino Belvedere via San Gregorio Roma" 
+[0m◈ [0mWeb Search via Exa ""Biblioteche di Roma" "Rifugi" antiviolenza dicembre 2026 presentazione" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 1,80p covers/generate.py; echo "...TAIL..."; tail -60 covers/generate.py
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "shield",
+    },
+    {
+        "file": "2026-11-21-rome-weekend-parade-fl1",
+        "kicker": "ВИХІДНІ",
+        "title": ["ПАРАД І", "МАРКЕТИ"],
+        "sub": "Christmas Parade · Ficus · Vegan Village · FL1",
+        "date": "21–22 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-20-rome-weekend-cie-museums",
+        "kicker": "РИМ",
+        "title": ["ВИХІДНІ", "21–22 ЛИСТОПАДА"],
+        "sub": "Страйк · CIE · Ніч музеїв",
+        "date": "20 ЛИСТОПАДА",
+        "accent": "#F0A868",
+        "icon": "metro",
+    },
+...TAIL...
+
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && cat content/channel/2026-12-05-rome-ponte-immacolata-sette-sale-post.md; echo "===="; sed -n 1,60p content/it/2026-12-05-rome-ponte-immacolata-sette-sale.md
+🏛 **Рим, 6–8 грудня: Sette Sale, безкоштовні ринки й Іммаколата**
+
+🏛 Неділя 6.12 — Cisterna delle Sette Sale на Colle Oppio вперше для публіки: 9 залів, 8 млн літрів для терм Траяна. Екскурсії італ. 10:00–15:15, 20 осіб, квиток платний, бронювання 060608; якщо місць нема — 12–13.12.
+
+✨ Art is Light на Gazometro до 9.01, щодня 17:00–24:00: 60+ робіт, Luxometro, ковзанка Пістолетто. 18 € пн–чт, 22 € пт–нд і свята + 10%; 10, 14–16, 21, 24 і 31.12 квитків немає.
+
+🎭 8.12 безкоштовно: Tiberinalia (Isola Tiberina, 11:00), Green Market (Hacienda біля Tiburtina, 10:30–19:30), Bosco Parrasio (Gianicolo, 11:00–17:00), Pan de Toni (Ostiense, 16:00–24:00).
+
+🏛 8.12 музеї працюють за звичайними цінами; Barberini і Corsini — 7–8.12, закриті 9.12. ⛪ «100 Presepi» під колонадою Берніні — вхід вільний.
+
+🚇 8.12 метро до 1:30 через Roma–Sporting; ZTL Centro і Tridente 6:30–20:00 до 26.12.
+
+🌡 Сонячно, 11–12°, вночі 2–3°, за містом заморозки.
+
+Повністю: https://ucrainiroma.it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html
+====
+🏛 **Roma, 6–8 dicembre: le Sette Sale, mercatini gratis e l'Immacolata**
+
+Davanti ci sono tre giorni di fila: domenica, lunedì e la festa dell'8 dicembre. La città apre quello che per anni è rimasto chiuso e aggiunge qualche occasione gratuita per uscire di casa. Ecco cosa vale la pena non perdere.
+
+**🏛 Domenica 6.12 — Cisterna delle Sette Sale: per la prima volta al pubblico**
+Sul Colle Oppio, nel parco sopra il Colosseo, hanno aperto al pubblico la gigantesca cisterna di età traianea, quella che alimentava le Terme di Traiano. Dentro ci sono nove ambienti lunghi 30–40 metri, capaci di contenere più di otto milioni di litri d'acqua. Fino a poco fa non si poteva entrare.
+
+Le visite guidate in italiano si fanno solo il sabato e la domenica: turni alle 10:00, 10:30, 11:15, 11:45, 12:30, 13:00, 13:45, 14:15, 15:00 e 15:15. Gruppo massimo di 20 persone, durata 45 minuti. Il biglietto è a pagamento secondo la tariffa ordinaria: non rientra nella prima domenica gratuita. Prenotazione su museiincomuneroma.vivaticket.it oppure allo 060608.
+
+In pratica: per il 6 dicembre alcuni turni potrebbero essere già esauriti, perché la prima domenica del mese le prenotazioni aprono solo online dal giovedì precedente. Se non ci sono posti, le stesse visite ci sono il 12 e il 13 dicembre. Dentro fa freddo e c'è umidità: portate una giacca calda e scarpe comode, si cammina sul pavimento in pietra.
+
+**✨ Art is Light al Gazometro — fino al 9 gennaio**
+Il Gazometro dell'Ostiense è diventato una grande mostra di luce: 80.000 metri quadrati, oltre 60 opere e più di 20 artisti. Il pezzo forte è il nuovo Luxometro di Angelo Bonello: la struttura è rivestita con dieci chilometri di LED e si illumina a ritmo di musica. Si vede da tutta l'Ostiense.
+
+C'è anche quello che piace ai bambini: la pista di pattinaggio a forma di «Terzo Paradiso» di Michelangelo Pistoletto. Per pattinare servono 35 minuti, 6,60 € per i pattini online insieme al biglietto oppure 8 € sul posto.
+
+Orari: tutti i giorni dalle 17:00 a mezzanotte, ultimo ingresso alle 23:00. Biglietti: 18 € dal lunedì al giovedì e 22 € dal venerdì alla domenica e nei festivi, più il 10% di commissioni. Online quindi 19,80 € o 24,20 €. Nei giorni 10, 14, 15, 16, 21, 24 e 31 dicembre i biglietti non sono in vendita: ci sono eventi privati.
+
+In pratica: nei giorni feriali si risparmiano più di 4 € a persona. Il modo più semplice per arrivare è la metro B fino a Piramide o Garbatella, poi 15 minuti a piedi. La sera fa freddo: vestitevi come per una passeggiata, non come per un museo.
+
+**🏛 Martedì 8.12 — i musei sono aperti nonostante la festa**
+L'8 dicembre è festa nazionale, ma i musei statali sono aperti con orario e prezzi ordinari. Alcune istituzioni hanno perfino spostato la chiusura settimanale per accogliere più visitatori.
+
+Palazzo Barberini e Galleria Corsini sono aperti sia lunedì 7 sia martedì 8 dalle 10:00 alle 19:00 (biglietteria fino alle 18:00), e chiudono mercoledì 9. Le case museo Andersen, Boncompagni Ludovisi e Mario Praz sono aperte il 7 e l'8, chiuse il 9. Il Pantheon è sempre aperto. Castel Sant'Angelo: biglietto ordinario da 18 €.
+
+Terme di Caracalla, Museo Nazionale Etrusco di Villa Giulia, Villa d'Este e Villa Adriana a Tivoli seguono l'orario normale; a Tivoli l'ultimo ingresso è verso le 15:30–16:00, quindi conviene partire la mattina.
+
+In pratica: non confondetevi — i musei gratis erano domenica 6. L'8 si paga come sempre, ma c'è un po' meno gente rispetto alla domenica.
+
+**🎭 8.12 gratis: quattro occasioni diverse**
+**Tiberinalia** — alle 11:00 all'Isola Tiberina. Rievocazione storica in onore di Tiberino, il dio del Tevere: sacerdoti, pretoriani, senatori e famiglie ricostruiscono una cerimonia dell'antica Roma imperiale. Ingresso libero, basta arrivare sull'isola.
+
+**The Green Market** — dalle 10:30 alle 19:30 all'Hacienda, via dei Cluniacensi 68, a pochi minuti dalla stazione Tiburtina. Oltre 50 artigiani indipendenti: ceramiche, gioielli, piante, cosmesi naturale, oggetti per la casa. Ingresso a offerta libera e gran parte degli spazi al coperto: buona idea se fa freddo.
+
+**Bosco Parrasio** — dalle 11:00 alle 17:00 al Gianicolo, Salita del Bosco Parrasio 5. Brunch con musica dal vivo, market di La Domenica Vintage, laboratori natalizi (su prenotazione) e aperitivo con vista sulla città. Ingresso libero.
+
+**Pan de Toni & Spirits** — dalle 16:00 a mezzanotte al Circolo degli Illuminati, via Giuseppe Libetta 1, all'Ostiense. Dieci produttori, oltre 50 gusti di panettone e 25 brand di distillati. Ingresso libero; il kit degustazione costa 18 € se volete assaggiare tutto.
+
+**⛪ 100 Presepi in Vaticano — dall'8 dicembre**
+Sotto il Colonnato del Bernini in piazza San Pietro apre la mostra «100 Presepi»: presepi da decine di Paesi, fatti a mano in legno, ceramica, vetro e anche materiali riciclati. Resta aperta fino all'8 gennaio. Ingresso libero, senza prenotazione; gli orari sono su 100presepi.va.
+
+In pratica: nei weekend e nei festivi sotto il colonnato c'è molta gente. Il momento più tranquillo è la mattina di un giorno feriale, appena apre.
+
+**🚇 Trasporti e ZTL l'8 dicembre**
+L'8 vale l'orario festivo. Dalle 10:30 alle 20:30 ci sono più corse su 17 linee, tra cui 38, 44, 53, 60, 70, 74, 80, 83, 85, 96, 160, 170, 301, 492, 781, 916F e 990.
+
+La sera all'Olimpico si gioca Roma — Sporting di Champions League, calcio d'inizio alle 21:00. Per questo la metro A, B/B1 e C resta in servizio più a lungo: ultima corsa dai capolinea all'1:30.
+
+Le ZTL Centro Storico e Tridente dal 7 al 26 dicembre sono chiuse ai non autorizzati tutti i giorni dalle 6:30 alle 20:00, comprese domeniche e festivi, tranne il 25 dicembre. Il Christmas Mobility Pass da 10 € vale 17 giorni festivi, tra cui l'8 dicembre, e include i parcheggi di scambio gratuiti.
+
+In pratica: l'8 dicembre dopo le 18:00 il centro, la metro B e la zona dell'Olimpico saranno piene. Se andate allo stadio o in centro, mettete in conto 20–30 minuti in più.
+
+**🌡 Meteo: sole e freddo vero**
+Fino a mercoledì a Roma c'è sole e tempo asciutto. Massime 11–12 °C, minime notturne 2–3 °C, gelate in campagna. Dall'Immacolata fa ancora un po' più freddo.
+
+In pratica: di giorno in centro si sta bene con una giacca calda, ma la mattina e dopo il tramonto servono cappello e guanti. Alle Sette Sale e la sera al Gazometro c'è umidità e freddo: sono i posti meno piacevoli senza un strato termico.
+
+**In breve:**
+• Domenica 6.12 — Cisterna delle Sette Sale, visite 10:00–15:15, 20 persone, biglietto a pagamento, prenotazione vivaticket/060608; se è pieno, 12–13.12.
+• Art is Light al Gazometro fino al 9.01, ogni giorno 17:00–24:00; 18 € lun–gio, 22 € ven–dom e festivi + 10%; niente biglietti il 10, 14–16, 21, 24 e 31.12.
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -12 content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md; echo "====="; grep -n "front\|meta\|title\|slug\|date" automation/site.py | head -50
+🎄 **Рим, 3 грудня: різдвяний план транспорту, рейтинг шкіл і Мунарі у Villa Borghese**
+
+З 5 грудня Рим переходить на різдвяний режим: безкоштовні шатли до центру, ZTL до 20:00 і проїзний за 10 євро. Того ж дня у Villa Borghese відкривається виставка-гра про Бруно Мунарі, а Eduscopio опублікував рейтинг шкіл. Ось що варто знати до довгих вихідних.
+
+**🚇 З 5 грудня — різдвяний план транспорту: три безкоштовні автобуси, ZTL до 20:00, проїзний за 10 €**
+Місто офіційно запускає Piano Natale 2026, який діятиме до 6 січня. Головне для тих, хто їздить центром або приймає гостей.
+
+Три безкоштовні лінії:
+• **Free1** — від piazza dei Cinquecento (Termini, MA/MB/FS) через via Nazionale, via del Traforo і via del Tritone до largo Chigi. Кожні 10 хвилин, з 9:00 до 21:00.
+• **Free2** — від piazzale dei Partigiani (FS Ostiense) через Piramide (MB/Metromare), Circo Massimo (MB), Bocca della Verità, piazza Venezia і via del Corso до largo Chigi. Кожні 13 хвилин, з 9:00 до 21:00.
+• **Лінія 100** — Porta Pinciana – piazza Cavour – Villa Borghese, щодня з 9:00 до 20:00, включно зі святами.
+
+=====
+7:  posts/<slug>.html   — окрема сторінка кожного поста
+25:from datetime import datetime, timezone
+50:# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+117:        "meta": ["📅 Один дайджест на тиждень", "🔗 Джерела в кожному пості", "🆓 Безкоштовно"],
+138:        "title_index": "Рим для своїх — телеграм-канал для українців у Римі",
+147:        "meta": ["📅 Un digest a settimana", "🔗 Fonti in ogni post", "🆓 Gratuito"],
+168:        "title_index": "Ucraini a Roma — eventi, trasporti, casa e lavoro | Rim per i nostri",
+194:def slug_from_cover(cover: Path) -> str:
+198:def post_date(cover: Path) -> datetime:
+199:    return datetime.strptime(cover.name[:10], "%Y-%m-%d")
+202:def human_date(value: datetime) -> str:
+257:    """Переклади постів: content/it/<slug>.md → текст."""
+279:    posts.sort(key=lambda post: (post["date"], post["slug"]))
+280:    unknown = set(translations) - {post["slug"] for post in posts}
+289:    slug = slug_from_cover(cover)
+293:        "slug": slug,
+294:        "date": post_date(cover),
+295:        "title": first_line(text),
+297:        "url": f"{SITE_URL}/posts/{slug}.html",
+299:        "title_it": first_line(text_it) if text_it else "",
+301:        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+307:    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+352:.hero .meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:var(--ink2);font-size:14px}
+353:.hero .meta span{display:inline-flex;gap:6px;align-items:center}
+401:    title: str,
+427:<meta charset="utf-8">
+428:<meta name="viewport" content="width=device-width, initial-scale=1">
+429:<title>{esc(title)}</title>
+430:<meta name="description" content="{esc(description)}">
+432:{hreflang}<meta property="og:type" content="website">
+433:<meta property="og:site_name" content="{esc(SITE_NAME[lang])}">
+434:<meta property="og:title" content="{esc(title)}">
+435:<meta property="og:description" content="{esc(description)}">
+436:<meta property="og:url" content="{esc(canonical)}">
+437:<meta property="og:image" content="{og_image}">
+438:<meta property="og:locale" content="{LOCALE[lang]}">
+439:<meta name="twitter:card" content="summary_large_image">
+440:<meta name="twitter:title" content="{esc(title)}">
+441:<meta name="twitter:description" content="{esc(description)}">
+442:<meta name="twitter:image" content="{og_image}">
+443:<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME[lang])}" href="{SITE_URL}/rss.xml">
+502:def human_date_lang(value: datetime, lang: str) -> str:
+505:    return human_date(value)
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+517:    <time datetime="{p['date'].strftime('%Y-%m-%d')}">{human_date_lang(p['date'], lang)}</time>
+518:    <h3><a href="{(p['url'] if lang == 'uk' else p['url_it'])}">{esc(p['title'] if lang == 'uk' else p['title_it'])}</a></h3>
+529:  <h3>{esc(title)}</h3>
+532:        for icon, title, text in TOPICS[lang]
+538:  <h3>{esc(title)}</h3>
+541:        for n, title, text in STEPS[lang]
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "def icon" -A 40 covers/generate.py | head -60; echo ====; grep -n '"file": "2026-12' covers/generate.py
+399:def icon(kind: str, accent: str) -> str:
+400-    cx, cy, r = 862, 545, 112
+401-    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+402-    if kind == "wheel":
+403-        spokes = []
+404-        for angle in range(0, 360, 45):
+405-            import math
+406-            a = math.radians(angle)
+407-            x = cx + 74 * math.cos(a)
+408-            y = cy + 74 * math.sin(a)
+409-            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+410-            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+411-        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+412-    if kind == "frame":
+413-        return base + (
+414-            f'<rect x="{cx-72}" y="{cy-60}" width="144" height="120" rx="6" fill="none" stroke="{accent}" stroke-width="4"/>'
+415-            f'<circle cx="{cx-34}" cy="{cy-24}" r="10" fill="{accent}"/>'
+416-            f'<path d="M{cx-60} {cy+44} L{cx-14} {cy-4} L{cx+18} {cy+26} L{cx+46} {cy-10} L{cx+60} {cy+44} Z" fill="{accent}" opacity="0.85"/>'
+417-        )
+418-    if kind == "pin":
+419-        return base + (
+420-            f'<path d="M{cx} {cy-78} C{cx-46} {cy-78} {cx-62} {cy-34} {cx-62} {cy-8} C{cx-62} {cy+38} {cx} {cy+82} {cx} {cy+82} C{cx} {cy+82} {cx+62} {cy+38} {cx+62} {cy-8} C{cx+62} {cy-34} {cx+46} {cy-78} {cx} {cy-78} Z" fill="none" stroke="{accent}" stroke-width="4"/>'
+421-            f'<circle cx="{cx}" cy="{cy-16}" r="22" fill="{accent}"/>'
+422-        )
+423-    if kind == "home":
+424-        return base + (
+425-            f'<path d="M{cx-70} {cy+10} L{cx} {cy-62} L{cx+70} {cy+10}" fill="none" stroke="{accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+426-            f'<path d="M{cx-52} {cy-2} L{cx-52} {cy+66} L{cx+52} {cy+66} L{cx+52} {cy-2}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'
+427-            f'<rect x="{cx-16}" y="{cy+22}" width="32" height="44" rx="4" fill="{accent}"/>'
+428-        )
+429-    if kind == "wallet":
+430-        return base + (
+431-            f'<rect x="{cx-70}" y="{cy-46}" width="140" height="92" rx="14" fill="none" stroke="{accent}" stroke-width="4"/>'
+432-            f'<path d="M{cx-70} {cy-16} L{cx+70} {cy-16}" stroke="{accent}" stroke-width="3" stroke-opacity="0.5"/>'
+433-            f'<rect x="{cx+22}" y="{cy-6}" width="48" height="32" rx="8" fill="{accent}"/>'
+434-            f'<circle cx="{cx+46}" cy="{cy+10}" r="5" fill="#0A1424"/>'
+435-        )
+436-    if kind == "doc":
+437-        return base + (
+438-            f'<path d="M{cx-52} {cy-72} L{cx+24} {cy-72} L{cx+56} {cy-40} L{cx+56} {cy+72} L{cx-52} {cy+72} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+439-            f'<path d="M{cx+24} {cy-72} L{cx+24} {cy-40} L{cx+56} {cy-40}" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+====
+325:        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+334:        "file": "2026-12-01-rome-weekend-cie-eur-tiziano",
+343:        "file": "2026-12-02-rome-chanel-eco-natale-castel",
+352:        "file": "2026-12-02-rome-weekend-terra-chiamo-goethe-presepe",
+361:        "file": "2026-12-03-rome-natale-mobilita-scuole-munari",
+370:        "file": "2026-12-03-rome-weekend-strike-lunapart-gazometro",
+379:        "file": "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday",
+388:        "file": "2026-12-05-rome-ponte-immacolata-sette-sale",
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Europe%2FRome&forecast_days=5\");\nreturn await r.text();"} 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 436,520p covers/generate.py | grep -n 'if kind' 
+1:    if kind == "doc":
+9:    if kind == "shield":
+14:    if kind == "mail":
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 436,540p covers/generate.py
+if kind == "doc":
+        return base + (
+            f'<path d="M{cx-52} {cy-72} L{cx+24} {cy-72} L{cx+56} {cy-40} L{cx+56} {cy+72} L{cx-52} {cy+72} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<path d="M{cx+24} {cy-72} L{cx+24} {cy-40} L{cx+56} {cy-40}" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<line x1="{cx-28}" y1="{cy-16}" x2="{cx+32}" y2="{cy-16}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+            f'<line x1="{cx-28}" y1="{cy+8}" x2="{cx+32}" y2="{cy+8}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+            f'<line x1="{cx-28}" y1="{cy+32}" x2="{cx+12}" y2="{cy+32}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+        )
+    if kind == "shield":
+        return base + (
+            f'<path d="M{cx} {cy-78} L{cx+66} {cy-48} L{cx+66} {cy+4} C{cx+66} {cy+42} {cx+28} {cy+68} {cx} {cy+84} C{cx-28} {cy+68} {cx-66} {cy+42} {cx-66} {cy+4} L{cx-66} {cy-48} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<path d="M{cx-24} {cy} L{cx-6} {cy+20} L{cx+28} {cy-18}" fill="none" stroke="{accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    if kind == "mail":
+        return base + (
+            f'<rect x="{cx-72}" y="{cy-50}" width="144" height="100" rx="12" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<path d="M{cx-64} {cy-40} L{cx} {cy+8} L{cx+64} {cy-40}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<path d="M{cx-64} {cy+40} L{cx-18} {cy-2} M{cx+64} {cy+40} L{cx+18} {cy-2}" stroke="{accent}" stroke-width="3" stroke-opacity="0.6"/>'
+        )
+    # metro
+    return base + (
+        f'<rect x="{cx-64}" y="{cy-52}" width="128" height="104" rx="18" fill="none" stroke="{accent}" stroke-width="4"/>'
+        f'<path d="M{cx-38} {cy+30} L{cx-38} {cy-24} L{cx} {cy+10} L{cx+38} {cy-24} L{cx+38} {cy+30}" fill="none" stroke="{accent}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<line x1="{cx-92}" y1="{cy+78}" x2="{cx+92}" y2="{cy+78}" stroke="{accent}" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>'
+    )
+
+
+def colosseum(accent: str) -> str:
+    # декоративні арки праворуч знизу
+    parts = [f'<g opacity="0.10" fill="none" stroke="{accent}" stroke-width="4">']
+    for i in range(6):
+        x = 690 + i * 64
+        parts.append(f'<path d="M{x} 790 L{x} 742 Q{x+22} 716 {x+44} 742 L{x+44} 790"/>')
+    parts.append('</g>')
+    return "".join(parts)
+
+
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+> build · deepseek-v4.1-flash-free
+Now I'll write the three content files.
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/extra/2026-12-06-rome-adams-belvedere-artigiano.md
+Created file successfully: content/extra/2026-12-06-rome-adams-belvedere-artigiano.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-06-rome-adams-belvedere-artigiano.md
+Created file successfully: content/it/2026-12-06-rome-adams-belvedere-artigiano.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-06-rome-adams-belvedere-artigiano-post.md
+Created file successfully: content/channel/2026-12-06-rome-adams-belvedere-artigiano-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && cat content/channel/2026-12-06-rome-adams-belvedere-artigiano-post.md && python3 -c "
+p='content/channel/2026-12-06-rome-adams-belvedere-artigiano-post.md'
+t=open(p,encoding='utf-8').read().rstrip('\n')
+print('LEN',len(t))
+"
+📷 **Рим, 6 грудня: Adams, безкоштовний сад і ярмарок**
+
+• Bryan Adams «#SHOTBYADAMS» — WeGil, Trastevere, з сьогодні до 24.01, щодня 10:00–19:00, 15 € (shop.midaticket.it).
+• Giardino Belvedere, via del Colosseo 45 — безкоштовно щодня 16:00–21:00 до 6.01, вид на Колізей.
+• Natale Artigiano — Mercato Centrale, via Giolitti 36, сьогодні до 20:00, вхід вільний.
+• Ostia Film Festival — 9–11.12, безкоштовно: 9.12 о 19:00 San Timoteo, 10–11.12 з 18:30 Teatro del Lido.
+• Бібліотеки Риму — «Rifugi»: червона наліпка, інформація про центри допомоги, 1522.
+• Сьогодні Fascia Verde закрита 7:30–12:30 і 17:30–20:30.
+
+Повністю: https://ucrainiroma.it/posts/2026-12-06-rome-adams-belvedere-artigiano.html
+LEN 696
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py [90m[offset=378, limit=24][0m
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -392,8 +392,17 @@
+         "date": "6–8 ГРУДНЯ 2026",
+         "accent": "#8FD3FF",
+         "icon": "pin",
+     },
++    {
++        "file": "2026-12-06-rome-adams-belvedere-artigiano",
++        "kicker": "РИМ СЬОГОДНІ",
++        "title": ["ADAMS,", "САД І ЯРМАРОК"],
++        "sub": "WeGil · Belvedere · Mercato Centrale · Ostia",
++        "date": "6 ГРУДНЯ 2026",
++        "accent": "#FFD166",
++        "icon": "frame",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py >/dev/null && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-12-06-rome-adams-belvedere-artigiano.svg -o covers/2026-12-06-rome-adams-belvedere-artigiano.png && ls -la covers/2026-12-06-rome-adams-belvedere-artigiano.png
+-rw-r--r--@ 1 terkin  staff  194078 Dec  6 11:17 covers/2026-12-06-rome-adams-belvedere-artigiano.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-06-rome-adams-belvedere-artigiano.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,pathlib
+p=pathlib.Path('covers/generate.py')
+s=p.read_text(encoding='utf-8')
+s=s.replace('"title": ["ADAMS,", "САД І ЯРМАРОК"],','"title": ["ADAMS", "І ЯРМАРОК"],')
+p.write_text(s,encoding='utf-8')
+EOF
+python3 covers/generate.py >/dev/null && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-12-06-rome-adams-belvedere-artigiano.svg -o covers/2026-12-06-rome-adams-belvedere-artigiano.png && echo OK
+OK
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-06-rome-adams-belvedere-artigiano.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 44 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 37 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free
