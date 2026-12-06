@@ -1,0 +1,1879 @@
+=== 2026-12-06 19:09:43 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the repository structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  6 11:17 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  4 23:17 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  6 12:31 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  91 terkin  staff   2912 Dec  6 11:17 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  6 11:17 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra /Users/terkin/rim-dlia-svoikh/content/channel /Users/terkin/rim-dlia-svoikh/content/it | tail -80
+drwxr-xr-x@ 11 terkin  staff    352 Nov 10 10:19 ..
+-rw-r--r--@  1 terkin  staff   3656 Nov 10 10:18 2026-11-10-codice-fiscale.md
+-rw-r--r--@  1 terkin  staff   1443 Nov 10 09:31 2026-11-10-events.md
+-rw-r--r--@  1 terkin  staff   1242 Nov 10 14:31 2026-11-10-italy-military-aid.md
+-rw-r--r--@  1 terkin  staff   1521 Nov 10 08:57 2026-11-10-rent.md
+-rw-r--r--@  1 terkin  staff   1924 Nov 11 08:58 2026-11-11-lazio-irpef.md
+-rw-r--r--@  1 terkin  staff   6507 Nov 11 11:01 2026-11-11-rent-long-term.md
+-rw-r--r--@  1 terkin  staff   3129 Nov 12 08:53 2026-11-12-school-alerts.md
+-rw-r--r--@  1 terkin  staff   4274 Nov 13 11:13 2026-11-13-peace-talks-eu.md
+-rw-r--r--@  1 terkin  staff   3064 Nov 13 11:19 2026-11-13-weekend-14-15.md
+-rw-r--r--@  1 terkin  staff   3365 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 terkin  staff   3638 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 terkin  staff   4159 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 terkin  staff   3255 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff   3737 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff   3686 Nov 20 09:45 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   4749 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   4125 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   5207 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   5609 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff  10762 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  15072 Dec  3 09:04 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff  14057 Dec  3 20:52 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-rw-r--r--@  1 terkin  staff  10316 Dec  4 19:37 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+-rw-r--r--@  1 terkin  staff  12524 Dec  5 19:25 2026-12-05-rome-ponte-immacolata-sette-sale.md
+-rw-r--r--@  1 terkin  staff  12283 Dec  6 11:16 2026-12-06-rome-adams-belvedere-artigiano.md
+
+/Users/terkin/rim-dlia-svoikh/content/it:
+total 480
+drwxr-xr-x@ 39 terkin  staff   1248 Dec  6 11:17 .
+drwxr-xr-x@ 11 terkin  staff    352 Nov 10 10:19 ..
+-rw-r--r--@  1 terkin  staff   2753 Nov 10 10:19 2026-11-10-codice-fiscale.md
+-rw-r--r--@  1 terkin  staff   1162 Nov 10 09:54 2026-11-10-events.md
+-rw-r--r--@  1 terkin  staff    863 Nov 10 14:31 2026-11-10-italy-military-aid.md
+-rw-r--r--@  1 terkin  staff   1151 Nov 10 09:54 2026-11-10-rent.md
+-rw-r--r--@  1 terkin  staff   1419 Nov 11 08:58 2026-11-11-lazio-irpef.md
+-rw-r--r--@  1 terkin  staff   4409 Nov 11 11:01 2026-11-11-rent-long-term.md
+-rw-r--r--@  1 terkin  staff   2025 Nov 12 08:53 2026-11-12-school-alerts.md
+-rw-r--r--@  1 terkin  staff   2719 Nov 13 11:13 2026-11-13-peace-talks-eu.md
+-rw-r--r--@  1 terkin  staff   2320 Nov 13 11:19 2026-11-13-weekend-14-15.md
+-rw-r--r--@  1 terkin  staff   2459 Nov 16 08:34 2026-11-16-week-ahead.md
+-rw-r--r--@  1 terkin  staff   2607 Nov 17 11:25 2026-11-17-inflation-strike.md
+-rw-r--r--@  1 terkin  staff   2939 Nov 18 10:44 2026-11-18-kerch-summit-museums.md
+-rw-r--r--@  1 terkin  staff   2389 Nov 18 10:48 2026-11-18-rome-newcomer-events.md
+-rw-r--r--@  1 terkin  staff   2527 Nov 19 10:19 2026-11-19-shenzhen-berlin.md
+-rw-r--r--@  1 terkin  staff   2733 Nov 20 09:46 2026-11-20-rome-weekend-cie-museums.md
+-rw-r--r--@  1 terkin  staff   3635 Nov 21 09:31 2026-11-21-rome-open-day-markets-closures.md
+-rw-r--r--@  1 terkin  staff   3033 Nov 21 09:27 2026-11-21-rome-weekend-parade-fl1.md
+-rw-r--r--@  1 terkin  staff   3446 Nov 22 19:38 2026-11-22-rome-week-panettone-bazar.md
+-rw-r--r--@  1 terkin  staff   3928 Nov 23 09:05 2026-11-23-rome-tram3-free-exhibitions-25nov.md
+-rw-r--r--@  1 terkin  staff   4989 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   6517 Nov 25 09:33 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   5382 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   5618 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   6418 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   7417 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   5240 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   6192 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   6074 Nov 30 21:10 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff   8041 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff   7973 Dec  1 22:38 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff   7549 Dec  2 09:13 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff   7808 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  11241 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff   9554 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-rw-r--r--@  1 terkin  staff   7750 Dec  4 19:38 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+-rw-r--r--@  1 terkin  staff   9169 Dec  5 19:25 2026-12-05-rome-ponte-immacolata-sette-sale.md
+-rw-r--r--@  1 terkin  staff   8582 Dec  6 11:17 2026-12-06-rome-adams-belvedere-artigiano.md
+[0m$ [0mls -t /Users/terkin/rim-dlia-svoikh/content/extra | head -20; echo ---; ls -t /Users/terkin/rim-dlia-svoikh/content/channel | head -20
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+2026-12-02-rome-chanel-eco-natale-castel.md
+2026-12-01-rome-weekend-cie-eur-tiziano.md
+2026-12-01-rome-irpef-villa-lante-parco-bird.md
+2026-11-30-rome-weekend-free-fairs-ukulele.md
+2026-11-30-rome-antropocine-piu-libri-auditorium.md
+2026-11-29-rome-strike-free-museums-navona.md
+2026-11-28-rome-christmas-world-chocolate-fotonica.md
+2026-11-27-rome-weekend-harry-potter-eur-carme.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+2026-11-25-rome-weekend-cie-christmas-chocolate.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+2026-11-23-rome-tram3-free-exhibitions-25nov.md
+2026-11-22-rome-week-panettone-bazar.md
+---
+2026-12-06-rome-adams-belvedere-artigiano-post.md
+2026-12-05-rome-ponte-immacolata-sette-sale-post.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+2026-12-02-rome-chanel-eco-natale-castel-post.md
+2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+2026-12-01-rome-irpef-villa-lante-parco-bird-post.md
+2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+2026-11-29-rome-strike-free-museums-navona-post.md
+2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+2026-11-25-rome-weekend-cie-christmas-chocolate-post.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink-post.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+2026-11-23-rome-tram3-free-exhibitions-25nov-post.md
+2026-11-22-rome-week-panettone-bazar-post.md
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-12-06-rome-adams-belvedere-artigiano-post.md 
+[0m→ [0mRead content/extra/2026-12-06-rome-adams-belvedere-artigiano.md 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -60 content/channel/2026-12-05-rome-ponte-immacolata-sette-sale-post.md; echo "-----"; head -40 content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+🏛 **Рим, 6–8 грудня: Sette Sale, безкоштовні ринки й Іммаколата**
+
+🏛 Неділя 6.12 — Cisterna delle Sette Sale на Colle Oppio вперше для публіки: 9 залів, 8 млн літрів для терм Траяна. Екскурсії італ. 10:00–15:15, 20 осіб, квиток платний, бронювання 060608; якщо місць нема — 12–13.12.
+
+✨ Art is Light на Gazometro до 9.01, щодня 17:00–24:00: 60+ робіт, Luxometro, ковзанка Пістолетто. 18 € пн–чт, 22 € пт–нд і свята + 10%; 10, 14–16, 21, 24 і 31.12 квитків немає.
+
+🎭 8.12 безкоштовно: Tiberinalia (Isola Tiberina, 11:00), Green Market (Hacienda біля Tiburtina, 10:30–19:30), Bosco Parrasio (Gianicolo, 11:00–17:00), Pan de Toni (Ostiense, 16:00–24:00).
+
+🏛 8.12 музеї працюють за звичайними цінами; Barberini і Corsini — 7–8.12, закриті 9.12. ⛪ «100 Presepi» під колонадою Берніні — вхід вільний.
+
+🚇 8.12 метро до 1:30 через Roma–Sporting; ZTL Centro і Tridente 6:30–20:00 до 26.12.
+
+🌡 Сонячно, 11–12°, вночі 2–3°, за містом заморозки.
+
+Повністю: https://ucrainiroma.it/posts/2026-12-05-rome-ponte-immacolata-sette-sale.html
+-----
+🎄 **Рим, 5–6 грудня: музеї безкоштовно, Еліза на площі й неділя без авто**
+
+🏛 Неділя 6.12 — безкоштовний вхід у муніципальні музеї та археозони: Musei Capitolini, Villa Torlonia, GAM, Museo di Roma in Trastevere, Circo Massimo, Fori Imperiali, Largo Argentina. Новинка — CARME на via dei Cerchi. Екскурсії в Palazzo Senatorio — безкоштовно, бронюйте 060608 (10:00, 11:30, 15:00, 16:30). Платно: Keith Haring, Fayum, Diego Rivera, бункер.
+
+🚗 Неділя — еко-неділя: у Fascia Verde не їздити 7:30–12:30 і 17:30–20:30. О 15:00 Lazio–Atalanta, метро A і трамвай 2 будуть переповнені.
+
+🎤 Субота 5.12 — безкоштовний концерт «La Terra chiamò» на Piazza del Popolo: площа з 12:30, сцена з 14:30, Еліза, Пістолетто, Lillo. Центр перекритий: ходи 15:00–19:00 і 17:00–20:00, автобуси об’їжджають.
+
+🎄 Неділя 18:00 — ялинка в Auditorium і безкоштовний госпел The Sweet Inspirations.
+
+🌡 Сонячно, 11–13°, вночі 1–3°, за містом заморозки.
+
+Повна версія: https://ucrainiroma.it/posts/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.html
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -30
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m✗ [0m failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+items = d if isinstance(d,list) else d.get('items',d)
+print(type(d), len(items))
+for i,it in enumerate(items[:40]):
+    print(i, '|', it.get('source'), '|', it.get('published','')[:16], '|', it.get('title'))
+"
+<class 'dict'> 40
+0 | Il Messaggero Roma | sab, 05 dic 2026 | Sanità pubblica, medici e infermieri in piazza: «Legge di bilancio insufficiente». Oltre 15 mila in corteo
+1 | Il Messaggero Roma | sab, 05 dic 2026 | Roma, al Ghetto scritte antisemite. Caccia a quattro giovani «Sono attivisti proPal»
+2 | Il Messaggero Roma | sab, 05 dic 2026 | Violenze all'Accademia di Frascati, il racconto choc: «Il "Maestro" Miraglia ci stuprava recitando Ovidio»
+3 | Il Messaggero Roma | sab, 05 dic 2026 | Roma, molestata in un bar da un uomo si salva grazie al segnale antiviolenza riconosciuto da un poliziotto
+4 | Il Messaggero Roma | gio, 03 dic 2026 | Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio
+5 | ANSA Lazio | 2026-12-06T18:05 | Al via 'Roma Città Aperta', Andrea Delogu inaugura il festival degli scacchi
+6 | ANSA Lazio | 2026-12-06T18:04 | A Roma è il giorno di Avengers:Doomsday, show a Caracalla per i fan
+7 | Adnkronos | 2026-12-06T17:58 | Rivincita con la Bosnia, l'Albania e non solo: tutte le avversarie dell'Italia nel girone di qualificazione a Euro2028
+8 | Il Tempo | 2026-12-06T17:58 | Aerei e carri armati gonfiabili comprati dalla Cina: così i russi ingannano i droni ucraini
+9 | Adnkronos | 2026-12-06T17:57 | Atreju, 'svelata' nuova casella calendario avvento campo largo: Landini ministro del Lavoro
+10 | Corriere Roma | 2026-12-06T17:44 | Lazio-Atalanta, segna (Romano Floriani) Mussolini e tutta la curva Nord urla il cognome: il video
+11 | Il Fatto Quotidiano | 2026-12-06T17:42 | Lo studio: “Grazie al clima dell’estate 2026 l’Europa perderà 112 miliardi di produzione economica. E il prezzo del cibo salirà”
+12 | Il Fatto Quotidiano | 2026-12-06T17:38 | Qualificazioni Europei 2028, l’Italia nel gruppo K: gli Azzurri ritrovano di nuovo la Bosnia. Insidia Albania | I gironi completi
+13 | ANSA Lazio | 2026-12-06T17:35 | Donna uccisa a coltellate in casa, fermato il figlio
+14 | ANSA Lazio | 2026-12-06T17:34 | L'Atalanta blocca la fuga della Lazio, all'Olimpico finisce 2-2
+15 | ANSA Lazio | 2026-12-06T17:34 | Il Papa, 'Roma straordinariamente bella ma ha i suoi deserti'
+16 | Il Fatto Quotidiano | 2026-12-06T17:33 | Draghi: “Il vecchio mondo non esiste più, non possiamo stare a guardare. La debolezza dei governi Ue figlia dell’inazione”
+17 | Il Fatto Quotidiano | 2026-12-06T17:21 | Salvini fissa le priorità dell’Europa: “Con Francia e Spagna serve una santa alleanza come quella di Lepanto contro il fanatismo islamico”
+18 | Adnkronos | 2026-12-06T17:08 | Il padre di Elon Musk lascia l'Umberto I a Roma contro il parere dei medici
+19 | Il Fatto Quotidiano | 2026-12-06T16:52 | Marion Maréchal ad Atreju: “Meloni e Le Pen possono prendere in mano il destino dell’Europa”
+20 | Il Tempo | 2026-12-06T16:40 | Lazio, frenata all’Olimpico: rimonta e pari con l’Atalanta
+21 | Il Tempo | 2026-12-06T16:32 | Le Pen ad Atreju “La crisi dell’Europa è l’inizio di una nuova era”
+22 | Il Tempo | 2026-12-06T16:23 | Marine Le Pen, l’abbraccio a Giogia Meloni: “Costruiremo di nuovo una grande Europa”
+23 | Corriere Roma | 2026-12-06T16:19 | «Avengers Doomsday», i Russo: «Anche per i supereroi sempre più difficile capire chi sono i cattivi»
+24 | Il Tempo | 2026-12-06T16:17 | La Lazio rimonta l’Atalanta ma fallisce la fuga, all’Olimpico è 2-2
+25 | Corriere Roma | 2026-12-06T16:09 | La doppia crudeltà dell'attacco di Putin su Zaporizhzhia, avvenuto nel giorno di San Nicola
+26 | Il Sole 24 Ore | 2026-12-06T16:09 | Le Pen lancia il “Rinascimento d’Europa” ad Atreju: «Italia culla per la trasformazione»
+27 | Corriere Roma | 2026-12-06T15:34 | Le Pen, intervento con standing ovation ad Atreju. Il saluto a «Giorgia» e il messaggio sull'Ue: «La crisi dell'Europa è l'inizio di una nuova storia»
+28 | Adnkronos | 2026-12-06T15:32 | Atreju, Marine Le Pen: "Costruiremo di nuovo una grande Europa". L'abbraccio con Meloni: "Donna dalla volontà formidabile"
+29 | Adnkronos | 2026-12-06T15:16 | Caso Manchester City, le accuse della Premier League: il contratto di Mancini spunta 325 volte
+30 | Corriere Roma | 2026-12-06T13:07 | Francesca Barra porta la figlia a vedere il palazzo di via Chiana dove visse da ragazza: «Muccino vicino di casa, qui scoprii la pizza bassa romana»
+31 | Il Sole 24 Ore | 2026-12-06T12:50 | Draghi: Ue esca dall’immobilismo, il vecchio mondo è scomparso ma la partita è ancora aperta
+32 | Il Sole 24 Ore | 2026-12-06T10:08 | Tajani: «Essere europeisti non significa dire sempre sì. In Italia elezioni in autunno»
+33 | Il Sole 24 Ore | 2026-12-05T17:49 | Meloni: a fine legislatura l’Italia fuori dalla procedura Ue. Presto 2,5 miliardi contro il caro bollette
+34 | AGI | 2026-12-05T17:22 | "Servizio sanitario nazionale a rischio", medici e infermieri in piazza a Roma
+35 | AGI | 2026-12-05T15:18 | Malore a Roma per il padre di Elon Musk, ricoverato al Policlinico Umberto I
+36 | Il Sole 24 Ore | 2026-12-05T14:52 | Regione Lazio, al via le domande per il contributo sul gasolio agricolo
+37 | AGI | 2026-12-05T06:08 | Sciopero generale per trasporti e scuola: stop a treni, bus e aerei. Tutti i servizi a ris...
+38 | AGI | 2026-12-04T20:12 | Roma si illumina per Natale: la festa a piazza di Spagna
+39 | AGI | 2026-12-04T17:34 | Automedica tampona un'auto, gli occupanti scendono e picchiano i sanitari
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Roma+eventi+domani" "Roma+weekend" "Roma+sciopero+trasporti"; do echo "== $q"; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+from xml.etree import ElementTree as ET
+x=sys.stdin.read()
+try:
+    r=ET.fromstring(x)
+except Exception as e:
+    print('ERR',e); sys.exit()
+for it in r.iter('item')[:15]:
+    t=it.findtext('title'); p=it.findtext('pubDate'); print('•',t,'|',p)
+"; done
+== Roma+eventi+domani
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+    for it in r.iter('item')[:15]:
+              ~~~~~~~~~~~~~~^^^^^
+TypeError: '_elementtree._element_iterator' object is not subscriptable
+== Roma+weekend
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+    for it in r.iter('item')[:15]:
+              ~~~~~~~~~~~~~~^^^^^
+TypeError: '_elementtree._element_iterator' object is not subscriptable
+== Roma+sciopero+trasporti
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+    for it in r.iter('item')[:15]:
+              ~~~~~~~~~~~~~~^^^^^
+TypeError: '_elementtree._element_iterator' object is not subscriptable
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for q in "Roma+eventi+domani" "Roma+weekend" "Roma+sciopero+trasporti" "Roma+8+dicembre+cosa+fare"; do echo "== $q"; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys
+from xml.etree import ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+items=list(r.iter('item'))[:14]
+for it in items:
+    print('•',it.findtext('title'),'|',it.findtext('pubDate'))
+"; done
+== Roma+eventi+domani
+• Cosa fare a Roma questo weekend con i bambini 5-8 dicembre - Viaggiapiccoli | Wed, 02 Dec 2026 12:08:47 GMT
+• Weekend a Roma: 20 eventi da non perdere sabato 21 e domenica 22 novembre - RomaToday | Sat, 21 Nov 2026 08:00:00 GMT
+• La scherma in pedana per la Giornata Internazionale delle Persone con Disabilità 2026: oggi incontro presso l’Associazione Stampa Estera a Roma, domani un grande evento inclusivo al Maxxi - Federscherma | Thu, 03 Dec 2026 16:33:23 GMT
+• Sito Istituzionale | Christmas Parade, Roma si unisce per il Bambino Gesù - Roma Capitale | Sun, 22 Nov 2026 08:00:00 GMT
+• Weekend a Roma: 25 eventi da non perdere sabato 14 e domenica 15 novembre - RomaToday | Sat, 14 Nov 2026 08:00:00 GMT
+• Roma d'autunno - Manifestazioni in programma dal 9 al 22 ottobre - Oggi Roma | Thu, 08 Oct 2026 14:56:16 GMT
+• Weekend a Roma con i bambini: 19 eventi sabato 3 e domenica 4 ottobre 2026 - Roma 03 | Sun, 04 Oct 2026 07:00:00 GMT
+• Via Roma: inizia una nuova storia - Comune di Torino | Fri, 28 Aug 2026 12:04:49 GMT
+• Weekend 25-26-27 settembre: cosa fare a Roma tra storia, cultura e tanti eventi - Roma.Com | Tue, 22 Sep 2026 06:45:04 GMT
+• L’Italia di Domani: incontriamoci a Roma il 14 e 15 novembre (anche in streaming) - Domani | Tue, 03 Nov 2026 08:00:00 GMT
+• Sito Istituzionale | Domenica ecologica, eventi e stop al traffico - Roma Capitale | Mon, 09 Nov 2026 08:00:00 GMT
+• Weekend a Roma: 18 eventi da non perdere sabato 10 e domenica 11 ottobre - RomaToday | Sat, 10 Oct 2026 07:00:00 GMT
+• Torrevecchia – Chef in tour - Oggi Roma | Thu, 24 Sep 2026 11:26:57 GMT
+• Weekend a Roma: 18 eventi da non perdere sabato 3 e domenica 4 ottobre - RomaToday | Sat, 03 Oct 2026 07:00:00 GMT
+== Roma+weekend
+• Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday | Sat, 05 Dec 2026 08:00:00 GMT
+• Sito Istituzionale | Mobilità e trasporti, weekend 5 e 6 dicembre - Roma Capitale | Sun, 06 Dec 2026 13:54:54 GMT
+• Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio - Il Messaggero | Sun, 06 Dec 2026 13:36:53 GMT
+• Weekend di formazione per tecnici di 2° e 3° livello al Centro di Preparazione Olimpica “Giulio Onesti” di Roma - Federscherma | Sun, 06 Dec 2026 08:00:56 GMT
+• Weekend 4-5-6 dicembre: cosa fare a Roma e dintorni tra Più libri più liberi, Patti Smith e i musei gratis - Roma.Com | Fri, 04 Dec 2026 08:00:00 GMT
+• “Giftlandino” arriva a Roma per 3 weekend con 240 artigiani e creativi da tutta Italia - Roma Pop | Sun, 06 Dec 2026 17:19:34 GMT
+• Roma, weekend tra musei gratis, Patti Smith e Natale - Italia Informa | Fri, 04 Dec 2026 03:00:00 GMT
+• Cosa fare a Roma nel weekend 5-8 dicembre, musei gratis e clima - Vivere Roma | Tue, 01 Dec 2026 20:50:29 GMT
+• Eventi a Roma nel weekend dal 4 al 6 dicembre 2026 - RomaWeekend.it | Wed, 02 Dec 2026 18:37:49 GMT
+• Roma, musei gratuiti e mercati animano il weekend del 4-6 dicembre - inITALY | Fri, 04 Dec 2026 23:24:54 GMT
+• Roma e Pisa infiammano il weekend di corse - Corriere dello Sport | Sat, 05 Dec 2026 09:18:10 GMT
+• Charity Café: il weekend dal 4 al 6 dicembre - Oggi Roma | Thu, 03 Dec 2026 13:01:08 GMT
+• Weekend dell'8 dicembre 2026 a Roma: cosa fare in città - Moveo by Telepass | Fri, 04 Dec 2026 07:01:43 GMT
+• Le strade chiuse a Roma sabato 5 e domenica 6 dicembre 2026 - RomaToday | Sun, 06 Dec 2026 16:52:05 GMT
+== Roma+sciopero+trasporti
+• Sciopero a Roma del 4 dicembre, disagi per i trasporti: chiusa la metro A, rallentata la linea B. Guasto alla Metromare: indagini - Corriere Roma | Fri, 04 Dec 2026 15:26:30 GMT
+• Sciopero oggi a Roma, chiuse le metro A e C, corse ridotte sulla B. Disagi per bus e treni - la Repubblica | Fri, 04 Dec 2026 07:39:40 GMT
+• Sciopero mezzi a Roma oggi 4 dicembre: bus, metro, Cotral e treni a rischio. I dettagli - RomaToday | Fri, 04 Dec 2026 05:04:00 GMT
+• Sciopero generale 4 dicembre, Linea A e linea C della metro chiuse a Roma - Radio Globo - Solo le Migliori | Fri, 04 Dec 2026 09:13:04 GMT
+• Sciopero 4 dicembre 2026, bus-metro caos: fasce di garanzia Roma, Milano, Napoli, Torino, Bologna, Palermo. Stop anche ai treni - Il Messaggero | Fri, 04 Dec 2026 21:18:29 GMT
+• Sciopero generale venerdì 4 dicembre a Roma: disagi su scuole, asili, uffici municipali e sanità - RomaToday | Sat, 05 Dec 2026 10:02:52 GMT
+• Sciopero trasporti a Roma domani 4 dicembre: bus, metro, Cotral e treni a rischio - RomaToday | Thu, 03 Dec 2026 13:35:00 GMT
+• Sciopero generale 4 dicembre 2026: metro Roma a rischio - Metropolitana di Roma | Fri, 04 Dec 2026 08:00:00 GMT
+• Sciopero generale del 4 dicembre: a Roma e nel Lazio a rischio bus, metro, treni e aerei - Radio Globo - Solo le Migliori | Fri, 04 Dec 2026 08:00:00 GMT
+• Sito Istituzionale | Sciopero venerdì 4 dicembre, TPL a rischio - Roma Capitale | Sun, 29 Nov 2026 18:25:03 GMT
+• Roma, sciopero dei trasporti: a rischio bus, metro e rete notturna Atac. Ecco le fasce garantite - - Quotidiano La Voce | Fri, 04 Dec 2026 06:31:28 GMT
+• Scioperi mezzi Roma 4 dicembre: gli orari e le fasce di garanzia - La Gazzetta dello Sport | Thu, 03 Dec 2026 15:31:28 GMT
+• Domani sciopero 24 ore dei trasporti USB. Contro il carovita e la guerra, per ripristinare il diritto di sciopero: verso il 12 dicembre Manifestazione Nazionale a Roma - Unione Sindacale di Base | Thu, 03 Dec 2026 12:26:59 GMT
+• Sciopero generale oggi a Roma: stop mezzi Atac, treni e aerei. Orari e fasce garantite - Moveo by Telepass | Fri, 04 Dec 2026 05:02:15 GMT
+== Roma+8+dicembre+cosa+fare
+• Natale 2026, cosa fare a Roma: gli eventi in programma da non perdere - Sky TG24 | Thu, 03 Dec 2026 05:55:04 GMT
+• Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday | Sat, 05 Dec 2026 08:00:00 GMT
+• Cosa fare a Natale a Roma, mercatini, concerti e novità per il 2026 - Idealista | Fri, 04 Dec 2026 16:30:01 GMT
+• Ponte dell’Immacolata: cosa fare e gli eventi da non perdere dal 4 all’8 dicembre - Cosmopolitan | Fri, 04 Dec 2026 08:08:17 GMT
+• Weekend 4-5-6 dicembre: cosa fare a Roma e dintorni tra Più libri più liberi, Patti Smith e i musei gratis - Roma.Com | Fri, 04 Dec 2026 08:00:00 GMT
+• Weekend dell'8 dicembre 2026 a Roma: cosa fare in città - Moveo by Telepass | Fri, 04 Dec 2026 07:01:43 GMT
+• Cosa fare a Roma nel weekend 5-8 dicembre, musei gratis e clima - Vivere Roma | Tue, 01 Dec 2026 08:00:00 GMT
+• Cosa fare a Roma questo weekend con i bambini 5-8 dicembre - Viaggiapiccoli | Wed, 02 Dec 2026 12:08:47 GMT
+• Cosa fare a Roma a dicembre: eventi, Natale e mostre - UniversiNet Magazine | Fri, 04 Dec 2026 05:02:27 GMT
+• Concerti di Natale: quattro giorni di spettacoli in piazza e in diretta streaming - Roma Capitale | Thu, 26 Nov 2026 15:25:26 GMT
+• Cosa fare a Roma (anche gratis) venerdì 4, sabato 5 e domenica 6 dicembre? Dai musei gratuiti al bazaar per sognatori a Testaccio - Il Messaggero | Fri, 04 Dec 2026 07:28:05 GMT
+• Tante idee per il ponte di Sant'Ambrogio e dell'Immacolata 2026: da Milano a Budapest - Dove Viaggi | Wed, 18 Nov 2026 08:00:00 GMT
+• 10 Cose da Fare a Roma a Dicembre 2025: I Migliori Eventi In Città - Secret Roma | Fri, 20 Nov 2026 08:00:00 GMT
+• Natale 2026, cosa fare a Torino: gli eventi in programma da non perdere - Sky TG24 | Fri, 04 Dec 2026 05:13:22 GMT
+> build · deepseek-v4.1-flash-free
+[0m✗ [0m failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://news.google.com/rss/search?q=Giftlandino+Roma&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys
+from xml.etree import ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:8]:
+    print('•',it.findtext('title'),'|',it.findtext('pubDate'))
+    d=it.findtext('description') or ''
+    print('  ',d[:400])
+"
+• GIFTLANDino: il market per i regali di Natale arriva nell'ex marmificio a Ostiense-Marconi - RomaToday | Wed, 02 Dec 2026 09:00:00 GMT
+   <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1WdVhHWXBOd0RZUm5VMHV3MlRNWUxhNHdYc25nMjg4NHYtWnhnYUlRcUlRN1h0SldrOHktU2MyeGJxSlZ1RlBnbV9uakpwaFF5RUNRSUszcVJKbGNmWDJLLWZ6T2Z3MU5yVUtUblJ5OEMwa3RYbXc?oc=5" target="_blank">GIFTLANDino: il market per i regali di Natale arriva nell'ex marmificio a Ostiense-Marconi</a>&nbsp;&nbsp;<font color="#6f6f6f">RomaToday</font>
+• Giftlandino porta laboratori per bambini e creatività a Roma - inITALY | Sat, 05 Dec 2026 08:20:15 GMT
+   <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQVEVXS1ZuRy1ISUprNXNDMzA4SlE5eUpVS2ExM2FJMnhhd3cwZENZNnRDRUpXS1hveVlJYUM5V0RrNzFXM0duYnhMckRXSDBSbVhqc3diWm1uNkYzNGtXR0dUVlJVQ3pRMUJxZDY4RHRJd2twb3pxUVR3Q0lKMXpQOU9zWnRic2FBZWE4a2J0cTJmV2ppNHEzOG5UUXk2TlZ6cUE?oc=5" target="_blank">Giftlandino porta laboratori per bambini e creatività a Roma</a>&nbsp;&nbsp;<font color="#6f6f6f">inITALY</f
+• Roma accende dicembre: luci al Gazometro e mercatini creativi - MetroToday | Sun, 06 Dec 2026 09:16:00 GMT
+   <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPT1ppemtmTWp3cm15YlNBVkVaX2JhOEFOd2hYU3g4dDh3ckNueDZZWFpidHI5aFFPVHhmVnYyYk0yRzAxbDdGY3dTRmNUMm92T3RyUzFmWVdxbUdpdUN4U1d0TU1YRzh4UTd1N1JCa3c3SVhOcEE5bjRjZ1RzQ0s0Z0lGbFFkc1kwdk5z?oc=5" target="_blank">Roma accende dicembre: luci al Gazometro e mercatini creativi</a>&nbsp;&nbsp;<font color="#6f6f6f">MetroToday</font>
+• Roma: la magia del Natale in un ex marmificio del Novecento tra market, live music e laboratori per bambini, ecco Giftlandino - Il Messaggero | Sat, 05 Dec 2026 08:00:29 GMT
+   <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQSzVHSU02aUxaMEM0aFpiTnVkV1FZdkVaYkk0dWJFa1dmR21fT1piakxXMEZJQmhMUWVrNDNIMlp1ZE9aa21sWl9UUXNYVy1sc0k2azhFZDlOVGI0OWpXSnV4ZklDeXJEMnV0ellCRV9Xb3FEMGJxM1dEWlZ1cnVuTmswRzZFaWpLSUVNRWFpSDN4cmM4cFhwalVPVjhWdW9UWGxjcnlxZ1FIWjRIc2Q5S3JyV0ZyV0NOWWlUbFpqR09aeGtVS1htQTFTaHVCQ01ZZnhmUldRTG5RczhfMmFscXRmdHhnUzV0TnfSAeYBQVVfeXFMTnUzcnZSOWdtUkJXUnRNZV
+• Giftlandino porta laboratori e creatività natalizia a Roma - inITALY | Wed, 02 Dec 2026 19:59:36 GMT
+   <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQQ1VFWGMzUXJtcVp3b0dxZHMwNDBEYUxzRWc5WVhsOXo4SVkzU3dXOG9GMzJYMV9lUmYtak55b2l0V0VVUU9tTjljOTFka21JNEtVRnllSVpVTUNfeTVFZWRZUUpDYjhuRVVVZGMtZDlWOXhqVXJjdGRwSmprY1Y1NWxNdHVXMG56U2NJcEhfTnBmQkgtTVVqb1lJSlBRQlU?oc=5" target="_blank">Giftlandino porta laboratori e creatività natalizia a Roma</a>&nbsp;&nbsp;<font color="#6f6f6f">inITALY</font>
+• News Francesco - GIFTLANDino: in arrivo a Opificio Italiacamp il market per fare regali unici - Mescalina.it | Fri, 20 Nov 2026 08:00:00 GMT
+   <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE85eVZocW9uTmhVZlc0aC1RaXNOb3QzbkdTdTNTNWp3d0stTFB0S0ZTTWhpZEY0cEhFTEZ5YjF6NGNOdl91VU5PMmtRc0ZKalpWRm5xUVFMaXZ3RmVxNUZyank4aGNSdmp1?oc=5" target="_blank">News Francesco - GIFTLANDino: in arrivo a Opificio Italiacamp il market per fare regali unici</a>&nbsp;&nbsp;<font color="#6f6f6f">Mescalina.it</font>
+• GIFTLANDino - Vintage Market Roma - RomaToday | Tue, 24 Nov 2026 08:00:00 GMT
+   <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFB5UmNsVXB1SHJObGMtNHNiM1ZqMi1rLUoyaGNxcE5UN2NkZTNQcnpXazc0SnZUMWRuMlRTd2F5WEVXT01vUGs0QWFJdnNaZUg4eU9iRHVfYzBEQWM4ZTVhdWJHamdVU3Z1VlFoTG9QQTJQYmxBa3dkNWtR?oc=5" target="_blank">GIFTLANDino - Vintage Market Roma</a>&nbsp;&nbsp;<font color="#6f6f6f">RomaToday</font>
+• Viterbo lancia “Vorrei” per immaginare il futuro culturale della città - inITALY | Fri, 04 Dec 2026 20:19:35 GMT
+   <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQODZIX3BTOGQ3S0NiOFNFUGpkTjlseEktMjNjc19TdkEyd2FTZmtGN2JaSmw5a21jNGpRRnU0Zmwwbkc1T2czdkNSSFBOalVheTdMZVdsME15SDdCVU5vRUdCMXVoZEdQanJ0V3NRMlk4cHh5bEFRaHExNHBNU1BjY3Bwd2xEMUZTNTRaV2xGazN3YW8wdnhleEJwejNMdWdPNXlyN1VjZ2RYUy1s?oc=5" target="_blank">Viterbo lancia “Vorrei” per immaginare il futuro culturale della città</a>&nbsp;&nbsp;<font col
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://news.google.com/rss/search?q=Roma+eventi&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys
+from xml.etree import ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:12]:
+    print('•',it.findtext('title'),'|',it.findtext('pubDate'))
+    print('  ',it.findtext('link'))
+"
+• Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday | Sat, 05 Dec 2026 08:00:00 GMT
+   https://news.google.com/rss/articles/CBMigwFBVV95cUxOSHZGM0FPc0Y5dVhqWW5qcFA2djFlX1BZQy1tanVROUtTU2hkMXRYVzZZRGZ1RTA4Nzg5U3ZDbzN6Zno1eXp5OFF6ZDVrek5LYWVoU09abmhLM01JSF9oSmltYUlxb1ljaHU1X0lFUlF1bG9SdTJDYzlGYTNwV21rQW9vcw?oc=5
+• Cosa fare a Roma l’8 dicembre 2026: gli eventi per la Festa dell’Immacolata - Fanpage | Sat, 05 Dec 2026 16:00:02 GMT
+   https://news.google.com/rss/articles/CBMiowFBVV95cUxNRjZ3NDFJZ3ZyclNyNU9Ed09LV0JISjdPMVo4UjNCTmpHNEJ5X2w4WGtSZXNDXzR3NXk0SlI4LXJHdjVzWDhuWFRVbms1czRiYnAwa1FwT1EwVmJ6SkZvekhYS1VZYUI4ZzJFRXFpTUNQOWluSFQxVm96Z19FWTJjeE0xX2hfcDlfazcxUW9JZ0d5NmlxR3hnczZtc1Mtb1JFRjE4?oc=5
+• Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio - Il Messaggero | Sun, 06 Dec 2026 13:36:53 GMT
+   https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLXBTQV92UlljMEtJRmxoRzJzcC0wSGFmbXVQZGZ2bHRGTUt6c2lCOWYxSTVlTFRMVTBrX0FOQ3otdkg4RVdFd1owcUx0VWlRQWpuM3g0MjZtY0J5dFZJOHRwaWxjQmw2bVFkUUNQUzA1b3c5TnBycENlaWJEQ0FfT3JfVnpZOVVnTG9iWUxTRXNKTDJTRmpNdkVpMXI2ekkwLU9RM0lQLWRVWFNOaWc4bEc5S3Y3dXJPRGVSREdjSmJsd2_SAbcBQVVfeXFMT0tHMmpXWmh4Mm9Uakxaa2cxdHZiZzV2bVNMTndNYzJFVUR1dzVPSllYajhoNHROcVQzcy1PZjJFR2FMVUJaYXVocTlxWGNWX0FrdFY2bS04eGswb3dwREtlTE9TZ1A3UFZva2pwOFA1Zk14ZkhBTkdjZHVFaGZlQ2hjYzlCYllYd3FudW9BeGNhb0ZZX01GNFVDcTBWWTBWelhiZnRrZF9tb3paM0dKdUtzMzFia2Nn?oc=5
+• Cosa fare a Roma: mostre, eventi e appuntamenti di dicembre - Grazia | Fri, 04 Dec 2026 18:00:00 GMT
+   https://news.google.com/rss/articles/CBMimAFBVV95cUxPYWRKZGFZaGtrQ0FyckppUWt0S2s1RU5VZW5INTVmcHhTUks0b1MwMjlRWXNrR1R2QUx0dndzY0Q5MFVfZWFheUxwODZPU3NQcjlveUR4WHVVNy1yQXBNS1dJVmoybUl2RXkxczRDNW1DTXYyWjVpXzNfdlBtazFLZ20wM0lFTm1uS2tWMUtlTW5VcjNYaExNaQ?oc=5
+• Festa di piazza Navona 2026 con 63 mercatini e decine di eventi. Da quest'anno c'è una grande novità - RomaToday | Sat, 05 Dec 2026 12:56:26 GMT
+   https://news.google.com/rss/articles/CBMifkFVX3lxTFA1OVZ0cHUwLTU4QUhKYjdXRzdKNHl5NGZJU2xTQmJnUUMzWWItYll6VUd4RG9fbUhLWU1xd2x3YUl6NUIxTDNyS2NIQnRfQUdiOTU4OEh0UWE5VmlXaEVCaENfcEdSZG5XUWN0c3hpRWE4TFEzaGJhZUsyVmpIdw?oc=5
+• Grandi eventi, Roma da record e Gualtieri punta al palazzetto da 20mila posti. A breve il bando per la costruzione - RomaToday | Sat, 05 Dec 2026 10:45:28 GMT
+   https://news.google.com/rss/articles/CBMiggFBVV95cUxNTEJubDFJRzQwSFhqQW0tQk5XTjZDdEduMVRIeVhYNlN1ZXc1VUxaSzFGLTRVaWhCQzBLRmxhbEhTa3JIQ1V3SXdiQkRYN1pOLXJGOXU0NjM1WHpWUzF3R1hmQkV5dEkyejMtTU1CenR5WU5DX1ctRWJLLWZLMFpQT2JB?oc=5
+• Natale all'Auditorium Parco della Musica: un mese di concerti e spettacoli gratuiti - RomaToday | Thu, 03 Dec 2026 12:13:00 GMT
+   https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ3pnUXByVXZzbUhjQXhzcks4ZG5Xb29rM3ZFMkVsV1pxRHZCUy1wUmJBOXpUNG1rWVRKZ0s1ZEY3bjhPakJsSnpfSVVpalBtLVlzb1djVzcxTHg2LTJ6WWdfbXBhelNKalVMSGtqMEFPNWo2eHZfV0lOMlR3SGVhdHZvdzJCOW93T3lv?oc=5
+• Natale a Roma tra spettacoli, laboratori e musica: gli appuntamenti di dicembre per tutta la famiglia - RomaToday | Fri, 04 Dec 2026 08:00:00 GMT
+   https://news.google.com/rss/articles/CBMif0FVX3lxTE51WXhScFNEaFFSYXh4QnZ3X0swUFdrMDBfdU85aGxEY3RzRGFjTktjeXpYYlpNQ1R4aVNHMzBRQ2hRb09HdlpOQ0FvMTRZSklWc18weWI2SzN4NHM2ZTdvN013U1V0V1N6UTlDeFVEV0haWjJKSFQ2eDM4MXplVWs?oc=5
+• Accensione dell'Albero di Natale all'Auditorium Parco della Musica - RomaToday | Sun, 06 Dec 2026 16:29:46 GMT
+   https://news.google.com/rss/articles/CBMikgFBVV95cUxOa2JWQlZCczBNUmZBVEFWWVR5NFRrT3ZCM0JwN2pZX3B0VnU3OUVPMEpscUJXYWtOQ3RNM1hfdUJBV2hyRjk2bkhhSk93TVlYSTZHN1FkMDFMYUlCMzVQX3RnMC1zR3lJQnVmX08wU3B6LUhxeVJUXzJVdnE5SEdHYzhISTBxeUhta0JpamllNWFydw?oc=5
+• Sito Istituzionale | Municipio IX. Natale all'Eur, tutti gli eventi - Roma Capitale | Mon, 16 Nov 2026 08:00:00 GMT
+   https://news.google.com/rss/articles/CBMie0FVX3lxTE9HeVIxdkdNTTYxcWZGeXZweVBqNk5KWDJRYXQwVTZhdWRiQ055T3ZiZGhJNmczU2NrbUJjc0w2cEVHRjZHWWtGMmZVaUY3anZCeVZkVUFHdTBUYnFLNmUzZ21OaWVsRHlha1U2TWlNa3A5OWtlWFFuVVM3SQ?oc=5
+• Natale 2026, cosa fare a Roma: gli eventi in programma da non perdere - Sky TG24 | Thu, 03 Dec 2026 05:55:04 GMT
+   https://news.google.com/rss/articles/CBMic0FVX3lxTE9MWHQ3UEEyU1lWUGZGaDVaSHVFc2I5eEpBenJtTTBkb0xFSkZ3djdSQ0x3eXVtamk2cXA0Yl83TTZhRDdhSWkxbmxxY1c4ZWJMUTA5N1lfSXdENWR3UXNmYU9QcXliOVdjOENUVnRPRzVGd0U?oc=5
+• Eventi di Natale, via Roma chiusa al traffico - Chioggia Notizie | Sun, 06 Dec 2026 17:00:00 GMT
+   https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUHhQUDJoOVRRYkFGRE5FcW1BQVVmMVlobERWVVd6M2ZhbTQ5Z1dPU2NOQkdOQUJlTWVhM0Zrdnd1clBDRm9NREFDWjREaVU3MEt1YlhDRGtMZ25YQjVQYjBob2t0TFZMUUNTeUVrWWJxdWpob1V3REZ3WFpQMXdDTzRIZ1VDTXhPanlSUi1SR2ZzcXVNVG4xWHBWRmNNakJ4VUIwWDVibFNSd2c?oc=5
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://news.google.com/rss/articles/CBMidkFVX3lxTE1WdVhHWXBOd0RZUm5VMHV3MlRNWUxhNHdYc25nMjg4NHYtWnhnYUlRcUlRN1h0SldrOHktU2MyeGJxSlZ1RlBnbV9uakpwaFF5RUNRSUszcVJKbGNmWDJLLWZ6T2Z3MU5yVUtUblJ5OEMwa3RYbXc?oc=5 
+[0m◈ [0mWeb Search via Parallel "GIFTLANDino Roma Opificio Italiacamp Ostiense date orari weekend dicembre 2026" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel ""Roma Città Aperta" festival scacchi Andrea Delogu dicembre 2026 programma gratis" 
+[0m◈ [0mWeb Search via Parallel "Roma 12 dicembre 2026 manifestazione nazionale USB sciopero trasporti corteo" 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWeb Search via Parallel "Roma 8 dicembre 2026 eventi Immacolata cosa fare gratis concerti mercatini" failed
+[91m[1mError: [0mUnable to search the web for Roma 8 dicembre 2026 eventi Immacolata cosa fare gratis concerti mercatini
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -il "Unique Market\|Giftland\|Fusolab\|Ficus al Massimo\|Blasi\|Navona" content/extra/*.md | tail -20
+content/extra/2026-11-10-events.md
+content/extra/2026-11-21-rome-weekend-parade-fl1.md
+content/extra/2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+content/extra/2026-11-29-rome-strike-free-museums-navona.md
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md
+content/extra/2026-12-01-rome-irpef-villa-lante-parco-bird.md
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWeb Search via Parallel ""8 dicembre" Roma 2026 eventi Immacolata musei aperti concerti piazza" failed
+[91m[1mError: [0mUnable to search the web for "8 dicembre" Roma 2026 eventi Immacolata musei aperti concerti piazza
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -in "Unique Market\|Giftland\|Fusolab\|Ficus al Massimo\|Blasi\|Navona" content/extra/*.md | tail -20
+content/extra/2026-11-24-rome-parking-free-museums-chocolate-ensemble.md:26:Де: Fusolab, viale della Bella Villa 96, квартал Alessandrino.
+content/extra/2026-11-24-rome-parking-free-museums-chocolate-ensemble.md:27:Вхід вільний; бронювання не обов'язкове, але рекомендоване на сайті fusolab.net.
+content/extra/2026-11-24-rome-parking-free-museums-chocolate-ensemble.md:31:**Коротко:** резидентам — міські музеї безкоштовно цілий рік, без residenza — MIC Card за 5 €; парковка в центрі — 35 хвилин і 1,05 €/год на синіх зонах; 27–29.11 — Roma Chocolate; 28–29.11 — Ensemble! у Fusolab; 6.12 — безкоштовна перша неділя в державних музеях.
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md:34:Вхід вільний. Як дістатися: пішки від Piazza Navona або Largo di Torre Argentina; найближче метро — Spagna (лінія A), далі 15 хвилин пішки. У залі прохолодно й тихо — гарний варіант на дощовий день.
+content/extra/2026-11-29-rome-strike-free-museums-navona.md:35:**🎄 З 1 грудня: ярмарок на piazza Navona**
+content/extra/2026-11-29-rome-strike-free-museums-navona.md:36:За міським календарем різдвяний ярмарок на piazza Navona та piazza Mazzini працює з 1 грудня до 6 січня. Вхід вільний: дерев'яні будиночки з солодощами, прикрасами, іграшками й ремеслом, а 6 січня тут традиційно з'являється Бефана.
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md:3:Довгий вікенд 5–8 грудня у Римі — це не лише платні концерти й великі виставки. Поруч із ними працює кілька безкоштовних речей, на які варто звернути увагу: розмова про рок у Teatro Palladium, дитячий ярмарок і маркет подарунків до 50 € у Fusolab, різдвяний маркет в Ostiense і дводенний фестиваль укулеле. Ось як спланувати суботу й неділю, не витративши зайвого.
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md:10:**🧸 Субота й неділя 5–6 грудня, 10:00–19:30 — Bamboom! у Fusolab**
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md:11:Fusolab на viale della Bella Villa 96 (метро C Alessandrino) перетворюється на маленьке містечко для дітей і батьків: 14 незалежних видавництв із книжками для віку 0–16, настільні ігри, простір LEGO, кінозал із попкорном, аквагрим, цукрова вата й майстерні.
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md:13:Вхід безкоштовний, але квиток треба взяти заздалегідь на fusolab.net/biglietti — кількість місць обмежена. Майстерні та вистави теж безкоштовні, вони йдуть у межах проєкту BLA BLA LAB. У суботу працює ярмарок книжок і ігор, у неділю — більше вистав і майстерень для найменших. Зручно, що все під дахом: погода на вихідні буде холодною.
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md:16:У тому ж Fusolab, на першому поверсі, працює FRA — Fiera del Regalo Accessibile. Дати: 5, 6, 7, 8, 12, 13, 19 і 20 грудня, з 10:00 до 20:00. Вхід вільний, бронювання безкоштовного квитка — на fusolab.net/biglietti.
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md:36:У п'ятницю 24 години не працюють Atac (метро, автобуси, трамваї), Cotral, Metromare і Roma–Nord. Гарантовані вікна — до 08:30 і з 17:00 до 20:00. Якщо в п'ятницю треба в аеропорт, закладайте запас і майте запасний план: Leonardo Express — це Trenitalia, він теж під загрозою. Деталі ми писали окремо: ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md:43:Джерела: RomaToday (23.11 — Palladium, 2.12, вхід вільний; 25.11 — Bamboom, Fusolab; 30.11 — Unique Market, три вікенди; 6.12 — Ukulele Festival), Romeing (25.11 — Unique Mkt: 5–6, 12–13, 19–20.12, via del Porto Fluviale 35, сб 11:00–20:00, нд 10:00–19:30, добровільний внесок), fusolab.net (Bamboom і FRA': дати, години, безкоштовний квиток, адреса, паркінг), teatropalladium.uniroma3.it (2.12, 18:30, вхід вільний до заповнення залу), caragarbatella.it і tag24.it (програма Ukulele Festival, адреси, безкоштовний вхід із добровільним внеском), Open-Meteo (прогноз 30.11–7.12).
+content/extra/2026-12-01-rome-irpef-villa-lante-parco-bird.md:47:Практично: передсвятковий Рим буде людно, і один новий потяг ситуацію не переверне. Нагадування на п'ятницю 4 грудня: 24-годинний страйк Atac, Cotral, Metromare і Roma–Nord, гарантовані вікна — до 08:30 і з 17:00 до 20:00. Деталі ми писали окремо: ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:46:У п'ятницю 4 грудня — 24-годинний страйк Atac, Cotral, Metromare і Roma–Nord. Гарантовані вікна — до 08:30 і з 17:00 до 20:00, решту часу можливі скасування. Trenitalia та Italo страйкують з 21:00 3 грудня до 21:00 4 грудня; Leonardo Express теж під загрозою. Якщо в п'ятницю треба в аеропорт — закладайте запас. Деталі: ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md:6:Chanel показує в Римі колекцію Métiers d'Art 2027 — другу під керівництвом Матьє Блазі. За документами міста, подіум стоятиме в Palazzo Farnese, резиденції посольства Франції, а моделі готуватимуться в Palazzo Alberini біля piazza Navona. Тобто весь вечір — навколо Campo de' Fiori, corso Vittorio і Navona.
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:41:**🧒 Bamboom! у Fusolab — безкоштовний вікенд для дітей**
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:42:5 і 6 грудня з 10:00 до 19:30 у Fusolab (viale della Bella Villa 96, Casilino) працює «маленький ярмарок для маленьких шибеників»: майстерні з дерева, робототехніки й LEGO, шовкографія, шиття, комікси, настільні й рольові ігри, ретроігри, аквагрим, кіно з попкорном і маркет хендмейду.
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:55:**Коротко:** п'ятниця 4.12 — загальний страйк; Atac, приватні перевізники й Cotral їздять до 8:30 і 17:00–20:00; частина метростанцій може бути закрита; регіональні потяги — 6:00–9:00 і 18:00–21:00; ясла й дитсадки 0–6 не гарантують занять, харчування й транспорту; заплановані візити в ASL можуть скасувати. З 5.12 — Luna P'Art у Museo del Genio (Lungotevere della Vittoria 31, вт–пт 10–19, сб–нд 10–20, пн закрито, квитки на Fever). З 4.12 — Art is Light на Gazometro (via del Commercio 9/11, з 17:00 до 9.01, квитки Boxol). 5–6.12 — Bamboom! у Fusolab, вхід вільний, майстерні за броню. 5–6.12 — Fiera del Panettone, Hotel Cristoforo Colombo, 10–20, вхід вільний. Платно, якщо хочеться сцени: «Лускунчик» у Brancaccio (4–5.12 о 20:30, 6.12 о 16:00, від 32 €) і Патті Сміт в Auditorium 6.12. Синоптики обіцяють нову хвилю холоду до Іммаколати — можливий навіть сніг, тож стежте за прогнозом.
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:57:Джерела: Roma Capitale (29.11 — офіційне повідомлення про страйк 4.12: 24 години, Atac, приватні перевізники, Cotral із Metromare й Roma Nord, гарантія до 8:30 і 17–20, нічні лінії, Clicbus, доступність станцій, квиткові каси, паркінги, bike box), RomaToday (3.12 — деталі страйку, потяги FS із 21:00 3.12, регіональні вікна 6–9 і 18–21; 3.12 — школи, ясла 0–6, муніципальні послуги, ASL Roma 1, пожежники 9–13; 3.12 — огляд 22 подій вихідних), Radio Roma (3.12 — Usi 1912, Unicobas, перелік постраждалих служб), Museo del Genio та RomaToday (5.12.2026–25.04.2027, Lungotevere della Vittoria 31, 100 робіт, 16 митців, 13 просторів, години, квитки Fever), iMusei di Roma (тривалість візиту, пільги, безкоштовний вхід 0–3), Art is Light і Live Official Rome (4.12.2026–9.01.2027, via del Commercio 9/11, 80 000 м², 60+ робіт, 20+ митців, Luxometro, ковзанка Пістолетто, відкриття о 17:00, квитки Boxol), RomaToday (Bamboom! 5–6.12, Fusolab, viale della Bella Villa 96, 10–19:30, вільний вхід, бронювання, телефон), Ostia TV і Radio Roma (XIX Fiera del Panettone e del Pandoro, Hotel Cristoforo Colombo, via Cristoforo Colombo 710, 5–6.12, 10–20, вільний вхід, нагороди, QR-голосування), Teatro Brancaccio (4–6.12, via Merulana 244, 20:30 і 16:00, квитки), Il Messaggero (3.12 — нова хвиля холоду, можливий сніг на Іммаколату, ординанс Гуальтьєрі).
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.fanpage.it/roma/cosa-fare-a-roma-l8-dicembre-2026-gli-eventi-per-la-festa-dellimmacolata/ failed
+[91m[1mError: [0mStatusCode: non 2xx status code (403 GET https://www.fanpage.it/roma/cosa-fare-a-roma-l8-dicembre-2026-gli-eventi-per-la-festa-dellimmacolata/)
+[0m$ [0mcurl -s "https://api.open-meteo.com/v1/forecast?latitude=41.893&longitude=12.482&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe/Rome&start_date=2026-12-07&end_date=2026-12-14" | python3 -m json.tool
+{
+    "latitude": 41.923637,
+    "longitude": 12.477454,
+    "generationtime_ms": 0.28526782989501953,
+    "utc_offset_seconds": 3600,
+    "timezone": "Europe/Rome",
+    "timezone_abbreviation": "GMT+1",
+    "elevation": 30.0,
+    "daily_units": {
+        "time": "iso8601",
+        "weather_code": "wmo code",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "precipitation_probability_max": "%"
+    },
+    "daily": {
+        "time": [
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13",
+            "2026-12-14"
+        ],
+        "weather_code": [
+            3,
+            2,
+            3,
+            45,
+            45,
+            2,
+            0,
+            3
+        ],
+        "temperature_2m_max": [
+            11.4,
+            10.9,
+            9.5,
+            14.3,
+            13.2,
+            10.6,
+            9.1,
+            10.6
+        ],
+        "temperature_2m_min": [
+            2.3,
+            0.6,
+            0.7,
+            4.0,
+            2.2,
+            2.1,
+            -0.4,
+            1.3
+        ],
+        "precipitation_probability_max": [
+            0,
+            0,
+            36,
+            27,
+            13,
+            13,
+            5,
+            17
+        ]
+    }
+}
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel "Roma mobilità trasporti weekend 12 13 dicembre 2026 metro ZTL Natale" 
+[0m◈ [0mWeb Search via Parallel "Roma domeniche ecologiche dicembre 2026 calendario Fascia Verde 13 dicembre" 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel ""Natale in tour" Lazio 2026 treni Cotral gratis 16 25 anni dall'8 dicembre come funziona" 
+[0m◈ [0mWeb Search via Parallel "Ficus al Massimo Garum Museo della cucina Roma 7 8 dicembre 2026 orari ingresso" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -in "EUR\|Auditorium\|Christmas World\|Orto botanico\|Garden\|Fusolab\|Navona" content/extra/2026-12-0*.md | grep -v "Джерела" | head -40
+content/extra/2026-12-01-rome-irpef-villa-lante-parco-bird.md:6:У понеділок 30 листопада мер Роберто Гуальтєрі представив п'ятий «Rapporto alla città» — звіт за п'ять років — в Auditorium Parco della Musica. Головна практична новина: після виходу міста з-під комісарського управління боргом Рим може знизити муніципальну надбавку до Irpef.
+content/extra/2026-12-01-rome-irpef-villa-lante-parco-bird.md:47:Практично: передсвятковий Рим буде людно, і один новий потяг ситуацію не переверне. Нагадування на п'ятницю 4 грудня: 24-годинний страйк Atac, Cotral, Metromare і Roma–Nord, гарантовані вікна — до 08:30 і з 17:00 до 20:00. Деталі ми писали окремо: ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:1:🎄 **Рим, 2–8 грудня: CIE без черг, безкоштовний EUR і останній Тиціан**
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:3:Довгий вікенд 5–8 грудня в Римі — це безкоштовний різдвяний город на озері EUR, два дні запису на електронне посвідчення, останній тиждень Тиціана в Galleria Borghese і безкоштовний ярмарок на Aurelia. На завтра — «Лускунчик» у Teatro Nazionale. Додаємо транспорт: страйк у п'ятницю і безкоштовний проїзд для 16–25 з 8 грудня.
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:24:**🎄 Natale all'EUR: вхід вільний, працює щодня**
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:25:Між viale America і viale Oceania, навколо озера в EUR, до 10 січня працює один із найбільших безкоштовних різдвяних городів Риму. Години — щодня 10:00–23:00, вхід без квитка.
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:29:Як дістатися: метро B до EUR Palasport або EUR Fermi, далі 5–10 хвилин пішки. У будні після 20:00 значно спокійніше, ніж у суботу ввечері. 8 грудня обіцяють урочисте відкриття з більшою програмою — саме тоді буде найбільше людей.
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:46:У п'ятницю 4 грудня — 24-годинний страйк Atac, Cotral, Metromare і Roma–Nord. Гарантовані вікна — до 08:30 і з 17:00 до 20:00, решту часу можливі скасування. Trenitalia та Italo страйкують з 21:00 3 грудня до 21:00 4 грудня; Leonardo Express теж під загрозою. Якщо в п'ятницю треба в аеропорт — закладайте запас. Деталі: ucrainiroma.it/posts/2026-11-29-rome-strike-free-museums-navona.html
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:51:Тиждень сухий і холодний: удень 9–12 °C, уночі з 3 по 8 грудня від 0 до −2 °C. Уранці можливі туман та іній на машинах. Дощ у прогнозі лише з 9 грудня. Для вечірніх прогулянок на EUR і ярмарків під відкритим небом це означає теплий одяг і термос.
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md:53:**Коротко:** 2 і 3 грудня о 19:00 — «Лускунчик» у Teatro Nazionale. 5–6 грудня — open day CIE, запис з 9:00 п'ятниці 4.12 на prenotazionicie.interno.gov.it. Natale all'EUR — безкоштовний вхід щодня 10:00–23:00, колесо 12 €. До 8 грудня — Тиціан у Galleria Borghese, бронювання обов'язкове. 5–6 грудня — безкоштовний Caro Mercato на Aurelia. 4 грудня — страйк транспорту, гарантія до 8:30 і 17:00–20:00. З 8 грудня — безкоштовний проїзд для 16–25 із «Bella X Noi». Ночами до −2 °C.
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md:6:Chanel показує в Римі колекцію Métiers d'Art 2027 — другу під керівництвом Матьє Блазі. За документами міста, подіум стоятиме в Palazzo Farnese, резиденції посольства Франції, а моделі готуватимуться в Palazzo Alberini біля piazza Navona. Тобто весь вечір — навколо Campo de' Fiori, corso Vittorio і Navona.
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md:15:Хто може їздити: електро та гібриди, авто на GPL або метані від Euro 3, бензинові Euro 6, чотиритактні мопеди від Euro 2 і мотоцикли від Euro 3. Також поліція, швидка, пожежні, комунальні служби, таксі й NCC, car sharing, авто зі знаком для людей з інвалідністю, лікарі на викликах. Решта — паркується.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:53:**🎡 Luneur Park: «Natale dei Desideri» до 6 січня, подовжені дні 5–8 грудня**
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:54:Парк розваг в EUR працює у різдвяному режимі: щовихідних 10:00–18:00, а на «понте» Іммаколати — щодня з 5 до 8 грудня. З 26 грудня до 6 січня — щодня.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:58:19 грудня — ексклюзивне шоу Ninna & Matti: два виступи, о 12:00 і 15:00, після кожного — meet & greet. Квитки й точні години — на luneurpark.it. Для родин з дітьми 4–10 років це найпростіший варіант на дощовий чи холодний день: усе в одному місці, без потреби щось планувати на цілий день.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:63:Хор працює в чотирьох «станціях» — Tor Bella Monaca, Tiburtino, Quarticciolo і Parioli. Понад сто дітей із початкових шкіл уже займаються; перший публічний виступ — у середу 6 січня у фойє Auditorium Parco della Musica, у межах різдвяної програми. Диригенти — Франческа Ріні, Массімо Сіджилло Массара та іранка Хосна Парса; метод — венесуельська система Абреу, коли діти вчаться співати разом дуже швидко.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:65:Проєкт роблять Fondazione Musica per Roma і Fondazione Teatro dell'Opera di Roma за підтримки Banca del Fucino. Як долучитися — деталі на auditorium.com; заняття вже тривають, тож краще писати зараз, а не чекати січня.
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md:70:**Коротко:** з 5.12 до 6.01 — Free1 (Termini–largo Chigi, кожні 10 хв, 9–21), Free2 (Partigiani–largo Chigi, кожні 13 хв, 9–21), лінія 100 (Villa Borghese, 9–20). Christmas Mobility Pass — 10 € на 17 святкових днів, з безкоштовними паркінгами перехоплення; не діє в Cotral і потягах. ZTL Centro Storico і Tridente — 7–26.12, 6:30–20:00 щодня, крім 25.12. Метро підсилене по святкових суботах і святах; 8.12 — до 1:30. 24.12 транспорт до 21:00, 25.12 — 8:30–13:00 і 16:30–21:00, 31.12 — метро до 2:30. Eduscopio: Tasso і Righi — перші серед класичних і наукових ліцеїв Риму. Мунарі в Casina di Raffaello — 5.12–9.05.2027, безкоштовна гра-екскурсія 5.12 о 11:30 і 12:15 (бронь 060608). Luneur Park — до 6.01, 5–8.12 щодня. Cantamondo — безкоштовний хор для дітей 8–11, дебют 6.01 в Auditorium. Ночами до −2 °C, без дощу.
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:41:**🧒 Bamboom! у Fusolab — безкоштовний вікенд для дітей**
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:42:5 і 6 грудня з 10:00 до 19:30 у Fusolab (viale della Bella Villa 96, Casilino) працює «маленький ярмарок для маленьких шибеників»: майстерні з дерева, робототехніки й LEGO, шовкографія, шиття, комікси, настільні й рольові ігри, ретроігри, аквагрим, кіно з попкорном і маркет хендмейду.
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:48:**🥂 Fiera del Panettone e del Pandoro — безкоштовний вхід в EUR**
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:49:5 і 6 грудня з 10:00 до 20:00 в Hotel Cristoforo Colombo (via Cristoforo Colombo 710, EUR) проходить 19-та національна виставка панетоне й пандоро. Вхід вільний: можна дегустувати й купувати панетоне та пандоро від пекарів за помірними цінами.
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:55:**Коротко:** п'ятниця 4.12 — загальний страйк; Atac, приватні перевізники й Cotral їздять до 8:30 і 17:00–20:00; частина метростанцій може бути закрита; регіональні потяги — 6:00–9:00 і 18:00–21:00; ясла й дитсадки 0–6 не гарантують занять, харчування й транспорту; заплановані візити в ASL можуть скасувати. З 5.12 — Luna P'Art у Museo del Genio (Lungotevere della Vittoria 31, вт–пт 10–19, сб–нд 10–20, пн закрито, квитки на Fever). З 4.12 — Art is Light на Gazometro (via del Commercio 9/11, з 17:00 до 9.01, квитки Boxol). 5–6.12 — Bamboom! у Fusolab, вхід вільний, майстерні за броню. 5–6.12 — Fiera del Panettone, Hotel Cristoforo Colombo, 10–20, вхід вільний. Платно, якщо хочеться сцени: «Лускунчик» у Brancaccio (4–5.12 о 20:30, 6.12 о 16:00, від 32 €) і Патті Сміт в Auditorium 6.12. Синоптики обіцяють нову хвилю холоду до Іммаколати — можливий навіть сніг, тож стежте за прогнозом.
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:3:На вихідних Рим віддає муніципальні музеї безкоштовно, двічі за неділю закриває Fascia Verde для авто і кличе на площу дель Пополо на безкоштовний концерт. Плюс — ялинка в Auditorium, різдвяні шатли й перший справжній холод. Ось як спланувати суботу й неділю.
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:32:**🎄 Неділя 18:00 — ялинка в Auditorium і безкоштовний госпел**
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:33:6 грудня о 18:00 у Cavea Auditorium Parco della Musica запалюють велику ялинку. На відкриття безкоштовно виступить госпел-хор The Sweet Inspirations, а з 6 грудня до 6 січня працює Auditorium Christmas Lights — світловий маршрут у Giardini Pensili і відеомепінг на куполі Sala Sinopoli.
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:47:• Неділя 6.12, 18:00 — ялинка в Auditorium і безкоштовний госпел The Sweet Inspirations.
+content/extra/2026-12-06-rome-adams-belvedere-artigiano.md:45:6 грудня — друга екологічна неділя сезону. У зоні Fascia Verde приватні авто не їздять з 7:30 до 12:30 і з 17:30 до 20:30. Винятки — електромобілі й гібриди, GPL і метан від Euro 3, бензин Euro 6, автомобілі людей з інвалідністю та каршеринг. Найпростіше — залишити машину за межами зони й пересісти на метро або безкоштовні шатли Free1 і Free2 (9:00–21:00).
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romacittaperta.com/ 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/eventi/natale-auditorium-parco-della-musica-2026-programma.html 
+[0m✗ [0mWeb Search via Parallel "Natale all'Auditorium Parco della Musica 2026 concerti gratuiti programma dicembre Cavea" failed
+[91m[1mError: [0mUnable to search the web for Natale all'Auditorium Parco della Musica 2026 concerti gratuiti programma dicembre Cavea
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/eventi/camion-natale-lego-roma-quando.html 
+[0m% [0mWebFetch https://www.romatoday.it/eventi/apertura-straordinaria-monte-testaccio-13-dicembre-2026.html 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 1,120p automation/site.py
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+
+STEPS = {
+    "uk": [
+        ("1", "Відкрийте канал", "Натисніть кнопку «Відкрити в Telegram» — канал публічний, читати можна без акаунта у вебверсії."),
+        ("2", "Підпишіться", "Один дайджест на тиждень. Нічого зайвого: лише те, що стосується життя в Римі."),
+        ("3", "Повертайтеся", "Якщо загубили пост — усі матеріали зібрані на цьому сайті."),
+    ],
+    "it": [
+        ("1", "Apri il canale", "Premi «Apri in Telegram»: il canale è pubblico, si legge anche senza account nella versione web."),
+        ("2", "Iscriviti", "Un digest a settimana. Niente di superfluo: solo ciò che riguarda la vita a Roma."),
+        ("3", "Torna quando vuoi", "Se hai perso un post, tutti i materiali sono raccolti su questo sito."),
+    ],
+}
+
+FAQ = {
+    "uk": [
+        ("Це офіційний канал?", "Ні. Це незалежний дайджест для українців, які нещодавно переїхали до Риму. Ми не установа й не посередник."),
+        ("Скільки коштує підписка?", "Нічого. Канал безкоштовний, без реклами й без платних підписок."),
+        ("Звідки беруться новини?", "З відкритих джерел: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano та офіційних сайтів."),
+        ("Чи можна писати вам?", "Так, у коментарях під постами. Питання й пропозиції допомагають робити дайджест кориснішим."),
+    ],
+    "it": [
+        ("È un canale ufficiale?", "No. È un digest indipendente per gli ucraini arrivati da poco a Roma. Non siamo un ente né un intermediario."),
+        ("Quanto costa l'iscrizione?", "Niente. Il canale è gratuito, senza pubblicità e senza abbonamenti."),
+        ("Da dove arrivano le notizie?", "Da fonti aperte: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano e siti istituzionali."),
+        ("Si può scrivervi?", "Sì, nei commenti sotto i post. Domande e proposte aiutano a rendere il digest più utile."),
+    ],
+}
+
+TEXT = {
+    "uk": {
+        "badge": "🇺🇦🇮🇹 Телеграм-канал для українців у Римі",
+        "h1": "Рим для своїх — щотижневий дайджест для українців у Римі",
+        "lead": "Події, транспорт, житло, робота, здоров'я й безпека. Коротко, з джерелами, без паніки. Для тих, хто нещодавно переїхав до Риму або вже живе тут.",
+        "cta": "Відкрити в Telegram →",
+        "cta2": "Останні пости",
+        "meta": ["📅 Один дайджест на тиждень", "🔗 Джерела в кожному пості", "🆓 Безкоштовно"],
+        "topics_h2": "Що всередині",
+        "topics_sub": "Шість рубрик, які закривають перші місяці життя в Римі.",
+        "posts_h2": "Останні пости",
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 1,60p covers/generate.py && echo ---- && grep -n "2026-12" covers/generate.py | tail -20
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+----
+325:        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+334:        "file": "2026-12-01-rome-weekend-cie-eur-tiziano",
+343:        "file": "2026-12-02-rome-chanel-eco-natale-castel",
+352:        "file": "2026-12-02-rome-weekend-terra-chiamo-goethe-presepe",
+361:        "file": "2026-12-03-rome-natale-mobilita-scuole-munari",
+370:        "file": "2026-12-03-rome-weekend-strike-lunapart-gazometro",
+379:        "file": "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday",
+388:        "file": "2026-12-05-rome-ponte-immacolata-sette-sale",
+397:        "file": "2026-12-06-rome-adams-belvedere-artigiano",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 320,420p covers/generate.py
+"date": "2–6 ГРУДНЯ",
+        "accent": "#FFB86B",
+        "icon": "wheel",
+    },
+    {
+        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["ПОДАТКИ", "І ПАРК НА ТИБРІ"],
+        "sub": "Villa Lante gratis · Bird їде · метро B",
+        "date": "1 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-12-01-rome-weekend-cie-eur-tiziano",
+        "kicker": "ВИХІДНІ 5–8 ГРУДНЯ",
+        "title": ["CIE, EUR", "І ТИЦІАН"],
+        "sub": "Лускунчик · ярмарок · страйк 4.12",
+        "date": "2–8 ГРУДНЯ 2026",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-02-rome-chanel-eco-natale-castel",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["CHANEL І", "ЕКО-НЕДІЛЯ"],
+        "sub": "безкоштовні свята · Castel · Roma Nord",
+        "date": "2 ГРУДНЯ 2026",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-02-rome-weekend-terra-chiamo-goethe-presepe",
+        "kicker": "ВИХІДНІ 5–6 ГРУДНЯ",
+        "title": ["РИМ НА", "ВИХІДНІ"],
+        "sub": "La Terra chiamò · Goethe · вертеп · страйк",
+        "date": "3–6 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-03-rome-natale-mobilita-scuole-munari",
+        "kicker": "РИМ З 5 ГРУДНЯ",
+        "title": ["ПЛАН", "НАТАЛЕ"],
+        "sub": "безкоштовні шатли · ZTL · школи · Мунарі",
+        "date": "3 ГРУДНЯ 2026",
+        "accent": "#6EC1FF",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-12-03-rome-weekend-strike-lunapart-gazometro",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["СТРАЙК", "І POP ART"],
+        "sub": "Luna P'Art · Art is Light · безкоштовні ярмарки",
+        "date": "4–6 ГРУДНЯ 2026",
+        "accent": "#F0A868",
+        "icon": "frame",
+    },
+    {
+        "file": "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["МУЗЕЇ", "Й КОНЦЕРТ"],
+        "sub": "безкоштовні музеї · Еліза · еко-неділя · холод",
+        "date": "5–6 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "frame",
+    },
+    {
+        "file": "2026-12-05-rome-ponte-immacolata-sette-sale",
+        "kicker": "ДОВГІ ВИХІДНІ",
+        "title": ["РИМ ДО", "ІММАКОЛАТИ"],
+        "sub": "Sette Sale · Art is Light · 8 грудня",
+        "date": "6–8 ГРУДНЯ 2026",
+        "accent": "#8FD3FF",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-06-rome-adams-belvedere-artigiano",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["ADAMS", "І ЯРМАРОК"],
+        "sub": "WeGil · Belvedere · Mercato Centrale · Ostia",
+        "date": "6 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+    if kind == "wheel":
+        spokes = []
+        for angle in range(0, 360, 45):
+            import math
+            a = math.radians(angle)
+            x = cx + 74 * math.cos(a)
+            y = cy + 74 * math.sin(a)
+            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "EXTRA\|def parse\|title" automation/site.py | sed -n 1,60p
+34:EXTRA = ROOT / "content/extra"
+138:        "title_index": "Рим для своїх — телеграм-канал для українців у Римі",
+168:        "title_index": "Ucraini a Roma — eventi, trasporti, casa e lavoro | Rim per i nostri",
+186:    return {path.stem for path in EXTRA.glob("*.md")}
+295:        "title": first_line(text),
+299:        "title_it": first_line(text_it) if text_it else "",
+310:    for path in sorted(EXTRA.glob("*.md")):
+401:    title: str,
+429:<title>{esc(title)}</title>
+434:<meta property="og:title" content="{esc(title)}">
+440:<meta name="twitter:title" content="{esc(title)}">
+443:<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME[lang])}" href="{SITE_URL}/rss.xml">
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+518:    <h3><a href="{(p['url'] if lang == 'uk' else p['url_it'])}">{esc(p['title'] if lang == 'uk' else p['title_it'])}</a></h3>
+529:  <h3>{esc(title)}</h3>
+532:        for icon, title, text in TOPICS[lang]
+538:  <h3>{esc(title)}</h3>
+541:        for n, title, text in STEPS[lang]
+558:                "name": p["title"] if lang == "uk" else p["title_it"],
+656:        t["title_index"],
+672:    title = post["title_it"] if it else post["title"]
+678:    post_title = lambda p: p["title_it"] if it else p["title"]
+682:        pager.append(f'<a href="{post_url(prev)}">← {esc(post_title(prev))}</a>')
+686:        pager.append(f'<a href="{post_url(nxt)}">{esc(post_title(nxt))} →</a>')
+691:        "headline": title,
+714:  <h1>{esc(title)}</h1>
+717:    <img src="{SITE_URL}/covers/{post['cover'].name}" alt="{esc(title)}" width="1080" height="810">
+725:        f"{title} — {BRAND[lang]}",
+774:      <title>{xml_escape(p['title'])}</title>
+785:    <title>{xml_escape(CHANNEL_TITLE)}</title>
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 270,330p automation/site.py
+if len(texts) != len(covers):
+        raise SystemExit(
+            f"Постів {len(texts)}, обкладинок {len(covers)} — кількість має збігатися."
+        )
+    translations = italian_texts()
+    posts = []
+    for text, cover in zip(texts, covers):
+        posts.append(make_post(text, cover, translations.get(cover.stem)))
+    posts.extend(extra_posts(translations))
+    posts.sort(key=lambda post: (post["date"], post["slug"]))
+    unknown = set(translations) - {post["slug"] for post in posts}
+    if unknown:
+        raise SystemExit(
+            "Переклад без відповідного поста: " + ", ".join(sorted(unknown))
+        )
+    return posts
+
+
+def make_post(text: str, cover: Path, text_it: str | None = None) -> dict:
+    slug = slug_from_cover(cover)
+    post = {
+        "text": text,
+        "cover": cover,
+        "slug": slug,
+        "date": post_date(cover),
+        "title": first_line(text),
+        "excerpt": body_excerpt(text),
+        "url": f"{SITE_URL}/posts/{slug}.html",
+        "text_it": text_it or "",
+        "title_it": first_line(text_it) if text_it else "",
+        "excerpt_it": body_excerpt(text_it) if text_it else "",
+        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+    }
+    return post
+
+
+def extra_posts(translations: dict[str, str] | None = None) -> list[dict]:
+    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+    translations = translations or {}
+    posts = []
+    for path in sorted(EXTRA.glob("*.md")):
+        cover = COVERS / f"{path.stem}.png"
+        if not cover.exists():
+            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+        text = path.read_text(encoding="utf-8").strip()
+        if not text:
+            continue
+        posts.append(make_post(text, cover, translations.get(path.stem)))
+    return posts
+
+
+CSS = """
+:root{
+  --bg:#faf7f2;--paper:#fff;--ink:#1c1917;--ink2:#57534e;--line:#e7e1d8;
+  --accent:#b45309;--accent2:#0f766e;--ua:#0057b7;--ua2:#ffd700;
+  --radius:14px;--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+> build · deepseek-v4.1-flash-free
+Now I have enough verified material. Let me write the post.
+[0m← [0mWrite content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Created file successfully: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -39,9 +39,9 @@
+ 
+ У суботу 12 грудня з 14:00 запланована національна демонстрація USB від piazza della Repubblica. Можливі перекриття в центрі й зміни маршрутів автобусів — якщо того дня їдете через Repubblica, Nazionale або Termini, закладайте запас часу.
+ 
+ **🗿 Незвичайний Рим: Монте-Тестаччо 13 грудня**
+-У неділю 13 грудня о 9:00 асоціація Ottavo Colle проводить рідкісний похід на Монте-Тестаччо — пагорб, повністю складений з уламків античних амфор для олії. Це місце першого робітничого кварталу Рима, де Паsolini писав «Попіл Грамші», а Грамші похований біля підніжжя.
++У неділю 13 грудня о 9:00 асоціація Ottavo Colle проводить рідкісний похід на Монте-Тестаччо — пагорб, повністю складений з уламків античних амфор для олії. Це місце першого робітничого кварталу Рима, де Пазоліні писав «Попіл Грамші», а Грамші похований біля підніжжя.
+ 
+ Місць лише 30, бронювання обов'язкове: prenotazioniottavocolle@gmail.com. Внесок 20 € плюс 4 € вхідного квитка, який платите комунальному охоронцю на місці; з MIC Card — без цих 4 €. Потрібне зручне взуття, туалетів немає, візки й коляски не пройдуть.
+ 
+ **🌡 Погода**
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-06-rome-giftland-ficus-lego.md
+Created file successfully: content/it/2026-12-06-rome-giftland-ficus-lego.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+Created file successfully: content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-06-rome-giftland-ficus-lego-post.md'
+t=open(p,encoding='utf-8').read().strip()
+print('chars:', len(t))
+print('lines:', t.count(chr(10))+1)
+"
+chars: 814
+lines: 10
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -401,8 +401,17 @@
+         "date": "6 ГРУДНЯ 2026",
+         "accent": "#FFD166",
+         "icon": "frame",
+     },
++    {
++        "file": "2026-12-06-rome-giftland-ficus-lego",
++        "kicker": "РИМ 7–13 ГРУДНЯ",
++        "title": ["МАРКЕТИ", "Й LEGO"],
++        "sub": "GIFTLANDino · Ficus · проїзд 16–25",
++        "date": "7–13 ГРУДНЯ 2026",
++        "accent": "#5FD3C4",
++        "icon": "pin",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh/covers && python3 generate.py && rsvg-convert -w 1080 -h 810 2026-12-06-rome-giftland-ficus-lego.svg -o 2026-12-06-rome-giftland-ficus-lego.png && ls -la 2026-12-06-rome-giftland-ficus-lego.*
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-09-intro.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-transport.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-rent.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-events.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-codice-fiscale.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-italy-military-aid.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-21-rome-weekend-parade-fl1.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-20-rome-weekend-cie-museums.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-19-shenzhen-berlin.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-18-rome-newcomer-events.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-18-kerch-summit-museums.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-17-inflation-strike.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-16-week-ahead.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-13-weekend-14-15.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-13-peace-talks-eu.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-12-school-alerts.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-11-lazio-irpef.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-11-rent-long-term.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-11-kids.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-12-exhibitions.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-13-money.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-14-weekend.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-15-digest.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-21-rome-open-day-markets-closures.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-22-rome-week-panettone-bazar.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-23-rome-tram3-free-exhibitions-25nov.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-24-rome-parking-free-museums-chocolate-ensemble.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-25-rome-fl1-airport-borromini-ice-rink.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-25-rome-weekend-cie-christmas-chocolate.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-27-rome-weekend-harry-potter-eur-carme.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-28-rome-christmas-world-chocolate-fotonica.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-29-rome-strike-free-museums-navona.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-30-rome-antropocine-piu-libri-auditorium.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-30-rome-weekend-free-fairs-ukulele.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-01-rome-irpef-villa-lante-parco-bird.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-01-rome-weekend-cie-eur-tiziano.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-02-rome-chanel-eco-natale-castel.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-03-rome-natale-mobilita-scuole-munari.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-03-rome-weekend-strike-lunapart-gazometro.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-05-rome-ponte-immacolata-sette-sale.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-06-rome-adams-belvedere-artigiano.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-06-rome-giftland-ficus-lego.svg
+-rw-r--r--@ 1 terkin  staff  189091 Dec  6 20:19 2026-12-06-rome-giftland-ficus-lego.png
+-rw-r--r--@ 1 terkin  staff    2753 Dec  6 20:19 2026-12-06-rome-giftland-ficus-lego.svg
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la covers/2026-12-06-rome-giftland-ficus-lego.* && git status --short
+-rw-r--r--@ 1 terkin  staff  189091 Dec  6 20:19 covers/2026-12-06-rome-giftland-ficus-lego.png
+-rw-r--r--@ 1 terkin  staff    2753 Dec  6 20:19 covers/2026-12-06-rome-giftland-ficus-lego.svg
+ M automation/candidates.json
+ D automation/logs/2026-11-21-0925-morning.log
+ M automation/logs/2026-12-06-0909-morning.log
+ M covers/generate.py
+?? automation/logs/2026-12-06-1909-evening.log
+?? content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+?? content/extra/2026-12-06-rome-giftland-ficus-lego.md
+?? content/it/2026-12-06-rome-giftland-ficus-lego.md
+?? covers/2026-12-06-rome-giftland-ficus-lego.png
+?? covers/2026-12-06-rome-giftland-ficus-lego.svg
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 45 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 38 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la docs/posts/2026-12-06-rome-giftland-ficus-lego.html docs/it/posts/2026-12-06-rome-giftland-ficus-lego.html docs/covers/2026-12-06-rome-giftland-ficus-lego.png && grep -c "GIFTLANDino" docs/posts/2026-12-06-rome-giftland-ficus-lego.html docs/it/posts/2026-12-06-rome-giftland-ficus-lego.html
+-rw-r--r--@ 1 terkin  staff  189091 Dec  6 20:19 docs/covers/2026-12-06-rome-giftland-ficus-lego.png
+-rw-r--r--@ 1 terkin  staff   20230 Dec  6 20:19 docs/it/posts/2026-12-06-rome-giftland-ficus-lego.html
+-rw-r--r--@ 1 terkin  staff   25421 Dec  6 20:19 docs/posts/2026-12-06-rome-giftland-ficus-lego.html
+docs/posts/2026-12-06-rome-giftland-ficus-lego.html:4
+docs/it/posts/2026-12-06-rome-giftland-ficus-lego.html:4
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-06-rome-giftland-ficus-lego.md 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/eventi/ficus-al-massimo-christmas-edition-2026.html 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "ficus\|GIFTLAND\|LEGO\|Testaccio" content/extra content/channel | sort
+content/channel/2026-11-21-rome-open-day-markets-closures-post.md
+content/channel/2026-11-21-rome-weekend-parade-fl1-post.md
+content/channel/2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+content/channel/2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+content/extra/2026-11-21-rome-open-day-markets-closures.md
+content/extra/2026-11-21-rome-weekend-parade-fl1.md
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+content/extra/2026-12-06-rome-giftland-ficus-lego.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -i "ficus\|giftland\|lego\|testaccio" content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md | cut -c1-300
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:28:Тринадцять просторів побудовані як атракціони: «Тунель кохання» з Муракамі, місто з LEGO поруч із фігурами KAWS, кімната підлітка
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:42:5 і 6 грудня з 10:00 до 19:30 у Fusolab (viale della Bella Villa 96, Casilino) працює «маленький ярмарок для маленьких шибеників»: майстерні з дерева, роб�
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md:11:Fusolab на viale della Bella Villa 96 (метро C Alessandrino) перетворюється на маленьке містечко для дітей і батьків: 14 незалежних видавництв із книжкам
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -1,7 +1,7 @@
+ 🎁 **Рим, 7–13 грудня: маркети в незвичних місцях, LEGO у Віллі Боргезе і безкоштовні поїздки для 16–25**
+ 
+-Після довгих вихідних Іммаколати Рим не зупиняється. У понеділок і вівторок відкриваються два маркети, які працюють лише кілька днів у році: один — у колишньому мармуровому заводі біля Газометра, другий — усередині музею кухні перед Цирком Максима. Наступних вихідних у Віллу Боргезе приїде двоповерхова вантажівка LEGO, а з 8 грудня молодь 16–25 років може безкоштовно їздити електричками й автобусами Лаціо. Нижче — що з цього варте вашої уваги, як дістатися й що змінюється на транспорті.
++Після довгих вихідних Іммаколати Рим не зупиняється. Цього тижня працюють два різдвяні маркети, які відкриваються лише на кілька днів у році: один — у колишньому мармуровому заводі біля Газометра, другий — усередині музею кухні перед Цирком Максима. Наступних вихідних у Віллу Боргезе приїде двоповерхова вантажівка LEGO, а з 8 грудня молодь 16–25 років може безкоштовно їздити електричками й автобусами Лаціо. Нижче — що з цього варте вашої уваги, як дістатися й що змінюється на транспорті.
+ 
+ **🎪 GIFTLANDino: 240 майстрів у колишньому мармуровому заводі**
+ З 7 по 20 грудня Vintage Market Roma проводить різдвяний маркет GIFTLANDino в Opificio Italiacamp — колишньому мармуровому заводі 1929 року на via Luigi Pierantoni 2A, у кварталі Ostiense-Marconi. Це не площа з будиночками, а двоповерховий цех із кам'яними сходами, старими верстатами й видом на Газометро згори.
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -4,9 +4,9 @@
+ 
+ **🎪 GIFTLANDino: 240 майстрів у колишньому мармуровому заводі**
+ З 7 по 20 грудня Vintage Market Roma проводить різдвяний маркет GIFTLANDino в Opificio Italiacamp — колишньому мармуровому заводі 1929 року на via Luigi Pierantoni 2A, у кварталі Ostiense-Marconi. Це не площа з будиночками, а двоповерховий цех із кам'яними сходами, старими верстатами й видом на Газометро згори.
+ 
+-Дати — 7 і 8 грудня, 12 і 13, 19 і 20, завжди з 10:00 до 20:00. Щодня приїжджає 80 різних експонентів, за весь ярмарок — 240 майстрів з усієї Італії: кераміка, ілюстрації, дизайн, вініл, книги, винтажний одяг, прикраси, біокосметика, різдвяні вінки й панетоне. Багато брендів уперше в Римі.
++Дати — 7 і 8 грудня, 12 і 13, 19 і 20, завжди з 10:00 до 20:00. У кожен із трьох блоків приїжджає 80 різних експонентів, за весь ярмарок — 240 майстрів з усієї Італії: кераміка, ілюстрації, дизайн, вініл, книги, винтажний одяг, прикраси, біокосметика, різдвяні вінки й панетоне. Багато брендів уперше в Римі.
+ 
+ Вхід — «up to you», тобто вільний внесок; квиток не потрібен. Бронювання на Eventbrite безкоштовне й дає пріоритет у черзі. Для дітей є безкоштовна зона й майстерні: розписування пряників, листівки-поп-ап, скринька для листів Санті. Працює фуд-зона з vin brulé, пастою й солодощами, а також музика у дворі.
+ 
+ Практично: у понеділок і вівторок людей помітно менше, ніж у суботу, тож якщо хочете спокійно поговорити з майстрами — це найкращі дні. 8 грудня — свято, буде людно. Найпростіше дістатися метро B до Piramide й далі 15 хвилин пішки, або електричкою FL1 до Roma Trastevere й 10–12 хвилин пішки. Все під дахом, але цех погано опалюється: беріть теплий одяг.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -11,9 +11,9 @@
+ 
+ Практично: у понеділок і вівторок людей помітно менше, ніж у суботу, тож якщо хочете спокійно поговорити з майстрами — це найкращі дні. 8 грудня — свято, буде людно. Найпростіше дістатися метро B до Piramide й далі 15 хвилин пішки, або електричкою FL1 до Roma Trastevere й 10–12 хвилин пішки. Все під дахом, але цех погано опалюється: беріть теплий одяг.
+ 
+ **🏛 Ficus al Massimo: маркет усередині музею кухні**
+-Ficus al Massimo Christmas Edition працює 7 і 8 грудня, а також 12–13 і 19–20, з 10:00 до 20:00, у Garum — Museo e Biblioteca della Cucina на via dei Cerchi 87, просто перед Цирком Максима. Вхід безкоштовний, без квитка й бронювання.
++Ficus al Massimo Christmas Edition працює 5–8 грудня, а також 12–13 і 19–20, з 10:00 до 20:00, у Garum — Museo e Biblioteca della Cucina на via dei Cerchi 87, просто перед Цирком Максима. Вхід безкоштовний, без квитка й бронювання.
+ 
+ Це той самий формат, що й щовихідні маркети просто неба, але всередині музею: три виставкові зали, двір з античними статуями й книги з історії кухні навколо. Кожні вихідні — 50 різних брендів, за весь ярмарок 150; загалом понад 10 тисяч ідей для подарунка: ювелірка ручної роботи, кераміка, ілюстрації, незалежна мода, винтаж, декор для дому.
+ 
+ Практично: це найзручніший варіант на холодний або дощовий день — тепло, під дахом і дві хвилини від метро B Circo Massimo. У понеділок 7 грудня музей зазвичай закритий, але маркет працює: рідкісний шанс побачити зали без натовпу. 8 грудня теж відкрито.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -48,9 +48,9 @@
+ Понеділок і вівторок сухі: 11 °C удень, але вночі 1–2 °C, уранці можливий іній. У середу похолодає до 9–10 °C і з'явиться ймовірність дощу. Четвер і п'ятниця тепліші, 13–14 °C, але з туманом. Вихідні знову сухі: у суботу 10–11 °C, у неділю 9 °C, а в ніч на неділю близько нуля. Для черги до LEGO й для прогулянок центром потрібні шапка, рукавички й тепла куртка.
+ 
+ **Коротко:**
+ • GIFTLANDino — Opificio Italiacamp, via Luigi Pierantoni 2A: 7–8, 12–13, 19–20.12, 10:00–20:00, вільний внесок, дітям безкоштовні майстерні.
+-• Ficus al Massimo — Garum, via dei Cerchi 87: 7–8, 12–13, 19–20.12, 10:00–20:00, вхід безкоштовний.
++• Ficus al Massimo — Garum, via dei Cerchi 87: 5–8, 12–13, 19–20.12, 10:00–20:00, вхід безкоштовний.
+ • LEGO Holiday Lab — piazzale del Bioparco, Вілла Боргезе: 12–13.12, 10:00–19:00, безкоштовно, бронювання на Eventbrite.
+ • «Natale in tour» — з 8.12 до 6.01 безкоштовні Cotral, регіональні Trenitalia, Metromare для 16–25 з «Bella X Noi».
+ • 8.12 о 21:00 Roma — Sporting; метро до 1:30, ZTL Centro і Tridente 6:30–20:00 з 7.12.
+ • 12.12 з 14:00 демонстрація від piazza della Repubblica — можливі перекриття.
+
+> build · deepseek-v4.1-flash-free
+Now the Italian version:
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -1,7 +1,7 @@
+ 🎁 **Roma, 7–13 dicembre: mercatini in luoghi insoliti, LEGO a Villa Borghese e viaggi gratis per i 16–25enni**
+ 
+-Dopo il ponte dell'Immacolata Roma non si ferma. Lunedì e martedì aprono due mercatini che durano pochi giorni all'anno: uno in un'ex fabbrica di marmo accanto al Gazometro, l'altro dentro il museo della cucina davanti al Circo Massimo. Il prossimo weekend a Villa Borghese arriva il truck LEGO su due piani, e dall'8 dicembre i giovani tra 16 e 25 anni viaggiano gratis su treni regionali e autobus del Lazio. Qui sotto cosa vale la pena, come arrivare e cosa cambia sui trasporti.
++Dopo il ponte dell'Immacolata Roma non si ferma. Questa settimana sono aperti due mercatini di Natale che durano pochi giorni all'anno: uno in un'ex fabbrica di marmo accanto al Gazometro, l'altro dentro il museo della cucina davanti al Circo Massimo. Il prossimo weekend a Villa Borghese arriva il truck LEGO su due piani, e dall'8 dicembre i giovani tra 16 e 25 anni viaggiano gratis su treni regionali e autobus del Lazio. Qui sotto cosa vale la pena, come arrivare e cosa cambia sui trasporti.
+ 
+ **🎪 GIFTLANDino: 240 artigiani nell'ex fabbrica di marmo**
+ Dal 7 al 20 dicembre Vintage Market Roma organizza GIFTLANDino all'Opificio Italiacamp, ex fabbrica di marmo del 1929 in via Luigi Pierantoni 2A, nel quadrante Ostiense-Marconi. Non è una piazza con casette, ma un capannone su due livelli con scale in pietra, vecchie macchine e vista sul Gazometro dall'alto.
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -4,9 +4,9 @@
+ 
+ **🎪 GIFTLANDino: 240 artigiani nell'ex fabbrica di marmo**
+ Dal 7 al 20 dicembre Vintage Market Roma organizza GIFTLANDino all'Opificio Italiacamp, ex fabbrica di marmo del 1929 in via Luigi Pierantoni 2A, nel quadrante Ostiense-Marconi. Non è una piazza con casette, ma un capannone su due livelli con scale in pietra, vecchie macchine e vista sul Gazometro dall'alto.
+ 
+-Le date sono 7 e 8 dicembre, 12 e 13, 19 e 20, sempre dalle 10 alle 20. Ogni giorno arrivano 80 espositori diversi, in tutto 240 artigiani da tutta Italia: ceramica, illustrazione, design, vinili, libri, abbigliamento vintage, gioielli, cosmesi bio, ghirlande e panettoni. Molti brand sono a Roma per la prima volta.
++Le date sono 7 e 8 dicembre, 12 e 13, 19 e 20, sempre dalle 10 alle 20. In ognuno dei tre blocchi arrivano 80 espositori diversi, in tutto 240 artigiani da tutta Italia: ceramica, illustrazione, design, vinili, libri, abbigliamento vintage, gioielli, cosmesi bio, ghirlande e panettoni. Molti brand sono a Roma per la prima volta.
+ 
+ L'ingresso è «up to you», cioè un'offerta libera, senza biglietto. La prenotazione su Eventbrite è gratuita e dà priorità in coda. Per i bambini c'è un'area gratis con laboratori: biscotti di pan di zenzero da decorare, biglietti pop-up, la cassetta delle lettere di Babbo Natale. C'è anche un'area food con vin brulé, pasta e dolci, e musica nel cortile.
+ 
+ In pratica: lunedì e martedì ci sono molte meno persone del sabato, quindi sono i giorni migliori per parlare con gli artigiani. L'8 dicembre è festa e sarà affollato. Il modo più semplice è la metro B fino a Piramide e poi 15 minuti a piedi, oppure il treno FL1 fino a Roma Trastevere e 10–12 minuti a piedi. Tutto è al coperto, ma il capannone è poco riscaldato: vestitevi pesante.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -11,9 +11,9 @@
+ 
+ In pratica: lunedì e martedì ci sono molte meno persone del sabato, quindi sono i giorni migliori per parlare con gli artigiani. L'8 dicembre è festa e sarà affollato. Il modo più semplice è la metro B fino a Piramide e poi 15 minuti a piedi, oppure il treno FL1 fino a Roma Trastevere e 10–12 minuti a piedi. Tutto è al coperto, ma il capannone è poco riscaldato: vestitevi pesante.
+ 
+ **🏛 Ficus al Massimo: il mercatino dentro il museo della cucina**
+-Ficus al Massimo Christmas Edition è aperto il 7 e 8 dicembre, poi il 12–13 e il 19–20, dalle 10 alle 20, al Garum — Museo e Biblioteca della Cucina in via dei Cerchi 87, davanti al Circo Massimo. Ingresso gratuito, senza biglietto né prenotazione.
++Ficus al Massimo Christmas Edition è aperto dal 5 all'8 dicembre, poi il 12–13 e il 19–20, dalle 10 alle 20, al Garum — Museo e Biblioteca della Cucina in via dei Cerchi 87, davanti al Circo Massimo. Ingresso gratuito, senza biglietto né prenotazione.
+ 
+ È lo stesso formato dei mercatini all'aperto del weekend, ma dentro un museo: tre sale espositive, un cortile con statue antiche e libri di storia della cucina intorno. Ogni weekend ci sono 50 brand diversi, 150 in totale; oltre 10mila idee regalo tra gioielli artigianali, ceramiche, illustrazioni, moda indipendente, vintage e home decor.
+ 
+ In pratica: è la scelta più comoda in una giornata fredda o piovosa — al caldo, al coperto e a due minuti dalla metro B Circo Massimo. Lunedì 7 dicembre il museo di solito è chiuso, ma il mercatino lavora: un'occasione rara per vedere le sale senza folla. Anche l'8 dicembre è aperto.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -48,9 +48,9 @@
+ Lunedì e martedì asciutti: 11 °C di giorno, ma di notte 1–2 °C e al mattino possibile brina. Mercoledì più freddo, 9–10 °C, con probabilità di pioggia. Giovedì e venerdì più miti, 13–14 °C, ma con nebbia. Il weekend torna asciutto: sabato 10–11 °C, domenica 9 °C, con la notte su domenica vicina allo zero. Per la coda al LEGO e per camminare in centro servono cappello, guanti e giacca pesante.
+ 
+ **In breve:**
+ • GIFTLANDino — Opificio Italiacamp, via Luigi Pierantoni 2A: 7–8, 12–13, 19–20.12, 10–20, offerta libera, laboratori gratis per bambini.
+-• Ficus al Massimo — Garum, via dei Cerchi 87: 7–8, 12–13, 19–20.12, 10–20, ingresso gratuito.
++• Ficus al Massimo — Garum, via dei Cerchi 87: 5–8, 12–13, 19–20.12, 10–20, ingresso gratuito.
+ • LEGO Holiday Lab — piazzale del Bioparco, Villa Borghese: 12–13.12, 10–19, gratis, prenotazione su Eventbrite.
+ • «Natale in tour» — dall'8.12 al 6.01 Cotral, regionali Trenitalia e Metromare gratis per i 16–25enni con «Bella X Noi».
+ • 8.12 alle 21 Roma — Sporting; metro fino all'1:30, ZTL Centro e Tridente 6:30–20 dal 7.12.
+ • 12.12 dalle 14 manifestazione da piazza della Repubblica — possibili chiusure.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+Index: content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+===================================================================
+--- content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
++++ content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+@@ -1,8 +1,8 @@
+ 🎁 **Рим, 7–13 грудня: маркети, LEGO і проїзд для 16–25**
+ 
+ • GIFTLANDino — Opificio Italiacamp, via Pierantoni 2A: 7–8, 12–13, 19–20.12, 10:00–20:00, вільний внесок, дітям майстерні безкоштовні.
+-• Ficus al Massimo — Garum, via dei Cerchi 87 (Circo Massimo): 7–8, 12–13, 19–20.12, 10:00–20:00, вхід вільний.
++• Ficus al Massimo — Garum, via dei Cerchi 87 (Circo Massimo): 5–8, 12–13, 19–20.12, 10:00–20:00, вхід вільний.
+ • LEGO Holiday Lab — piazzale del Bioparco, Вілла Боргезе: 12–13.12, 10:00–19:00, безкоштовно, бронювання Eventbrite.
+ • З 8.12 до 6.01 — Cotral, регіональні Trenitalia і Metromare безкоштовно для 16–25 з «Bella X Noi» (не ATAC).
+ • 8.12 о 21:00 Roma — Sporting: метро A переповнене, останні потяги о 1:30. ZTL Centro і Tridente — 6:30–20:00 з 7.12.
+ • 12.12 з 14:00 — демонстрація від piazza della Repubblica, можливі перекриття.
+
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.museodellacucina.com/eventi/ 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.museodellacucina.com/2026/10/11/ficus-al-massimo-da-5-a-8-dicembre/ failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.museodellacucina.com/2026/10/11/ficus-al-massimo-da-5-a-8-dicembre/)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import json
+d=json.load(open('automation/candidates.json'))
+items = d if isinstance(d,list) else d.get('items',d)
+for it in items:
+    s=json.dumps(it,ensure_ascii=False).lower()
+    if 'ficus' in s or 'garum' in s:
+        print(it.get('title'))
+        print(it.get('url'))
+        print((it.get('summary') or it.get('description') or '')[:500])
+        print('---')
+EOF
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.turismoroma.it/it/eventi/ficus-al-massimo-christmas-edition failed
+[91m[1mError: [0mStatusCode: non 2xx status code (403 GET https://www.turismoroma.it/it/eventi/ficus-al-massimo-christmas-edition)
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/eventi/mercatinonatale-ficus-al-massimo-garum-2026.html 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.museodellacucina.com/ficus-al-massimo-da-5-a-8-dicembre/ failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.museodellacucina.com/ficus-al-massimo-da-5-a-8-dicembre/)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,urllib.request
+req=urllib.request.Request('https://www.museodellacucina.com/eventi/',headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+for m in re.finditer(r'href="([^"]*ficus[^"]*)"',h,re.I):
+    print(m.group(1))
+EOF
+https://www.museodellacucina.com/ficus-al-massimo/
+https://www.museodellacucina.com/ficus-al-massimo/
+https://www.museodellacucina.com/ficus-al-massimo/
+https://www.museodellacucina.com/ficus-al-massimo/
+https://www.museodellacucina.com/ficus-al-massimo/
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,urllib.request,html
+req=urllib.request.Request('https://www.museodellacucina.com/ficus-al-massimo/',headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+# strip tags
+body=re.sub(r'(?is)<(script|style).*?</\1>','',h)
+txt=re.sub(r'(?s)<[^>]+>',' ',body)
+txt=html.unescape(re.sub(r'\s+',' ',txt))
+i=txt.lower().find('ficus')
+print(txt[max(0,i-200):i+3000])
+EOF
+Ficus Al Massimo - Da 5 A 8 DICEMBRE ACCEDI Biblioteca e Museo Guida Blog Eventi Contatti e Orari BVC Login LOGIN Ficus al Massimo – da 5 a 8 DICEMBRE NEWS SIAMO LIETI DI INVITARVI A FICUS AL MASSIMO! DOVE: Garum, Biblioteca e Museo della Cucina . Roma, Via dei Cerchi 87 – Metro B Circo Massimo. QUANDO: da sabato 5 a martedi 8 dicembre ORARI: dalle 10.00 alle 20.00 INGRESSO GRATUITO INFO: Un mercatino dentro un Museo dove nasce la leggenda di Roma. Il market che ha incantato visitatori da tutto il mondo, affermandosi come riferimento nazionale per qualità e selezione . L’appuntamento si svolge negli spazi del Garum – Museo della Cucina (Via dei Cerchi 87), tradizionalmente identificati come l’area del Lupercale , dove il mito vuole che Romolo e Remo siano stati allattati dalla Lupa. Due piani espositivi e una corte esterna accolgono una selezione curata di artigiani, creativi e collezionisti da tutta Italia, in un’atmosfera che Roma vede raramente. FICUS AL MASSIMO unisce radici, memoria e contemporaneità , restituendo al pubblico un modo diverso di vivere lo spazio museale. Ha incantato visitatori provenienti da tutto il mondo, affermandosi come riferimento nazionale per qualità e selezione . Lontano dalla logica del semplice mercato, FICUS AL MASSIMO si configura come esperienza culturale , capace di mettere in dialogo il patrimonio storico della città con le espressioni più attuali della creatività indipendente. Cosa si trova a FICUS AL MASSIMO Handmade di alta qualità Moda sostenibile e indipendente Gioielli unici Home decor ricercato Illustrazioni e arte grafica Libri antichi Vintage autentico Vinili da collezione FICUS AL MASSIMO non è un mercatino. È un incontro tra storia millenaria e creatività contemporanea , tra oggetti che raccontano storie e un luogo che è leggenda. Un’esperienza, non shopping Entrare a FICUS AL MASSIMO significa attraversare epoche diverse: dal mito fondativo di Roma al presente più creativo, in uno spazio museale che diventa vivo, pulsante, accessibile. PER ULTERIORI INFORMAZIONI VISITA IL SITO CLICCANDO QUI E NON DIMENTICARE CHE PUOI VINCERE UN COUPON DA 50€! Il Museo Girando nel Museo potrai anche ammirare la più importante, eclettica e rara collezione privata di arti e letterature culinarie esistenti al mondo che si offre, gratuitamente, al pubblico. Si può attingere a piene mani a immensi bacini di conoscenza, perchè come dice Rossano Boscolo, fondatore del Museo, la “Cultura si deve donare” Libri rari di cucina e le prime ricette a stampa dei piatti più amati come la mortadella, i supplì, la zuppa inglese e migliaia di arnesi, pentole, arredi, che spaziano dagli stampi barocchi per il gelato di primo Seicento alle cucine a gas degli anni Cinquanta, dalle bellissime mezzine toscane ottocentesche e alle contemporanee macchine per la pasta fino alle pentole di design del secondo Novecento. E come non rimanere incuriositi dal primo gioco di cucina per bambini del 1898! Il passato che si intreccia con il presente U
+> build · deepseek-v4.1-flash-free
+The official Garum page says Ficus runs only 5–8 December (not three weekends). Let me correct that section in all three files.
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -10,14 +10,14 @@
+ Вхід — «up to you», тобто вільний внесок; квиток не потрібен. Бронювання на Eventbrite безкоштовне й дає пріоритет у черзі. Для дітей є безкоштовна зона й майстерні: розписування пряників, листівки-поп-ап, скринька для листів Санті. Працює фуд-зона з vin brulé, пастою й солодощами, а також музика у дворі.
+ 
+ Практично: у понеділок і вівторок людей помітно менше, ніж у суботу, тож якщо хочете спокійно поговорити з майстрами — це найкращі дні. 8 грудня — свято, буде людно. Найпростіше дістатися метро B до Piramide й далі 15 хвилин пішки, або електричкою FL1 до Roma Trastevere й 10–12 хвилин пішки. Все під дахом, але цех погано опалюється: беріть теплий одяг.
+ 
+-**🏛 Ficus al Massimo: маркет усередині музею кухні**
+-Ficus al Massimo Christmas Edition працює 5–8 грудня, а також 12–13 і 19–20, з 10:00 до 20:00, у Garum — Museo e Biblioteca della Cucina на via dei Cerchi 87, просто перед Цирком Максима. Вхід безкоштовний, без квитка й бронювання.
++**🏛 Ficus al Massimo: останні два дні в музеї кухні**
++Ficus al Massimo Christmas Edition триває лише до вівторка: 5–8 грудня, з 10:00 до 20:00, у Garum — Museo e Biblioteca della Cucina на via dei Cerchi 87, просто перед Цирком Максима. Вхід безкоштовний, без квитка й бронювання.
+ 
+-Це той самий формат, що й щовихідні маркети просто неба, але всередині музею: три виставкові зали, двір з античними статуями й книги з історії кухні навколо. Кожні вихідні — 50 різних брендів, за весь ярмарок 150; загалом понад 10 тисяч ідей для подарунка: ювелірка ручної роботи, кераміка, ілюстрації, незалежна мода, винтаж, декор для дому.
++Це той самий формат, що й маркети просто неба, але всередині музею: два поверхи експозиції й відкритий двір, а навколо — колекція кулінарних книг, посуду й кухонного начиння. Місце пов'язане з легендою про Луперкаль, де, за міфом, вовчиця вигодувала Ромула й Рема. Серед стендів — ручна робота, незалежна мода, ювелірка, декор для дому, ілюстрації, антикварні книги, винтаж і вініл.
+ 
+-Практично: це найзручніший варіант на холодний або дощовий день — тепло, під дахом і дві хвилини від метро B Circo Massimo. У понеділок 7 грудня музей зазвичай закритий, але маркет працює: рідкісний шанс побачити зали без натовпу. 8 грудня теж відкрито.
++Практично: це найзручніший варіант на холодний або дощовий день — тепло, під дахом і дві хвилини від метро B Circo Massimo. У понеділок і вівторок тут спокійніше, ніж у суботу, а 8 грудня — останній день.
+ 
+ **🧱 LEGO Holiday Lab: 12–13 грудня у Віллі Боргезе**
+ У суботу й неділю, 12 і 13 грудня, з 10:00 до 19:00 на piazzale del Bioparco у Віллі Боргезе стоятиме різдвяна вантажівка LEGO — 17 метрів завдовжки, на два поверхи, повністю оформлена під майстерню Санти.
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -48,9 +48,9 @@
+ Понеділок і вівторок сухі: 11 °C удень, але вночі 1–2 °C, уранці можливий іній. У середу похолодає до 9–10 °C і з'явиться ймовірність дощу. Четвер і п'ятниця тепліші, 13–14 °C, але з туманом. Вихідні знову сухі: у суботу 10–11 °C, у неділю 9 °C, а в ніч на неділю близько нуля. Для черги до LEGO й для прогулянок центром потрібні шапка, рукавички й тепла куртка.
+ 
+ **Коротко:**
+ • GIFTLANDino — Opificio Italiacamp, via Luigi Pierantoni 2A: 7–8, 12–13, 19–20.12, 10:00–20:00, вільний внесок, дітям безкоштовні майстерні.
+-• Ficus al Massimo — Garum, via dei Cerchi 87: 5–8, 12–13, 19–20.12, 10:00–20:00, вхід безкоштовний.
++• Ficus al Massimo — Garum, via dei Cerchi 87: лише 5–8.12, 10:00–20:00, вхід безкоштовний, останні дні — 7–8 грудня.
+ • LEGO Holiday Lab — piazzale del Bioparco, Вілла Боргезе: 12–13.12, 10:00–19:00, безкоштовно, бронювання на Eventbrite.
+ • «Natale in tour» — з 8.12 до 6.01 безкоштовні Cotral, регіональні Trenitalia, Metromare для 16–25 з «Bella X Noi».
+ • 8.12 о 21:00 Roma — Sporting; метро до 1:30, ZTL Centro і Tridente 6:30–20:00 з 7.12.
+ • 12.12 з 14:00 демонстрація від piazza della Repubblica — можливі перекриття.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -56,5 +56,5 @@
+ • 12.12 з 14:00 демонстрація від piazza della Repubblica — можливі перекриття.
+ • Монте-Тестаччо — 13.12 о 9:00, 30 місць, бронювання на email.
+ • Ночами 0–2 °C, у неділю вранці близько нуля; дощ лише в середу.
+ 
+-Джерела: Vintage Market Roma, Turismo Roma і RomaToday (2–5.12 — GIFTLANDino: 7–8, 12–13, 19–20.12, Opificio Italiacamp, via Luigi Pierantoni 2A, 10–20, 80 експонентів щодня, 240 загалом, вільний внесок, бронювання, дитячі майстерні, фуд-зона, вид на Газометро), Corriere dello Sport, Turismo Roma і museodellacucina.com (14–27.11 — Ficus al Massimo Christmas Edition, Garum, via dei Cerchi 87, 5–8 і 12–13, 19–20.12, 10–20, безкоштовно, 150 брендів, 50 щовихідних), RomaToday (4.12 — LEGO Holiday Lab, piazzale del Bioparco, 12–13.12, 10–19, безкоштовно, бронювання Eventbrite, Build to Give, ABIO, Banco Alimentare, Heart4Children), Regione Lazio, Cotral і ANSA (1–2.12 — «Natale in tour 2026», 8.12.2026–6.01.2027, 16–25 років, резиденти Лаціо, Carta Giovani «Bella X Noi», Cotral, Trenitalia 2-й клас, Metromare, Roma–Civitavecchia–Viterbo, винятки ATAC і Leonardo Express, активація через застосунок), Roma Servizi per la Mobilità, RomaToday, Il Tempo і ViverRoma (2–4.12 — ZTL Centro і Tridente 6:30–20:00 з 7 до 26.12, Free1/Free2, лінія 100, Christmas Mobility Pass 10 €, метро 8.12 до 1:30, Roma–Sporting), USB (30.11 і 3.12 — демонстрація 12.12 з 14:00, piazza della Repubblica), RomaToday (4.12 — відкриття Монте-Тестаччо 13.12, 30 місць, 20 € + 4 €, бронювання), Open-Meteo (прогноз 7–14.12).
++Джерела: Vintage Market Roma, Turismo Roma і RomaToday (2–5.12 — GIFTLANDino: 7–8, 12–13, 19–20.12, Opificio Italiacamp, via Luigi Pierantoni 2A, 10–20, 80 експонентів щодня, 240 загалом, вільний внесок, бронювання, дитячі майстерні, фуд-зона, вид на Газометро), museodellacucina.com (11.10 — Ficus al Massimo Christmas Edition, Garum, via dei Cerchi 87, 5–8.12, 10–20, безкоштовно, два поверхи й двір, легенда про Луперкаль), RomaToday (4.12 — LEGO Holiday Lab, piazzale del Bioparco, 12–13.12, 10–19, безкоштовно, бронювання Eventbrite, Build to Give, ABIO, Banco Alimentare, Heart4Children), Regione Lazio, Cotral і ANSA (1–2.12 — «Natale in tour 2026», 8.12.2026–6.01.2027, 16–25 років, резиденти Лаціо, Carta Giovani «Bella X Noi», Cotral, Trenitalia 2-й клас, Metromare, Roma–Civitavecchia–Viterbo, винятки ATAC і Leonardo Express, активація через застосунок), Roma Servizi per la Mobilità, RomaToday, Il Tempo і ViverRoma (2–4.12 — ZTL Centro і Tridente 6:30–20:00 з 7 до 26.12, Free1/Free2, лінія 100, Christmas Mobility Pass 10 €, метро 8.12 до 1:30, Roma–Sporting), USB (30.11 і 3.12 — демонстрація 12.12 з 14:00, piazza della Repubblica), RomaToday (4.12 — відкриття Монте-Тестаччо 13.12, 30 місць, 20 € + 4 €, бронювання), Open-Meteo (прогноз 7–14.12).
+
+> build · deepseek-v4.1-flash-free
+Now the Italian mirror:
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -10,14 +10,14 @@
+ L'ingresso è «up to you», cioè un'offerta libera, senza biglietto. La prenotazione su Eventbrite è gratuita e dà priorità in coda. Per i bambini c'è un'area gratis con laboratori: biscotti di pan di zenzero da decorare, biglietti pop-up, la cassetta delle lettere di Babbo Natale. C'è anche un'area food con vin brulé, pasta e dolci, e musica nel cortile.
+ 
+ In pratica: lunedì e martedì ci sono molte meno persone del sabato, quindi sono i giorni migliori per parlare con gli artigiani. L'8 dicembre è festa e sarà affollato. Il modo più semplice è la metro B fino a Piramide e poi 15 minuti a piedi, oppure il treno FL1 fino a Roma Trastevere e 10–12 minuti a piedi. Tutto è al coperto, ma il capannone è poco riscaldato: vestitevi pesante.
+ 
+-**🏛 Ficus al Massimo: il mercatino dentro il museo della cucina**
+-Ficus al Massimo Christmas Edition è aperto dal 5 all'8 dicembre, poi il 12–13 e il 19–20, dalle 10 alle 20, al Garum — Museo e Biblioteca della Cucina in via dei Cerchi 87, davanti al Circo Massimo. Ingresso gratuito, senza biglietto né prenotazione.
++**🏛 Ficus al Massimo: gli ultimi due giorni nel museo della cucina**
++Ficus al Massimo Christmas Edition dura solo fino a martedì: dal 5 all'8 dicembre, dalle 10 alle 20, al Garum — Museo e Biblioteca della Cucina in via dei Cerchi 87, davanti al Circo Massimo. Ingresso gratuito, senza biglietto né prenotazione.
+ 
+-È lo stesso formato dei mercatini all'aperto del weekend, ma dentro un museo: tre sale espositive, un cortile con statue antiche e libri di storia della cucina intorno. Ogni weekend ci sono 50 brand diversi, 150 in totale; oltre 10mila idee regalo tra gioielli artigianali, ceramiche, illustrazioni, moda indipendente, vintage e home decor.
++È lo stesso formato dei mercatini all'aperto, ma dentro un museo: due piani espositivi e un cortile aperto, con intorno la collezione di libri di cucina, stoviglie e utensili. Il luogo è legato alla leggenda del Lupercale, dove secondo il mito la lupa allattò Romolo e Remo. Tra gli stand: artigianato, moda indipendente, gioielli, home decor, illustrazioni, libri antichi, vintage e vinili.
+ 
+-In pratica: è la scelta più comoda in una giornata fredda o piovosa — al caldo, al coperto e a due minuti dalla metro B Circo Massimo. Lunedì 7 dicembre il museo di solito è chiuso, ma il mercatino lavora: un'occasione rara per vedere le sale senza folla. Anche l'8 dicembre è aperto.
++In pratica: è la scelta più comoda in una giornata fredda o piovosa — al caldo, al coperto e a due minuti dalla metro B Circo Massimo. Lunedì e martedì c'è meno gente del sabato, e l'8 dicembre è l'ultimo giorno.
+ 
+ **🧱 LEGO Holiday Lab: 12–13 dicembre a Villa Borghese**
+ Sabato 12 e domenica 13 dicembre, dalle 10 alle 19, in piazzale del Bioparco a Villa Borghese sarà parcheggiato il truck natalizio LEGO: 17 metri su due piani, allestito come il laboratorio di Babbo Natale.
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -48,9 +48,9 @@
+ Lunedì e martedì asciutti: 11 °C di giorno, ma di notte 1–2 °C e al mattino possibile brina. Mercoledì più freddo, 9–10 °C, con probabilità di pioggia. Giovedì e venerdì più miti, 13–14 °C, ma con nebbia. Il weekend torna asciutto: sabato 10–11 °C, domenica 9 °C, con la notte su domenica vicina allo zero. Per la coda al LEGO e per camminare in centro servono cappello, guanti e giacca pesante.
+ 
+ **In breve:**
+ • GIFTLANDino — Opificio Italiacamp, via Luigi Pierantoni 2A: 7–8, 12–13, 19–20.12, 10–20, offerta libera, laboratori gratis per bambini.
+-• Ficus al Massimo — Garum, via dei Cerchi 87: 5–8, 12–13, 19–20.12, 10–20, ingresso gratuito.
++• Ficus al Massimo — Garum, via dei Cerchi 87: solo 5–8.12, 10–20, ingresso gratuito, ultimi giorni 7–8 dicembre.
+ • LEGO Holiday Lab — piazzale del Bioparco, Villa Borghese: 12–13.12, 10–19, gratis, prenotazione su Eventbrite.
+ • «Natale in tour» — dall'8.12 al 6.01 Cotral, regionali Trenitalia e Metromare gratis per i 16–25enni con «Bella X Noi».
+ • 8.12 alle 21 Roma — Sporting; metro fino all'1:30, ZTL Centro e Tridente 6:30–20 dal 7.12.
+ • 12.12 dalle 14 manifestazione da piazza della Repubblica — possibili chiusure.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -56,5 +56,5 @@
+ • 12.12 dalle 14 manifestazione da piazza della Repubblica — possibili chiusure.
+ • Monte Testaccio — 13.12 alle 9, 30 posti, prenotazione via email.
+ • Di notte 0–2 °C, domenica mattina vicino allo zero; pioggia solo mercoledì.
+ 
+-Fonti: Vintage Market Roma, Turismo Roma e RomaToday (2–5.12 — GIFTLANDino: 7–8, 12–13, 19–20.12, Opificio Italiacamp, via Luigi Pierantoni 2A, 10–20, 80 espositori al giorno, 240 in totale, offerta libera, prenotazione, laboratori per bambini, area food, vista sul Gazometro), Corriere dello Sport, Turismo Roma e museodellacucina.com (14–27.11 — Ficus al Massimo Christmas Edition, Garum, via dei Cerchi 87, 5–8 e 12–13, 19–20.12, 10–20, gratuito, 150 brand, 50 a weekend), RomaToday (4.12 — LEGO Holiday Lab, piazzale del Bioparco, 12–13.12, 10–19, gratuito, prenotazione Eventbrite, Build to Give, ABIO, Banco Alimentare, Heart4Children), Regione Lazio, Cotral e ANSA (1–2.12 — «Natale in tour 2026», 8.12.2026–6.01.2027, 16–25 anni, residenti nel Lazio, Carta Giovani «Bella X Noi», Cotral, Trenitalia seconda classe, Metromare, Roma–Civitavecchia–Viterbo, esclusi ATAC e Leonardo Express, attivazione via app), Roma Servizi per la Mobilità, RomaToday, Il Tempo e ViverRoma (2–4.12 — ZTL Centro e Tridente 6:30–20 dal 7 al 26.12, Free1/Free2, linea 100, Christmas Mobility Pass 10 €, metro 8.12 fino all'1:30, Roma–Sporting), USB (30.11 e 3.12 — manifestazione 12.12 dalle 14, piazza della Repubblica), RomaToday (4.12 — apertura Monte Testaccio 13.12, 30 posti, 20 € + 4 €, prenotazione), Open-Meteo (previsioni 7–14.12).
++Fonti: Vintage Market Roma, Turismo Roma e RomaToday (2–5.12 — GIFTLANDino: 7–8, 12–13, 19–20.12, Opificio Italiacamp, via Luigi Pierantoni 2A, 10–20, 80 espositori al giorno, 240 in totale, offerta libera, prenotazione, laboratori per bambini, area food, vista sul Gazometro), museodellacucina.com (11.10 — Ficus al Massimo Christmas Edition, Garum, via dei Cerchi 87, 5–8.12, 10–20, gratuito, due piani e cortile, leggenda del Lupercale), RomaToday (4.12 — LEGO Holiday Lab, piazzale del Bioparco, 12–13.12, 10–19, gratuito, prenotazione Eventbrite, Build to Give, ABIO, Banco Alimentare, Heart4Children), Regione Lazio, Cotral e ANSA (1–2.12 — «Natale in tour 2026», 8.12.2026–6.01.2027, 16–25 anni, residenti nel Lazio, Carta Giovani «Bella X Noi», Cotral, Trenitalia seconda classe, Metromare, Roma–Civitavecchia–Viterbo, esclusi ATAC e Leonardo Express, attivazione via app), Roma Servizi per la Mobilità, RomaToday, Il Tempo e ViverRoma (2–4.12 — ZTL Centro e Tridente 6:30–20 dal 7 al 26.12, Free1/Free2, linea 100, Christmas Mobility Pass 10 €, metro 8.12 fino all'1:30, Roma–Sporting), USB (30.11 e 3.12 — manifestazione 12.12 dalle 14, piazza della Repubblica), RomaToday (4.12 — apertura Monte Testaccio 13.12, 30 posti, 20 € + 4 €, prenotazione), Open-Meteo (previsioni 7–14.12).
+
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-12-06-rome-giftland-ficus-lego-post.md 
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+Index: content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+===================================================================
+--- content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
++++ content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+@@ -1,8 +1,8 @@
+ 🎁 **Рим, 7–13 грудня: маркети, LEGO і проїзд для 16–25**
+ 
+ • GIFTLANDino — Opificio Italiacamp, via Pierantoni 2A: 7–8, 12–13, 19–20.12, 10:00–20:00, вільний внесок, дітям майстерні безкоштовні.
+-• Ficus al Massimo — Garum, via dei Cerchi 87 (Circo Massimo): 5–8, 12–13, 19–20.12, 10:00–20:00, вхід вільний.
++• Ficus al Massimo — Garum, via dei Cerchi 87 (Circo Massimo): лише до 8.12, 10:00–20:00, вхід вільний.
+ • LEGO Holiday Lab — piazzale del Bioparco, Вілла Боргезе: 12–13.12, 10:00–19:00, безкоштовно, бронювання Eventbrite.
+ • З 8.12 до 6.01 — Cotral, регіональні Trenitalia і Metromare безкоштовно для 16–25 з «Bella X Noi» (не ATAC).
+ • 8.12 о 21:00 Roma — Sporting: метро A переповнене, останні потяги о 1:30. ZTL Centro і Tridente — 6:30–20:00 з 7.12.
+ • 12.12 з 14:00 — демонстрація від piazza della Repubblica, можливі перекриття.
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,urllib.request,html
+req=urllib.request.Request('https://www.romatoday.it/eventi/',headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=40).read().decode('utf-8','ignore')
+for m in re.finditer(r'href="([^"]*giftlandino[^"]*)"',h,re.I):
+    print(m.group(1))
+EOF
+/eventi/giftlandino-2026-market-natale.html
+/eventi/giftlandino-2026-market-natale.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,urllib.request,html
+req=urllib.request.Request('https://www.romatoday.it/eventi/giftlandino-2026-market-natale.html',headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=40).read().decode('utf-8','ignore')
+body=re.sub(r'(?is)<(script|style).*?</\1>','',h)
+txt=re.sub(r'(?s)<[^>]+>',' ',body)
+txt=html.unescape(re.sub(r'\s+',' ',txt))
+i=txt.lower().find('giftlandino')
+print(txt[max(0,i-100):i+4000])
+EOF
+GIFTLANDino: il market per i regali di Natale arriva nell'ex marmificio a Ostiense-Marconi Domenica, 6 Dicembre 2026 Sereno 10 ° Venti 3.1 nodi NNO Probabilità di pioggia 0 % --> Abbonati Aggiorna piano Accedi publisher partner GIFTLANDino: il market per i regali di Natale arriva nell'ex marmificio a Ostiense-Marconi Vintage Market Roma 02 dicembre 2026 10:00 Facebook Twitter WhatsApp Dove Opificio Italiacamp Via Luigi Pierantoni, 2a Quando Dal 07/12/2026 al 20/12/2026 da domani dalle 10:00 alle 20:00 Prezzo Ingresso a offerta libera Altre informazioni Sito web vintagemarketroma.it Tema Natale Evento per bambini Trovare un regalo che sappia sorprendere, sostenere la creatività indipendente e, allo stesso tempo, trascorrere qualche ora in un luogo diverso dal solito: il periodo che precede il Natale può diventare l'occasione per scoprire mercatini, progetti artigianali e iniziative pensate per condividere momenti speciali.  A Roma, un appuntamento in programma per tre weekend di dicembre unisce shopping alternativo, intrattenimento e attività per grandi e piccoli , all'interno di una location ricca di storia. GIFTLANDino, il market di Natale firmato Vintage Market Roma Il 7 e 8 dicembre, il 12 e 13 e infine il 19 e 20 dicembre 2026 , torna a Roma l'appuntamento natalizio ideato da Vintage Market Roma . Quest'anno l'iniziativa prende il nome di GIFTLANDino e propone un'esperienza che va oltre il tradizionale mercatino delle feste: l'obiettivo è far incontrare il pubblico con realtà indipendenti, artigiani e creativi provenienti da diverse parti d'Italia. A ospitare la manifestazione sarà L'Opificio Italiacamp , in via Luigi Pierantoni 2A, nel quadrante Ostiense-Marconi. Durante ciascuna giornata, dalle 10:00 alle 20:00, i visitatori potranno curiosare tra 80 espositori, per un totale di 240 realtà coinvolte nell'intera rassegna. Le proposte cambieranno a ogni appuntamento, offrendo nuove occasioni di scoperta anche a chi deciderà di tornare più volte. Vintage Market Roma sceglie una location dal fascino industriale Una parte importante dell'esperienza sarà proprio la location. L'Opificio Italiacamp si trova all'interno di un ex marmificio dei primi del Novecento, un luogo che conserva tracce della sua storia e testimonianze dell'antica lavorazione del marmo. Qui, a partire dal 1929, hanno avuto sede i laboratori della Ditta Medici, realtà legata a una tradizione artigianale di grande prestigio. Gli ambienti industriali, le opere antiche e i marmi rari faranno da cornice alle giornate organizzate da Vintage Market Roma , creando un incontro tra memoria storica e creatività contemporanea. Per l'occasione, gli spazi saranno allestiti a tema natalizio: all'esterno ci sarà un'area accompagnata da selezioni musicali e dalla possibilità di gustare un vin brulé, mentre gli ambienti interni ospiteranno il market e i laboratori. Dal piano superiore sarà inoltre possibile ammirare una suggestiva vista sul Gazometro di Roma. GIFTLANDino e Vintage Market Roma: cosa trovare tra gli espositori Il market sarà un'occasione per scoprire idee regalo lontane dalle proposte più commerciali e dai circuiti di distribuzione tradizionali. Tra gli stand si potranno trovare creazioni di artigianato, illustrazioni, ceramiche, oggetti di design, decorazioni per la casa e accessori vintage. Non mancheranno abbigliamento, vinili, libri, giochi per bambini, prodotti di cosmesi biologica, piante e fiori. Per chi ama preparare la casa in vista delle feste ci saranno anche decorazioni natalizie e ghirlande, mentre gli appassionati di dolci potranno lasciarsi tentare da panettoni artigianali e specialità delle festività. La selezione di Vintage Market Roma punta a valorizzare soprattutto il lavoro di piccoli produttori e creativi, dando spazio a oggetti realizzati con cura e a proposte che difficilmente si incontrano nei negozi convenzionali. Un modo per scegliere regali meno prevedibili e, allo stesso tempo, conoscere le storie di chi li ha ideati e realizzati. V
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,urllib.request,html
+req=urllib.request.Request('https://www.romatoday.it/eventi/giftlandino-2026-market-natale.html',headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=40).read().decode('utf-8','ignore')
+body=re.sub(r'(?is)<(script|style).*?</\1>','',h)
+txt=re.sub(r'(?s)<[^>]+>',' ',body)
+txt=html.unescape(re.sub(r'\s+',' ',txt))
+i=txt.find('Un modo per scegliere regali')
+print(txt[i:i+2500])
+EOF
+Un modo per scegliere regali meno prevedibili e, allo stesso tempo, conoscere le storie di chi li ha ideati e realizzati. Vintage Market Roma dedica un'intera area ai bambini GIFTLANDino non sarà soltanto un'occasione per fare acquisti. Tra gli spazi della manifestazione troverà posto anche un'area kids con giochi, attività e laboratori creativi gratuiti, pensati per coinvolgere i più piccoli durante tutte le giornate. Il programma partirà il 7 e 8 dicembre con le proposte curate da Zona Libera Open Studio . Tra queste ci sarà "L'albero dei desideri" , un progetto collettivo nel quale i bambini potranno appendere disegni e pensieri a un albero sociale realizzato in cartone. Seguirà un laboratorio dedicato alla decorazione dei biscotti di pan di zenzero, uno dei simboli più amati del Natale. Nel pomeriggio spazio alla fantasia con la creazione di biglietti d'auguri tridimensionali attraverso la tecnica pop-up . La giornata si concluderà con una gara di pupazzi di neve. Non mancherà neppure Babbo Natale, accompagnato da una speciale buca delle lettere: i bambini potranno preparare e imbucare la propria letterina direttamente nella location, in uno spazio dedicato. Anche il weekend del 12 e 13 dicembre sarà caratterizzato da attività manuali e occasioni per sperimentare. La Cooperativa Il Pungiglione proporrà "Ritagli di Natale, crea i tuoi biglietti di auguri!" , un laboratorio per realizzare biglietti personalizzati, e "Ma guarda che Babbo!" , dedicato alla trasformazione di ritagli e scarti di carta in un Babbo Natale snodabile da portare a casa. Il programma comprenderà inoltre un'attività di riciclo creativo in cui i partecipanti potranno avvicinarsi alle tecniche di base del cucito, dando vita a pupazzi e accessori originali. Le attività rappresentano un'opportunità per divertirsi, sperimentare e avvicinare i bambini al valore del riuso. Food, musica e atmosfera natalizia con Vintage Market Roma Durante le giornate di GIFTLANDino ci sarà spazio anche per il gusto e la convivialità. La proposta food & beverage accompagnerà i visitatori dalla colazione al pranzo, passando per una pausa pomeridiana o un aperitivo. Il menu comprenderà pasta, fritti, specialità gastronomiche, dolcetti natalizi e vin brulé. A occuparsi dell'offerta saranno FAD Centocelle Family Bistrot e Punto Mobile Food Agency , con proposte pensate per rendere la visita un'esperienza da vivere senza fretta. La musica contribuirà a creare l'atmosfera delle feste, soprattutto nell'area ester
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,urllib.request,html
+for u in ['https://www.vintagemarketroma.it/','https://vintagemarketroma.it/']:
+    try:
+        req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+        h=urllib.request.urlopen(req,timeout=25).read().decode('utf-8','ignore')
+        body=re.sub(r'(?is)<(script|style).*?</\1>','',h)
+        txt=html.unescape(re.sub(r'\s+',' ',re.sub(r'(?s)<[^>]+>',' ',body)))
+        print(u, len(txt))
+        j=txt.lower().find('giftland')
+        print(txt[max(0,j-200):j+800] if j>=0 else txt[:300])
+        break
+    except Exception as e:
+        print(u,'ERR',e)
+EOF
+https://www.vintagemarketroma.it/ 506
+●Market●Attività ●Laboratori●Kids ●Food&Beverage →iscriviti alla newsletter Home About Prossimi Eventi Area Espositori Diventa espositore Elenco espositori MODERN MRKT FUORI MERCATO MODERN MRKT Info ●GIFTLANDino 7-8, 12-13, 19-20 |12 ↳ vai all’articolo : ●GIFTLANDino 7-8, 12-13, 19-20 |12 ●Prenota l’accesso prioritario a GIFTLANDino ↳ vai all’articolo : ●Prenota l’accesso prioritario a GIFTLANDino VGMT Vintage Market Roma vintagemarketroma@gmail.com IG→@vintage_market_roma
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -2,9 +2,9 @@
+ 
+ Після довгих вихідних Іммаколати Рим не зупиняється. Цього тижня працюють два різдвяні маркети, які відкриваються лише на кілька днів у році: один — у колишньому мармуровому заводі біля Газометра, другий — усередині музею кухні перед Цирком Максима. Наступних вихідних у Віллу Боргезе приїде двоповерхова вантажівка LEGO, а з 8 грудня молодь 16–25 років може безкоштовно їздити електричками й автобусами Лаціо. Нижче — що з цього варте вашої уваги, як дістатися й що змінюється на транспорті.
+ 
+ **🎪 GIFTLANDino: 240 майстрів у колишньому мармуровому заводі**
+-З 7 по 20 грудня Vintage Market Roma проводить різдвяний маркет GIFTLANDino в Opificio Italiacamp — колишньому мармуровому заводі 1929 року на via Luigi Pierantoni 2A, у кварталі Ostiense-Marconi. Це не площа з будиночками, а двоповерховий цех із кам'яними сходами, старими верстатами й видом на Газометро згори.
++З 7 по 20 грудня Vintage Market Roma проводить різдвяний маркет GIFTLANDino в Opificio Italiacamp — колишньому мармуровому заводі початку XX століття, де з 1929 року працювали майстерні фірми Medici, на via Luigi Pierantoni 2A, у кварталі Ostiense-Marconi. Це не площа з будиночками, а промисловий цех зі старими мармуровими деталями й видом на Газометро згори.
+ 
+ Дати — 7 і 8 грудня, 12 і 13, 19 і 20, завжди з 10:00 до 20:00. У кожен із трьох блоків приїжджає 80 різних експонентів, за весь ярмарок — 240 майстрів з усієї Італії: кераміка, ілюстрації, дизайн, вініл, книги, винтажний одяг, прикраси, біокосметика, різдвяні вінки й панетоне. Багато брендів уперше в Римі.
+ 
+ Вхід — «up to you», тобто вільний внесок; квиток не потрібен. Бронювання на Eventbrite безкоштовне й дає пріоритет у черзі. Для дітей є безкоштовна зона й майстерні: розписування пряників, листівки-поп-ап, скринька для листів Санті. Працює фуд-зона з vin brulé, пастою й солодощами, а також музика у дворі.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -4,9 +4,9 @@
+ 
+ **🎪 GIFTLANDino: 240 майстрів у колишньому мармуровому заводі**
+ З 7 по 20 грудня Vintage Market Roma проводить різдвяний маркет GIFTLANDino в Opificio Italiacamp — колишньому мармуровому заводі початку XX століття, де з 1929 року працювали майстерні фірми Medici, на via Luigi Pierantoni 2A, у кварталі Ostiense-Marconi. Це не площа з будиночками, а промисловий цех зі старими мармуровими деталями й видом на Газометро згори.
+ 
+-Дати — 7 і 8 грудня, 12 і 13, 19 і 20, завжди з 10:00 до 20:00. У кожен із трьох блоків приїжджає 80 різних експонентів, за весь ярмарок — 240 майстрів з усієї Італії: кераміка, ілюстрації, дизайн, вініл, книги, винтажний одяг, прикраси, біокосметика, різдвяні вінки й панетоне. Багато брендів уперше в Римі.
++Дати — 7 і 8 грудня, 12 і 13, 19 і 20, завжди з 10:00 до 20:00. Щодня тут 80 стендів, а за весь ярмарок — 240 різних учасників з усієї Італії: кераміка, ілюстрації, дизайн, вініл, книги, винтажний одяг, прикраси, біокосметика, різдвяні вінки й панетоне. Набір майстрів змінюється щоразу, тож можна прийти двічі й побачити різні речі.
+ 
+ Вхід — «up to you», тобто вільний внесок; квиток не потрібен. Бронювання на Eventbrite безкоштовне й дає пріоритет у черзі. Для дітей є безкоштовна зона й майстерні: розписування пряників, листівки-поп-ап, скринька для листів Санті. Працює фуд-зона з vin brulé, пастою й солодощами, а також музика у дворі.
+ 
+ Практично: у понеділок і вівторок людей помітно менше, ніж у суботу, тож якщо хочете спокійно поговорити з майстрами — це найкращі дні. 8 грудня — свято, буде людно. Найпростіше дістатися метро B до Piramide й далі 15 хвилин пішки, або електричкою FL1 до Roma Trastevere й 10–12 хвилин пішки. Все під дахом, але цех погано опалюється: беріть теплий одяг.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -2,11 +2,11 @@
+ 
+ Dopo il ponte dell'Immacolata Roma non si ferma. Questa settimana sono aperti due mercatini di Natale che durano pochi giorni all'anno: uno in un'ex fabbrica di marmo accanto al Gazometro, l'altro dentro il museo della cucina davanti al Circo Massimo. Il prossimo weekend a Villa Borghese arriva il truck LEGO su due piani, e dall'8 dicembre i giovani tra 16 e 25 anni viaggiano gratis su treni regionali e autobus del Lazio. Qui sotto cosa vale la pena, come arrivare e cosa cambia sui trasporti.
+ 
+ **🎪 GIFTLANDino: 240 artigiani nell'ex fabbrica di marmo**
+-Dal 7 al 20 dicembre Vintage Market Roma organizza GIFTLANDino all'Opificio Italiacamp, ex fabbrica di marmo del 1929 in via Luigi Pierantoni 2A, nel quadrante Ostiense-Marconi. Non è una piazza con casette, ma un capannone su due livelli con scale in pietra, vecchie macchine e vista sul Gazometro dall'alto.
++Dal 7 al 20 dicembre Vintage Market Roma organizza GIFTLANDino all'Opificio Italiacamp, ex marmificio dei primi del Novecento dove dal 1929 avevano sede i laboratori della Ditta Medici, in via Luigi Pierantoni 2A, nel quadrante Ostiense-Marconi. Non è una piazza con casette, ma un capannone industriale con vecchi dettagli in marmo e vista sul Gazometro dall'alto.
+ 
+-Le date sono 7 e 8 dicembre, 12 e 13, 19 e 20, sempre dalle 10 alle 20. In ognuno dei tre blocchi arrivano 80 espositori diversi, in tutto 240 artigiani da tutta Italia: ceramica, illustrazione, design, vinili, libri, abbigliamento vintage, gioielli, cosmesi bio, ghirlande e panettoni. Molti brand sono a Roma per la prima volta.
++Le date sono 7 e 8 dicembre, 12 e 13, 19 e 20, sempre dalle 10 alle 20. Ogni giorno ci sono 80 stand, in tutto 240 realtà diverse da tutta Italia: ceramica, illustrazione, design, vinili, libri, abbigliamento vintage, gioielli, cosmesi bio, ghirlande e panettoni. La selezione cambia a ogni appuntamento, quindi si può tornare due volte e vedere cose diverse.
+ 
+ L'ingresso è «up to you», cioè un'offerta libera, senza biglietto. La prenotazione su Eventbrite è gratuita e dà priorità in coda. Per i bambini c'è un'area gratis con laboratori: biscotti di pan di zenzero da decorare, biglietti pop-up, la cassetta delle lettere di Babbo Natale. C'è anche un'area food con vin brulé, pasta e dolci, e musica nel cortile.
+ 
+ In pratica: lunedì e martedì ci sono molte meno persone del sabato, quindi sono i giorni migliori per parlare con gli artigiani. L'8 dicembre è festa e sarà affollato. Il modo più semplice è la metro B fino a Piramide e poi 15 minuti a piedi, oppure il treno FL1 fino a Roma Trastevere e 10–12 minuti a piedi. Tutto è al coperto, ma il capannone è poco riscaldato: vestitevi pesante.
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,urllib.request,html
+req=urllib.request.Request('https://www.romatoday.it/eventi/camion-natale-lego-roma-quando.html',headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=40).read().decode('utf-8','ignore')
+body=re.sub(r'(?is)<(script|style).*?</\1>','',h)
+txt=html.unescape(re.sub(r'\s+',' ',re.sub(r'(?s)<[^>]+>',' ',body)))
+i=txt.find('Dove')
+print(txt[i:i+3500])
+EOF
+Dove Villa Borghese Piazzale del Giardino Zoologico Quando Dal 12/12/2026 al 13/12/2026 10-19 Prezzo Gratis Altre informazioni Tema Natale Redazione Facebook Twitter WhatsApp 04 dicembre 2026 11:16 Il Lego® Holiday Lab arriva a Roma. Il truck di Natale di Lego Italia, dopo Milano, Torino, Genova e Firenze, si ferma nella Capitale.  Sabato 12 e domenica 13 dicembre, un vero e proprio “laboratorio su ruote” aprirà le porte in piazzale del Bioparco di Roma, nel cuore di Villa Borghese, in collaborazione con il LEGO® Store Roma Via Tomacelli, partner della tappa romana. Lego, dal danese “leg godt”, significa “gioca bene” e l'approdo del truck nella Capitale è proprio un'occasione di incontro per giocare bene e costruire un ricordo insieme: “Condividi l’amore per i mattoncini” è, non a caso, il messaggio con cui Lego Italia accompagna il Natale 2026.  Cos'è il Truck Lego e cosa si potrà fare A Roma il pubblico troverà un truck speciale di 17 metri su due piani interamente allestito a tema natalizio. Luci, decorazioni, un albero di Natale addobbato con decorazioni in mattoncini, decine di set e migliaia di mattoncini Lego® trasformano il Lab in un vero laboratorio delle feste. Al piano inferiore si entra nella fabbrica di Babbo Natale, con giochi e rompicapi da risolvere insieme, grandi e piccoli. Al piano superiore si diventa aiutanti di Babbo Natale e si costruisce con i mattoncini LEGO® una decorazione natalizia da portare a casa. A bordo si potrà partecipare anche a Build to Give, l’iniziativa con cui dal 2017, ogni Natale, il Gruppo Lego invita tutti a costruire un cuore con i mattoncini. A fronte dei cuori realizzati, il Gruppo LEGO dona set e minifigure ai bambini in difficoltà attraverso i propri partner locali: quest’anno in Italia Fondazione ABIO Italia ETS, Fondazione Banco Alimentare ETS e Heart4Children APS. Lego Holiday Lab: luogo, orari e tutte le informazioni utili Dove: Piazzale del Bioparco di Roma Quando: sabato 12 e domenica 13 dicembre, dalle 10 alle 19 Ingresso: gratuito. La prenotazione su Eventbrite.it garantisce l’accesso nella fascia oraria scelta. Per chi si presenta senza prenotazione, la disponibilità potrà variare in base all’affluenza e l’accesso non sarà quindi garantito. Social: puoi seguire il viaggio sul canale Instagram di LEGO Italia con l’hashtag #LEGOHolidayLab Dopo Roma, il LEGO® Holiday Lab chiuderà il viaggio a Napoli, dal 18 al 20 dicembre, per il gran finale del tour. Tutte le tappe del Lego Holiday Tour Sei tappe, per oltre 1.000 chilometri: Milano 12–14 novembre; Torino 28–29 novembre; Genova 5–6 dicembre; Firenze 8–9 dicembre; Roma 12–13 dicembre e Napoli 18–20 dicembre. Aggiornamenti su eventbrite.it . I più letti 1. Conca d'Oro Weekend con gli Ambulanti di Forte dei Marmi 2. Eur Roma Chocolate all'Eur 3. Eur Natale all'Eur: villaggio sul lago, ruota panoramica e luminarie 4. Eventi La porta dorata dell’Abruzzo – Il valico di Forca D’Acero 5. Eventi “Il Bosco Stregato delle Zucche” nel cuore dei Castelli Romani A proposito di Eventi Dinosauri in Carne e Ossa, la mostra a tema preistorico a Roma dal 1 aprile al 31 dicembre 2026 Appia Joy Park Mostra di mattoncini Lego al centro di Roma dal 16 settembre 2025 al 16 settembre 2030 Via d'Aracoeli, 6 Kandinsky, la grande mostra a Palazzo Bonaparte dal 15 settembre 2026 al 14 febbraio 2027 Palazzo Bonaparte I colori dell'antico. Marmi Santarelli ai Musei Capitolini dal 12 aprile 2024 al 30 aprile 2032 Palazzo Clementino Potrebbe interessarti Torna su ©
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,urllib.request,html
+req=urllib.request.Request('https://www.romatoday.it/eventi/apertura-straordinaria-monte-testaccio-13-dicembre-2026.html',headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=40).read().decode('utf-8','ignore')
+body=re.sub(r'(?is)<(script|style).*?</\1>','',h)
+txt=html.unescape(re.sub(r'\s+',' ',re.sub(r'(?s)<[^>]+>',' ',body)))
+i=txt.find('Dove')
+print(txt[i:i+2600])
+EOF
+Dove Testaccio Piazza Testaccio, 1 Quando Dal 13/12/2026 al 13/12/2026 9:00 Prezzo 20 Altre informazioni Sito web ottavocolle.com IRENE Facebook Twitter WhatsApp 04 dicembre 2026 9:52 Una passeggiata sul panorama meno conosciuto (perché aperto solo su prenotazione) di Roma che offre uno spaccato unico sull'archeologia industriale della città. Una passeggiata unica perché condotta da una sociologa urbana che da anni studia e pubblica su Roma e soprattutto su questo territorio che è stato sede del primo quartiere operaio di Roma capitale. Pier Paolo Pasolini qui ha in parte composto il poema "Le ceneri di Gramsci". Antonio Gramsci riposa alle pendici del Monte, al Cimitero Acattolico. Sempre a Testaccio Pasolini ha ambientato parte del film "Accattone" (1962) e scritto versi poesie e canzoni dedicate al rione. Gabriella Ferri ha dedicato una canzone al Monte. La presidente dell'associazione di promozione sociale "Ottavo Colle" legge passi della sua ricerca "Testaccio da quartiere operaio a Village della capitale", Franco Angeli, Milano, 2012 e ci conduce alla scoperta di questo sito archeologico che è un monumento naturale interamente composto da frammenti di anfore olearie. I posti sono limitati soltanto a 30 accessi e sono decisi dal Comune di Roma e si esauriscono in fretta.  Sottoscrizione individuale 20 euro + 4 euro per il biglietto di ingresso da devolvere al Comune di Roma il giorno stesso al guardiano (chi ha la Mic Card non paga i 4 euro di questo biglietto).  Per prenotarsi scrivere a prenotazioniottavocolle@gmail.com La prenotazione è obbligatoria, ed è indispensabile per ricevere conferma e per essere avvisati in caso eccezionale di annullamento. Le regole di accesso decise dal Comune di Roma sono: Si consigliano calzature basse e comode per la visita. Il sito non è accessibile a persone in carrozzina e a bambini in passeggino. Non sono presenti servizi igienici. Per ragioni di sicurezza, è assolutamente vietato accostarsi ai cigli o inoltrarsi sulle pendici del Monte. E’ tassativamente vietata la raccolta dei frammenti ceramici da terra. E’ vietato l’ingresso ai cani. I più letti 1. Conca d'Oro Weekend con gli Ambulanti di Forte dei Marmi 2. Eur Roma Chocolate all'Eur 3. Eur Natale all'Eur: villaggio sul lago, ruota panoramica e luminarie 4. Eventi La porta dorata dell’Abruzzo – Il valico di Forca D’Acero 5. Eventi “Il Bosco Stregato delle Zucche” nel cuore dei Castelli Romani A proposito di Eventi Dinosauri in Carne e Ossa, la mostra a tema preistorico a Roma dal 1 aprile al 31 dicembre 2026 Appia Joy Park Mostra di mattoncini Lego al centro
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-06-rome-giftland-ficus-lego.md [90m[limit=30][0m
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -8,9 +8,9 @@
+ Дати — 7 і 8 грудня, 12 і 13, 19 і 20, завжди з 10:00 до 20:00. Щодня тут 80 стендів, а за весь ярмарок — 240 різних учасників з усієї Італії: кераміка, ілюстрації, дизайн, вініл, книги, винтажний одяг, прикраси, біокосметика, різдвяні вінки й панетоне. Набір майстрів змінюється щоразу, тож можна прийти двічі й побачити різні речі.
+ 
+ Вхід — «up to you», тобто вільний внесок; квиток не потрібен. Бронювання на Eventbrite безкоштовне й дає пріоритет у черзі. Для дітей є безкоштовна зона й майстерні: розписування пряників, листівки-поп-ап, скринька для листів Санті. Працює фуд-зона з vin brulé, пастою й солодощами, а також музика у дворі.
+ 
+-Практично: у понеділок і вівторок людей помітно менше, ніж у суботу, тож якщо хочете спокійно поговорити з майстрами — це найкращі дні. 8 грудня — свято, буде людно. Найпростіше дістатися метро B до Piramide й далі 15 хвилин пішки, або електричкою FL1 до Roma Trastevere й 10–12 хвилин пішки. Все під дахом, але цех погано опалюється: беріть теплий одяг.
++Практично: у понеділок і вівторок людей помітно менше, ніж у суботу, тож якщо хочете спокійно поговорити з майстрами — це найкращі дні. 8 грудня — свято, буде людно. Найпростіше дістатися метро B до Piramide й далі 15 хвилин пішки, або електричкою FL1 до Roma Trastevere й 10–12 хвилин пішки. Маркет під дахом, але частина програми — у дворі, тож одягайтеся тепло.
+ 
+ **🏛 Ficus al Massimo: останні два дні в музеї кухні**
+ Ficus al Massimo Christmas Edition триває лише до вівторка: 5–8 грудня, з 10:00 до 20:00, у Garum — Museo e Biblioteca della Cucina на via dei Cerchi 87, просто перед Цирком Максима. Вхід безкоштовний, без квитка й бронювання.
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "Tutto è al coperto\|poco riscaldato\|capannone" content/it/2026-12-06-rome-giftland-ficus-lego.md | cut -c1-250
+6:Dal 7 al 20 dicembre Vintage Market Roma organizza GIFTLANDino all'Opificio Italiacamp, ex marmificio dei primi del Novecento dove dal 1929 avevano sede i laboratori della Ditta Medici, in via Luigi Pierantoni 2A, nel quadrante Ostiense-Marconi. No
+12:In pratica: lunedì e martedì ci sono molte meno persone del sabato, quindi sono i giorni migliori per parlare con gli artigiani. L'8 dicembre è festa e sarà affollato. Il modo più semplice è la metro B fino a Piramide e poi 15 minuti a piedi
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -8,9 +8,9 @@
+ Le date sono 7 e 8 dicembre, 12 e 13, 19 e 20, sempre dalle 10 alle 20. Ogni giorno ci sono 80 stand, in tutto 240 realtà diverse da tutta Italia: ceramica, illustrazione, design, vinili, libri, abbigliamento vintage, gioielli, cosmesi bio, ghirlande e panettoni. La selezione cambia a ogni appuntamento, quindi si può tornare due volte e vedere cose diverse.
+ 
+ L'ingresso è «up to you», cioè un'offerta libera, senza biglietto. La prenotazione su Eventbrite è gratuita e dà priorità in coda. Per i bambini c'è un'area gratis con laboratori: biscotti di pan di zenzero da decorare, biglietti pop-up, la cassetta delle lettere di Babbo Natale. C'è anche un'area food con vin brulé, pasta e dolci, e musica nel cortile.
+ 
+-In pratica: lunedì e martedì ci sono molte meno persone del sabato, quindi sono i giorni migliori per parlare con gli artigiani. L'8 dicembre è festa e sarà affollato. Il modo più semplice è la metro B fino a Piramide e poi 15 minuti a piedi, oppure il treno FL1 fino a Roma Trastevere e 10–12 minuti a piedi. Tutto è al coperto, ma il capannone è poco riscaldato: vestitevi pesante.
++In pratica: lunedì e martedì ci sono molte meno persone del sabato, quindi sono i giorni migliori per parlare con gli artigiani. L'8 dicembre è festa e sarà affollato. Il modo più semplice è la metro B fino a Piramide e poi 15 minuti a piedi, oppure il treno FL1 fino a Roma Trastevere e 10–12 minuti a piedi. Il market è al coperto, ma una parte del programma è nel cortile: vestitevi pesante.
+ 
+ **🏛 Ficus al Massimo: gli ultimi due giorni nel museo della cucina**
+ Ficus al Massimo Christmas Edition dura solo fino a martedì: dal 5 all'8 dicembre, dalle 10 alle 20, al Garum — Museo e Biblioteca della Cucina in via dei Cerchi 87, davanti al Circo Massimo. Ingresso gratuito, senza biglietto né prenotazione.
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.regione.lazio.it/notizie/natale-in-tour-2026 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.regione.lazio.it/notizie/natale-in-tour-2026)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import urllib.request,urllib.parse,re,html
+q=urllib.parse.quote('Natale in tour 2026 Lazio 16-25 gratis treni')
+u=f'https://news.google.com/rss/search?q={q}&hl=it&gl=IT&ceid=IT:it'
+req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+for m in re.finditer(r'<item>(.*?)</item>',h,re.S):
+    t=re.search(r'<title>(.*?)</title>',m.group(1),re.S).group(1)
+    l=re.search(r'<link>(.*?)</link>',m.group(1),re.S).group(1)
+    d=re.search(r'<pubDate>(.*?)</pubDate>',m.group(1),re.S).group(1)
+    print(html.unescape(t), '|', d)
+EOF
+Torna "Lazio in Tour", dal 1° luglio trasporti gratuiti per i giovani della regione: ecco come avere l'agevolazione - RomaToday | Mon, 22 Jun 2026 07:00:00 GMT
+Natale in Tour: dall'8 dicembre trasporto pubblico locale gratuito per gli under 25 iscritti all'app Bella X Noi - Regione Lazio | Fri, 05 Dec 2025 08:00:00 GMT
+A Natale i giovani dai 16 ai 25 anni viaggeranno gratis sui mezzi pubblici - RomaToday | Sat, 15 Nov 2025 08:00:00 GMT
+| Regione Lazio | Trasporti, torna ‘Lazio in Tour gratis’: bus e treni regionali gratuiti per i giovani tra i 16 e i 25 anni - Regione Lazio | Mon, 30 Jun 2025 07:00:00 GMT
+Natale in tour 2026, trasporti gratis nel Lazio per i giovani tra 16 e 25 anni - Odissea Quotidiana | Tue, 01 Dec 2026 11:00:00 GMT
+Natale in tour 2026: trasporti gratis nel Lazio per i giovani 16-25 - Radio Roma | Tue, 01 Dec 2026 14:09:39 GMT
+Natale in tour 2026: dall'8 dicembre treni e autobus gratis per i giovani del Lazio dai 16 ai 25 anni - Anagnia | Tue, 01 Dec 2026 15:04:08 GMT
+Lazio, torna 'Natale in tour 2026' con trasporti gratuiti per under 25 - Radio Roma | Tue, 01 Dec 2026 14:34:45 GMT
+Viabilità Roma Regione Lazio del del 05-12-2026 ore 16 | 25 - Zazoom Social News | Sat, 05 Dec 2026 15:46:15 GMT
+Natale nel Lazio i borghi che sembrano usciti da un film natalizio - Zazoom Social News | Thu, 03 Dec 2026 07:04:21 GMT
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import urllib.request,urllib.parse,re,html
+q=urllib.parse.quote('Natale in tour 2026 trasporti gratis 16-25 Lazio')
+u=f'https://news.google.com/rss/search?q={q}&hl=it&gl=IT&ceid=IT:it'
+req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+for m in re.finditer(r'<item>(.*?)</item>',h,re.S):
+    t=html.unescape(re.search(r'<title>(.*?)</title>',m.group(1),re.S).group(1))
+    l=re.search(r'<link>(.*?)</link>',m.group(1),re.S).group(1)
+    if 'Anagnia' in t or 'Odissea' in t:
+        print(t); print(l); print()
+EOF
+Natale in tour 2026, trasporti gratis nel Lazio per i giovani tra 16 e 25 anni - Odissea Quotidiana
+https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMTVqRHJhd1ZrZVg2RmFKSkhBVW9ra0VKa0tGRkd5bGpnVHNLcU1sMTZXb2plQUZ6R09HNkMxYXNBazVPUnVwTWVSczRnV2Y4NldEYm1ZUzJHTHNQcGxJSmxoYWFvSHdiTVZrYkRhWTZzLW53VnR6LTUzbnUxWXhQMmRNSjBwMW1iY3htMFRMeWluaWRCeUJ6ejV2TjRsUlZWYWNnTTJsN0F5YVJLdlpLbjJ2U09GWTNRNHZ0NG1tVFhpUQ?oc=5
+
+Natale in tour 2026: dall'8 dicembre treni e autobus gratis per i giovani del Lazio dai 16 ai 25 anni - Anagnia
+https://news.google.com/rss/articles/CBMiywFBVV95cUxNTkJZN3VMdlRrU3FqcDFaVGJVTU52cGxDeFU0ZGpCNFBwMEN2NzF4WnduSTJMSGd6dDhWeXd5ZDdNb0lWX1FHSEp3YklCOUw5RU5FR29yRk1WdkRtU1hPWUllNjNCOExIeXJNaEJZSWl6Z3d6VUxoNHpfc24xdnhBTWE2djFmUUxoZmY4NXlsUGpQX0htbHFFa25LU1gzandYLXZ3TnlHSkxzTnNKcVpIbkRpRmNxU3I1RFFCcHVGdWtha215ZXNKdmkxTQ?oc=5
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://news.google.com/rss/articles/CBMiywFBVV95cUxNTkJZN3VMdlRrU3FqcDFaVGJVTU52cGxDeFU0ZGpCNFBwMEN2NzF4WnduSTJMSGd6dDhWeXd5ZDdNb0lWX1FHSEp3YklCOUw5RU5FR29yRk1WdkRtU1hPWUllNjNCOExIeXJNaEJZSWl6Z3d6VUxoNHpfc24xdnhBTWE2djFmUUxoZmY4NXlsUGpQX0htbHFFa25LU1gzandYLXZ3TnlHSkxzTnNKcVpIbkRpRmNxU3I1RFFCcHVGdWtha215ZXNKdmkxTQ?oc=5 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-06-rome-giftland-ficus-lego.md [90m[limit=30, offset=30][0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import json,urllib.request
+u=("https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964"
+   "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode"
+   "&timezone=Europe%2FRome&start_date=2026-12-07&end_date=2026-12-13")
+d=json.load(urllib.request.urlopen(u,timeout=30))
+for i,day in enumerate(d['daily']['time']):
+    print(day, d['daily']['temperature_2m_max'][i], d['daily']['temperature_2m_min'][i],
+          d['daily']['precipitation_probability_max'][i], d['daily']['weathercode'][i])
+EOF
+2026-12-07 11.0 2.1 0 3
+2026-12-08 11.0 0.3 0 3
+2026-12-09 9.7 0.5 29 80
+2026-12-10 14.2 3.4 24 45
+2026-12-11 13.5 1.5 13 45
+2026-12-12 10.4 0.5 13 2
+2026-12-13 9.1 -1.8 5 0
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -44,9 +44,9 @@
+ 
+ Місць лише 30, бронювання обов'язкове: prenotazioniottavocolle@gmail.com. Внесок 20 € плюс 4 € вхідного квитка, який платите комунальному охоронцю на місці; з MIC Card — без цих 4 €. Потрібне зручне взуття, туалетів немає, візки й коляски не пройдуть.
+ 
+ **🌡 Погода**
+-Понеділок і вівторок сухі: 11 °C удень, але вночі 1–2 °C, уранці можливий іній. У середу похолодає до 9–10 °C і з'явиться ймовірність дощу. Четвер і п'ятниця тепліші, 13–14 °C, але з туманом. Вихідні знову сухі: у суботу 10–11 °C, у неділю 9 °C, а в ніч на неділю близько нуля. Для черги до LEGO й для прогулянок центром потрібні шапка, рукавички й тепла куртка.
++Понеділок і вівторок сухі: 11 °C удень, але вночі 0–2 °C, уранці можливий іній. У середу похолодає до 9–10 °C і з'явиться ймовірність дощу. Четвер і п'ятниця тепліші, 13–14 °C, але з туманом. Вихідні знову сухі: у суботу 10–11 °C, у неділю 9 °C, а в ніч на неділю до −2 °C. Для черги до LEGO й для прогулянок центром потрібні шапка, рукавички й тепла куртка.
+ 
+ **Коротко:**
+ • GIFTLANDino — Opificio Italiacamp, via Luigi Pierantoni 2A: 7–8, 12–13, 19–20.12, 10:00–20:00, вільний внесок, дітям безкоштовні майстерні.
+ • Ficus al Massimo — Garum, via dei Cerchi 87: лише 5–8.12, 10:00–20:00, вхід безкоштовний, останні дні — 7–8 грудня.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/extra/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/extra/2026-12-06-rome-giftland-ficus-lego.md
++++ content/extra/2026-12-06-rome-giftland-ficus-lego.md
+@@ -54,7 +54,7 @@
+ • «Natale in tour» — з 8.12 до 6.01 безкоштовні Cotral, регіональні Trenitalia, Metromare для 16–25 з «Bella X Noi».
+ • 8.12 о 21:00 Roma — Sporting; метро до 1:30, ZTL Centro і Tridente 6:30–20:00 з 7.12.
+ • 12.12 з 14:00 демонстрація від piazza della Repubblica — можливі перекриття.
+ • Монте-Тестаччо — 13.12 о 9:00, 30 місць, бронювання на email.
+-• Ночами 0–2 °C, у неділю вранці близько нуля; дощ лише в середу.
++• Ночами 0–2 °C, у неділю вранці до −2 °C; дощ лише в середу.
+ 
+ Джерела: Vintage Market Roma, Turismo Roma і RomaToday (2–5.12 — GIFTLANDino: 7–8, 12–13, 19–20.12, Opificio Italiacamp, via Luigi Pierantoni 2A, 10–20, 80 експонентів щодня, 240 загалом, вільний внесок, бронювання, дитячі майстерні, фуд-зона, вид на Газометро), museodellacucina.com (11.10 — Ficus al Massimo Christmas Edition, Garum, via dei Cerchi 87, 5–8.12, 10–20, безкоштовно, два поверхи й двір, легенда про Луперкаль), RomaToday (4.12 — LEGO Holiday Lab, piazzale del Bioparco, 12–13.12, 10–19, безкоштовно, бронювання Eventbrite, Build to Give, ABIO, Banco Alimentare, Heart4Children), Regione Lazio, Cotral і ANSA (1–2.12 — «Natale in tour 2026», 8.12.2026–6.01.2027, 16–25 років, резиденти Лаціо, Carta Giovani «Bella X Noi», Cotral, Trenitalia 2-й клас, Metromare, Roma–Civitavecchia–Viterbo, винятки ATAC і Leonardo Express, активація через застосунок), Roma Servizi per la Mobilità, RomaToday, Il Tempo і ViverRoma (2–4.12 — ZTL Centro і Tridente 6:30–20:00 з 7 до 26.12, Free1/Free2, лінія 100, Christmas Mobility Pass 10 €, метро 8.12 до 1:30, Roma–Sporting), USB (30.11 і 3.12 — демонстрація 12.12 з 14:00, piazza della Repubblica), RomaToday (4.12 — відкриття Монте-Тестаччо 13.12, 30 місць, 20 € + 4 €, бронювання), Open-Meteo (прогноз 7–14.12).
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "Lunedì e martedì asciutti\|Domenica 9\|nott" content/it/2026-12-06-rome-giftland-ficus-lego.md | cut -c1-400
+48:Lunedì e martedì asciutti: 11 °C di giorno, ma di notte 1–2 °C e al mattino possibile brina. Mercoledì più freddo, 9–10 °C, con probabilità di pioggia. Giovedì e venerdì più miti, 13–14 °C, ma con nebbia. Il weekend torna asciutto: sabato 10–11 °C, domenica 9 °C, con la notte su domenica vicina allo zero. Per la coda al LEGO e per camminare in centro servono cappello, guan
+58:• Di notte 0–2 °C, domenica mattina vicino allo zero; pioggia solo mercoledì.
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -44,9 +44,9 @@
+ 
+ I posti sono solo 30 e la prenotazione è obbligatoria: prenotazioniottavocolle@gmail.com. Contributo di 20 € più 4 € di biglietto da pagare al custode comunale sul posto; con la MIC Card quei 4 € non si pagano. Servono scarpe comode, non ci sono bagni e il sito non è accessibile a carrozzine e passeggini.
+ 
+ **🌡 Meteo**
+-Lunedì e martedì asciutti: 11 °C di giorno, ma di notte 1–2 °C e al mattino possibile brina. Mercoledì più freddo, 9–10 °C, con probabilità di pioggia. Giovedì e venerdì più miti, 13–14 °C, ma con nebbia. Il weekend torna asciutto: sabato 10–11 °C, domenica 9 °C, con la notte su domenica vicina allo zero. Per la coda al LEGO e per camminare in centro servono cappello, guanti e giacca pesante.
++Lunedì e martedì asciutti: 11 °C di giorno, ma di notte 0–2 °C e al mattino possibile brina. Mercoledì più freddo, 9–10 °C, con probabilità di pioggia. Giovedì e venerdì più miti, 13–14 °C, ma con nebbia. Il weekend torna asciutto: sabato 10–11 °C, domenica 9 °C, con la notte su domenica fino a −2 °C. Per la coda al LEGO e per camminare in centro servono cappello, guanti e giacca pesante.
+ 
+ **In breve:**
+ • GIFTLANDino — Opificio Italiacamp, via Luigi Pierantoni 2A: 7–8, 12–13, 19–20.12, 10–20, offerta libera, laboratori gratis per bambini.
+ • Ficus al Massimo — Garum, via dei Cerchi 87: solo 5–8.12, 10–20, ingresso gratuito, ultimi giorni 7–8 dicembre.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/it/2026-12-06-rome-giftland-ficus-lego.md
+Index: content/it/2026-12-06-rome-giftland-ficus-lego.md
+===================================================================
+--- content/it/2026-12-06-rome-giftland-ficus-lego.md
++++ content/it/2026-12-06-rome-giftland-ficus-lego.md
+@@ -54,7 +54,7 @@
+ • «Natale in tour» — dall'8.12 al 6.01 Cotral, regionali Trenitalia e Metromare gratis per i 16–25enni con «Bella X Noi».
+ • 8.12 alle 21 Roma — Sporting; metro fino all'1:30, ZTL Centro e Tridente 6:30–20 dal 7.12.
+ • 12.12 dalle 14 manifestazione da piazza della Repubblica — possibili chiusure.
+ • Monte Testaccio — 13.12 alle 9, 30 posti, prenotazione via email.
+-• Di notte 0–2 °C, domenica mattina vicino allo zero; pioggia solo mercoledì.
++• Di notte 0–2 °C, domenica mattina fino a −2 °C; pioggia solo mercoledì.
+ 
+ Fonti: Vintage Market Roma, Turismo Roma e RomaToday (2–5.12 — GIFTLANDino: 7–8, 12–13, 19–20.12, Opificio Italiacamp, via Luigi Pierantoni 2A, 10–20, 80 espositori al giorno, 240 in totale, offerta libera, prenotazione, laboratori per bambini, area food, vista sul Gazometro), museodellacucina.com (11.10 — Ficus al Massimo Christmas Edition, Garum, via dei Cerchi 87, 5–8.12, 10–20, gratuito, due piani e cortile, leggenda del Lupercale), RomaToday (4.12 — LEGO Holiday Lab, piazzale del Bioparco, 12–13.12, 10–19, gratuito, prenotazione Eventbrite, Build to Give, ABIO, Banco Alimentare, Heart4Children), Regione Lazio, Cotral e ANSA (1–2.12 — «Natale in tour 2026», 8.12.2026–6.01.2027, 16–25 anni, residenti nel Lazio, Carta Giovani «Bella X Noi», Cotral, Trenitalia seconda classe, Metromare, Roma–Civitavecchia–Viterbo, esclusi ATAC e Leonardo Express, attivazione via app), Roma Servizi per la Mobilità, RomaToday, Il Tempo e ViverRoma (2–4.12 — ZTL Centro e Tridente 6:30–20 dal 7 al 26.12, Free1/Free2, linea 100, Christmas Mobility Pass 10 €, metro 8.12 fino all'1:30, Roma–Sporting), USB (30.11 e 3.12 — manifestazione 12.12 dalle 14, piazza della Repubblica), RomaToday (4.12 — apertura Monte Testaccio 13.12, 30 posti, 20 € + 4 €, prenotazione), Open-Meteo (previsioni 7–14.12).
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "indexnow\|publish.py\|git push\|covers\|1024\|вечірн" README.md | head -40
+15:| `covers/*.png` | 7 готових обкладинок 1080×810 — по одній на кожен пост тижня |
+16:| `covers/generate.py` | Генератор обкладинок (змініть текст і перерендерте) |
+22:| `publish.py` | Публікація через Telegram Bot API |
+59:| `covers/2026-11-09-intro.png` | Знайомство: «Рим для своїх» |
+60:| `covers/2026-11-10-transport.png` | Транспорт: що змінилося цього тижня |
+61:| `covers/2026-11-11-kids.png` | Куди з дітьми 14–15 листопада |
+62:| `covers/2026-11-12-exhibitions.png` | Останній тиждень: 3 виставки |
+63:| `covers/2026-11-13-money.png` | Гроші, робота, оренда |
+64:| `covers/2026-11-14-weekend.png` | План на вихідні |
+65:| `covers/2026-11-15-digest.png` | Тижневий дайджест |
+67:Розмір — 1080×810 (4:3), палітра й шрифт спільні з аватаром. Щоб змінити текст, відредагуйте `covers/generate.py` і виконайте:
+70:cd covers && python3 generate.py && for f in *.svg; do rsvg-convert -w 1080 -h 810 "$f" -o "${f%.svg}.png"; done
+114:5. Перевірте: `python3 publish.py check`
+120:| `python3 publish.py check` | перевіряє бота, канал, права й опис |
+121:| `python3 publish.py setup` | ставить опис і аватар |
+122:| `python3 publish.py pinned` | публікує й закріплює пост-знайомство |
+123:| `python3 publish.py post 3` | публікує пост №3 з обкладинкою |
+124:| `python3 publish.py all` | публікує всі 7 постів |
+125:| `python3 publish.py pin 123` | закріплює повідомлення з `message_id=123` |
+148:| `python3 automation/indexnow.py` | надсилає URL сайту в IndexNow (Bing, Yandex, Seznam, Naver) |
+150:| `python3 publish.py text content/promo-ukrtelegram.txt` | публікує текст із файлу |
+151:| `python3 publish.py file content/extra/<slug>.md` | публікує пост з обкладинкою `covers/<slug>.png` |
+158:2. Обкладинка → додати запис у `covers/generate.py`, згенерувати `python3 covers/generate.py` і конвертувати:
+159:   `rsvg-convert -w 1080 -h 810 covers/YYYY-MM-DD-slug.svg -o covers/YYYY-MM-DD-slug.png`.
+160:3. Публікація → `python3 publish.py file content/extra/YYYY-MM-DD-slug.md`.
+161:4. Сайт → `python3 automation/site.py` → commit → push → `python3 automation/indexnow.py`.
+174:- обкладинка спільна — `covers/<slug>.png`;
+182:### Довгі матеріали (довші за 1024 символи)
+184:Підпис у Telegram обмежений 1024 символами, а сторінка на сайті — ні. Тому для гідів робимо два файли:
+188:3. публікація: `python3 publish.py file content/channel/<slug>-post.md --cover covers/<slug>.png`.
+202:| Розклад | **09:00** — ранковий випуск, **19:00** — вечірній (локальний час, CET/CEST) |
+209:**Що робить кожен запуск:** `collect.py` → перевірка теми у 2+ джерелах → `content/extra/<slug>.md` + `content/it/<slug>.md` + `content/channel/<slug>-post.md` (≤1024) → обкладинка → `site.py` → commit + push → `publish.py` → очікування білда Pages → `indexnow.py` → перевірка `t.me/s/`.
+267:- **Автоматично:** `python3 publish.py post 3` або `python3 publish.py all` (див. розділ 3.1).
+270:- **Альбом:** виберіть 2–10 фото → один спільний підпис (до 1024 символів).
+307:| Опис, аватар, пости, закріплення | я | `publish.py`, якщо є токен |
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -6 && python3 -c "
+t=open('content/channel/2026-12-06-rome-giftland-ficus-lego-post.md',encoding='utf-8').read().strip()
+print('chars:',len(t))"
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 45 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 38 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+chars: 806
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git log --oneline -5 && git status --short | head -20
+61a1aba Ранковий випуск 6.12: Bryan Adams, Giardino Belvedere, Natale Artigiano, OFFI, Rifugi
+1741b06 Пост: Рим 6–8 грудня — Sette Sale, Art is Light, безкоштовні ринки, Іммаколата (uk+it)
+564ce0b Пост: Рим 5–6 грудня — безкоштовні музеї, Еліза, еко-неділя (uk+it)
+4e6918e Пост: Рим 4–6 грудня — страйк, Luna P'Art, Art is Light, безкоштовні ярмарки
+16d9136 Пост: Рим 3.12 — план Натале, Eduscopio, Мунарі, Luneur, Cantamondo (uk+it)
+ M automation/candidates.json
+ D automation/logs/2026-11-21-0925-morning.log
+ M automation/logs/2026-12-06-0909-morning.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-06-rome-adams-belvedere-artigiano.html
+ M docs/posts/2026-12-06-rome-adams-belvedere-artigiano.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-06-1909-evening.log
+?? content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+?? content/extra/2026-12-06-rome-giftland-ficus-lego.md
+?? content/it/2026-12-06-rome-giftland-ficus-lego.md
+?? covers/2026-12-06-rome-giftland-ficus-lego.png
+?? covers/2026-12-06-rome-giftland-ficus-lego.svg
+?? docs/covers/2026-12-06-rome-giftland-ficus-lego.png
+?? docs/it/posts/2026-12-06-rome-giftland-ficus-lego.html
+?? docs/posts/2026-12-06-rome-giftland-ficus-lego.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+p='docs/posts/2026-12-06-rome-giftland-ficus-lego.html'
+t=open(p,encoding='utf-8').read()
+txt=html.unescape(re.sub(r'\s+',' ',re.sub(r'(?s)<[^>]+>',' ',t)))
+for kw in ['Ficus al Massimo','Пазоліні','останні два дні','LEGO Holiday Lab']:
+    i=txt.find(kw)
+    print(kw,'→',txt[max(0,i-80):i+160] if i>=0 else 'NOT FOUND')
+    print()
+EOF
+Ficus al Massimo → ішки. Маркет під дахом, але частина програми — у дворі, тож одягайтеся тепло. 🏛 Ficus al Massimo: останні два дні в музеї кухні Ficus al Massimo Christmas Edition триває лише до вівторка: 5–8 грудня, з 10:00 до 20:00, у Garum — Museo e Bibl
+
+Пазоліні → уламків античних амфор для олії. Це місце першого робітничого кварталу Рима, де Пазоліні писав «Попіл Грамші», а Грамші похований біля підніжжя. Місць лише 30, бронювання обов'язкове: prenotazioniottavocolle@gmail.com. Внесок 20 € плюс 4 € 
+
+останні два дні → ахом, але частина програми — у дворі, тож одягайтеся тепло. 🏛 Ficus al Massimo: останні два дні в музеї кухні Ficus al Massimo Christmas Edition триває лише до вівторка: 5–8 грудня, з 10:00 до 20:00, у Garum — Museo e Biblioteca della Cucin
+
+LEGO Holiday Lab → онеділок і вівторок тут спокійніше, ніж у суботу, а 8 грудня — останній день. 🧱 LEGO Holiday Lab: 12–13 грудня у Віллі Боргезе У суботу й неділю, 12 і 13 грудня, з 10:00 до 19:00 на piazzale del Bioparco у Віллі Боргезе стоятиме різдвяна ва
+> build · deepseek-v4.1-flash-free

@@ -1,21 +1,7 @@
 {
-  "generated_at": "2026-12-06T08:09:15.455985+00:00",
-  "count": 39,
+  "generated_at": "2026-12-06T18:10:01.586057+00:00",
+  "count": 40,
   "items": [
-    {
-      "source": "Il Messaggero Roma",
-      "title": "Cortei Roma oggi, ecco le strade chiuse e i bus deviati: la mappa della viabilità",
-      "link": "https://www.ilmessaggero.it/roma/metropoli/cortei_roma_domani_strade_chiuse_quali_sono-9931861.html",
-      "published": "ven, 04 dic 2026 19:15:04 +0100",
-      "summary": "Possibili strade chiuse e bus deviati o limitati oggi pomeriggio per due cortei che attraversano le vie di Roma. Dalle 17 alle 20, è in programma una manifestazione con partenza da piazza..."
-    },
-    {
-      "source": "Il Messaggero Roma",
-      "title": "Ostia, bimba di 8 mesi in arresto cardiaco: la corsa disperata in ospedale al Gianicolo e la staffetta nel traffico che le ha salvato la vita",
-      "link": "https://www.ilmessaggero.it/roma/ostia/bambina_arresto_cardiaco_ostia_salvata-9931787.html",
-      "published": "ven, 04 dic 2026 18:24:57 +0100",
-      "summary": "Una corsa contro il tempo, con il fiato sospeso e ogni secondo prezioso per strappare alla morte una bambina di appena 8 mesi colpita da arresto cardiaco. Durante tutto il trasferimento verso..."
-    },
     {
       "source": "Il Messaggero Roma",
       "title": "Sanità pubblica, medici e infermieri in piazza: «Legge di bilancio insufficiente». Oltre 15 mila in corteo",
@@ -25,136 +11,227 @@
     },
     {
       "source": "Il Messaggero Roma",
-      "title": "Frascati, il concerto \"Aspettando il Natale\" per unire festa e cittadini",
-      "link": "https://www.ilmessaggero.it/roma/metropoli/concerto_frascati_8_dicembre_chiesa_san_rocco_aspettando_natale-9933581.html",
-      "published": "sab, 05 dic 2026 17:09:58 +0100",
-      "summary": "La musica e i propri talenti come strumenti di solidarietà, entrambi al servizio degli altri. Un connubio perfetto quello che martedì prossimo 8 dicembre risuonerà nella..."
+      "title": "Roma, al Ghetto scritte antisemite. Caccia a quattro giovani «Sono attivisti proPal»",
+      "link": "https://www.ilmessaggero.it/roma/centro_storico/roma_ghetto_scritte_antisemite_quattro_giovani_indagini-9932799.html",
+      "published": "sab, 05 dic 2026 07:02:23 +0100",
+      "summary": "In quattro sono entrati nel quartiere ebraico a notte fonda da punti diversi per non dare nell'occhio. Poi due di loro, a volto coperto, hanno impugnato delle bombolette spray e imbrattato con..."
     },
     {
       "source": "Il Messaggero Roma",
-      "title": "Ostia Film Festival Italiano, al via la sesta edizione",
-      "link": "https://www.ilmessaggero.it/roma/ostia/ostia_film_festival_italiano_al_via_la_sesta_edizione-9933555.html",
-      "published": "sab, 05 dic 2026 16:28:47 +0100",
-      "summary": "Cinema, musica e arte tornano protagonisti con la sesta edizione dell?Ostia Film Festival Italiano, in programma dal 9 all?11 dicembre, tra il Cinema Teatro San Timoteo, il Parco..."
+      "title": "Violenze all'Accademia di Frascati, il racconto choc: «Il \"Maestro\" Miraglia ci stuprava recitando Ovidio»",
+      "link": "https://www.ilmessaggero.it/roma/metropoli/frascati_accademia_luigi_miraglia_violenze_chi_e_arresti-9932830.html",
+      "published": "sab, 05 dic 2026 06:57:25 +0100",
+      "summary": "Finti lockdown utilizzati dai docenti per sottoporre a isolamento forzato gli studenti della struttura, violenze recitate in latino, abusi sessuali sui ragazzi più vulnerabili, alcuni..."
+    },
+    {
+      "source": "Il Messaggero Roma",
+      "title": "Roma, molestata in un bar da un uomo si salva grazie al segnale antiviolenza riconosciuto da un poliziotto",
+      "link": "https://www.ilmessaggero.it/roma/centro_storico/roma_molestata_segnale_antiviolenza_mano_qual_e_come_si_fa-9932829.html",
+      "published": "sab, 05 dic 2026 06:50:54 +0100",
+      "summary": "Una cittadina americana di 30 anni, a notte fonda ed in pieno centro, è finita nella morsa di un uomo che, dopo averla terrorizzata, le ha praticato violenza sessuale. La straniera è..."
+    },
+    {
+      "source": "Il Messaggero Roma",
+      "title": "Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio",
+      "link": "https://www.ilmessaggero.it/nl/roma_weekend/roma_eventi_weekend_3_4_5_6_dicembre_cosa_fare_eventi_da_non_perdere-9928962.html",
+      "published": "gio, 03 dic 2026 10:19:34 +0100",
+      "summary": "Grandi concerti, luminarie d'autore e feste in piazza. Natale si avvicina e il calendario di appuntamenti romani si anima: molti gli eventi da non perdere dal 3 al 6..."
+    },
+    {
+      "source": "ANSA Lazio",
+      "title": "Al via 'Roma Città Aperta', Andrea Delogu inaugura il festival degli scacchi",
+      "link": "https://www.ansa.it/lazio/notizie/2026/12/06/al-via-roma-citta-aperta-andrea-delogu-inaugura-il-festival-degli-scacchi_52fbfd4c-f293-41df-a715-cf82427dcce8.html",
+      "published": "2026-12-06T18:05:27+00:00",
+      "summary": "Al Pigneto 300 giocatori da 5 continenti. Carconi: 'Formidabile strumento integrazione'"
+    },
+    {
+      "source": "ANSA Lazio",
+      "title": "A Roma è il giorno di Avengers:Doomsday, show a Caracalla per i fan",
+      "link": "https://www.ansa.it/lazio/notizie/2026/12/06/a-roma-e-il-giorno-di-avengersdoomsday-show-a-caracalla-per-i-fan_592edf59-09fa-4f29-b239-1c2e9cf11cc1.html",
+      "published": "2026-12-06T18:04:19+00:00",
+      "summary": "All'evento previsti i registi Anthony Joe Russo e \"un ospite\" del cast"
+    },
+    {
+      "source": "Adnkronos",
+      "title": "Rivincita con la Bosnia, l'Albania e non solo: tutte le avversarie dell'Italia nel girone di qualificazione a Euro2028",
+      "link": "https://www.adnkronos.com/sport/italia-avversarie-qualificazione-euro2028-girone-bosnia-albania_2lJw4CJNYIVc5FcfgjJrOy",
+      "published": "2026-12-06T17:58:56+00:00",
+      "summary": "(Adnkronos) - Gli azzurri hanno partecipato dalla prima fascia al sorteggio di Belfast"
+    },
+    {
+      "source": "Il Tempo",
+      "title": "Aerei e carri armati gonfiabili comprati dalla Cina: così i russi ingannano i droni ucraini",
+      "link": "https://www.iltempo.it/news/esteri/aerei-e-carri-armati-gonfiabili-comprati-dalla-cina-cosi-i-russi-ingannano-i-droni-ucraini/",
+      "published": "2026-12-06T17:58:04+00:00",
+      "summary": ""
+    },
+    {
+      "source": "Adnkronos",
+      "title": "Atreju, 'svelata' nuova casella calendario avvento campo largo: Landini ministro del Lavoro",
+      "link": "https://www.adnkronos.com/politica/atreju-casella-calendario-avvento-campo-largo-maurizio-landini_2BGjxmlVD8eIq6gdV8tYuh",
+      "published": "2026-12-06T17:57:13+00:00",
+      "summary": "(Adnkronos) - Donzelli: \"Sciopero venerdì festa nazionale e i salari dei lavoratori che crollano\""
     },
     {
       "source": "Corriere Roma",
-      "title": "Il papà di Elon Musk ricoverato all'Umberto I di Roma. Colto da malore, è in terapia intensiva neurochirurgica ma non in pericolo di vita",
-      "link": "https://roma.corriere.it/notizie/cronaca/26_dicembre_06/papa-elon-musk-ricoverato-roma-malore-ischemia-2f63869b-50d5-482e-b43d-c4b36d855xlk.shtml",
-      "published": "2026-12-06T07:43:19+00:00",
-      "summary": "Errol Musk, 80 anni, dovrebbe aver avuto un'ischemia transitoria. Fra i due per ammissione dello stesso patron di Space X i rapporti non sono stati mai buoni"
+      "title": "Lazio-Atalanta, segna (Romano Floriani) Mussolini e tutta la curva Nord urla il cognome: il video",
+      "link": "https://video.corriere.it/roma/lazio-atalanta-segna-romano-floriani-mussolini-e-tutta-la-curva-nord-urla-il-cognome-il-video/e59e7d3a-503e-4de7-9db5-b58e6715fxlk",
+      "published": "2026-12-06T17:44:21+00:00",
+      "summary": "Qua e là non mancano i saluti romani. Il giocatore biancoceleste entra in campo con il nome di battesimo sulla maglia, Romano"
+    },
+    {
+      "source": "Il Fatto Quotidiano",
+      "title": "Lo studio: “Grazie al clima dell’estate 2026 l’Europa perderà 112 miliardi di produzione economica. E il prezzo del cibo salirà”",
+      "link": "https://www.ilfattoquotidiano.it/2026/12/06/lo-studio-grazie-al-clima-dellestate-2026-leuropa-perdera-112-miliardi-di-produzione-economica-e-il-prezzo-del-cibo-salira/8594782/",
+      "published": "2026-12-06T17:42:52+00:00",
+      "summary": "Centododici miliardi di euro. A tanto ammonta, secondo i calcoli di uno studio di Communications Earth & Environment pubblicato da Bloomberg, il controvalore della perdita complessiva di produzione economica europea dovuto agli eventi climatici estremi dell’estate scorsa. E le conseguenze dureranno anche nei prossimi m"
+    },
+    {
+      "source": "Il Fatto Quotidiano",
+      "title": "Qualificazioni Europei 2028, l’Italia nel gruppo K: gli Azzurri ritrovano di nuovo la Bosnia. Insidia Albania | I gironi completi",
+      "link": "https://www.ilfattoquotidiano.it/2026/12/06/qualificazioni-europei-2028-italia-gruppo-avversarie/8594769/",
+      "published": "2026-12-06T17:38:32+00:00",
+      "summary": "L’Italia di Roberto Mancini ha conosciuto il proprio percorso verso Euro 2028, il prossimo grande appuntamento internazionale che si disputerà tra due anni: nelle gare di qualificazioni che cominceranno a marzo 2027, l’Italia affronterà di nuovo la Bosnia-Erzegovina nel gruppo K, nazionale che ha eliminato dai playoff "
+    },
+    {
+      "source": "ANSA Lazio",
+      "title": "Donna uccisa a coltellate in casa, fermato il figlio",
+      "link": "https://www.ansa.it/lazio/notizie/2026/12/06/donna-uccisa-a-coltellate-in-casa-fermato-il-figlio_4b912a96-d9ae-4164-975a-7f0b1d01106a.html",
+      "published": "2026-12-06T17:35:01+00:00",
+      "summary": "Nella notte vicino a Roma, indagano i carabinieri"
+    },
+    {
+      "source": "ANSA Lazio",
+      "title": "L'Atalanta blocca la fuga della Lazio, all'Olimpico finisce 2-2",
+      "link": "https://www.ansa.it/lazio/notizie/2026/12/06/latalanta-blocca-la-fuga-della-lazio-allolimpico-finisce-2-2_3e94d7e9-bf7a-4de2-b9f3-039632ca95ba.html",
+      "published": "2026-12-06T17:34:35+00:00",
+      "summary": "Torna il pubblico allo stadio. Gli uomini di Gattuso rimontano, poi restano in 10"
+    },
+    {
+      "source": "ANSA Lazio",
+      "title": "Il Papa, 'Roma straordinariamente bella ma ha i suoi deserti'",
+      "link": "https://www.ansa.it/lazio/notizie/2026/12/06/il-papa-roma-straordinariamente-bella-ma-ha-i-suoi-deserti_1da28ca1-e515-48ad-9d88-3651cf45a2b7.html",
+      "published": "2026-12-06T17:34:21+00:00",
+      "summary": "Leone al Prenestino, \"la città conosce le sue desolazioni\". Presenti 4mila fedeli"
+    },
+    {
+      "source": "Il Fatto Quotidiano",
+      "title": "Draghi: “Il vecchio mondo non esiste più, non possiamo stare a guardare. La debolezza dei governi Ue figlia dell’inazione”",
+      "link": "https://www.ilfattoquotidiano.it/2026/12/06/draghi-europa-discorso-amburgo-notizie/8594760/",
+      "published": "2026-12-06T17:33:12+00:00",
+      "summary": "“Il mondo che conoscevamo non esiste più e quello che verrà deve ancora prendere forma”. La “partita è ancora aperta e il futuro è ancora nelle nostre mani”. Eppure, “sembriamo accontentarci di guardare dalla panchina, anziché scendere in campo. Non con gli slogan, ma con la determinazione e il coraggio che l’Europa ha"
+    },
+    {
+      "source": "Il Fatto Quotidiano",
+      "title": "Salvini fissa le priorità dell’Europa: “Con Francia e Spagna serve una santa alleanza come quella di Lepanto contro il fanatismo islamico”",
+      "link": "https://www.ilfattoquotidiano.it/2026/12/06/salvini-fissa-le-priorita-delleuropa-con-francia-e-spagna-serve-una-santa-alleanza-come-quella-di-lepanto-contro-il-fanatismo-islamico/8594772/",
+      "published": "2026-12-06T17:21:44+00:00",
+      "summary": "“È solo l’introduzione dell’ospite importante di oggi, ma ringrazio Giorgia perché farla così dà più gusto. Provano a dividere, provano a polemizzare, non ci riescono: abbiamo una tradizione di militanza, di identità, di popolo, di giovani. Abbiamo delle differenze che però vengono a trovare sintesi”. Così il vicepresi"
+    },
+    {
+      "source": "Adnkronos",
+      "title": "Il padre di Elon Musk lascia l'Umberto I a Roma contro il parere dei medici",
+      "link": "https://www.adnkronos.com/cronaca/elon-musk-padre-umberto-i-esce-ospedale_2NM4sesnOHDAGZ70j8yuhc",
+      "published": "2026-12-06T17:08:00+00:00",
+      "summary": "(Adnkronos) - I sanitari gli avevano consigliato di proseguire l'osservazione fino a domani. Era stato ricoverato al Policlinico per un'ischemia transitoria"
+    },
+    {
+      "source": "Il Fatto Quotidiano",
+      "title": "Marion Maréchal ad Atreju: “Meloni e Le Pen possono prendere in mano il destino dell’Europa”",
+      "link": "https://www.ilfattoquotidiano.it/2026/12/06/marion-marechal-ad-atreju-meloni-e-le-pen-possono-prendere-in-mano-il-destino-delleuropa/8594755/",
+      "published": "2026-12-06T16:52:40+00:00",
+      "summary": "“E’ la quarta volta che vengo qui e Fratelli d’Italia è una sorta di seconda famiglia per me. Siamo due popoli fratelli. Oggi è un momento speciale, un momento storico per il nostro futuro”. A parlare è Marion Maréchal, eurodeputata dei conservatori europei (di cui è vicepresidente), leader del nuovo movimento di destr"
     },
     {
       "source": "Il Tempo",
-      "title": "Rocco Casalino: “Tasse, meglio parlarne dopo il voto”",
-      "link": "https://www.iltempo.it/news/attualita/tasse-meglio-parlarne-dopo-il-voto/",
-      "published": "2026-12-06T07:09:33+00:00",
-      "summary": "Casalino bacchetta il compagno Fratoianni e svela la strategia del campo largo «Errore farsi nemici le partite Iva». Ma è bufera social per l'uscita del guru M5S"
-    },
-    {
-      "source": "Il Fatto Quotidiano",
-      "title": "Asse leghista tra Tesoro e aeroporti: così Giorgetti ha affidato due collegi sindacali all’ex deputato Ribolla",
-      "link": "https://www.ilfattoquotidiano.it/2026/12/06/nomine-lega-aeroporti-ribolla-giorgetti-notizie/8588736/",
-      "published": "2026-12-06T06:52:32+00:00",
-      "summary": "di Ciccio Auletta Dalle piste di Orio al Serio agli scali di Firenze e Pisa, passando per gli uffici di via XX Settembre a Roma. C’è un unico filo conduttore che lega la vigilanza contabile e amministrativa di tre tra i principali aeroporti italiani. A tenerlo in mano è Alberto Ribolla, 42 anni, dottore commercialista,"
-    },
-    {
-      "source": "Adnkronos",
-      "title": "Lazio, protesta finita? La verità dietro al ritorno dei tifosi con l'Atalanta",
-      "link": "https://www.adnkronos.com/sport/lazio-protesta-finita-ritorno-tifosi-atalanta-verita_6v4A1vd1UOhYM5dtlQ3H9g",
-      "published": "2026-12-06T06:41:52+00:00",
-      "summary": "(Adnkronos) - La Curva Nord torna all'Olimpico nella sfida contro Sarri della 14esima giornata di Serie A"
-    },
-    {
-      "source": "Il Fatto Quotidiano",
-      "title": "Elezioni Spagna, una tempesta perfetta per la sinistra. Ma in l’Europa è solo l’inizio",
-      "link": "https://www.ilfattoquotidiano.it/2026/12/06/spagna-elezioni-tempesta-perfetta-sinistra-sanchez-europa-commento/8592842/",
-      "published": "2026-12-06T06:41:52+00:00",
-      "summary": "Per la sinistra spagnola le elezioni sono state una tempesta perfetta. Sullo sfondo della pessima redistribuzione dei redditi e dell’inflazione, una serie di altri fattori hanno portato alla sconfitta del Psoe. Domenica 29 novembre l’elettorato spagnolo ha fatto a pezzi un vecchio dogma: quello secondo cui gli elettori"
-    },
-    {
-      "source": "Il Fatto Quotidiano",
-      "title": "Aumenta il distacco tra cittadini e istituzioni: anche nel cinema vince la mancanza di trasparenza",
-      "link": "https://www.ilfattoquotidiano.it/2026/12/06/burocrazia-cultura-italiana-finanziamenti-pubblici-notizie/8593343/",
-      "published": "2026-12-06T06:29:02+00:00",
-      "summary": "Venerdì 4 dicembre 2026 è stata una giornata affollata di eventi, per gli operatori del settore culturale italiano e per chi è appassionato di “politica culturale”: a Roma è stata presentata, presso il Cnel, alla presenza del Presidente della Repubblica Sergio Mattarella, l’edizione n° 60 dell’ormai storico Rapporto su"
-    },
-    {
-      "source": "Adnkronos",
-      "title": "A Ballando arriva... Totti, la sorpresa a Bocchi e la stoccata a Mariotto: \"Stasera non sbagliare paletta\"",
-      "link": "https://www.adnkronos.com/spettacoli/totti-bocchi-ballando-con-le-stelle-mariotto_2roUAirlLga2BXrQDoYV7D",
-      "published": "2026-12-05T23:32:03+00:00",
-      "summary": "(Adnkronos) - La sorpresa dell'ex Capitano della Roma per la sua compagna"
-    },
-    {
-      "source": "Adnkronos",
-      "title": "Medici e infermieri in piazza per 'salvare' la sanità pubblica contro la Manovra, governo ancora a caccia di fondi",
-      "link": "https://www.adnkronos.com/economia/sanita-manovra-manifestazione-ssn_1EsoUtzsNemH9KxpAAjZlb",
-      "published": "2026-12-05T23:07:00+00:00",
-      "summary": "(Adnkronos) - In corteo anche le opposizioni, Meloni da Atreju: \"Ho già dato risposte in Cdm\""
-    },
-    {
-      "source": "ANSA Lazio",
-      "title": "Contributo taxi per disabili, pubblicata la graduatoria dei primi beneficiari",
-      "link": "https://www.ansa.it/lazio/notizie/2026/12/05/contributo-taxi-per-disabili-pubblicata-la-graduatoria-dei-primi-beneficiari_d91a00c7-0c9b-4dab-b7bf-fcafa5e704d6.html",
-      "published": "2026-12-05T22:27:32+00:00",
-      "summary": "Ghera, dalla Giunta del Lazio 2,5 milioni di euro per favorire l'accessibilità al servizio"
-    },
-    {
-      "source": "ANSA Lazio",
-      "title": "'Difendiamo la sanità pubblica', migliaia in corteo a Roma",
-      "link": "https://www.ansa.it/lazio/notizie/2026/12/05/difendiamo-la-sanita-pubblica-migliaia-in-corteo-a-roma_7e77abe1-7cc3-4d62-a4ad-24977af34d20.html",
-      "published": "2026-12-05T22:27:26+00:00",
-      "summary": "Presenti oltre 60 organizzazioni, rivendicano aumenti e assunzioni"
-    },
-    {
-      "source": "ANSA Lazio",
-      "title": "Al WeGil di Roma al via la mostra fotografica di Bryan Adams",
-      "link": "https://www.ansa.it/lazio/notizie/2026/12/05/al-wegil-di-roma-al-via-la-mostra-fotografica-di-bryan-adams_4d88e32f-3fdd-4a46-9f14-bc882b927edc.html",
-      "published": "2026-12-05T22:27:17+00:00",
-      "summary": "Assessore alla Cultura della Regione Lazio, 'è l'arte che dà visibilità agli invisibili'"
-    },
-    {
-      "source": "Adnkronos",
-      "title": "Le Pen e la 'proposta' a Italia e Spagna: \"Stop a circolazione migranti in Ue, chi li accoglie se li tenga\"",
-      "link": "https://www.adnkronos.com/internazionale/esteri/le-pen-e-la-proposta-a-italia-e-spagna-stop-a-circolazione-migranti-in-ue-chi-li-accoglie-se-li-tenga_1VzJT72vdKcw8C4icRvXZE",
-      "published": "2026-12-05T22:26:33+00:00",
-      "summary": "(Adnkronos) - La leader di RN: \"Spagna, Francia, Italia: lavoriamo insieme, potremo lavorare insieme. Se condividiamo la stessa visione, possiamo limitare i flussi migratori e stipulare accordi\""
-    },
-    {
-      "source": "Il Fatto Quotidiano",
-      "title": "L’annuncio di Meloni sul caro-bollette: “Nuovo intervento da 2,5 miliardi per aiutare le famiglie” – Video",
-      "link": "https://www.ilfattoquotidiano.it/2026/12/05/caro-bollette-meloni-miliardi-famiglie-notizie/8594157/",
-      "published": "2026-12-05T19:43:13+00:00",
-      "summary": "“Non mi fermo fino a quando la bolletta che arriva non torna a essere una busta che puoi aprire senza avere l’ansia”. Così Giorgia Meloni, dal palco di Atreju 2026 annuncia un nuovo provvedimento sulle bollette che continuano a crescere. “Abbiamo chiesto e ottenuto maggiore flessibilità in Europa e ogni euro che poteva"
-    },
-    {
-      "source": "Il Fatto Quotidiano",
-      "title": "Usa, fucilato il killer della strage di Fort Hood: aveva presentato un nuovo appello per evitare la condanna a morte",
-      "link": "https://www.ilfattoquotidiano.it/2026/12/05/strage-fort-hood-hasan-plotone-esecuzione-fucilato/8594156/",
-      "published": "2026-12-05T19:42:05+00:00",
-      "summary": "Nidal Hasan, il killer della strage di Fort Hood, in Texas, è stato fucilato da un plotone di esecuzione composto da volontari dell’esercito. La fucilazione è avvenuta nella stessa base militare dove, nel 2009, Hasan aprì il fuoco uccidendo 13 persone e ferendone una trentina. Si tratta della prima esecuzione tramite p"
+      "title": "Lazio, frenata all’Olimpico: rimonta e pari con l’Atalanta",
+      "link": "https://www.iltempo.it/news/sport/lazio-frenata-allolimpico-rimonta-e-pari-con-latalanta/",
+      "published": "2026-12-06T16:40:55+00:00",
+      "summary": ""
     },
     {
       "source": "Il Tempo",
-      "title": "Meloni ad Atreju “Abbiamo dato stabilità al Paese, Campo largo senza identità”",
-      "link": "https://www.iltempo.it/news/italpress/meloni-ad-atreju-abbiamo-dato-stabilita-al-paese-campo-largo-senza-identita/",
-      "published": "2026-12-05T18:52:34+00:00",
-      "summary": "ROMA (ITALPRESS) – “Atreju ha cambiato luogo, dimensione, generazione senza mai cambiare la pelle e l’anima, è il luogo in cui le idee si incontrano e si rispettano."
+      "title": "Le Pen ad Atreju “La crisi dell’Europa è l’inizio di una nuova era”",
+      "link": "https://www.iltempo.it/news/italpress/le-pen-ad-atreju-la-crisi-delleuropa-e-linizio-di-una-nuova-era/",
+      "published": "2026-12-06T16:32:59+00:00",
+      "summary": "ROMA (ITALPRESS) – C’è una crisi europea “grave, soprattutto quella economica, dell’immigrazione, della violenza, delle prospettive di guerra. Si parla di declino per l’Ue, di un declino inesorabile, ma io non credo sia così, credo che quello che sta succedendo sia un grande cambiamento."
     },
     {
-      "source": "ANSA Lazio",
-      "title": "Le Biblioteche di Roma diventano \"Rifugi\" antiviolenza",
-      "link": "https://www.ansa.it/lazio/notizie/2026/12/05/le-biblioteche-di-roma-diventano-rifugi-antiviolenza_3c488bde-09a5-4134-ab84-9793faca4075.html",
-      "published": "2026-12-05T18:08:08+00:00",
-      "summary": "Luoghi sicuri per supportare la Rete cittadina contro la violenza di genere"
+      "source": "Il Tempo",
+      "title": "Marine Le Pen, l’abbraccio a Giogia Meloni: “Costruiremo di nuovo una grande Europa”",
+      "link": "https://www.iltempo.it/news/politica/marine-le-pen-labbraccio-a-giogia-meloni-costruiremo-di-nuovo-una-grande-europa/",
+      "published": "2026-12-06T16:23:58+00:00",
+      "summary": ""
     },
     {
-      "source": "ANSA Lazio",
-      "title": "Rubati in varie zone d'Italia, oltre 300 reperti recuperati a Tivoli",
-      "link": "https://www.ansa.it/lazio/notizie/2026/12/05/rubati-in-varie-zone-ditalia-oltre-300-reperti-recuperati-a-tivoli_45c0518a-432a-4557-99a5-48dcada53a0f.html",
-      "published": "2026-12-05T18:07:46+00:00",
-      "summary": "Indagini dei carabinieri, alcuni riconducibili alla civiltà etrusca e altri all'età romana"
+      "source": "Corriere Roma",
+      "title": "«Avengers Doomsday», i Russo: «Anche per i supereroi sempre più difficile capire chi sono i cattivi»",
+      "link": "https://www.corriere.it/spettacoli/cinema-serie-tv/26_dicembre_06/avengers-doomsday-i-russo-anche-per-i-supereroi-sempre-piu-difficile-capire-chi-sono-i-cattivi-60150beb-6e4d-4054-b7e9-7132682d8xlk.shtml",
+      "published": "2026-12-06T16:19:26+00:00",
+      "summary": "In attesa dell'uscita del nuovo capitolo della saga Mcu il 16 dicembre, il 6 evento per i fan a Roma"
+    },
+    {
+      "source": "Il Tempo",
+      "title": "La Lazio rimonta l’Atalanta ma fallisce la fuga, all’Olimpico è 2-2",
+      "link": "https://www.iltempo.it/news/italpress/la-lazio-rimonta-latalanta-ma-fallisce-la-fuga-allolimpico-e-2-2/",
+      "published": "2026-12-06T16:17:25+00:00",
+      "summary": "ROMA (ITALPRESS) – La Lazio rimonta due gol di svantaggio all’Atalanta e conserva l’imbattibilità in campionato. Al ritorno dei tifosi all’Olimpico dopo nove mesi, la capolista non va oltre il 2-2 contro i bergamaschi dell’ex Sarri. Niente fuga, quindi. Il vantaggio sulle seconde è di 3 punti."
+    },
+    {
+      "source": "Corriere Roma",
+      "title": "La doppia crudeltà dell'attacco di Putin su Zaporizhzhia, avvenuto nel giorno di San Nicola",
+      "link": "https://roma.corriere.it/notizie/vaticano-news/26_dicembre_06/la-doppia-crudelta-dell-attacco-di-putin-su-zaporizhzhia-avvenuto-nel-giorno-di-san-nicola-edc73864-5771-4222-8a52-5342e4ecdxlk.shtml",
+      "published": "2026-12-06T16:09:47+00:00",
+      "summary": "Un raid russo ha colpito il centro della città durante la festa del santo patrono, figura equivalente a Babbo Natale per i bambini ucraini. L'appello dell'Unicef e la storia del vescovo di Myra, uno dei santi più popolari della cristianità"
+    },
+    {
+      "source": "Il Sole 24 Ore",
+      "title": "Le Pen lancia il “Rinascimento d’Europa” ad Atreju: «Italia culla per la trasformazione»",
+      "link": "https://www.ilsole24ore.com/art/le-pen-lancia-rinascimento-d-europa-ad-atreju-italia-culla-la-trasformazione-AJqqjqdC",
+      "published": "2026-12-06T16:09:00+00:00",
+      "summary": "Il Rinascimento come filo della campagna per l’Eliseo, e l’Italia come punto da cui rilanciarlo per tutto il continente. Marine Le Pen è salita sul palco di Atreju..."
+    },
+    {
+      "source": "Corriere Roma",
+      "title": "Le Pen, intervento con standing ovation ad Atreju. Il saluto a «Giorgia» e il messaggio sull'Ue: «La crisi dell'Europa è l'inizio di una nuova storia»",
+      "link": "https://roma.corriere.it/politica/diretta-live/26_dicembre_06/atreju-l-intervento-di-marine-le-pen-in-diretta-la-premier-meloni-l-ha-incontrata-a-pranzo.shtml",
+      "published": "2026-12-06T15:34:53+00:00",
+      "summary": "La leader del Rassemblement National, Marine Le Pen è al Circo Massimo, per la kermesse Atreju. In platea anche la presidente del Consiglio Giorgia Meloni, che ha avuto un incontro con Le Pen oggi a pranzo. Presente anche il leader della Lega Matteo Salvini, che ha incontrato Le Pen in mattinata"
+    },
+    {
+      "source": "Adnkronos",
+      "title": "Atreju, Marine Le Pen: \"Costruiremo di nuovo una grande Europa\". L'abbraccio con Meloni: \"Donna dalla volontà formidabile\"",
+      "link": "https://www.adnkronos.com/politica/marine-le-pen-fdi-meloni-oggi-kernesse-atreju-ultime-notizie_2Ds5zZxn4KEJw6OXdOYEdc",
+      "published": "2026-12-06T15:32:00+00:00",
+      "summary": "(Adnkronos) - La leader di Rassemblement national sul palco della kermesse di FdI. Il ringraziamento della premier: \"La tua presenza è stata una importante occasione di confronto\""
+    },
+    {
+      "source": "Adnkronos",
+      "title": "Caso Manchester City, le accuse della Premier League: il contratto di Mancini spunta 325 volte",
+      "link": "https://www.adnkronos.com/sport/caso-manchester-city-motivazioni-premier-ricorso_1vvamWrCnXeex2aVZpUkD0",
+      "published": "2026-12-06T15:16:00+00:00",
+      "summary": "(Adnkronos) - Il club inglese è stato giudicato colpevole di 114 violazioni finanziarie. Nelle motivazioni anche il presunto \"Accordo Mancini\""
+    },
+    {
+      "source": "Corriere Roma",
+      "title": "Francesca Barra porta la figlia a vedere il palazzo di via Chiana dove visse da ragazza: «Muccino vicino di casa, qui scoprii la pizza bassa romana»",
+      "link": "https://roma.corriere.it/notizie/cronaca/26_dicembre_06/francesca-barra-porta-la-figlia-a-vedere-il-palazzo-di-via-chiana-dove-visse-da-ragazza-muccino-vicino-di-casa-qui-scoprii-la-2f987984-5f8f-46a8-b816-7c5d78268xlk.shtml",
+      "published": "2026-12-06T13:07:17+00:00",
+      "summary": "La giornalista e conduttrice, moglie di Claudio Santamaria, arrivò a Roma giovanissima dalla Basilicata: «I pacchi da casa, che andavo a ritirare a piazza Bologna, pieni di cose buone cucinate da mia madre. Quando mi lasciò mio padre pianse per il distacco»"
+    },
+    {
+      "source": "Il Sole 24 Ore",
+      "title": "Draghi: Ue esca dall’immobilismo, il vecchio mondo è scomparso ma la partita è ancora aperta",
+      "link": "https://www.ilsole24ore.com/art/draghi-ue-esca-dall-immobilismo-vecchio-mondo-e-scomparso-ma-ma-partita-e-ancora-aperta-AJAo3kdC",
+      "published": "2026-12-06T12:50:00+00:00",
+      "summary": "Un appello all’Europa perché ritrovi la capacità di agire, superi l’immobilismo politico e non ceda alla rassegnazione. È il messaggio lanciato da Mario Draghi ad Amburgo, dove l’ex presidente del..."
+    },
+    {
+      "source": "Il Sole 24 Ore",
+      "title": "Tajani: «Essere europeisti non significa dire sempre sì. In Italia elezioni in autunno»",
+      "link": "https://www.ilsole24ore.com/art/tajani-essere-europeisti-non-significa-dire-sempre-si-italia-elezioni-autunno-AJRK4hdC",
+      "published": "2026-12-06T10:08:35+00:00",
+      "summary": "Essere europeisti non vuol dire accettare senza discutere tutte le scelte di Bruxelles. È questo il messaggio lanciato dal vicepremier e ministro degli Esteri Antonio Tajani durante la trasmissione Il..."
     },
     {
       "source": "Il Sole 24 Ore",
@@ -171,25 +248,11 @@
       "summary": "AGI – Oggi la sanità pubblica scende in piazza. Medici, infermieri, dirigenti sanitari, veterinari, ostetriche, professionisti sanitari, tecnici, amministrativi, operatori socio-sanitari, ricercatori, studenti e specializzandi sono a Roma, da piazza Vittorio Emanuele II ai Fori Imperiali. Con loro ci sono le associazio"
     },
     {
-      "source": "Il Tempo",
-      "title": "Garlasco, il lavoro dei Ris al setaccio: i verbali di Garofano e quei contatti con Marino",
-      "link": "https://www.iltempo.it/news/attualita/garlasco-il-lavoro-dei-ris-al-setaccio-i-verbali-di-garofano-e-quei-contatti-con-marino/",
-      "published": "2026-12-05T17:14:22+00:00",
-      "summary": ""
-    },
-    {
       "source": "AGI",
       "title": "Malore a Roma per il padre di Elon Musk, ricoverato al Policlinico Umberto I",
       "link": "https://www.agi.it/cronaca/news/2026-12-05/padre-musk-ricoverato-roma-40313056/",
       "published": "2026-12-05T15:18:42+00:00",
       "summary": "AGI – Malore a Roma per il padre di Elon Musk , che è arrivato questa mattina al pronto soccorso del Policlinico Umberto I ed è stato ricoverato in terapia intensiva neurologica. Errol Graham Musk , 80 anni, ha subito un' ischemia transitoria , ma secondo quanto riferito dai sanitari non sarebbe in pericolo di vita. Ap"
-    },
-    {
-      "source": "Il Tempo",
-      "title": "Atreju al Circo Massimo. L’intervento di Meloni, attesa per Le Pen",
-      "link": "https://www.iltempo.it/news/attualita/oggi-meloni-ad-atreju-poi-le-pen/",
-      "published": "2026-12-05T14:55:48+00:00",
-      "summary": "Ieri il taglio del nastro della festa di FdI con Arianna Meloni, La Russa e Donzelli E Marine, domani ospite, dice: «Io e Giorgia per il Rinascimento dell'Europa»"
     },
     {
       "source": "Il Sole 24 Ore",
@@ -199,34 +262,6 @@
       "summary": "Da ieri, 4 dicembre, le aziende agricole del Lazio potranno presentare le richieste di contributo attraverso l’applicativo reso disponibile da AGEA sul portale SIAN. Un intervento straordinario, interamente finanziato con..."
     },
     {
-      "source": "Il Tempo",
-      "title": "Gattuso “Sarri punto di riferimento, fiero del ritorno dei tifosi all’Olimpico”",
-      "link": "https://www.iltempo.it/news/italpress/gattuso-sarri-punto-di-riferimento-fiero-del-ritorno-dei-tifosi-allolimpico/",
-      "published": "2026-12-05T14:46:39+00:00",
-      "summary": "ROMA (ITALPRESS) – Un primo posto da difendere e il possibile allungo sulla Roma a una settimana dal derby."
-    },
-    {
-      "source": "Il Sole 24 Ore",
-      "title": "Colto da malore, il padre di Elon Musk in terapia intensiva a Roma",
-      "link": "https://www.ilsole24ore.com/art/colto-malore-padre-elon-musk-terapia-intensiva-roma-AJCK4FdC",
-      "published": "2026-12-05T14:06:00+00:00",
-      "summary": "Colto da malore il padre di Elon Musk è stato ricoverato al policlinico Umberto I di Roma. Secondo quanto si apprende, l’80enne Errol Graham Musk è arrivato al pronto soccorso..."
-    },
-    {
-      "source": "Il Sole 24 Ore",
-      "title": "Manovra, emendamento del governo: le Regioni potranno gestire direttamente il 112",
-      "link": "https://www.ilsole24ore.com/art/manovra-emendamento-governo-regioni-potranno-gestire-direttamente-112-AJIAFCdC",
-      "published": "2026-12-05T13:15:00+00:00",
-      "summary": "Alle Regioni la gestione del numero unico europeo 112, laddove svolta da società in house, con conseguenti nuove assunzioni ma senza maggiori oneri, per rendere il servizio più efficiente. Lo..."
-    },
-    {
-      "source": "Il Sole 24 Ore",
-      "title": "Droni sempre più ad alta tecnologia, la Difesa apre a Frosinone una scuola per formare i militari",
-      "link": "https://www.ilsole24ore.com/art/droni-sempre-piu-ad-alta-tecnologia-difesa-apre-frosinone-scuola-formare-militari-AJIsKHcC",
-      "published": "2026-12-05T06:55:47+00:00",
-      "summary": "Il Polo formativo APR Interforze riunisce in un’unica area le principali realtà della Difesa nel settore: la Scuola Operatori APR dell’Esercito, il 66° Stormo e il Centro di Eccellenza APR dell’Aeronautica Militare"
-    },
-    {
       "source": "AGI",
       "title": "Sciopero generale per trasporti e scuola: stop a treni, bus e aerei. Tutti i servizi a ris...",
       "link": "https://www.agi.it/cronaca/news/2026-12-04/sciopero-generale-oggi-treni-scuola-bus-40296695/",
@@ -234,39 +269,11 @@
       "summary": "AGI - Venerdì di disagi per chi viaggia o deve utilizzare i servizi pubblici e difficoltà anche per genitori e alunni. Il dicembre delle ‘mobilitazioni’ (raffica di proteste fino a Natale) si apre oggi, venerdì 4 dicembre , con lo sciopero generale nazionale di tutte le categorie, pubbliche e private, proclamato dai si"
     },
     {
-      "source": "Corriere Roma",
-      "title": "Zuncheddu chiede i danni allo Stato: 16 milioni di euro per i 32 anni di ingiusta detenzione in carcere",
-      "link": "https://roma.corriere.it/notizie/cronaca/26_dicembre_05/zuncheddu-danni-495cea2f-9061-4e2f-ac59-584e69c9axlk.shtml",
-      "published": "2026-12-05T05:49:00+00:00",
-      "summary": "Cagliari, un pool di consulenti valuta gli effetti dell’ingiusta detenzione. La causa civile"
-    },
-    {
-      "source": "Corriere Roma",
-      "title": "Gli abusi nell’Accademia a Frascati: riti in latino e la «prostituta sacra»",
-      "link": "https://roma.corriere.it/notizie/cronaca/26_dicembre_05/abusi-accademia-frascati-52288609-5ca6-472b-93f2-7e1847940xlk.shtml",
-      "published": "2026-12-05T05:40:24+00:00",
-      "summary": "In una sorta di cripta allestita a Villa Falconieri, a Frascati, venivano commessi stupri seriali su maschi e femmine"
-    },
-    {
-      "source": "Corriere Roma",
-      "title": "Cultura, il Premio «Franco Cuomo International Award» 2026 a Ozpetek, Gianrico Carofiglio e al Corriere della Sera",
-      "link": "https://roma.corriere.it/notizie/cronaca/26_dicembre_04/cultura-il-premio-franco-cuomo-international-award-a-ozpetek-gianrico-carofiglio-e-al-corriere-della-sera-8aaf195d-bfa4-41f7-9505-2d536bee2xlk.shtml",
-      "published": "2026-12-04T21:06:41+00:00",
-      "summary": "Il riconoscimento è giunto alla dodicesima edizione: la cerimonia si è svolta oggi, 4 dicembre 2026, in Senato a Roma"
-    },
-    {
       "source": "AGI",
       "title": "Roma si illumina per Natale: la festa a piazza di Spagna",
       "link": "https://www.agi.it/cronaca/video/2026-12-04/natale-roma-luminarie-piazza-spagna-40306741/",
       "published": "2026-12-04T20:12:37+00:00",
       "summary": "AGI - Parte ufficialmente il Natale con \"Roma si Illumina\", il progetto patrocinato dall'Assessorato ai Grandi Eventi, Sport, Turismo e Moda di Roma Capitale che unisce istituzioni, associazioni del Centro storico e imprese in un itinerario luminoso tra le vie del cuore della città e alberi di Natale nelle piazze di tu"
-    },
-    {
-      "source": "Corriere Roma",
-      "title": "Roma terza in Europa per i concerti. Giro d'affari di 4,6 miliardi in cinque anni",
-      "link": "https://roma.corriere.it/notizie/cronaca/26_dicembre_04/roma-terza-in-europa-per-i-concerti-giro-d-affari-di-4-6-miliardi-in-cinque-anni-5fbeaec4-ec3b-43dc-9adb-a1b3e80b5xlk.shtml",
-      "published": "2026-12-04T20:02:23+00:00",
-      "summary": "Secondo uno studio di The European House - Ambrosetti la Capitale ha attratto oltre 10 milioni di spettatori dal 2022 ad oggi. Il sindaco Gualtieri: «Non solo grandi eventi, ma anche musica diffusa in tutta la città»"
     },
     {
       "source": "AGI",

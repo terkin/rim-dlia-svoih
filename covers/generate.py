@@ -402,6 +402,15 @@ COVERS = [
         "accent": "#FFD166",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-06-rome-giftland-ficus-lego",
+        "kicker": "РИМ 7–13 ГРУДНЯ",
+        "title": ["МАРКЕТИ", "Й LEGO"],
+        "sub": "GIFTLANDino · Ficus · проїзд 16–25",
+        "date": "7–13 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "pin",
+    },
 ]
 
 
