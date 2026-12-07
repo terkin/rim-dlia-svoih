@@ -1,0 +1,428 @@
+=== 2026-12-07 09:01:34 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the established process.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh && echo "---EXTRA---" && ls -1 /Users/terkin/rim-dlia-svoikh/content/extra | tail -20
+total 288
+drwxr-xr-x@  22 terkin  staff    704 Dec  6 20:23 .
+drwxr-x---+ 170 terkin  staff   5440 Dec  7 08:42 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec  6 20:24 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+drwxr-xr-x@   3 terkin  staff     96 Nov 10 08:59 __pycache__
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  15 terkin  staff    480 Nov 27 09:09 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@  93 terkin  staff   2976 Dec  6 20:19 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec  6 20:23 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+---EXTRA---
+2026-11-23-rome-tram3-free-exhibitions-25nov.md
+2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+2026-11-25-rome-weekend-cie-christmas-chocolate.md
+2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+2026-11-27-rome-weekend-harry-potter-eur-carme.md
+2026-11-28-rome-christmas-world-chocolate-fotonica.md
+2026-11-29-rome-strike-free-museums-navona.md
+2026-11-30-rome-antropocine-piu-libri-auditorium.md
+2026-11-30-rome-weekend-free-fairs-ukulele.md
+2026-12-01-rome-irpef-villa-lante-parco-bird.md
+2026-12-01-rome-weekend-cie-eur-tiziano.md
+2026-12-02-rome-chanel-eco-natale-castel.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-06-rome-giftland-ficus-lego.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,60p' content/extra/2026-12-06-rome-adams-belvedere-artigiano.md && echo "=====GIftland=====" && sed -n '1,60p' content/extra/2026-12-06-rome-giftland-ficus-lego.md && echo "=====05=====" && sed -n '1,50p' content/extra/2026-12-05-rome-ponte-immacolata-sette-sale.md
+📷 **Рим, 6 грудня: Bryan Adams у Trastevere, безкоштовний сад над Колізеєм і останній день ярмарку**
+
+У неділю Рим відкриває три речі, яких не було вчора: велику фотовиставку Bryan Adams у Trastevere, безкоштовний сад із видом на Колізей і останній день ярмарку в Mercato Centrale. На наступний тиждень — безкоштовний кінофестиваль в Остії, а ще одна зміна, яку варто знати всім, хто користується бібліотеками.
+
+**📷 Bryan Adams показує свої фотографії — з сьогодні у WeGil**
+З 6 грудня до 24 січня у WeGil у Trastevere (Largo Ascianghi 5) працює виставка «#SHOTBYADAMS» — близько 130 робіт одного з найбільш фотографованих людей світу, який уже понад двадцять років сам стоїть за об'єктивом. Це не концертні кадри: на знімках — зірки шоу-бізнесу, а поряд люди, поранені війною або ті, кого суспільство зазвичай не помічає.
+
+Куратори — Анке Дегенгардт, Лорена Мальйокко і Раффаеле Кватроне. Виставку організувала Regione Lazio разом з LAZIOcrea, Aletheia Elpis і Crossover. Сам Adams був на відкритті 5 грудня, але це був вечір за запрошеннями — для публіки двері відчиняються саме сьогодні.
+
+Години: щодня з 10:00 до 19:00, включно зі святами. Квиток — 15 €, купувати краще онлайн на shop.midaticket.it. Довідки: info@wegil.it або 334 6841506, щодня 10:00–19:00.
+
+Практично: WeGil — це колишній регіональний культурний центр у Trastevere, кілька хвилин пішки від viale Trastevere; найпростіше доїхати трамваєм 8. На перші дні зазвичай найбільше людей, тож якщо хочете спокійно роздивитися — приходьте до відкриття або в будній день. На виставку варто закласти годину-півтори. Це платна подія, не безкоштовна неділя.
+
+**🌿 Сад із видом на Колізей — безкоштовно щодня до 6 січня**
+Giardino Belvedere у Palazzo Silvestri Rivaldi (via del Colosseo 45, Monti) знову відкритий для публіки. Це ренесансний комплекс Регіону Лаціо просто над Колізеєм, який десятиліттями був закритий і зараз поступово реставрується разом з Міністерством культури та Istituto Centrale per il Restauro. На свята сад прикрасили світловими інсталяціями, і звідси відкривається незвичний ракурс на Колізей та Імперські форуми.
+
+Вхід вільний, без квитка й без бронювання. Сад працює щодня з 16:00 до 21:00 до 6 січня 2027 року.
+
+Практично: найкращий час — приблизно 16:30–17:00, коли ще видно місто, а світло вже ввімкнули. Метро B до Colosseo, далі 5–7 хвилин угору via del Colosseo. Це невелика територія, на огляд вистачить 20–30 хвилин; гарно поєднати з прогулянкою Monti. Оскільки це діючий об'єкт реставрації, доступ можуть тимчасово обмежувати — перед поїздкою варто глянути канали Regione Lazio або LAZIOcrea.
+
+**🎁 Останній день Natale Artigiano у Mercato Centrale**
+Сьогодні, 6 грудня, — третій і останній день різдвяного ярмарку ручної роботи «Natale Artigiano» у Mercato Centrale Roma, via Giovanni Giolitti 36, поруч із Termini. Це проєкт CNA Roma: кераміка, текстиль, прикраси, одяг і речі для дому від римських майстрів.
+
+Години — з 10:00 до 20:00. Вхід вільний і безкоштовний, квиток не потрібен, бронювання теж. Окремі майстер-класи можуть вимагати попереднього запису — це стосується лише воркшопів, а не самого ярмарку.
+
+Практично: усе під дахом, тож це хороший варіант для холодної неділі. Найбільший вибір зазвичай до обіду, ближче до вечора частина стендів згортається. Заодно можна поїсти на першому поверсі Mercato Centrale — там працюють постійні кравці й пекарні. Метро A або B до Termini, далі 3 хвилини пішки.
+
+**🎬 Остія, 9–11 грудня: безкоштовний кінофестиваль**
+Наступного тижня, з 9 по 11 грудня, в Остії проходить шоста edizione Ostia Film Festival Italiano (OFFI). Уся програма — безкоштовна, без квитків.
+
+9 грудня о 19:00 — відкриття в Cinema Teatro San Timoteo (via Apelle 1, Casal Palocco): два короткометражні фільми і дебютний повний метр. 10 грудня о 17:00 — конференція «Ostia Set Naturale» у Parco Letterario Pier Paolo Pasolini (Centro Visite Oasi Lipu), присвячена Остії як кінематографічній локації; вестиме журналіст Джуліо Манчіні, автор однойменної книги. 10 і 11 грудня з 18:30 — Teatro del Lido (via delle Sirene 22): покази, зустрічі, нагороди.
+
+У програмі — Roma Videoclip in Tour з Piotta, вечір-триб'ют барабанщику Pooh Стефано Д'Ораціо (гурту виповнюється 60 років) за участі його дружини Тіціани Джардоні, розмова «Le donne nell'Arte» з Даніелою Джордано та її короткометражкою «Switch», а також воркшопи для студентів.
+
+Практично: 9 грудня — свято Іммаколати, тож вечірнє відкриття зручно поєднати з вихідним. До Остії найпростіше доїхати Metromare від Porta San Paolo або потягом Roma-Lido. Програму можуть уточнювати — перед виїздом перевірте канали фестивалю або CanaleDieci.
+
+**📚 Бібліотеки Риму стали «Rifugi» — безпечними місцями**
+Усі бібліотеки системи Biblioteche di Roma увійшли до мережі «i Rifugi» — це проєкт видавництва Settenove разом з Roma Capitale і Commissione Pari Opportunità. Протягом вересня й жовтня персонал усіх бібліотек пройшов навчання: як розпізнавати гендерне насильство, як створити безпечний простір і як скеровувати жінок до центрів антинасильства.
+
+На вході до таких бібліотек — червона наліпка «i Rifugi». Усередині є постери з телефонами служб допомоги, а в туалетах — QR-код з переліком центрів антинасильства Риму (CAV). Центри працюють безкоштовно, анонімно й незалежно від місця реєстрації; ними керують Be Free, Differenza Donna, Giuridicamente Libera, Lucha y Siesta і Telefono Rosa.
+
+Практично: якщо потрібна допомога або просто інформація — можна зайти в будь-яку бібліотеку й тихо попросити. Цілодобовий безкоштовний номер 1522 діє по всій Італії, у тому числі українською.
+
+**🚗 Нагадування на сьогодні**
+6 грудня — друга екологічна неділя сезону. У зоні Fascia Verde приватні авто не їздять з 7:30 до 12:30 і з 17:30 до 20:30. Винятки — електромобілі й гібриди, GPL і метан від Euro 3, бензин Euro 6, автомобілі людей з інвалідністю та каршеринг. Найпростіше — залишити машину за межами зони й пересісти на метро або безкоштовні шатли Free1 і Free2 (9:00–21:00).
+
+**🌡 Погода**
+Сьогодні сонячно, вдень до 13 °C, але вночі близько нуля. Понеділок і вівторок сухі, 11–12 °C удень і 1–2 °C уночі. З 9 грудня похолодає до 9–10 °C і з'явиться ймовірність дощу. Для вечірнього саду над Колізеєм і для Остії потрібні тепла куртка, шапка й рукавички.
+
+**Коротко:**
+• Bryan Adams «#SHOTBYADAMS» — WeGil, Trastevere, 6.12–24.01, щодня 10:00–19:00, 15 €, квитки на shop.midaticket.it.
+• Giardino Belvedere, via del Colosseo 45 — безкоштовно щодня 16:00–21:00 до 6.01.2027, вид на Колізей.
+• Natale Artigiano — Mercato Centrale, via Giolitti 36, сьогодні до 20:00, вхід вільний.
+• Ostia Film Festival — 9–11.12, уся програма безкоштовна; 9.12 о 19:00 San Timoteo, 10–11.12 з 18:30 Teatro del Lido.
+• Бібліотеки Риму — «Rifugi»: червона наліпка, інформація про центри допомоги, номер 1522.
+• Сьогодні Fascia Verde закрита 7:30–12:30 і 17:30–20:30; вночі близько 0 °C.
+
+Джерела: WeGil (6.12–24.01, години 10–19, квиток 15 €, Largo Ascianghi 5, контакти), Turismo Roma і Roma Racconta (3.12 — 130 робіт, куратори, відкриття 5.12 за запрошеннями), ANSA (5.12 — відкриття виставки, участь Bryan Adams, до 24.01.2027), Regione Lazio / LAZIOcrea і CanaleDieci, la Spunta, Mondoreale, Radio Roma (5.12 — Giardino Belvedere, безкоштовно щодня 16–21 до 6.01.2027, via del Colosseo 45, реставрація з MiC та ICR), CNA Roma і Turismo Roma (4–6.12, години 10–20, вільний вхід, воркшопи за записом), CanaleDieci, Spettacolo.eu, VIVIROMA, Il Messaggero (3–5.12 — OFFI 9–11.12, безкоштовно, локації й години, Piotta, Д'Ораціо, «Le donne nell'Arte»), ANSA і The Wom (4–5.12 — «i Rifugi» для Biblioteche di Roma, навчання, червона наліпка, QR, центри CAV), Roma Capitale і Roma Servizi per la Mobilità (4.12 — Fascia Verde 6.12, години 7:30–12:30 і 17:30–20:30, винятки; Piano Natale, Free1/Free2 9–21), Open-Meteo (прогноз 6–10.12).
+=====GIftland=====
+🎁 **Рим, 7–13 грудня: маркети в незвичних місцях, LEGO у Віллі Боргезе і безкоштовні поїздки для 16–25**
+
+Після довгих вихідних Іммаколати Рим не зупиняється. Цього тижня працюють два різдвяні маркети, які відкриваються лише на кілька днів у році: один — у колишньому мармуровому заводі біля Газометра, другий — усередині музею кухні перед Цирком Максима. Наступних вихідних у Віллу Боргезе приїде двоповерхова вантажівка LEGO, а з 8 грудня молодь 16–25 років може безкоштовно їздити електричками й автобусами Лаціо. Нижче — що з цього варте вашої уваги, як дістатися й що змінюється на транспорті.
+
+**🎪 GIFTLANDino: 240 майстрів у колишньому мармуровому заводі**
+З 7 по 20 грудня Vintage Market Roma проводить різдвяний маркет GIFTLANDino в Opificio Italiacamp — колишньому мармуровому заводі початку XX століття, де з 1929 року працювали майстерні фірми Medici, на via Luigi Pierantoni 2A, у кварталі Ostiense-Marconi. Це не площа з будиночками, а промисловий цех зі старими мармуровими деталями й видом на Газометро згори.
+
+Дати — 7 і 8 грудня, 12 і 13, 19 і 20, завжди з 10:00 до 20:00. Щодня тут 80 стендів, а за весь ярмарок — 240 різних учасників з усієї Італії: кераміка, ілюстрації, дизайн, вініл, книги, винтажний одяг, прикраси, біокосметика, різдвяні вінки й панетоне. Набір майстрів змінюється щоразу, тож можна прийти двічі й побачити різні речі.
+
+Вхід — «up to you», тобто вільний внесок; квиток не потрібен. Бронювання на Eventbrite безкоштовне й дає пріоритет у черзі. Для дітей є безкоштовна зона й майстерні: розписування пряників, листівки-поп-ап, скринька для листів Санті. Працює фуд-зона з vin brulé, пастою й солодощами, а також музика у дворі.
+
+Практично: у понеділок і вівторок людей помітно менше, ніж у суботу, тож якщо хочете спокійно поговорити з майстрами — це найкращі дні. 8 грудня — свято, буде людно. Найпростіше дістатися метро B до Piramide й далі 15 хвилин пішки, або електричкою FL1 до Roma Trastevere й 10–12 хвилин пішки. Маркет під дахом, але частина програми — у дворі, тож одягайтеся тепло.
+
+**🏛 Ficus al Massimo: останні два дні в музеї кухні**
+Ficus al Massimo Christmas Edition триває лише до вівторка: 5–8 грудня, з 10:00 до 20:00, у Garum — Museo e Biblioteca della Cucina на via dei Cerchi 87, просто перед Цирком Максима. Вхід безкоштовний, без квитка й бронювання.
+
+Це той самий формат, що й маркети просто неба, але всередині музею: два поверхи експозиції й відкритий двір, а навколо — колекція кулінарних книг, посуду й кухонного начиння. Місце пов'язане з легендою про Луперкаль, де, за міфом, вовчиця вигодувала Ромула й Рема. Серед стендів — ручна робота, незалежна мода, ювелірка, декор для дому, ілюстрації, антикварні книги, винтаж і вініл.
+
+Практично: це найзручніший варіант на холодний або дощовий день — тепло, під дахом і дві хвилини від метро B Circo Massimo. У понеділок і вівторок тут спокійніше, ніж у суботу, а 8 грудня — останній день.
+
+**🧱 LEGO Holiday Lab: 12–13 грудня у Віллі Боргезе**
+У суботу й неділю, 12 і 13 грудня, з 10:00 до 19:00 на piazzale del Bioparco у Віллі Боргезе стоятиме різдвяна вантажівка LEGO — 17 метрів завдовжки, на два поверхи, повністю оформлена під майстерню Санти.
+
+На першому поверсі — «фабрика подарунків» із головоломками, які треба розв'язувати разом, дорослі й діти. На другому — можна зібрати з цеглинок різдвяну прикрасу й забрати її додому. Там же проходить Build to Give: за кожне зібране з цеглинок серце LEGO передає набори й мініфігурки дітям у складних ситуаціях через Fondazione ABIO Italia, Banco Alimentare і Heart4Children.
+
+Вхід безкоштовний. Бронювання на Eventbrite гарантує вхід у вибрану годину; без брони пускають, лише якщо є місце. Найкраще прийти на відкриття або після 16:00. Дістатися: метро A до Spagna або Flaminio, далі 10–15 хвилин пішки через парк.
+
+**🚆 З 8 грудня: безкоштовні поїздки Лаціо для 16–25**
+Regione Lazio знову запускає «Natale in tour 2026». З 8 грудня до 6 січня молодь від 16 до 25 років, яка живе в Лаціо й зареєстрована в Carta Giovani «Bella X Noi», їздить безкоштовно автобусами Cotral, регіональними потягами Trenitalia у другому класі, а також Metromare (Roma–Lido) і лінією Roma–Civitavecchia–Viterbo.
+
+Як активувати: завантажити застосунок «Bella X Noi», увійти через SPID або CIE, вибрати промоцію «Natale in Tour 2026» і показати QR-код контролеру. Важливо: безкоштовний проїзд не діє в метро, трамваях і міських автобусах ATAC, а також у Leonardo Express і Civitavecchia Express. Тобто це квиток у регіон, а не по місту.
+
+Практично: це гарний привід з'їздити до Остії, Тиволи, Вітербо або Чівітавекк'я без витрат на квитки. Для поїздки до аеропорту Ф'юмічіно Leonardo Express не підходить — беріть звичайний регіональний потяг до Trastevere або Ostiense й там пересідайте на FL1.
+
+**🚇 Транспорт і вулиці**
+8 грудня о 21:00 на Олімпіко грають Roma — Sporting у Лізі чемпіонів. Метро A ввечері буде переповнене, а останні потяги з кінцевих підуть о 1:30. Власникам квитка на стадіон проїзд того дня безкоштовний.
+
+З 7 до 26 грудня ZTL Centro Storico і Tridente працюють із 6:30 до 20:00 щодня, включно з суботами й святами; виняток — 25 грудня, коли в'їзд вільний. Безкоштовні шатли Free1 від Termini і Free2 від piazza dei Partigiani ходять до largo Chigi з 9:00 до 21:00, лінія 100 між Віллою Боргезе й piazza Cavour — з 9:00 до 20:00. Christmas Mobility Pass за 10 € дає 17 днів поїздок, зокрема 8, 12 і 13 грудня, плюс безкоштовні паркінги перехоплення.
+
+У суботу 12 грудня з 14:00 запланована національна демонстрація USB від piazza della Repubblica. Можливі перекриття в центрі й зміни маршрутів автобусів — якщо того дня їдете через Repubblica, Nazionale або Termini, закладайте запас часу.
+
+**🗿 Незвичайний Рим: Монте-Тестаччо 13 грудня**
+У неділю 13 грудня о 9:00 асоціація Ottavo Colle проводить рідкісний похід на Монте-Тестаччо — пагорб, повністю складений з уламків античних амфор для олії. Це місце першого робітничого кварталу Рима, де Пазоліні писав «Попіл Грамші», а Грамші похований біля підніжжя.
+
+Місць лише 30, бронювання обов'язкове: prenotazioniottavocolle@gmail.com. Внесок 20 € плюс 4 € вхідного квитка, який платите комунальному охоронцю на місці; з MIC Card — без цих 4 €. Потрібне зручне взуття, туалетів немає, візки й коляски не пройдуть.
+
+**🌡 Погода**
+Понеділок і вівторок сухі: 11 °C удень, але вночі 0–2 °C, уранці можливий іній. У середу похолодає до 9–10 °C і з'явиться ймовірність дощу. Четвер і п'ятниця тепліші, 13–14 °C, але з туманом. Вихідні знову сухі: у суботу 10–11 °C, у неділю 9 °C, а в ніч на неділю до −2 °C. Для черги до LEGO й для прогулянок центром потрібні шапка, рукавички й тепла куртка.
+
+**Коротко:**
+• GIFTLANDino — Opificio Italiacamp, via Luigi Pierantoni 2A: 7–8, 12–13, 19–20.12, 10:00–20:00, вільний внесок, дітям безкоштовні майстерні.
+• Ficus al Massimo — Garum, via dei Cerchi 87: лише 5–8.12, 10:00–20:00, вхід безкоштовний, останні дні — 7–8 грудня.
+• LEGO Holiday Lab — piazzale del Bioparco, Вілла Боргезе: 12–13.12, 10:00–19:00, безкоштовно, бронювання на Eventbrite.
+• «Natale in tour» — з 8.12 до 6.01 безкоштовні Cotral, регіональні Trenitalia, Metromare для 16–25 з «Bella X Noi».
+• 8.12 о 21:00 Roma — Sporting; метро до 1:30, ZTL Centro і Tridente 6:30–20:00 з 7.12.
+• 12.12 з 14:00 демонстрація від piazza della Repubblica — можливі перекриття.
+• Монте-Тестаччо — 13.12 о 9:00, 30 місць, бронювання на email.
+• Ночами 0–2 °C, у неділю вранці до −2 °C; дощ лише в середу.
+
+Джерела: Vintage Market Roma, Turismo Roma і RomaToday (2–5.12 — GIFTLANDino: 7–8, 12–13, 19–20.12, Opificio Italiacamp, via Luigi Pierantoni 2A, 10–20, 80 експонентів щодня, 240 загалом, вільний внесок, бронювання, дитячі майстерні, фуд-зона, вид на Газометро), museodellacucina.com (11.10 — Ficus al Massimo Christmas Edition, Garum, via dei Cerchi 87, 5–8.12, 10–20, безкоштовно, два поверхи й двір, легенда про Луперкаль), RomaToday (4.12 — LEGO Holiday Lab, piazzale del Bioparco, 12–13.12, 10–19, безкоштовно, бронювання Eventbrite, Build to Give, ABIO, Banco Alimentare, Heart4Children), Regione Lazio, Cotral і ANSA (1–2.12 — «Natale in tour 2026», 8.12.2026–6.01.2027, 16–25 років, резиденти Лаціо, Carta Giovani «Bella X Noi», Cotral, Trenitalia 2-й клас, Metromare, Roma–Civitavecchia–Viterbo, винятки ATAC і Leonardo Express, активація через застосунок), Roma Servizi per la Mobilità, RomaToday, Il Tempo і ViverRoma (2–4.12 — ZTL Centro і Tridente 6:30–20:00 з 7 до 26.12, Free1/Free2, лінія 100, Christmas Mobility Pass 10 €, метро 8.12 до 1:30, Roma–Sporting), USB (30.11 і 3.12 — демонстрація 12.12 з 14:00, piazza della Repubblica), RomaToday (4.12 — відкриття Монте-Тестаччо 13.12, 30 місць, 20 € + 4 €, бронювання), Open-Meteo (прогноз 7–14.12).
+=====05=====
+🏛 **Рим, 6–8 грудня: Sette Sale, безкоштовні ринки й Іммаколата**
+
+Попереду три дні поспіль — неділя, понеділок і свято 8 грудня. Місто відкриває те, що роками було зачинене, і додає кілька безкоштовних приводів вийти з дому. Ось що варто встигнути.
+
+**🏛 Неділя 6.12 — Cisterna delle Sette Sale: уперше для публіки**
+На Colle Oppio, у парку над Колізеєм, відкрили для відвідувачів гігантську цистерну часів Траяна — ту саму, що живила його терми. Всередині дев'ять залів завдовжки 30–40 метрів, які вміщали понад вісім мільйонів літрів води. Донедавна туди не пускали взагалі.
+
+Екскурсії італійською проводять лише в суботу та неділю: сеанси о 10:00, 10:30, 11:15, 11:45, 12:30, 13:00, 13:45, 14:15, 15:00 і 15:15. Група — максимум 20 осіб, тривалість 45 хвилин. Квиток платний за звичайним тарифом, це не безкоштовна перша неділя. Бронювання — на museiincomuneroma.vivaticket.it або через 060608.
+
+Практично: на 6 грудня частина слотів уже могла розійтися, бо першої неділі місяця бронювання відкривають лише онлайн із четверга. Якщо місць немає — ті самі екскурсії будуть 12 і 13 грудня. Всередині прохолодно й волого, беріть теплу куртку; взуття має бути зручним, бо йтимете кам'яною підлогою.
+
+**✨ Art is Light на Gazometro — до 9 січня**
+Газометр в Ostiense перетворили на величезну світлову виставку: 80 тисяч квадратних метрів, понад 60 робіт і більш ніж 20 художників. Головне — новий Luxometro Анджело Бонелло: конструкцію обгорнули десятьма кілометрами LED, і вона світиться в ритмі музики. Видно з усієї Остієнсе.
+
+Всередині є й те, що подобається дітям: ковзанка у формі «Третього раю» Мікеланджело Пістолетто. Покататися — 35 хвилин, 6,60 € за патіни онлайн разом із квитком або 8 € на місці.
+
+Години: щодня з 17:00 до півночі, останній вхід о 23:00. Квитки: 18 € з понеділка по четвер і 22 € з п'ятниці по неділю та у свята, плюс 10% збору. Тобто онлайн виходить 19,80 € або 24,20 €. У дні 10, 14, 15, 16, 21, 24 і 31 грудня квитків не продають — там приватні події.
+
+Практично: у будні дешевше більш ніж на 4 € з людини. Дістатися найлегше на метро B до Piramide або Garbatella, далі 15 хвилин пішки. Увечері на території холодно, одягайтеся як на прогулянку, а не як у музей.
+
+**🏛 Вівторок 8.12 — музеї працюють, попри свято**
+8 грудня — державне свято, але державні музеї відчинені за звичайним графіком і звичайними цінами. Кілька установ навіть перенесли щотижневий вихідний, щоб прийняти більше людей.
+
+Palazzo Barberini і Galleria Corsini працюють і в понеділок 7-го, і у вівторок 8-го з 10:00 до 19:00 (каса до 18:00), а закриті в середу 9-го. Будинки-музеї Andersen, Boncompagni Ludovisi і Mario Praz відкриті 7 і 8 грудня, закриті 9-го. Пантеон працює щодня. Castel Sant'Angelo — звичайний квиток 18 €.
+
+Terme di Caracalla, Museo Nazionale Etrusco di Villa Giulia, Villa d'Este і Villa Adriana у Тіволі приймають за звичайним графіком; у Тіволі останній вхід близько 15:30–16:00, тож виїжджати треба зранку.
+
+Практично: не плутайте — безкоштовні музеї були в неділю 6-го. 8-го платите як завжди, зате людей трохи менше, ніж у неділю.
+
+**🎭 8.12 безкоштовно: чотири різні приводи**
+**Tiberinalia** — об 11:00 на Isola Tiberina. Історична реконструкція вшановування Тіберіна, бога Тибру: жерці, преторіанці, сенатори й родини відтворюють церемонію часів імперського Риму. Безкоштовно, просто приходьте на острів.
+
+**The Green Market** — з 10:30 до 19:30 в Hacienda, via dei Cluniacensi 68, кілька хвилин від станції Tiburtina. Понад 50 незалежних майстрів: кераміка, прикраси, рослини, натуральна косметика, речі для дому. Вхід за довільний внесок, більшість простору під дахом — гарний варіант, якщо холодно.
+
+**Bosco Parrasio** — з 11:00 до 17:00 на Gianicolo, Salita del Bosco Parrasio 5. Бранч під живу музику, маркет від La Domenica Vintage, різдвяні майстерні (на них треба записатися) і аперитив із видом на місто. Вхід вільний.
+
+**Pan de Toni & Spirits** — з 16:00 до півночі в Circolo degli Illuminati, via Giuseppe Libetta 1, в Остієнсе. Десять пекарень, понад 50 смаків панетоне і 25 брендів дистилятів. Вхід вільний; дегустаційний набір — 18 €, якщо хочете все скуштувати.
+
+**⛪ 100 Presepi у Ватикані — з 8 грудня**
+Під колонадою Берніні на Piazza San Pietro відкривається виставка «100 Presepi»: вертепи з десятків країн, зроблені вручну з дерева, кераміки, скла й навіть перероблених матеріалів. Триває до 8 січня. Вхід вільний, бронювання не потрібне; години роботи перевіряйте на 100presepi.va.
+
+Практично: у вихідні та на свята під колонадою людно. Найспокійніше — будній ранок, одразу після відкриття.
+
+**🚇 Транспорт і ZTL на 8 грудня**
+8-го діє святковий графік. З 10:30 до 20:30 більше рейсів на 17 лініях, зокрема 38, 44, 53, 60, 70, 74, 80, 83, 85, 96, 160, 170, 301, 492, 781, 916F і 990.
+
+Увечері на Олімпійському грають Roma — Sporting у Лізі чемпіонів, матч о 21:00. Через це метро A, B/B1 і C працює довше: останній рейс з кінцевих — о 1:30.
+
+ZTL Centro Storico і Tridente з 7 до 26 грудня закриті для неавторизованих щодня з 6:30 до 20:00 — включно з неділями й святами, крім 25 грудня. Christmas Mobility Pass за 10 € діє 17 святкових днів, серед них 8 грудня, і дає безкоштовні паркінги перехоплення.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+items = d if isinstance(d,list) else d.get('items',d)
+print(type(d), len(items))
+for i,it in enumerate(items):
+    print(i, '|', it.get('source'), '|', it.get('title'))
+    print('   ', it.get('link'))
+"
+<class 'dict'> 40
+0 | Il Messaggero Roma | Monteverde, il quartiere degli scrittori. Le case, le strade e i luoghi della grande letteratura
+    https://www.ilmessaggero.it/roma/monteverde/monteverde_quartiere_degli_scrittori_le_case_le_strade_luoghi_grande_letteratura-9935401.html
+1 | Il Messaggero Roma | Roma, venti auto distrutte dalle fiamme, preso il piromane di Monteverde
+    https://www.ilmessaggero.it/roma/monteverde/monteverde_macchine_in_fiamme_preso_il_piromane-9935670.html
+2 | Il Messaggero Roma | Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio
+    https://www.ilmessaggero.it/nl/roma_weekend/roma_eventi_weekend_3_4_5_6_dicembre_cosa_fare_eventi_da_non_perdere-9928962.html
+3 | Il Messaggero Roma | Colleferro, incidente nella notte in via Casilina: morto un ragazzo di 20 anni, feriti gravi tre 17enni e un 18enne
+    https://www.ilmessaggero.it/roma/metropoli/colleferro_incidente_stradale_nottara_via_casilina_km_49_muore_20enne_feriti_gravi_tre_17enni_un_18enne-9935332.html
+4 | Il Messaggero Roma | Farmacie e Ambufest aperti a Roma (e nei dintorni) l'8 dicembre, Festa dell'Immacolata: ecco gli indirizzi delle strutture di turno
+    https://www.ilmessaggero.it/roma/flaminio/farmacie_aperte_roma_8_dicembre-9935052.html
+5 | Adnkronos | Roma, litiga con la moglie davanti ai figli piccoli e uccide il suocero che la difende: arrestato 37enne
+    https://www.adnkronos.com/cronaca/omicidio-roma-litiga-moglie-uccide-suocero_23dxfr7AQM1IRFgwCU7tTf
+6 | Il Sole 24 Ore | Imu, controlla l’aliquota del tuo Comune per versare il saldo 2026
+    https://www.ilsole24ore.com/art/imu-controlla-l-aliquota-tuo-comune-versare-saldo-2026-AJldMDeC
+7 | Corriere Roma | Abusi all'Accademia di Frascati: caccia all'hard disk degli orrori. Una vittima: «Sembrava il castello di Harry Potter ma ci soggiogavano»
+    https://roma.corriere.it/notizie/cronaca/26_dicembre_07/abusi-all-accademia-di-frascati-caccia-all-hard-disk-degli-orrori-una-vittima-sembrava-il-castello-di-harry-potter-ma-ci-84a5cbd3-a4cb-4378-8457-06a664095xlk.shtml
+8 | Corriere Roma | Matricidio a Ladispoli: «Grazia aveva paura di quel figlio ed era sempre pronta a chiamare il 112». L'ex: «Lui parlava da solo»
+    https://roma.corriere.it/notizie/cronaca/26_dicembre_07/matricidio-a-ladispoli-grazia-aveva-paura-di-quel-figlio-ed-era-sempre-pronta-a-chiamare-il-112-l-ex-lui-parlava-da-solo-ec301245-606c-4c87-9350-4fdb06d1bxlk.shtml
+9 | Adnkronos | Incidente sull'A1 Milano-Napoli, scontro tra camion e cisterna Gpl: chiuso tratto tra Incisa e Valdarno
+    https://www.adnkronos.com/cronaca/incidente-a1-incisa-valdarno-situazione-traffico_3mT1nOTHE4ti7KrJ2VYPTq
+10 | Il Fatto Quotidiano | Prima della Scala 2026, tutto quello che c’è da sapere sull’Otello di Verdi: trama, cast, orari, diretta tv e perché la nuova regia di Michieletto dice addio al blackface
+    https://www.ilfattoquotidiano.it/2026/12/07/prima-della-scala-2026-tutto-quello-che-ce-da-sapere-sullotello-di-verdi-trama-cast-orari-diretta-tv-e-perche-la-nuova-regia-di-michieletto-dice-addio-al-blackface/8594621/
+11 | Il Fatto Quotidiano | Prima della Scala, il delirio disperato di Otello e il veleno manipolatore di Iago: perché il capolavoro di Verdi parla (come al solito) di noi
+    https://www.ilfattoquotidiano.it/2026/12/07/prima-della-scala-il-delirio-disperato-di-otello-e-il-veleno-manipolatore-di-iago-perche-il-capolavoro-di-verdi-parla-come-al-solito-di-noi/8594063/
+12 | Il Fatto Quotidiano | La Lega prova a togliere le castagne dal fuoco al Veneto trasferendo la Pedemontana dalla Regione allo Stato. Oneri inclusi
+    https://www.ilfattoquotidiano.it/2026/12/07/pedemontana-veneta-trasferimento-stato-notizie/8594824/
+13 | Il Fatto Quotidiano | Milei prova a indebolire il Mercosur per favorire gli interessi di Trump. Lula avverte: “Linea rossa”
+    https://www.ilfattoquotidiano.it/2026/12/07/mercosur-milei-unione-doganale-trump-notizie/8594636/
+14 | Il Fatto Quotidiano | Suzuki Ignis, la prova de Il Fatto.it – In Giappone al volante dell’elettrica intelligente – FOTO
+    https://www.ilfattoquotidiano.it/2026/12/07/suzuki-ignis-la-prova-de-il-fatto-it-in-giappone-al-volante-dellelettrica-intelligente-foto/8594612/
+15 | Corriere Roma | Roma, il Comune dà battaglia sull'ingresso delle auto ibride all'interno della Ztl: 2.500 euro da febbraio
+    https://roma.corriere.it/notizie/cronaca/26_dicembre_07/roma-il-comune-da-battaglia-sull-ingresso-delle-auto-ibride-all-interno-della-ztl-2-500-euro-da-febbraio-1661676c-05d6-4b86-a84e-f2195602bxlk.shtml
+16 | Il Tempo | Capezzone: immagina una triangolazione Italia-Francia-Spagna
+    https://www.iltempo.it/news/opinioni-e-commenti/capezzone-immagina-una-triangolazione-italia-francia-spagna/
+17 | Il Tempo | Salvini e Le Pen, amici e alleati. Tra mercatini caffè e politica
+    https://www.iltempo.it/news/politica/salvini-e-le-pen-amici-e-alleati-tra-mercatini-caffe-e-politica/
+18 | Il Tempo | Atreju, l’alleanza tra Le Pen e Meloni “per il Rinascimento europeo”
+    https://www.iltempo.it/news/politica/atreju-lalleanza-tra-le-pen-e-meloni-per-il-rinascimento-europeo/
+19 | Corriere Roma | Frascati, gli abusi in Accademia raccontati dalle vittime. «Anni di stupri e molestie. Affrontai Miraglia e mi rispose: "Dipende dal modo in cui tu lo hai sentito"»
+    https://roma.corriere.it/notizie/politica/26_dicembre_07/frascati-setta-abusi-incontro-registrato-e7366cfb-b3a8-4cd0-aeca-f0e460c99xlk.shtml
+20 | Adnkronos | Atreju, Le Pen lancia il 'Rinascimento' dell'Europa: "Svolta storica, ritroviamo la nostra grandezza". E loda Meloni: "Donna dalla volontà formidabile"
+    https://www.adnkronos.com/politica/marine-le-pen-atreju-circo-massimo-roma-giorgia-meloni-matteo-salvini_7Dof7NE3DQV3ZT0RTeAomF
+21 | Adnkronos | F-16 americano caduto a Hormuz, colpito per errore da aereo Usa
+    https://www.adnkronos.com/internazionale/esteri/f16-americano-stretto-hormuz-incidente-fuoco-amico_6ytUep98yjjeChGT3ySKXH
+22 | Il Tempo | Il Milan vince 1-0 contro il Parma e vola al secondo posto
+    https://www.iltempo.it/news/italpress/il-milan-vince-1-0-contro-il-parma-e-vola-al-secondo-posto/
+23 | AGI | Giovanni Floris nuovo direttore del Tg La7 al posto di Mentana
+    https://www.agi.it/cronaca/news/2026-12-06/la7-tg-direttore-giovanni-floris-40328460/
+24 | AGI | Meghan Markle a sorpresa a Roma, pranzo nella trattoria amata da Pasolini
+    https://www.agi.it/cronaca/news/2026-12-06/meghan-markle-roma-trattoria-40329167/
+25 | Adnkronos | Meghan Markle a sorpresa a cena nella storica trattoria Pommidoro di San Lorenzo
+    https://www.adnkronos.com/cronaca/meghan-markle-trattoria-pommidoro-san-lorenzo_40mGfjZExejpDdFJtGRO9A
+26 | ANSA Lazio | Domenica ecologica a Roma, vigili fanno 2mila controlli e 271 multe
+    https://www.ansa.it/lazio/notizie/2026/12/06/domenica-ecologica-a-roma-vigili-fanno-2mila-controlli-e-271-multe_579d5317-9a0d-4288-91cd-d33929a57397.html
+27 | Corriere Roma | Ferraro Smi Roma volley vince in trasferta: batte 3-1 Olio Pantaleo Fasano
+    https://roma.corriere.it/notizie/cronaca/26_dicembre_06/ferraro-smi-roma-volley-vince-in-trasferta-batte-3-1-olio-pantaleo-fasano-7a9663fe-c885-4eae-b68e-cdeeb8c08xlk.shtml
+28 | Il Tempo | Qualificazioni Euro2028, Italia con Bosnia, Albania, Finlandia e Andorra
+    https://www.iltempo.it/news/italpress/qualificazioni-euro2028-italia-con-bosnia-albania-finlandia-e-andorra/
+29 | ANSA Lazio | Al via 'Roma Città Aperta', Andrea Delogu inaugura il festival degli scacchi
+    https://www.ansa.it/lazio/notizie/2026/12/06/al-via-roma-citta-aperta-andrea-delogu-inaugura-il-festival-degli-scacchi_52fbfd4c-f293-41df-a715-cf82427dcce8.html
+30 | ANSA Lazio | A Roma è il giorno di Avengers:Doomsday, show a Caracalla per i fan
+    https://www.ansa.it/lazio/notizie/2026/12/06/a-roma-e-il-giorno-di-avengersdoomsday-show-a-caracalla-per-i-fan_592edf59-09fa-4f29-b239-1c2e9cf11cc1.html
+31 | ANSA Lazio | Donna uccisa a coltellate in casa, fermato il figlio
+    https://www.ansa.it/lazio/notizie/2026/12/06/donna-uccisa-a-coltellate-in-casa-fermato-il-figlio_4b912a96-d9ae-4164-975a-7f0b1d01106a.html
+32 | ANSA Lazio | L'Atalanta blocca la fuga della Lazio, all'Olimpico finisce 2-2
+    https://www.ansa.it/lazio/notizie/2026/12/06/latalanta-blocca-la-fuga-della-lazio-allolimpico-finisce-2-2_3e94d7e9-bf7a-4de2-b9f3-039632ca95ba.html
+33 | Il Sole 24 Ore | Le Pen lancia il “Rinascimento d’Europa” ad Atreju: «Italia culla per la trasformazione»
+    https://www.ilsole24ore.com/art/le-pen-lancia-rinascimento-d-europa-ad-atreju-italia-culla-la-trasformazione-AJqqjqdC
+34 | Il Sole 24 Ore | Draghi: Ue esca dall’immobilismo, il vecchio mondo è scomparso ma la partita è ancora aperta
+    https://www.ilsole24ore.com/art/draghi-ue-esca-dall-immobilismo-vecchio-mondo-e-scomparso-ma-ma-partita-e-ancora-aperta-AJAo3kdC
+35 | Il Sole 24 Ore | Tajani: «Essere europeisti non significa dire sempre sì. In Italia elezioni in autunno»
+    https://www.ilsole24ore.com/art/tajani-essere-europeisti-non-significa-dire-sempre-si-italia-elezioni-autunno-AJRK4hdC
+36 | Il Sole 24 Ore | Meloni: a fine legislatura l’Italia fuori dalla procedura Ue. Presto 2,5 miliardi contro il caro bollette
+    https://www.ilsole24ore.com/art/meloni-fine-legislatura-l-italia-fuori-procedura-ue-deficit-eccessivo-AJUIBOdC
+37 | AGI | "Servizio sanitario nazionale a rischio", medici e infermieri in piazza a Roma
+    https://www.agi.it/cronaca/news/2026-12-05/potesta-medici-infermieri-sanitari-40313498/
+38 | AGI | Malore a Roma per il padre di Elon Musk, ricoverato al Policlinico Umberto I
+    https://www.agi.it/cronaca/news/2026-12-05/padre-musk-ricoverato-roma-40313056/
+39 | AGI | Sciopero generale per trasporti e scuola: stop a treni, bus e aerei. Tutti i servizi a ris...
+    https://www.agi.it/cronaca/news/2026-12-04/sciopero-generale-oggi-treni-scuola-bus-40296695/
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && date "+%Y-%m-%d %H:%M %A" && git status --short | head -20 && git log --oneline -3
+2026-12-07 09:08 Monday
+ M automation/candidates.json
+ D automation/logs/2026-11-21-1923-evening.log
+ M automation/logs/2026-12-06-1909-evening.log
+?? automation/logs/2026-12-07-0901-morning.log
+289c6ef Вечірній випуск 6.12: GIFTLANDino, Ficus al Massimo, LEGO у Віллі Боргезе, Natale in tour (uk+it)
+61a1aba Ранковий випуск 6.12: Bryan Adams, Giardino Belvedere, Natale Artigiano, OFFI, Rifugi
+1741b06 Пост: Рим 6–8 грудня — Sette Sale, Art is Light, безкоштовні ринки, Іммаколата (uk+it)
+[0m⚙ [0mexecute {"code":"const qs = [\n \"https://news.google.com/rss/search?q=Roma+oggi&hl=it&gl=IT&ceid=IT:it\",\n \"https://news.google.com/rss/search?q=Roma+eventi+7+dicembre&hl=it&gl=IT&ceid=IT:it\",\n \"https://news.google.com/rss/search?q=Roma+trasporti+sciopero&hl=it&gl=IT&ceid=IT:it\",\n \"https://news.google.com/rss/search?q=Roma+gratis+dicembre&hl=it&gl=IT&ceid=IT:it\",\n];\nconst out = await Promise.all(qs.map(async u => {\n  const r = await fetch(u);\n  return (await r.text()).slice(0, 6000);\n}));\nout.forEach((t,i)=>{ console.log(\"=== Q\"+i); console.log(t.replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(0,3000)); });\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n \"https://roma.corriere.it/notizie/cronaca/26_dicembre_07/roma-il-comune-da-battaglia-sull-ingresso-delle-auto-ibride-all-interno-della-ztl-2-500-euro-da-febbraio-1661676c-05d6-4b86-a84e-f2195602bxlk.shtml\",\n \"https://www.ansa.it/lazio/notizie/2026/12/06/al-via-roma-citta-aperta-andrea-delogu-inaugura-il-festival-degli-scacchi_52fbfd4c-f293-41df-a715-cf82427dcce8.html\",\n \"https://www.ansa.it/lazio/notizie/2026/12/06/a-roma-e-il-giorno-di-avengersdoomsday-show-a-caracalla-per-i-fan_592edf59-09fa-4f29-b239-1c2e9cf11cc1.html\",\n \"https://www.ilmessaggero.it/roma/flaminio/farmacie_aperte_roma_8_dicembre-9935052.html\",\n];\nconst res = await Promise.all(urls.map(async u => { try { const r = await fetch(u); return {u, t:(await r.text())}; } catch(e){ return {u, t:\"ERR \"+e.message}; } }));\nfunction text(h){ return h.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/\\s+/g,\" \"); }\nres.forEach(r=>{ console.log(\"=========\", r.u); console.log(text(r.t).slice(0,4500)); });\n"} 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel "Roma 7 dicembre 2026 albero di Natale Ponte Milvio accensione" 
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u); return await r.text(); }\nfunction text(h){ return h.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&egrave;/g,\"è\").replace(/&agrave;/g,\"à\").replace(/&igrave;/g,\"ì\").replace(/&ograve;/g,\"ò\").replace(/&ugrave;/g,\"ù\").replace(/&rsquo;/g,\"'\").replace(/&lsquo;/g,\"'\").replace(/&ldquo;/g,\"«\").replace(/&rdquo;/g,\"»\").replace(/&euro;/g,\"€\").replace(/&amp;/g,\"&\").replace(/\\s+/g,\" \"); }\nconst list = [\n \"https://www.romatoday.it/eventi/natale-roma-2026-albero-pontemilvio-7-dicembre.html\",\n \"https://www.romatoday.it/eventi/roma-citta-aperta-festival-scacchi-pigneto.html\",\n];\nfor (const u of list){ try{ const t=text(await get(u)); console.log(\"=====\",u); console.log(t.slice(0,6000)); }catch(e){ console.log(\"ERR\",u,e.message);} }\n"} 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel "Roma Ztl auto ibride 2.500 euro febbraio 2027 permesso comune ricorso" 
+[0m◈ [0mWeb Search via Parallel ""Roma Città Aperta" festival scacchi Pigneto dicembre 2026 programma" 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n \"https://news.google.com/rss/search?q=Ztl+Roma+ibride+2.500+euro&hl=it&gl=IT&ceid=IT:it\",\n \"https://news.google.com/rss/search?q=Roma+ztl+ibride+febbraio+permesso&hl=it&gl=IT&ceid=IT:it\",\n];\nfunction text(h){ return h.replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/\\s+/g,\" \"); }\nfor (const q of qs){ const t=text(await (await fetch(q)).text()); console.log(\"=====\",q); console.log(t.slice(0,4000)); }\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function resolve(gn){ const r=await fetch(gn,{redirect:\"follow\"}); return {status:r.status,url:r.url,text:(await r.text()).slice(0,3000)}; }\nconst gn = \"https://news.google.com/rss/articles/CBMiswFBVV95cUxPZEdkbnAyRllvSHVDTGZkSmVNUUpRTDczaGpJZUFoVjh3Z3pWZkhTUHNIZmU2TDBFWjlwUnpKeEZ1UHZaeWNySVNXVGdUQzl5WjdvVFdUX2stQl9ENFhyM3ZlRUYxSEJyNlpvUXhYT1pFRU1FQkY5aHBGeG1YaDZPVjZWYVdYRHZX\";\nconst out = await resolve(gn); console.log(out.status, out.url); console.log(out.text);\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const u=\"https://roma.repubblica.it/cronaca/\";\nconst r=await fetch(u); const h=await r.text();\nconst links=[...h.matchAll(/href=\"([^\"]*(?:ztl|ibride)[^\"]*)\"/gi)].map(m=>m[1]);\nconsole.log([...new Set(links)].slice(0,20));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36" "https://roma.corriere.it/notizie/cronaca/26_dicembre_07/roma-il-comune-da-battaglia-sull-ingresso-delle-auto-ibride-all-interno-della-ztl-2-500-euro-da-febbraio-1661676c-05d6-4b86-a84e-f2195602bxlk.shtml" -o ztl.html --max-time 40; python3 - <<'EOF'
+import re,html
+t=open('/tmp/ztl.html',encoding='utf-8',errors='ignore').read()
+t=re.sub(r'<script[\s\S]*?</script>',' ',t)
+t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+t=re.sub(r'<[^>]+>',' ',t)
+t=html.unescape(t)
+t=re.sub(r'\s+',' ',t)
+i=t.find('2.500')
+print(len(t))
+for kw in ['2.500','ibride','febbraio','Consiglio di Stato','permesso']:
+    j=t.find(kw)
+    print('---',kw,j)
+    if j>0: print(t[max(0,j-1500):j+3000])
+EOF
+12205
+--- 2.500 85
+ Roma, il Comune dà battaglia sull'ingresso delle auto ibride all'interno della Ztl: 2.500 euro da febbraio | Corriere.it In evidenza Il Punto Corriere TV Le Serie TV 150 anni Corriere Digital Edition Club Corriere Abbonamenti Newsletter Podcast Le Lezioni Corriere Giochi Archivio Storico Le Conversazioni Contattaci App Corriere della Sera - Online Corriere della Sera - Edicola La Lettura Corriere Economia EconomiaPRO Figli e Genitori Corriere Salute Corriere Giochi Edizioni Locali Bari Belluno Bergamo Bologna Bolzano Brescia Caserta Catania Firenze Foggia Lecce Milano Monza Napoli Padova Palermo Roma Rovigo Salerno Torino Trento Treviso Veneto Venezia Verona Vicenza Scegli la tua città preferita Sezioni Esteri Politica Cronache Opinioni Economia Sport Spettacoli Salute Tecnologia Cultura Dataroom 7 27esimaOra Buone Notizie Motori Cook Scuola Moda Pianeta2030 Animali Scienze Podcast Le Conversazioni del Corriere Magazine Oroscopo Meteo Servizi Abbonamenti Guide ed ebook Corsi di inglese RCS Academy Solferino Libri Cairo Libri Store Corriere Argomenti Speciali Studio Necrologi In Viaggio con Corriere Regala Corriere Gli eventi del Corriere Corsi di francese EconomiaPRO Fuoriscena Libri Dizionari Buon per tutti YouReporter Know how Corriere CairoRCS Media Più popolari Iran Elezioni Spagna 2026 Meloni Ucraina-Russia Cambiamenti climatici Legge di bilancio 2027 Risultati Midterm 2026 Home Esteri Elezioni Spagna 2026 Voci dal vicino Oriente di Antonio Ferrari Visto da vicino di Maria Serena Natale Oriente-Occidente di Federico Rampini Video Home Politica Elezioni Palomar di Antonio Polito Voci dal Parlamento Video Home Cronache Fotosintesi di Beppe Severgnini Video In Viaggio con Corriere Home Opinioni Ultimo Banco di Alessandro D'Avenia Lettere al direttore Lo dico al Corriere Frammenti di Ferruccio de Bortoli Il caffè di Massimo Gramellini Italians di Beppe Severgnini Facce Nuove di Paolo Lepri Oriente-Occidente di Federico Rampini Padiglione Italia di Aldo Grasso Piccole Dosi di Franco Berrino La Vignetta di Emilio Giannelli Le Firme del Corriere Home Economia Finanza Borsa Risparmio Tasse Consumi Casa Mutui Affitti Lavoro Trasporti Nautica Imprese Life Pensioni Chiedi all'Esperto Guide Calcolatori Innovazione Opinioni Professionisti Non solo numeri di Daniele Manca Video Home Sport Calcio Serie A Serie B Champions League Europa League Coppa Italia Calciomercato (Non è) Calcio Femminile Tennis Formula 1 MotoGP Ciclismo Un centimetro alla volta di Paolo Condò Gare e risultati in tempo reale Corri, nuota, pedala Video Home Spettacoli Cinema e Serie Tv Festival di Sanremo Eurovision Oscar Festival di Cannes Televisioni di Aldo Grasso Marilyn di Paolo Baldini Video Home Salute Figli e Genitori Cardiologia Reumatologia Neuroscienze Dermatologia Nutrizione Sportello Cancro Il Medico Risponde E-health Il Tempo della Salute Video Home Tecnologia CampBus A scuola con il Corriere Mal di tech La Scelta Giusta Video Home Cultura laLettura Video Home Dataroom Home 7 Video Home 27esimaOra Il Tempo delle Donne Video Home Buone Notizie Video Home 
+--- ibride 55
+ Roma, il Comune dà battaglia sull'ingresso delle auto ibride all'interno della Ztl: 2.500 euro da febbraio | Corriere.it In evidenza Il Punto Corriere TV Le Serie TV 150 anni Corriere Digital Edition Club Corriere Abbonamenti Newsletter Podcast Le Lezioni Corriere Giochi Archivio Storico Le Conversazioni Contattaci App Corriere della Sera - Online Corriere della Sera - Edicola La Lettura Corriere Economia EconomiaPRO Figli e Genitori Corriere Salute Corriere Giochi Edizioni Locali Bari Belluno Bergamo Bologna Bolzano Brescia Caserta Catania Firenze Foggia Lecce Milano Monza Napoli Padova Palermo Roma Rovigo Salerno Torino Trento Treviso Veneto Venezia Verona Vicenza Scegli la tua città preferita Sezioni Esteri Politica Cronache Opinioni Economia Sport Spettacoli Salute Tecnologia Cultura Dataroom 7 27esimaOra Buone Notizie Motori Cook Scuola Moda Pianeta2030 Animali Scienze Podcast Le Conversazioni del Corriere Magazine Oroscopo Meteo Servizi Abbonamenti Guide ed ebook Corsi di inglese RCS Academy Solferino Libri Cairo Libri Store Corriere Argomenti Speciali Studio Necrologi In Viaggio con Corriere Regala Corriere Gli eventi del Corriere Corsi di francese EconomiaPRO Fuoriscena Libri Dizionari Buon per tutti YouReporter Know how Corriere CairoRCS Media Più popolari Iran Elezioni Spagna 2026 Meloni Ucraina-Russia Cambiamenti climatici Legge di bilancio 2027 Risultati Midterm 2026 Home Esteri Elezioni Spagna 2026 Voci dal vicino Oriente di Antonio Ferrari Visto da vicino di Maria Serena Natale Oriente-Occidente di Federico Rampini Video Home Politica Elezioni Palomar di Antonio Polito Voci dal Parlamento Video Home Cronache Fotosintesi di Beppe Severgnini Video In Viaggio con Corriere Home Opinioni Ultimo Banco di Alessandro D'Avenia Lettere al direttore Lo dico al Corriere Frammenti di Ferruccio de Bortoli Il caffè di Massimo Gramellini Italians di Beppe Severgnini Facce Nuove di Paolo Lepri Oriente-Occidente di Federico Rampini Padiglione Italia di Aldo Grasso Piccole Dosi di Franco Berrino La Vignetta di Emilio Giannelli Le Firme del Corriere Home Economia Finanza Borsa Risparmio Tasse Consumi Casa Mutui Affitti Lavoro Trasporti Nautica Imprese Life Pensioni Chiedi all'Esperto Guide Calcolatori Innovazione Opinioni Professionisti Non solo numeri di Daniele Manca Video Home Sport Calcio Serie A Serie B Champions League Europa League Coppa Italia Calciomercato (Non è) Calcio Femminile Tennis Formula 1 MotoGP Ciclismo Un centimetro alla volta di Paolo Condò Gare e risultati in tempo reale Corri, nuota, pedala Video Home Spettacoli Cinema e Serie Tv Festival di Sanremo Eurovision Oscar Festival di Cannes Televisioni di Aldo Grasso Marilyn di Paolo Baldini Video Home Salute Figli e Genitori Cardiologia Reumatologia Neuroscienze Dermatologia Nutrizione Sportello Cancro Il Medico Risponde E-health Il Tempo della Salute Video Home Tecnologia CampBus A scuola con il Corriere Mal di tech La Scelta Giusta Video Home Cultura laLettura Video Home Dataroom Home 7 Video Home 27esimaOra Il Tempo delle Donne Video 
+--- febbraio 99
+ Roma, il Comune dà battaglia sull'ingresso delle auto ibride all'interno della Ztl: 2.500 euro da febbraio | Corriere.it In evidenza Il Punto Corriere TV Le Serie TV 150 anni Corriere Digital Edition Club Corriere Abbonamenti Newsletter Podcast Le Lezioni Corriere Giochi Archivio Storico Le Conversazioni Contattaci App Corriere della Sera - Online Corriere della Sera - Edicola La Lettura Corriere Economia EconomiaPRO Figli e Genitori Corriere Salute Corriere Giochi Edizioni Locali Bari Belluno Bergamo Bologna Bolzano Brescia Caserta Catania Firenze Foggia Lecce Milano Monza Napoli Padova Palermo Roma Rovigo Salerno Torino Trento Treviso Veneto Venezia Verona Vicenza Scegli la tua città preferita Sezioni Esteri Politica Cronache Opinioni Economia Sport Spettacoli Salute Tecnologia Cultura Dataroom 7 27esimaOra Buone Notizie Motori Cook Scuola Moda Pianeta2030 Animali Scienze Podcast Le Conversazioni del Corriere Magazine Oroscopo Meteo Servizi Abbonamenti Guide ed ebook Corsi di inglese RCS Academy Solferino Libri Cairo Libri Store Corriere Argomenti Speciali Studio Necrologi In Viaggio con Corriere Regala Corriere Gli eventi del Corriere Corsi di francese EconomiaPRO Fuoriscena Libri Dizionari Buon per tutti YouReporter Know how Corriere CairoRCS Media Più popolari Iran Elezioni Spagna 2026 Meloni Ucraina-Russia Cambiamenti climatici Legge di bilancio 2027 Risultati Midterm 2026 Home Esteri Elezioni Spagna 2026 Voci dal vicino Oriente di Antonio Ferrari Visto da vicino di Maria Serena Natale Oriente-Occidente di Federico Rampini Video Home Politica Elezioni Palomar di Antonio Polito Voci dal Parlamento Video Home Cronache Fotosintesi di Beppe Severgnini Video In Viaggio con Corriere Home Opinioni Ultimo Banco di Alessandro D'Avenia Lettere al direttore Lo dico al Corriere Frammenti di Ferruccio de Bortoli Il caffè di Massimo Gramellini Italians di Beppe Severgnini Facce Nuove di Paolo Lepri Oriente-Occidente di Federico Rampini Padiglione Italia di Aldo Grasso Piccole Dosi di Franco Berrino La Vignetta di Emilio Giannelli Le Firme del Corriere Home Economia Finanza Borsa Risparmio Tasse Consumi Casa Mutui Affitti Lavoro Trasporti Nautica Imprese Life Pensioni Chiedi all'Esperto Guide Calcolatori Innovazione Opinioni Professionisti Non solo numeri di Daniele Manca Video Home Sport Calcio Serie A Serie B Champions League Europa League Coppa Italia Calciomercato (Non è) Calcio Femminile Tennis Formula 1 MotoGP Ciclismo Un centimetro alla volta di Paolo Condò Gare e risultati in tempo reale Corri, nuota, pedala Video Home Spettacoli Cinema e Serie Tv Festival di Sanremo Eurovision Oscar Festival di Cannes Televisioni di Aldo Grasso Marilyn di Paolo Baldini Video Home Salute Figli e Genitori Cardiologia Reumatologia Neuroscienze Dermatologia Nutrizione Sportello Cancro Il Medico Risponde E-health Il Tempo della Salute Video Home Tecnologia CampBus A scuola con il Corriere Mal di tech La Scelta Giusta Video Home Cultura laLettura Video Home Dataroom Home 7 Video Home 27esimaOra Il Tempo delle Donne Video Home Buone Notizie Video Home Motori Auto Mo
+--- Consiglio di Stato 4715
+otel Magazine Video Home Scuola Scuole Elementari Scuole Medie Scuole Superiori Università Maturità A scuola con il Corriere Dizionari Home Moda Video Home Pianeta2030 Video Home Animali Cani Gatti Adozioni L'Esperto Risponde Fauna selvatica Mondo marino Biodiversità Guide Opinioni Video Home Scienze Home Podcast Home Le Conversazioni del Corriere Home Magazine IoDonna QuiMamme DOVE Living Style Home Oroscopo Home Meteo Logo Roma CORRIERE DELLA SERA Accedi Il tuo profilo Il tuo profilo desktop Roma Attiva le notifiche Le notifiche sono un servizio dedicato agli utenti registrati Attiva le notifiche per ricevere un avviso ogni volta che viene pubblicato un nuovo articolo in questa sezione. Non hai un account? Registrati in 1 minuto Accedi Hai attivato le notifiche Vuoi modificare le tue preferenze? Visita la tua area personale Cronaca Politica Video Tempo Libero Cultura e Spettacoli Sport Garlasco, i contatti anomali tra Garofano e Marino e i sospetti di depistaggio. «I due non si sentivano più, hanno ripreso quando sono partite le indagini» I tuoi preferiti Salva questo articolo e leggilo quando vuoi. Il servizio è dedicato agli utenti registrati. Non hai un account? Registrati in 1 minuto Accedi Hai salvato un nuovo articolo Trovi tutti gli articoli salvati nella tua area personale nella sezione preferiti e sull'app Corriere News. Roma, il Comune dà battaglia sull'ingresso delle auto ibride all'interno della Ztl: 2.500 euro da febbraio di Maria Egizia Fiaschetti Dopo che il Consiglio di Stato ha accolto il ricorso di uno studio legale, il Campidoglio lavora alla contromossa: introdurre una tariffa superiore a 2mila euro, sulla scorta dei provvedimenti già adottati per i veicoli elettrici Scegli Corriere come fonte preferita su Google Il varco della Ztl in piazza della Repubblica (Giuliano Benvegnù) Il Comune prepara la contromossa dopo che il Consiglio di Stato , ribaltando la sentenza del Tar, ha accolto l’istanza di uno studio legale con sede in lungotevere Marzio , fuori dalla Ztl: il ricorrente rivendicava il permesso di ingresso nella Zona a traffico limitato per l’auto aziendale a motore ibrido da parcheggiare nel garage di proprietà situato nell’area off limits. Mentre per l’accesso dei veicoli elettrici dal 1° luglio il Campidoglio ha introdotto il pagamento di mille euro , non ha previsto la stessa possibilità per le macchine ibride, che a Roma sono 350mila , considerandole inquinanti al pari di un mezzo diesel o a benzina. I giudici di Palazzo Spada, però, hanno ritenuto che il divieto fosse in contrasto con l’articolo 7 del Codice della strada , datato rispetto ai mild hybrid che all’epoca (1993) erano agli albori e dovevano essere incentivati: adesso rappresentano, al contrario, una cospicua percentuale del parco circolante. Secondo quanto prevede il Codice, i Comuni devono rilasciare alle auto elettriche e ibride il permesso di ingresso nella Ztl a prescindere dal fatto che i proprietari risiedano nell’area, ma finora l’amministrazione ha sempre opposto un diniego alle poche richieste presentate. Le tariffe Adesso per superare l’ostacolo il Comune pensa di appigliarsi al fatto che, sebbene il Consiglio di Stato abbia bocciato i divieti, non ha fissato limiti di natura economica . Il ragionamento ruota intorno al confronto con quanto pagano un residente o un commerciante per entrare nella Ztl: 2.032 euro l’anno . Ne consegue che, se la tariffa per auto elettriche è di mille euro, per le ibride dovrebbe essere parametrata su quella fissata per le altre categorie di veicoli (benzina e diesel), se non superiore: oltre i 2mila euro, insomma , per quanto i calcoli al centesimo non siano ancora stati fatti. Per stabilire il prezzo servirà una normativa specifica sulla quale il Campidoglio vuole mettersi al lavoro fin da subito: si dovrà elaborare uno studio sulla comparazione delle tariffe e motivare la necessità di introdurre una tassazione rimarcando l’impatto che 350mila veicoli ibridi potrebbero avere sullo smog e sul congestionamento del Centro. Come è avvenuto per il provvedimento relativo alle auto elettriche, si dovrà seguire un percorso analogo : l’approvazione in giunta e, a seguire, in assemblea capitolina. L’obiettivo è che si possa arrivare a introdurre il pagamento dal 1°febbraio, considerando che si può sfruttare come base di partenza l’analisi già effettuata per i 72mila mezzi elettrici. Il Comune vuole accelerare per frenare la possibile pioggia di ricorsi nell’alveo della sentenza del Consigl
+--- permesso 5265
+zio dedicato agli utenti registrati Attiva le notifiche per ricevere un avviso ogni volta che viene pubblicato un nuovo articolo in questa sezione. Non hai un account? Registrati in 1 minuto Accedi Hai attivato le notifiche Vuoi modificare le tue preferenze? Visita la tua area personale Cronaca Politica Video Tempo Libero Cultura e Spettacoli Sport Garlasco, i contatti anomali tra Garofano e Marino e i sospetti di depistaggio. «I due non si sentivano più, hanno ripreso quando sono partite le indagini» I tuoi preferiti Salva questo articolo e leggilo quando vuoi. Il servizio è dedicato agli utenti registrati. Non hai un account? Registrati in 1 minuto Accedi Hai salvato un nuovo articolo Trovi tutti gli articoli salvati nella tua area personale nella sezione preferiti e sull'app Corriere News. Roma, il Comune dà battaglia sull'ingresso delle auto ibride all'interno della Ztl: 2.500 euro da febbraio di Maria Egizia Fiaschetti Dopo che il Consiglio di Stato ha accolto il ricorso di uno studio legale, il Campidoglio lavora alla contromossa: introdurre una tariffa superiore a 2mila euro, sulla scorta dei provvedimenti già adottati per i veicoli elettrici Scegli Corriere come fonte preferita su Google Il varco della Ztl in piazza della Repubblica (Giuliano Benvegnù) Il Comune prepara la contromossa dopo che il Consiglio di Stato , ribaltando la sentenza del Tar, ha accolto l’istanza di uno studio legale con sede in lungotevere Marzio , fuori dalla Ztl: il ricorrente rivendicava il permesso di ingresso nella Zona a traffico limitato per l’auto aziendale a motore ibrido da parcheggiare nel garage di proprietà situato nell’area off limits. Mentre per l’accesso dei veicoli elettrici dal 1° luglio il Campidoglio ha introdotto il pagamento di mille euro , non ha previsto la stessa possibilità per le macchine ibride, che a Roma sono 350mila , considerandole inquinanti al pari di un mezzo diesel o a benzina. I giudici di Palazzo Spada, però, hanno ritenuto che il divieto fosse in contrasto con l’articolo 7 del Codice della strada , datato rispetto ai mild hybrid che all’epoca (1993) erano agli albori e dovevano essere incentivati: adesso rappresentano, al contrario, una cospicua percentuale del parco circolante. Secondo quanto prevede il Codice, i Comuni devono rilasciare alle auto elettriche e ibride il permesso di ingresso nella Ztl a prescindere dal fatto che i proprietari risiedano nell’area, ma finora l’amministrazione ha sempre opposto un diniego alle poche richieste presentate. Le tariffe Adesso per superare l’ostacolo il Comune pensa di appigliarsi al fatto che, sebbene il Consiglio di Stato abbia bocciato i divieti, non ha fissato limiti di natura economica . Il ragionamento ruota intorno al confronto con quanto pagano un residente o un commerciante per entrare nella Ztl: 2.032 euro l’anno . Ne consegue che, se la tariffa per auto elettriche è di mille euro, per le ibride dovrebbe essere parametrata su quella fissata per le altre categorie di veicoli (benzina e diesel), se non superiore: oltre i 2mila euro, insomma , per quanto i calcoli al centesimo non siano ancora stati fatti. Per stabilire il prezzo servirà una normativa specifica sulla quale il Campidoglio vuole mettersi al lavoro fin da subito: si dovrà elaborare uno studio sulla comparazione delle tariffe e motivare la necessità di introdurre una tassazione rimarcando l’impatto che 350mila veicoli ibridi potrebbero avere sullo smog e sul congestionamento del Centro. Come è avvenuto per il provvedimento relativo alle auto elettriche, si dovrà seguire un percorso analogo : l’approvazione in giunta e, a seguire, in assemblea capitolina. L’obiettivo è che si possa arrivare a introdurre il pagamento dal 1°febbraio, considerando che si può sfruttare come base di partenza l’analisi già effettuata per i 72mila mezzi elettrici. Il Comune vuole accelerare per frenare la possibile pioggia di ricorsi nell’alveo della sentenza del Consiglio di Stato che potrebbe fare giurisprudenza. Il candidato sindaco La questione entra nell’agone politico — mentre è atteso l’annuncio del candidato a sindaco del centrodestra forse ad Atreju (in pole position la vicepresidente della Regione Roberta Angelilli) — con Federico Mollicone (FdI) , presidente della commissione Cultura alla Camera, che attacca: «L’ennesima sonora bocciatura per l’amministrazione Gualtieri e l’assessorato alla Mobilità. Presenterò un’interrogazione parlamentare per far diramare al ministero dei Trasporti una circolare
+> build · deepseek-v4.1-flash-free
+[0m✗ [0m failed
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+exit=1

@@ -411,6 +411,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-07-rome-ludus-magnus-papa-derby",
+        "kicker": "РИМ 8–13 ГРУДНЯ",
+        "title": ["LUDUS MAGNUS", "ВІДКРИТО"],
+        "sub": "Папа на площі Іспанії · дербі · концерти",
+        "date": "8–13 ГРУДНЯ 2026",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
 ]
 
 
