@@ -420,6 +420,15 @@ COVERS = [
         "accent": "#E5C07B",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-08-rome-presepi-vaticano-popolo-freddo",
+        "kicker": "РИМ 8 ГРУДНЯ",
+        "title": ["ВЕРТЕПИ", "Й ЯЛИНКА"],
+        "sub": "Ватикан · Piazza del Popolo · мороз",
+        "date": "8 ГРУДНЯ 2026",
+        "accent": "#8FD3FF",
+        "icon": "frame",
+    },
 ]
 
 

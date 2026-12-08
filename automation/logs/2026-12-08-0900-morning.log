@@ -1,0 +1,835 @@
+=== 2026-12-08 09:00:05 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the repository process.
+[0m→ [0mRead . 
+[0m→ [0mRead README.md 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py 
+[0m$ [0mdate "+%Y-%m-%d %H:%M %A" && echo "---" && ls -la content/extra/ | tail -20 && echo "---" && ls content/channel/ | tail -10 && echo "---" && ls content/it/ | tail -10
+2026-12-08 09:00 Tuesday
+---
+-rw-r--r--@  1 terkin  staff   7019 Nov 24 09:13 2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+-rw-r--r--@  1 terkin  staff   9130 Nov 25 09:32 2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-rw-r--r--@  1 terkin  staff   7521 Nov 25 19:56 2026-11-25-rome-weekend-cie-christmas-chocolate.md
+-rw-r--r--@  1 terkin  staff   8196 Nov 27 09:11 2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+-rw-r--r--@  1 terkin  staff   8655 Nov 27 21:10 2026-11-27-rome-weekend-harry-potter-eur-carme.md
+-rw-r--r--@  1 terkin  staff   9869 Nov 28 09:11 2026-11-28-rome-christmas-world-chocolate-fotonica.md
+-rw-r--r--@  1 terkin  staff   7883 Nov 29 19:54 2026-11-29-rome-strike-free-museums-navona.md
+-rw-r--r--@  1 terkin  staff   8914 Nov 30 09:05 2026-11-30-rome-antropocine-piu-libri-auditorium.md
+-rw-r--r--@  1 terkin  staff   8691 Nov 30 21:09 2026-11-30-rome-weekend-free-fairs-ukulele.md
+-rw-r--r--@  1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+-rw-r--r--@  1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@  1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@  1 terkin  staff  10762 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@  1 terkin  staff  15072 Dec  3 09:04 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@  1 terkin  staff  14057 Dec  3 20:52 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-rw-r--r--@  1 terkin  staff  10316 Dec  4 19:37 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+-rw-r--r--@  1 terkin  staff  12524 Dec  5 19:25 2026-12-05-rome-ponte-immacolata-sette-sale.md
+-rw-r--r--@  1 terkin  staff  12283 Dec  6 11:16 2026-12-06-rome-adams-belvedere-artigiano.md
+-rw-r--r--@  1 terkin  staff  13672 Dec  6 20:23 2026-12-06-rome-giftland-ficus-lego.md
+-rw-r--r--@  1 terkin  staff  14609 Dec  7 19:30 2026-12-07-rome-ludus-magnus-papa-derby.md
+---
+2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+2026-12-02-rome-chanel-eco-natale-castel-post.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+2026-12-05-rome-ponte-immacolata-sette-sale-post.md
+2026-12-06-rome-adams-belvedere-artigiano-post.md
+2026-12-06-rome-giftland-ficus-lego-post.md
+2026-12-07-rome-ludus-magnus-papa-derby-post.md
+---
+2026-12-01-rome-weekend-cie-eur-tiziano.md
+2026-12-02-rome-chanel-eco-natale-castel.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-06-rome-giftland-ficus-lego.md
+2026-12-07-rome-ludus-magnus-papa-derby.md
+> build · deepseek-v4.1-flash-free
+Now let me run the collector and check the last 2 days' topics.
+[0m$ [0mhead -60 content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md && echo "=== 06 ===" && head -40 content/extra/2026-12-06-rome-giftland-ficus-lego.md
+🏛 **Рим, 8–13 грудня: відкривають Ludus Magnus, Папа на площі Іспанії й дербі**
+
+У вівторок 8 грудня місто святкує Іммаколату — і саме цього дня вперше за два роки відкривають школу гладіаторів біля Колізею. У центрі буде тісно: о 16:00 Папа приїде до колони Непорочної на piazza Mignanelli, і з полудня закриють пів площі Іспанії разом зі станцією метро. А на вихідних Рим ділиться навпіл: у неділю о 12:30 на Олімпіко дербі Lazio — Roma. Нижче — що відкривається, куди йти безкоштовно і як об'їхати натовп.
+
+**🏛 Ludus Magnus: найбільша школа гладіаторів — з 8 грудня**
+Просто за рогом від Колізею, між via Labicana і via di San Giovanni in Laterano, два роки стояла закрита археологічна зона. Це Ludus Magnus — найбільша гладіаторська школа античного Рима, збудована за Доміціана й перебудована за Траяна. Саме тут гладіатори жили, тренувалися й готувалися до боїв, а з амфітеатром школу з'єднував підземний хід.
+
+Північна половина комплексу збереглася: це прямокутний двір з портиком, колонами з травертину й трикутними фонтанчиками на перехрестях, навколо — залишки казарм. Друга половина й досі лежить під будинками кварталу. Донедавна все це можна було роздивитися лише зверху, крізь огорожу з вулиці.
+
+Після реставрації за програмою PNRR Caput Mundi всередині зробили новий маршрут: доріжки на рівні розкопок, пандуси, вертикальні переходи й підйомну платформу для тих, хто не може йти сходами. Додали вечірнє підсвічування, яке підкреслює план стародавньої палестри.
+
+Практично: відкрито з вівторка по неділю, 9:30–16:00, останній вхід о 15:30. Понеділок і 25 грудня — зачинено. Для мешканців Рима й міської метрополії вхід безкоштовний — достатньо показати документ із римською адресою; безкоштовно також із MIC Card. Для нерезидентів квиток 12 € (пільговий 8 €), онлайн є збір 1 €. На місці поки приймають лише готівку. Індивідуальним відвідувачам бронювати не треба, запускають сеансами приблизно кожні 45 хвилин, тож у святковий день можлива черга. Групи до 40 осіб бронюють на 060608.
+
+Як дістатися: метро B до Colosseo, далі 5 хвилин пішки вбік via Labicana — вхід просто навпроти автобусної зупинки. Якщо 8 грудня центр перекриють, метро все одно працює, а від Colosseo до площі Іспанії можна дійти пішки за 20–25 хвилин.
+
+**⛪ 8 грудня: Папа о 16:00, закрита станція Spagna**
+О 16:00 Папа Леоне XIV приїде на piazza Mignanelli — маленьку площу за рогом від piazza di Spagna, де стоїть 12-метрова колона з бронзовою статуєю Непорочної. Мера Роберто Гуальтьєрі очікують о 15:30, а о 14:00 туди прийде хода Unitalsi — близько 200 осіб від largo del Tritone.
+
+Через це рух у Tridente перекривають поступово. З 10:00 закривають piazza di Spagna, piazza Mignanelli, via Capo le Case, via dei Due Macelli і вулиці шопінгу між сходами й Корсо: Frattina, Borgognona, Condotti, della Vite, delle Carrozze, della Croce, а також via della Propaganda, in Arcione, di San Sebastianello, Mario de' Fiori, Bocca di Leone, Belsiana й Tomacelli.
+
+З 12:00 зону розширюють: via del Corso, largo del Tritone, via del Traforo, відрізок via Milano між тунелем і via Nazionale, via della Mercede, Sant'Andrea delle Fratte, largo del Nazzareno, частина via della Fontanella Borghese й via del Leoncino. З полудня до кінця церемонії закривають і станцію метро A «Spagna». Приблизно до 17:00 можливі відхилення й затримки на 15 автобусних лініях: 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, а також безкоштовні шатли Free1 і Free2.
+
+Окремо: увесь день 8 грудня пішохідною буде via dei Fori Imperiali, через що 51 Express, 75, 85, 87, 118 і нічний nMB їдуть об'їзними маршрутами.
+
+Практично: якщо вам треба в центр — їдьте метро A до Barberini, Flaminio або Repubblica, а не до Spagna; далі пішки. Хто працює в районі Корсо, нехай закладе зайві 15–20 хвилин. Автівку того дня краще не брати взагалі: ZTL Centro Storico і Tridente працюють 6:30–20:00, а в'їзди в зону перекриттів перекриті фізично.
+
+**🎶 Auditorium: безкоштовні концерти й різдвяні вогні**
+На Parco della Musica вже працює «Natale all'Auditorium» — до 6 січня. У Giardini Pensili щодня світяться тисячі вогнів та інсталяції, натхненні музикою; вхід вільний.
+
+Головне для тих, хто шукає безкоштовний вечір: у Cavea, просто неба, три концерти цього тижня. У вівторок 8 грудня о 17:00 грає Flowing Chords (поп-рок). У суботу 12 грудня о 19:00 — EtnoMuSa, подорож музичними традиціями світу разом із Musica Sapienza. У неділю 13 грудня о 17:00 виступає Coro di Santa Lucia — хор шведських студентів з Уппсали, який привозить до Рима свято світла: хода зі свічками й різдвяні пісні, приблизно 30 хвилин. Концерт організовує посольство Швеції.
+
+Вхід на всі три — безкоштовний, без бронювання, доки є місця. Адреса: viale Pietro de Coubertin 30; найпростіше трамваєм 2 до зупинки Apollodoro. Увечері в Cavea холодно, бо це відкрита арена — беріть те, в чому не страшно просидіти годину.
+
+**🎁 FRA: безкоштовний ярмарок подарунків у Fusolab (12–13 грудня)**
+У суботу й неділю на сході міста працює FRA' — Fiera del Regalo Accessibile, одинадцята виставка-ярмарок у Fusolab на viale della Bella Villa 94, у кварталі Alessandrino. Це не різдвяні будиночки, а великий критий дах: понад 200 майстрів, ілюстраторів і незалежних майстерень.
+
+Правило ярмарку незмінне: жоден товар не коштує більше 50 €. Кераміка, прикраси, книжки, косметика, речі з перероблених матеріалів — усе ручне й доступне за ціною. Вхід безкоштовний, працює 10:00–20:00, бронювання на сайті Fusolab рекомендують, але не вимагають.
+
+Як дістатися: метро C до Alessandrino й далі пішки за вказівниками; або автобуси 106, 213, 313, 450, 552. На машині — безкоштовний паркінг Ipercoop поруч, поверхи 1–3 (на −1 краще не ставити).
+
+**🚇 Вихідні на транспорті: дербі 13.12 і Irama 12.12**
+У неділю 13 грудня о 12:30 на Олімпіко грають Lazio — Roma. Це не просто матч: обидві команди йдуть у верхівці таблиці, квитки розійшлися, а місто з обіду живе за футбольним графіком. Найзручніше — метро A до Flaminio або Lepanto і далі трамваєм 2 чи пішки через Foro Italico. Автобуси 32, 280 і 628 теж везуть до стадіону, але після матчу вони стоять у заторах. Біля Олімпіко з ранку перекривають частину вулиць, тож якщо ви просто їдете через Flaminio, Ponte Milvio чи piazzale Clodio — закладайте запас і не плануйте там справ на 11:00–15:00.
+
+У суботу 12 грудня о 21:00 в Palazzo dello Sport в EUR співає Irama — єдина римська дата туру, і вона sold out. Двері відчиняють о 19:00, адреса — piazzale Pier Luigi Nervi 1. Їдьте метро B до EUR Palasport або EUR Fermi й далі 15 хвилин пішки; після концерту метро працює до пів на другу ночі. Паркінг біля палацу заповнюється задовго до початку.
+
+**🌡 Погода**
+Тиждень буде сухий: у вівторок і середу 11 °C удень, із четверга тепліше — 13–14 °C, у неділю 13 °C. Ночами холодно: від 0 до 3 °C, у низинах і за містом можливі заморозки. З четверга щоранку ймовірний туман, який у Римі тримається до обіду. Дощу в прогнозі немає, але для вечірніх концертів у Cavea й для черги до Ludus Magnus потрібні шапка й тепла куртка.
+
+**Коротко:**
+• Ludus Magnus — via Labicana, біля Колізею: з 8.12, вт–нд 9:30–16:00, останній вхід 15:30, резидентам Рима безкоштовно, нерезидентам 12/8 €, на місці лише готівка.
+• 8.12 о 16:00 — Папа на piazza Mignanelli; з 10:00 перекриття в Tridente, з 12:00 закрита метро A «Spagna», автобуси 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, Free1, Free2 — до 17:00.
+• 8.12 — via dei Fori Imperiali пішохідна весь день; 51 Express, 75, 85, 87, 118, nMB їдуть об'їздом.
+• Auditorium, Cavea, безкоштовно: 8.12 о 17:00 Flowing Chords, 12.12 о 19:00 EtnoMuSa, 13.12 о 17:00 Coro di Santa Lucia.
+• FRA у Fusolab, viale della Bella Villa 94: 12–13.12, 10:00–20:00, вхід вільний, усе до 50 €, метро C Alessandrino.
+• 13.12 о 12:30 — дербі Lazio — Roma на Олімпіко: метро A до Flaminio, перекриття біля Foro Italico.
+• 12.12 о 21:00 — Irama в Palazzo dello Sport (EUR), sold out; метро B до EUR Palasport/Fermi.
+• Сухо, 11–14 °C, ночі 0–3 °C, із четверга вранці туман.
+
+Джерела: Sovrintendenza Capitolina, RaiNews, Corriere Roma і RomaToday (7.12 — Ludus Magnus відкривається 8.12: вт–нд 9:30–16:00, останній вхід 15:30, зачинено в понеділок і 25.12, безкоштовно для резидентів Рима й метрополії та з MIC Card, 12/8 € для нерезидентів, 1 € передпродаж, лише готівка на місці, групи до 40 осіб через 060608, сеанси кожні 45 хвилин, пандуси й підйомна платформа, вечірнє підсвічування, вхід із via Labicana), Roma Servizi per la Mobilità і Polizia Locale Roma Capitale (5–7.12 — церемонія 8.12 о 16:00 на piazza Mignanelli, перекриття з 10:00 і 12:00, закриття метро A «Spagna» з 12:00, відхилення ліній 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, Free1, Free2 до 17:00, ZTL 6:30–20:00), Vatican News (3.12 — програма: Unitalsi о 14:00, Гуальтьєрі о 15:30, Папа о 16:00), ATAC (7.12 — via dei Fori Imperiali пішохідна 8.12, об'їзди 51 Express, 75, 85, 87, 118, nMB), auditorium.com і culture.roma.it (5.12 — Natale all'Auditorium, безкоштовні концерти в Cavea: 8.12 о 17:00 Flowing Chords, 12.12 о 19:00 EtnoMuSa, 13.12 о 17:00 Coro di Santa Lucia, вхід без бронювання; вогні в Giardini Pensili до 6.01), Fusolab, Turismo Roma і ViverRoma (2.12 — FRA', 12–13.12, 10–20, вхід безкоштовний, понад 200 учасників, ціни до 50 €, viale della Bella Villa 94, метро C Alessandrino, автобуси 106, 213, 313, 450, 552, паркінг Ipercoop), Turismo Roma і Roma.Com (7.12 — дербі Lazio — Roma 13.12 о 12:30 на Олімпіко), Vivo Concerti, Ticketmaster і GuidaRoma (12.12 о 21:00 Irama, Palazzo dello Sport, EUR, sold out, двері о 19:00), Open-Meteo (прогноз 8–14.12).
+=== 06 ===
+🎁 **Рим, 7–13 грудня: маркети в незвичних місцях, LEGO у Віллі Боргезе і безкоштовні поїздки для 16–25**
+
+Після довгих вихідних Іммаколати Рим не зупиняється. Цього тижня працюють два різдвяні маркети, які відкриваються лише на кілька днів у році: один — у колишньому мармуровому заводі біля Газометра, другий — усередині музею кухні перед Цирком Максима. Наступних вихідних у Віллу Боргезе приїде двоповерхова вантажівка LEGO, а з 8 грудня молодь 16–25 років може безкоштовно їздити електричками й автобусами Лаціо. Нижче — що з цього варте вашої уваги, як дістатися й що змінюється на транспорті.
+
+**🎪 GIFTLANDino: 240 майстрів у колишньому мармуровому заводі**
+З 7 по 20 грудня Vintage Market Roma проводить різдвяний маркет GIFTLANDino в Opificio Italiacamp — колишньому мармуровому заводі початку XX століття, де з 1929 року працювали майстерні фірми Medici, на via Luigi Pierantoni 2A, у кварталі Ostiense-Marconi. Це не площа з будиночками, а промисловий цех зі старими мармуровими деталями й видом на Газометро згори.
+
+Дати — 7 і 8 грудня, 12 і 13, 19 і 20, завжди з 10:00 до 20:00. Щодня тут 80 стендів, а за весь ярмарок — 240 різних учасників з усієї Італії: кераміка, ілюстрації, дизайн, вініл, книги, винтажний одяг, прикраси, біокосметика, різдвяні вінки й панетоне. Набір майстрів змінюється щоразу, тож можна прийти двічі й побачити різні речі.
+
+Вхід — «up to you», тобто вільний внесок; квиток не потрібен. Бронювання на Eventbrite безкоштовне й дає пріоритет у черзі. Для дітей є безкоштовна зона й майстерні: розписування пряників, листівки-поп-ап, скринька для листів Санті. Працює фуд-зона з vin brulé, пастою й солодощами, а також музика у дворі.
+
+Практично: у понеділок і вівторок людей помітно менше, ніж у суботу, тож якщо хочете спокійно поговорити з майстрами — це найкращі дні. 8 грудня — свято, буде людно. Найпростіше дістатися метро B до Piramide й далі 15 хвилин пішки, або електричкою FL1 до Roma Trastevere й 10–12 хвилин пішки. Маркет під дахом, але частина програми — у дворі, тож одягайтеся тепло.
+
+**🏛 Ficus al Massimo: останні два дні в музеї кухні**
+Ficus al Massimo Christmas Edition триває лише до вівторка: 5–8 грудня, з 10:00 до 20:00, у Garum — Museo e Biblioteca della Cucina на via dei Cerchi 87, просто перед Цирком Максима. Вхід безкоштовний, без квитка й бронювання.
+
+Це той самий формат, що й маркети просто неба, але всередині музею: два поверхи експозиції й відкритий двір, а навколо — колекція кулінарних книг, посуду й кухонного начиння. Місце пов'язане з легендою про Луперкаль, де, за міфом, вовчиця вигодувала Ромула й Рема. Серед стендів — ручна робота, незалежна мода, ювелірка, декор для дому, ілюстрації, антикварні книги, винтаж і вініл.
+
+Практично: це найзручніший варіант на холодний або дощовий день — тепло, під дахом і дві хвилини від метро B Circo Massimo. У понеділок і вівторок тут спокійніше, ніж у суботу, а 8 грудня — останній день.
+
+**🧱 LEGO Holiday Lab: 12–13 грудня у Віллі Боргезе**
+У суботу й неділю, 12 і 13 грудня, з 10:00 до 19:00 на piazzale del Bioparco у Віллі Боргезе стоятиме різдвяна вантажівка LEGO — 17 метрів завдовжки, на два поверхи, повністю оформлена під майстерню Санти.
+
+На першому поверсі — «фабрика подарунків» із головоломками, які треба розв'язувати разом, дорослі й діти. На другому — можна зібрати з цеглинок різдвяну прикрасу й забрати її додому. Там же проходить Build to Give: за кожне зібране з цеглинок серце LEGO передає набори й мініфігурки дітям у складних ситуаціях через Fondazione ABIO Italia, Banco Alimentare і Heart4Children.
+
+Вхід безкоштовний. Бронювання на Eventbrite гарантує вхід у вибрану годину; без брони пускають, лише якщо є місце. Найкраще прийти на відкриття або після 16:00. Дістатися: метро A до Spagna або Flaminio, далі 10–15 хвилин пішки через парк.
+
+**🚆 З 8 грудня: безкоштовні поїздки Лаціо для 16–25**
+Regione Lazio знову запускає «Natale in tour 2026». З 8 грудня до 6 січня молодь від 16 до 25 років, яка живе в Лаціо й зареєстрована в Carta Giovani «Bella X Noi», їздить безкоштовно автобусами Cotral, регіональними потягами Trenitalia у другому класі, а також Metromare (Roma–Lido) і лінією Roma–Civitavecchia–Viterbo.
+
+Як активувати: завантажити застосунок «Bella X Noi», увійти через SPID або CIE, вибрати промоцію «Natale in Tour 2026» і показати QR-код контролеру. Важливо: безкоштовний проїзд не діє в метро, трамваях і міських автобусах ATAC, а також у Leonardo Express і Civitavecchia Express. Тобто це квиток у регіон, а не по місту.
+
+Практично: це гарний привід з'їздити до Остії, Тиволи, Вітербо або Чівітавекк'я без витрат на квитки. Для поїздки до аеропорту Ф'юмічіно Leonardo Express не підходить — беріть звичайний регіональний потяг до Trastevere або Ostiense й там пересідайте на FL1.
+
+**🚇 Транспорт і вулиці**
+8 грудня о 21:00 на Олімпіко грають Roma — Sporting у Лізі чемпіонів. Метро A ввечері буде переповнене, а останні потяги з кінцевих підуть о 1:30. Власникам квитка на стадіон проїзд того дня безкоштовний.
+
+З 7 до 26 грудня ZTL Centro Storico і Tridente працюють із 6:30 до 20:00 щодня, включно з суботами й святами; виняток — 25 грудня, коли в'їзд вільний. Безкоштовні шатли Free1 від Termini і Free2 від piazza dei Partigiani ходять до largo Chigi з 9:00 до 21:00, лінія 100 між Віллою Боргезе й piazza Cavour — з 9:00 до 20:00. Christmas Mobility Pass за 10 € дає 17 днів поїздок, зокрема 8, 12 і 13 грудня, плюс безкоштовні паркінги перехоплення.
+
+У суботу 12 грудня з 14:00 запланована національна демонстрація USB від piazza della Repubblica. Можливі перекриття в центрі й зміни маршрутів автобусів — якщо того дня їдете через Repubblica, Nazionale або Termini, закладайте запас часу.
+[0m$ [0mpython3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 38 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d), len(d) if isinstance(d,list) else d.keys())
+items = d if isinstance(d,list) else d.get('items',[])
+for i,x in enumerate(items):
+    print(i, '|', x.get('source'), '|', x.get('title'))
+    print('   ', x.get('link'))
+"
+<class 'dict'> dict_keys(['generated_at', 'count', 'items'])
+0 | Il Messaggero Roma | Roma, contro i reati ambientali in campo anche i satelliti. Illeciti in calo a Roma Est
+    https://www.ilmessaggero.it/roma/metropoli/roma_reati_ambientali_satelliti_illeciti-9937575.html
+1 | Il Messaggero Roma | Patto tra Agenzia spaziale e Atac, dai satelliti i consigli anti-ingorgo
+    https://www.ilmessaggero.it/roma/politica/patto_agenzia_spaziale_atac_dai_satelliti_consigli_anti_ingorgo-9937581.html
+2 | Il Messaggero Roma | Genazzano, incidente stradale sulla regionale 155: auto finisce contro bus Cotral e si ribalta, due feriti
+    https://www.ilmessaggero.it/roma/metropoli/genazzano_incidente_stradale_regionale_155-9937360.html
+3 | Il Messaggero Roma | Natale 2026 a Roma, cosa fare e vedere: dagli alberi di Harry Potter ai 126 presepi del Vaticano: l'elenco completo
+    https://www.ilmessaggero.it/roma/metropoli/natale_2026_roma_cosa_fare_e_vedere-9937308.html
+4 | Il Messaggero Roma | «La Totti Soccer School è fallita»: il progetto nato per i giovani, il lavoro per Cristian e la causa con l'ex segretaria
+    https://www.ilmessaggero.it/persone/totti_soccer_school_fallita_segretaria_causa_cosa_e_successo_francesco_totti-9936813.html
+5 | Il Sole 24 Ore | Riforma Ets, sì della commissione Ambiente al Parlamento Ue: cosa cambia per le aziende
+    https://www.ilsole24ore.com/art/riforma-ets-si-commissione-ambiente-all-europarlamento-contrari-conservatori-e-popolari-italiani-AJOsHveC
+6 | Adnkronos | Paolo Belli torna sul palco a teatro dopo l'incidente: "Non è stato facile e forse non lo sarà mai"
+    https://www.adnkronos.com/spettacoli/paolo-belli-torna-palco-spettacolo-messaggio_69Kezu1jRnpjX4dRPr4o8E
+7 | Corriere Roma | Roma, settimana ad alta tensione: oggi 4 mila ultrà dello Sporting Lisbona, il corteo anti-governo di sabato e il derby domenica
+    https://roma.corriere.it/notizie/cronaca/26_dicembre_08/roma-settimana-ad-alta-tensione-oggi-4-mila-ultra-dello-sporting-lisbona-il-corteo-anti-governo-di-sabato-e-il-derby-domenica-ff2cafd1-0be3-490f-9e68-4bceefc3exlk.shtml
+8 | Il Tempo | Arianna Meloni a tutto campo: “Liberare le energie dell’Italia. L’opposto di chi sa solo tassare”
+    https://www.iltempo.it/news/politica/arianna-meloni-a-tutto-campo-liberare-le-energie-dellitalia-lopposto-di-chi-sa-solo-tassare/
+9 | Il Fatto Quotidiano | Sono stato in un’edicola piena di pubblicazioni sul Duce: ho provato un disagio profondo
+    https://www.ilfattoquotidiano.it/2026/12/08/nostalgia-fascismo-duce-lombardia-notizie/8591848/
+10 | Il Fatto Quotidiano | Le mie perplessità riguardo la consultazione Ue sull’uso dell’Ai nei settori culturali e creativi
+    https://www.ilfattoquotidiano.it/2026/12/08/intelligenza-artificiale-strategia-ue-cultura-luttazzi/8592865/
+11 | Il Fatto Quotidiano | A4 for life: The EU must end the caged confinement of farmed animals
+    https://www.ilfattoquotidiano.it/2026/12/08/a4-for-life-the-eu-must-end-the-caged-confinement-of-farmed-animals/8592127/
+12 | Il Fatto Quotidiano | Una vita in un foglio A4: basta galline in gabbia! La proposta arriva in Commissione Ue
+    https://www.ilfattoquotidiano.it/2026/12/08/galline-gabbia-divieto-ue-humane-world-animals-appello/8592124/
+13 | Il Fatto Quotidiano | Per John i bambini nascono tutti uguali, sono gli stimoli ambientali a renderli diversi
+    https://www.ilfattoquotidiano.it/2026/12/08/john-watson-comportamentismo-piccoli-psicologi-libro-estratto/8592099/
+14 | Adnkronos | Ucraina, Rutte: "Putin non risponde, nessun dialogo con Russia". Trump minaccia: "Via soldati Usa da Europa, stop aiuti a Kiev"
+    https://www.adnkronos.com/internazionale/esteri/ucraina-russia-nato-trump-putin-news-oggi_6yP2B7GmSZ59koeTy9jOxG
+15 | Il Tempo | Pellegrino trascina la Fiorentina, Cagliari ko 3-1 al Franchi
+    https://www.iltempo.it/news/italpress/pellegrino-trascina-la-fiorentina-cagliari-ko-3-1-al-franchi/
+16 | Corriere Roma | Marcello Colafigli, la Procura di Roma chiede 25 anni di carcere per Bufalo della serie tv «Romanzo Criminale»
+    https://roma.corriere.it/notizie/cronaca/26_dicembre_07/marcello-colafigli-la-procura-di-roma-chiede-25-anni-di-carcere-per-bufalo-della-serie-tv-romanzo-criminale-18994dc1-4856-4497-9f2d-1c3cd32f2xlk.shtml
+17 | AGI | Rapina finisce in tragedia nel Napoletano, 61enne ucciso con due colpi al petto
+    https://www.agi.it/cronaca/news/2026-12-07/rapina-napoli-ucciso-61enne-40340524/
+18 | Adnkronos | Norvegia, due dottorande palermitane gravemente ferite in un incidente
+    https://www.adnkronos.com/cronaca/norvegia-incidente-ferite-dottorande-palermo_1lqcLbkAezcwXJsdt3WnwU
+19 | Corriere Roma | NoGravity Theatre e Boosta al Teatro Olimpico: a Roma arriva «Avantgarde»
+    https://roma.corriere.it/notizie/cultura-e-spettacoli/26_dicembre_07/nogravity-theatre-e-boosta-al-teatro-olimpico-a-roma-arriva-avantgarde-3cfaaecc-55f1-4311-9f84-e1cf8e412xlk.shtml
+20 | Il Tempo | Giorgetti “Il costo dell’energia e l’inflazione nuvoloni diventati acquazzoni”
+    https://www.iltempo.it/news/italpress/giorgetti-il-costo-dellenergia-e-linflazione-nuvoloni-diventati-acquazzoni/
+21 | Il Tempo | Von der Leyen: "Presto un programma per contrastare l'antisemitismo online"
+    https://www.iltempo.it/news/qui-europa/von-der-leyen-presto-un-programma-per-contrastare-lantisemitismo-online/
+22 | Il Tempo | Calcio, Adriano Galliani indagato dalla procura di Roma: quali sono le accuse
+    https://www.iltempo.it/news/attualita/calcio-adriano-galliani-indagato-dalla-procura-di-roma-quali-sono-le-accuse/
+23 | Il Sole 24 Ore | L’agenda normativa 2027: gli adempimenti da tenere d’occhio
+    https://www.ilsole24ore.com/art/l-agenda-normativa-2027-adempimenti-tenere-d-occhio-AJWh3QXC
+24 | ANSA Lazio | Trasferimento di Caprari, Adriano Galliani indagato per false fatture
+    https://www.ansa.it/lazio/notizie/2026/12/07/trasferimento-di-caprari-adriano-galliani-indagato-per-false-fatture_c297720f-1f69-4986-8a91-2c03186a28b9.html
+25 | Corriere Roma | Adriano Galliani indagato per fatture false. Lui: «Accuse infondate, colpisce che arrivino a ridosso delle elezioni Figc»
+    https://roma.corriere.it/notizie/cronaca/26_dicembre_07/adriano-galliani-indagato-a-roma-per-false-fatture-nell-ambito-del-trasferimento-di-gianluca-caprari-dall-hellas-verona-al-monza-98e51fa1-95e7-47d1-8b1c-db78e8b1dxlk.shtml
+26 | Corriere Roma | Romano Floriani Mussolini, il gol con la Lazio e i cori sul cognome allo stadio. La mamma Alessandra: «Non dico nulla»
+    https://roma.corriere.it/notizie/cronaca/26_dicembre_07/romano-floriani-mussolini-il-gol-con-la-lazio-e-i-cori-sul-cognome-allo-stadio-la-mamma-alessandra-non-dico-nulla-bc1b9389-cfd1-4c3a-b5e5-90bc7d348xlk.shtml
+27 | ANSA Lazio | Litiga con la moglie e uccide il suocero intervenuto per difenderla
+    https://www.ansa.it/lazio/notizie/2026/12/07/litiga-con-la-moglie-e-uccide-il-suocero-intervenuto-per-difenderla_8cd78321-cc92-4530-a156-1fc3a83cf3f5.html
+28 | ANSA Lazio | Riapre a Roma il Ludus Magnus, nuovi percorsi nella caserma dei gladiatori
+    https://www.ansa.it/lazio/notizie/2026/12/07/riapre-a-roma-il-ludus-magnus-nuovi-percorsi-nella-caserma-dei-gladiatori_b07659bc-2639-4297-9579-17e3ecf987e6.html
+29 | ANSA Lazio | Bimba morta per la cocaina, il cardinale Reina 'è l'ora di alzare la voce'
+    https://www.ansa.it/lazio/notizie/2026/12/07/bimba-morta-per-la-cocaina-il-cardinale-reina-e-lora-di-alzare-la-voce_f044e222-a27a-4f93-a616-3c92c14d4ce0.html
+30 | Il Sole 24 Ore | Morto l’ideologo nero Franco Freda, processato e assolto per la strage di piazza Fontana
+    https://www.ilsole24ore.com/art/morto-l-ideologo-nero-franco-freda-processato-e-assolto-la-strage-piazza-fontana-AJefZUeC
+31 | ANSA Lazio | Gasperini 'acquisti importanti o la Roma sta bene cosi'
+    https://www.ansa.it/lazio/notizie/2026/12/07/gasperini-acquisti-importanti-o-la-roma-sta-bene-cosi_95d044fa-6570-4dce-8713-f01f577cd423.html
+32 | Il Sole 24 Ore | Mattarella: tra Gaza e Ucraina ormai si aggrediscono i popoli
+    https://www.ilsole24ore.com/art/mattarella-gaza-e-ucraina-ormai-si-aggrediscono-popoli-AJRvfLeC
+33 | Il Sole 24 Ore | Meteo, più freddo dopo l’Immacolata: correnti artiche puntano l’Italia
+    https://www.ilsole24ore.com/art/meteo-sole-gran-parte-penisola-l-immacolata-freddo-zone-sud-est-AJSnwFeC
+34 | AGI | Giovanni Floris nuovo direttore del Tg La7 al posto di Mentana
+    https://www.agi.it/cronaca/news/2026-12-06/la7-tg-direttore-giovanni-floris-40328460/
+35 | AGI | Meghan Markle a sorpresa a Roma, pranzo nella trattoria amata da Pasolini
+    https://www.agi.it/cronaca/news/2026-12-06/meghan-markle-roma-trattoria-40329167/
+36 | AGI | "Servizio sanitario nazionale a rischio", medici e infermieri in piazza a Roma
+    https://www.agi.it/cronaca/news/2026-12-05/potesta-medici-infermieri-sanitari-40313498/
+37 | AGI | Malore a Roma per il padre di Elon Musk, ricoverato al Policlinico Umberto I
+    https://www.agi.it/cronaca/news/2026-12-05/padre-musk-ricoverato-roma-40313056/
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Roma oggi 8 dicembre eventi\",\n  \"Roma 8 dicembre gratis musei aperit\",\n  \"Roma trasporti sciopero dicembre\",\n  \"Roma mostra apertura dicembre\",\n  \"Roma Natale mercatini presepi\",\n  \"Roma meteo freddo Immacolata\",\n];\nconst out = {};\nfor (const q of qs) {\n  const url = \"https://news.google.com/rss/search?q=\" + encodeURIComponent(q) + \"&hl=it&gl=IT&ceid=IT:it\";\n  try {\n    const r = await fetch(url);\n    const t = await r.text();\n    out[q] = t.slice(0, 6000);\n  } catch (e) { out[q] = \"ERR \" + e.message; }\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n \"https://www.romatoday.it/eventi/\",\n \"https://www.romatoday.it/cronaca/meteo-roma-freddo-8-dicembre-2026.html\",\n \"https://www.ilmessaggero.it/roma/metropoli/natale_2026_roma_cosa_fare_e_vedere-9937308.html\",\n \"https://www.museivaticani.va/content/museivaticani/it/eventi-e-mostre/100-presepi-in-vaticano.html\",\n];\nconst res={};\nawait Promise.allSettled(urls.map(async u=>{\n  try{const r=await fetch(u); const t=await r.text(); res[u]={status:r.status,len:t.length,head:t.slice(0,300)};}catch(e){res[u]=\"ERR \"+e.message}\n}));\nreturn res;"} 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.ilmessaggero.it/roma/metropoli/natale_2026_roma_cosa_fare_e_vedere-9937308.html 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n \"\\\"100 presepi in Vaticano\\\" 2026\",\n \"piazza del Popolo albero 8 dicembre 18:30 Roma\",\n \"presepe netturbini via dei Cavalleggeri 2026 prenotazione\",\n \"Roma gelo -3 ghiaccio parchi 8 dicembre\",\n];\nconst out={};\nfor (const q of qs){\n const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(q)+\"&hl=it&gl=IT&ceid=IT:it\");\n const t=await r.text();\n const items=[...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,8).map(m=>{\n   const it=m[1];\n   const title=(it.match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1];\n   const date=(it.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1];\n   const src=(it.match(/<source url=\"([^\"]+)\"/)||[])[1];\n   return {title,date,src};\n });\n out[q]=items;\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(\"100 Presepi in Vaticano Turismo Roma\")+\"&hl=it&gl=IT&ceid=IT:it\");\nconst t=await r.text();\nreturn [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,5).map(m=>m[1].replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n\"https://www.turismoroma.it/it/eventi/100-presepi-vaticano\",\n\"https://www.turismoroma.it/it/eventi/100-presepi-vaticano-2026\",\n\"https://www.turismoroma.it/it/ricerca?search=100%20presepi\",\n\"https://www.vaticannews.va/it/vaticano/news/2026-12/inaugurazione-100-presepi-vaticano-immacolata.html\",\n\"https://www.ansa.it/lazio/notizie/2026/12/05/in-vaticano-la-mostra-dei-100-presepi-linaugurazione-l8-dicembre_0e9f0e6d-6b2e-4b4a-9e1f-1234567890ab.html\"\n];\nconst r={};\nawait Promise.allSettled(urls.map(async u=>{try{const x=await fetch(u,{redirect:\"follow\"});const t=await x.text();r[u]={s:x.status,l:t.length,title:(t.match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1]};}catch(e){r[u]=\"ERR\"}}));\nreturn r;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs=[\n\"albero piazza del Popolo accensione 8 dicembre Roma 2026\",\n\"Roma albero Natale piazza del Popolo Coro Teatro Opera\",\n\"Roma 8 dicembre eventi gratis villaggio Natale EUR\",\n];\nconst out={};\nfor(const q of qs){\n const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(q)+\"&hl=it&gl=IT&ceid=IT:it\");\n const t=await r.text();\n out[q]=[...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,8).map(m=>{\n   const s=m[1];\n   return {t:(s.match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1], d:(s.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1], src:(s.match(/<source url=\"([^\"]+)\"/)||[])[1]};\n });\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(\"Roma accende il suo Natale luminarie via del Corso albero piazza del Popolo\")+\"&hl=it&gl=IT&ceid=IT:it\");\nconst t=await r.text();\nconst items=[...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,3).map(m=>m[1]);\nreturn items.map(s=>({t:(s.match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1], l:(s.match(/<link>([\\s\\S]*?)<\\/link>/)||[])[1], d:(s.match(/<description>([\\s\\S]*?)<\\/description>/)||[])[1]}));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const u=\"https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode&timezone=Europe%2FRome&start_date=2026-12-08&end_date=2026-12-14\";\nconst r=await fetch(u); return await r.json();"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs=[\"presepe netturbini 2026 AMA prenotazione\",\"presepe dei netturbini via dei Cavalleggeri orari\"];\nconst out={};\nfor(const q of qs){\n const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(q)+\"&hl=it&gl=IT&ceid=IT:it\");\n const t=await r.text();\n out[q]=[...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6).map(m=>({t:(m[1].match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1],d:(m[1].match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1],src:(m[1].match(/<source url=\"([^\"]+)\"/)||[])[1]}));\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const q=\"presepe dei netturbini 2026 prenotazione AMA via dei Cavalleggeri\";\nconst r=await fetch(\"https://www.bing.com/search?q=\"+encodeURIComponent(q)+\"&setlang=it\");\nconst t=await r.text();\nconst links=[...t.matchAll(/<h2><a href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a><\\/h2>/g)].slice(0,10).map(m=>({u:m[1],t:m[2].replace(/<[^>]+>/g,'')}));\nreturn {status:r.status,links};"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const q=\"presepe dei netturbini 2026 prenotazione AMA via dei Cavalleggeri\";\nconst r=await fetch(\"https://www.bing.com/search?q=\"+encodeURIComponent(q)+\"&setlang=it\");\nconst t=await r.text();\nconst urls=[...t.matchAll(/https?:\\/\\/[^\"'<>\\s]+/g)].map(m=>m[0]).filter(u=>/presepe|netturbini|ama|roma/i.test(u)&&!/bing|microsoft|msn/i.test(u));\nreturn [...new Set(urls)].slice(0,40);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const q=\"presepe dei netturbini 2026 prenotazione AMA via dei Cavalleggeri\";\nconst r=await fetch(\"https://html.duckduckgo.com/html/?q=\"+encodeURIComponent(q));\nconst t=await r.text();\nconst res=[...t.matchAll(/<a rel=\"nofollow\" class=\"result__a\" href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,10).map(m=>({u:decodeURIComponent(m[1].replace(/^\\/\\/duckduckgo.com\\/l\\/\\?uddg=/,'').split('&')[0]),t:m[2].replace(/<[^>]+>/g,'')}));\nreturn {status:r.status,len:t.length,res};"} 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.comune.roma.it/web/it/notizia/presepe-netturbini-aperture-natale-2026.page 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs=[\"100 presepi in Vaticano 2026 126 presepi 26 paesi ingresso gratuito\",\"Roma albero piazza del Popolo 8 dicembre 18.30 2026\"];\nconst out={};\nfor(const q of qs){\n const r=await fetch(\"https://html.duckduckgo.com/html/?q=\"+encodeURIComponent(q));\n const t=await r.text();\n out[q]=[...t.matchAll(/<a rel=\"nofollow\" class=\"result__a\" href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,8).map(m=>({u:decodeURIComponent(m[1].replace(/^\\/\\/duckduckgo.com\\/l\\/\\?uddg=/,'').split('&')[0]),t:m[2].replace(/<[^>]+>/g,'')}));\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.comune.roma.it/web/it/notizia.page?contentId=NWS1690476 
+[0m% [0mWebFetch https://www.100presepi.va/it.html 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.100presepi.va/it/news/la-bellezza-del-natale-unisce-i-popoli-l-8-dicembre-inaugura-la.html 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const q=\"Galleria Alberto Sordi alberi Harry Potter 2026 fino 10 gennaio\";\nconst r=await fetch(\"https://html.duckduckgo.com/html/?q=\"+encodeURIComponent(q));\nconst t=await r.text();\nreturn [...t.matchAll(/<a rel=\"nofollow\" class=\"result__a\" href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,8).map(m=>({u:decodeURIComponent(m[1].replace(/^\\/\\/duckduckgo.com\\/l\\/\\?uddg=/,'').split('&')[0]),t:m[2].replace(/<[^>]+>/g,'')}));"} 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.romatoday.it/eventi/cultura/galleria-sordi-alberi-natale-harry-potter.html failed
+[91m[1mError: [0mStatusCode: non 2xx status code (503 GET https://www.romatoday.it/eventi/cultura/galleria-sordi-alberi-natale-harry-potter.html)
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.gaeta.it/roma-due-alberi-di-natale-harry-potter-alla-galleria-alberto-sordi-fino-al-10-gennaio 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const q=\"RomaToday meteo Roma crollo temperature minime zero ghiaccio parchi strada dicembre 2026\";\nconst r=await fetch(\"https://html.duckduckgo.com/html/?q=\"+encodeURIComponent(q));\nconst t=await r.text();\nreturn [...t.matchAll(/<a rel=\"nofollow\" class=\"result__a\" href=\"([^\"]+)\"[^>]*>([\\s\\S]*?)<\\/a>/g)].slice(0,6).map(m=>({u:decodeURIComponent(m[1].replace(/^\\/\\/duckduckgo.com\\/l\\/\\?uddg=/,'').split('&')[0]),t:m[2].replace(/<[^>]+>/g,'')}));"} 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://roma.repubblica.it/cronaca/2026/12/07/news/roma_gelo_temperature_record_freddo_dicembre_periferie-425778496/ 
+> build · deepseek-v4.1-flash-free
+[0m$ [0msed -n 1,40p content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md; echo "=== CHANNEL ==="; cat content/channel/2026-12-07-rome-ludus-magnus-papa-derby-post.md; echo; echo "=== IT HEAD ==="; sed -n 1,40p content/it/2026-12-07-rome-ludus-magnus-papa-derby.md
+🏛 **Рим, 8–13 грудня: відкривають Ludus Magnus, Папа на площі Іспанії й дербі**
+
+У вівторок 8 грудня місто святкує Іммаколату — і саме цього дня вперше за два роки відкривають школу гладіаторів біля Колізею. У центрі буде тісно: о 16:00 Папа приїде до колони Непорочної на piazza Mignanelli, і з полудня закриють пів площі Іспанії разом зі станцією метро. А на вихідних Рим ділиться навпіл: у неділю о 12:30 на Олімпіко дербі Lazio — Roma. Нижче — що відкривається, куди йти безкоштовно і як об'їхати натовп.
+
+**🏛 Ludus Magnus: найбільша школа гладіаторів — з 8 грудня**
+Просто за рогом від Колізею, між via Labicana і via di San Giovanni in Laterano, два роки стояла закрита археологічна зона. Це Ludus Magnus — найбільша гладіаторська школа античного Рима, збудована за Доміціана й перебудована за Траяна. Саме тут гладіатори жили, тренувалися й готувалися до боїв, а з амфітеатром школу з'єднував підземний хід.
+
+Північна половина комплексу збереглася: це прямокутний двір з портиком, колонами з травертину й трикутними фонтанчиками на перехрестях, навколо — залишки казарм. Друга половина й досі лежить під будинками кварталу. Донедавна все це можна було роздивитися лише зверху, крізь огорожу з вулиці.
+
+Після реставрації за програмою PNRR Caput Mundi всередині зробили новий маршрут: доріжки на рівні розкопок, пандуси, вертикальні переходи й підйомну платформу для тих, хто не може йти сходами. Додали вечірнє підсвічування, яке підкреслює план стародавньої палестри.
+
+Практично: відкрито з вівторка по неділю, 9:30–16:00, останній вхід о 15:30. Понеділок і 25 грудня — зачинено. Для мешканців Рима й міської метрополії вхід безкоштовний — достатньо показати документ із римською адресою; безкоштовно також із MIC Card. Для нерезидентів квиток 12 € (пільговий 8 €), онлайн є збір 1 €. На місці поки приймають лише готівку. Індивідуальним відвідувачам бронювати не треба, запускають сеансами приблизно кожні 45 хвилин, тож у святковий день можлива черга. Групи до 40 осіб бронюють на 060608.
+
+Як дістатися: метро B до Colosseo, далі 5 хвилин пішки вбік via Labicana — вхід просто навпроти автобусної зупинки. Якщо 8 грудня центр перекриють, метро все одно працює, а від Colosseo до площі Іспанії можна дійти пішки за 20–25 хвилин.
+
+**⛪ 8 грудня: Папа о 16:00, закрита станція Spagna**
+О 16:00 Папа Леоне XIV приїде на piazza Mignanelli — маленьку площу за рогом від piazza di Spagna, де стоїть 12-метрова колона з бронзовою статуєю Непорочної. Мера Роберто Гуальтьєрі очікують о 15:30, а о 14:00 туди прийде хода Unitalsi — близько 200 осіб від largo del Tritone.
+
+Через це рух у Tridente перекривають поступово. З 10:00 закривають piazza di Spagna, piazza Mignanelli, via Capo le Case, via dei Due Macelli і вулиці шопінгу між сходами й Корсо: Frattina, Borgognona, Condotti, della Vite, delle Carrozze, della Croce, а також via della Propaganda, in Arcione, di San Sebastianello, Mario de' Fiori, Bocca di Leone, Belsiana й Tomacelli.
+
+З 12:00 зону розширюють: via del Corso, largo del Tritone, via del Traforo, відрізок via Milano між тунелем і via Nazionale, via della Mercede, Sant'Andrea delle Fratte, largo del Nazzareno, частина via della Fontanella Borghese й via del Leoncino. З полудня до кінця церемонії закривають і станцію метро A «Spagna». Приблизно до 17:00 можливі відхилення й затримки на 15 автобусних лініях: 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, а також безкоштовні шатли Free1 і Free2.
+
+Окремо: увесь день 8 грудня пішохідною буде via dei Fori Imperiali, через що 51 Express, 75, 85, 87, 118 і нічний nMB їдуть об'їзними маршрутами.
+
+Практично: якщо вам треба в центр — їдьте метро A до Barberini, Flaminio або Repubblica, а не до Spagna; далі пішки. Хто працює в районі Корсо, нехай закладе зайві 15–20 хвилин. Автівку того дня краще не брати взагалі: ZTL Centro Storico і Tridente працюють 6:30–20:00, а в'їзди в зону перекриттів перекриті фізично.
+
+**🎶 Auditorium: безкоштовні концерти й різдвяні вогні**
+На Parco della Musica вже працює «Natale all'Auditorium» — до 6 січня. У Giardini Pensili щодня світяться тисячі вогнів та інсталяції, натхненні музикою; вхід вільний.
+
+Головне для тих, хто шукає безкоштовний вечір: у Cavea, просто неба, три концерти цього тижня. У вівторок 8 грудня о 17:00 грає Flowing Chords (поп-рок). У суботу 12 грудня о 19:00 — EtnoMuSa, подорож музичними традиціями світу разом із Musica Sapienza. У неділю 13 грудня о 17:00 виступає Coro di Santa Lucia — хор шведських студентів з Уппсали, який привозить до Рима свято світла: хода зі свічками й різдвяні пісні, приблизно 30 хвилин. Концерт організовує посольство Швеції.
+
+Вхід на всі три — безкоштовний, без бронювання, доки є місця. Адреса: viale Pietro de Coubertin 30; найпростіше трамваєм 2 до зупинки Apollodoro. Увечері в Cavea холодно, бо це відкрита арена — беріть те, в чому не страшно просидіти годину.
+
+**🎁 FRA: безкоштовний ярмарок подарунків у Fusolab (12–13 грудня)**
+У суботу й неділю на сході міста працює FRA' — Fiera del Regalo Accessibile, одинадцята виставка-ярмарок у Fusolab на viale della Bella Villa 94, у кварталі Alessandrino. Це не різдвяні будиночки, а великий критий дах: понад 200 майстрів, ілюстраторів і незалежних майстерень.
+
+Правило ярмарку незмінне: жоден товар не коштує більше 50 €. Кераміка, прикраси, книжки, косметика, речі з перероблених матеріалів — усе ручне й доступне за ціною. Вхід безкоштовний, працює 10:00–20:00, бронювання на сайті Fusolab рекомендують, але не вимагають.
+
+Як дістатися: метро C до Alessandrino й далі пішки за вказівниками; або автобуси 106, 213, 313, 450, 552. На машині — безкоштовний паркінг Ipercoop поруч, поверхи 1–3 (на −1 краще не ставити).
+
+=== CHANNEL ===
+🏛 **Рим, 8–13 грудня: Ludus Magnus, Папа й дербі**
+
+🏛 З 8.12 відкрита найбільша школа гладіаторів біля Колізею — Ludus Magnus, via Labicana. Вт–нд 9:30–16:00, останній вхід 15:30. Резидентам Рима безкоштовно (документ з адресою), нерезидентам 12/8 €, на місці лише готівка. Бронювати не треба.
+
+⛪ 8.12 о 16:00 Папа на piazza Mignanelli. З 10:00 перекриття в Tridente, з 12:00 закрита метро A «Spagna», до 17:00 відхилення на 15 лініях автобусів. Fori Imperiali пішохідні весь день.
+
+🎶 Безкоштовно в Cavea Auditorium: 8.12 о 17:00 Flowing Chords, 12.12 о 19:00 EtnoMuSa, 13.12 о 17:00 Coro di Santa Lucia. Без бронювання.
+
+🎁 FRA у Fusolab (viale della Bella Villa 94): 12–13.12, 10:00–20:00, вхід вільний, усе до 50 €, метро C Alessandrino.
+
+🚇 13.12 о 12:30 дербі Lazio — Roma на Олімпіко: метро A до Flaminio, перекриття біля Foro Italico. 12.12 о 21:00 Irama в EUR (sold out).
+
+🌡 Сухо, 11–14°, ночі 0–3°, з четверга вранці туман.
+
+Повністю: https://ucrainiroma.it/posts/2026-12-07-rome-ludus-magnus-papa-derby.html
+
+=== IT HEAD ===
+🏛 **Roma, 8–13 dicembre: apre il Ludus Magnus, il Papa a piazza di Spagna e il derby**
+
+Martedì 8 dicembre la città festeggia l'Immacolata — e proprio quel giorno riapre dopo due anni la scuola dei gladiatori accanto al Colosseo. In centro sarà affollato: alle 16 il Papa arriverà alla colonna dell'Immacolata in piazza Mignanelli, e già da mezzogiorno chiuderanno mezzo piazza di Spagna insieme alla stazione della metro. Nel weekend la città si divide: domenica alle 12.30 all'Olimpico c'è Lazio — Roma. Qui sotto cosa apre, dove andare gratis e come evitare la folla.
+
+**🏛 Ludus Magnus: la più grande scuola di gladiatori — dall'8 dicembre**
+A due passi dal Colosseo, tra via Labicana e via di San Giovanni in Laterano, l'area archeologica è rimasta chiusa per due anni. È il Ludus Magnus, la più grande palestra gladiatoria dell'antica Roma, costruita sotto Domiziano e ristrutturata sotto Traiano. Qui i gladiatori vivevano, si allenavano e si preparavano ai combattimenti, e un passaggio sotterraneo collegava la scuola all'anfiteatro.
+
+La metà nord del complesso si è conservata: un cortile rettangolare con portico, colonne in travertino e fontanelle triangolari agli incroci dei bracci, intorno i resti delle camerate. L'altra metà è ancora sotto gli edifici del quartiere. Fino a poco fa si poteva guardare tutto solo dall'alto, attraverso la recinzione dalla strada.
+
+Dopo il restauro con i fondi PNRR Caput Mundi è stato creato un nuovo percorso: camminamenti alla quota degli scavi, rampe, collegamenti verticali e una piattaforma elevatrice per chi non può fare le scale. È stato aggiunto un nuovo impianto di illuminazione serale che mette in evidenza la pianta dell'antica palestra.
+
+In pratica: aperto da martedì a domenica, 9.30–16, ultimo ingresso alle 15.30. Chiuso il lunedì e il 25 dicembre. Per i residenti a Roma e nella città metropolitana l'ingresso è gratuito — basta mostrare un documento con l'indirizzo romano; gratis anche con la MIC card. Per i non residenti il biglietto costa 12 € (ridotto 8 €), online c'è 1 € di prevendita. Sul posto per ora si paga solo in contanti. I singoli non devono prenotare, gli ingressi sono scaglionati circa ogni 45 minuti, quindi nel giorno di festa può esserci coda. I gruppi fino a 40 persone prenotano allo 060608.
+
+Come arrivare: metro B fino a Colosseo, poi 5 minuti a piedi verso via Labicana — l'ingresso è proprio di fronte alla fermata dell'autobus. Se l'8 dicembre il centro sarà chiuso, la metro funziona comunque, e da Colosseo a piazza di Spagna si arriva a piedi in 20–25 minuti.
+
+**⛪ 8 dicembre: il Papa alle 16, chiusa la stazione Spagna**
+Alle 16 papa Leone XIV arriverà in piazza Mignanelli, la piazzetta dietro l'angolo di piazza di Spagna dove si trova la colonna di 12 metri con la statua in bronzo dell'Immacolata. Il sindaco Roberto Gualtieri è atteso alle 15.30, mentre alle 14 arriverà il corteo dell'Unitalsi — circa 200 persone da largo del Tritone.
+
+Per questo il traffico nel Tridente verrà chiuso progressivamente. Dalle 10 chiudono piazza di Spagna, piazza Mignanelli, via Capo le Case, via dei Due Macelli e le vie dello shopping tra la scalinata e il Corso: Frattina, Borgognona, Condotti, della Vite, delle Carrozze, della Croce, oltre a via della Propaganda, in Arcione, di San Sebastianello, Mario de' Fiori, Bocca di Leone, Belsiana e Tomacelli.
+
+Dalle 12 la zona si allarga: via del Corso, largo del Tritone, via del Traforo, il tratto di via Milano tra il traforo e via Nazionale, via della Mercede, Sant'Andrea delle Fratte, largo del Nazzareno, parte di via della Fontanella Borghese e via del Leoncino. Da mezzogiorno e fino alla fine della cerimonia chiude anche la stazione metro A «Spagna». Fino alle 17 circa sono possibili deviazioni e rallentamenti su 15 linee di bus: 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, e sulle navette gratuite Free1 e Free2.
+
+Da segnalare: per tutta la giornata dell'8 dicembre via dei Fori Imperiali sarà pedonale, quindi 51 Express, 75, 85, 87, 118 e la notturna nMB seguono percorsi deviati.
+
+In pratica: se dovete andare in centro prendete la metro A fino a Barberini, Flaminio o Repubblica, non fino a Spagna, e poi proseguite a piedi. Chi lavora in zona Corso metta in conto 15–20 minuti in più. L'auto quel giorno è meglio lasciarla a casa: le ZTL Centro Storico e Tridente sono attive 6.30–20 e gli accessi alle zone chiuse sono sbarrati.
+
+**🎶 Auditorium: concerti gratuiti e luci di Natale**
+Al Parco della Musica è già partito «Natale all'Auditorium», fino al 6 gennaio. Nei Giardini Pensili si accendono ogni giorno migliaia di luci e installazioni ispirate alla musica; l'ingresso è libero.
+
+La cosa più utile per chi cerca una serata gratis: in Cavea, all'aperto, ci sono tre concerti questa settimana. Martedì 8 dicembre alle 17 suonano i Flowing Chords (pop-rock). Sabato 12 dicembre alle 19 c'è EtnoMuSa, un viaggio nelle tradizioni musicali del mondo con Musica Sapienza. Domenica 13 dicembre alle 17 si esibisce il Coro di Santa Lucia — il coro degli studenti svedesi di Uppsala che porta a Roma la festa della luce: corteo con le candele e canti natalizi, circa 30 minuti. Il concerto è organizzato dall'Ambasciata di Svezia.
+
+L'ingresso ai tre appuntamenti è gratuito, senza prenotazione, fino a esaurimento posti. Indirizzo: viale Pietro de Coubertin 30; il modo più semplice è il tram 2 fino alla fermata Apollodoro. La sera in Cavea fa freddo, perché è un'arena all'aperto: vestitevi per stare seduti un'ora.
+
+**🎁 FRA: la fiera del regalo accessibile al Fusolab (12–13 dicembre)**
+Sabato e domenica, a Roma Est, c'è FRA' — Fiera del Regalo Accessibile, undicesima edizione al Fusolab in viale della Bella Villa 94, quartiere Alessandrino. Non è un villaggio di casette, ma un grande spazio coperto: oltre 200 artigiani, illustratori e piccole realtà indipendenti.
+
+La regola della fiera non cambia: nessun oggetto costa più di 50 €. Ceramiche, gioielli, libri, cosmesi, pezzi fatti con materiali di recupero — tutto artigianale e accessibile. Ingresso gratuito, aperto 10–20; la prenotazione sul sito del Fusolab è consigliata ma non obbligatoria.
+
+Come arrivare: metro C fino ad Alessandrino e poi a piedi seguendo le indicazioni; oppure bus 106, 213, 313, 450, 552. In auto c'è il parcheggio gratuito dell'Ipercoop accanto, ai piani 1–3 (meglio evitare il −1).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgrep -n "def \|slug\|title\|first\|summary\|read_text\|content/extra\|content/it\|channel" automation/site.py | head -80
+7:  posts/<slug>.html   — окрема сторінка кожного поста
+33:CONTENT = ROOT / "content/01-first-week.md"
+34:EXTRA = ROOT / "content/extra"
+50:# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+51:IT_CONTENT = ROOT / "content/it"
+138:        "title_index": "Рим для своїх — телеграм-канал для українців у Римі",
+168:        "title_index": "Ucraini a Roma — eventi, trasporti, casa e lavoro | Rim per i nostri",
+180:def code_blocks(path: Path) -> list[str]:
+181:    text = path.read_text(encoding="utf-8")
+185:def extra_stems() -> set[str]:
+189:def cover_files() -> list[Path]:
+194:def slug_from_cover(cover: Path) -> str:
+198:def post_date(cover: Path) -> datetime:
+202:def human_date(value: datetime) -> str:
+206:def first_line(text: str) -> str:
+211:def excerpt(text: str, limit: int = 180) -> str:
+219:def body_excerpt(text: str, limit: int = 180) -> str:
+230:def esc(value: str) -> str:
+234:def paragraphs(text: str) -> str:
+237:    Підтримує **жирний** усередині рядка (markdown-файли з content/extra).
+241:    first_done = False
+248:        if not first_done and "<strong>" not in safe:
+252:        first_done = True
+256:def italian_texts() -> dict[str, str]:
+257:    """Переклади постів: content/it/<slug>.md → текст."""
+261:        path.stem: path.read_text(encoding="utf-8").strip()
+263:        if path.read_text(encoding="utf-8").strip()
+267:def load_posts() -> list[dict]:
+279:    posts.sort(key=lambda post: (post["date"], post["slug"]))
+280:    unknown = set(translations) - {post["slug"] for post in posts}
+288:def make_post(text: str, cover: Path, text_it: str | None = None) -> dict:
+289:    slug = slug_from_cover(cover)
+293:        "slug": slug,
+295:        "title": first_line(text),
+297:        "url": f"{SITE_URL}/posts/{slug}.html",
+299:        "title_it": first_line(text_it) if text_it else "",
+301:        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+306:def extra_posts(translations: dict[str, str] | None = None) -> list[dict]:
+307:    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+313:            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+314:        text = path.read_text(encoding="utf-8").strip()
+379:details summary{cursor:pointer;font-weight:600}
+400:def page_shell(
+401:    title: str,
+429:<title>{esc(title)}</title>
+434:<meta property="og:title" content="{esc(title)}">
+439:<meta name="twitter:card" content="summary_large_image">
+440:<meta name="twitter:title" content="{esc(title)}">
+443:<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME[lang])}" href="{SITE_URL}/rss.xml">
+477:def org_schema() -> str:
+489:def json_str(value: str) -> str:
+502:def human_date_lang(value: datetime, lang: str) -> str:
+508:def index_page(posts: list[dict], lang: str = "uk") -> str:
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+518:    <h3><a href="{(p['url'] if lang == 'uk' else p['url_it'])}">{esc(p['title'] if lang == 'uk' else p['title_it'])}</a></h3>
+529:  <h3>{esc(title)}</h3>
+532:        for icon, title, text in TOPICS[lang]
+538:  <h3>{esc(title)}</h3>
+541:        for n, title, text in STEPS[lang]
+545:        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
+558:                "name": p["title"] if lang == "uk" else p["title_it"],
+656:        t["title_index"],
+667:def post_page(post: dict, prev: dict | None, nxt: dict | None, lang: str = "uk") -> str:
+672:    title = post["title_it"] if it else post["title"]
+678:    post_title = lambda p: p["title_it"] if it else p["title"]
+682:        pager.append(f'<a href="{post_url(prev)}">← {esc(post_title(prev))}</a>')
+686:        pager.append(f'<a href="{post_url(nxt)}">{esc(post_title(nxt))} →</a>')
+691:        "headline": title,
+714:  <h1>{esc(title)}</h1>
+717:    <img src="{SITE_URL}/covers/{post['cover'].name}" alt="{esc(title)}" width="1080" height="810">
+725:        f"{title} — {BRAND[lang]}",
+737:def sitemap(posts: list[dict]) -> str:
+741:    def row(url: str, date: datetime, changefreq: str, priority: str, alts: list[tuple[str, str]]) -> str:
+771:def rss(posts: list[dict]) -> str:
+774:      <title>{xml_escape(p['title'])}</title>
+784:  <channel>
+785:    <title>{xml_escape(CHANNEL_TITLE)}</title>
+791:  </channel>
+796:def robots() -> str:
+805:def not_found() -> str:
+> build · deepseek-v4.1-flash-free
+[0m$ [0msed -n 180,320p automation/site.py
+def code_blocks(path: Path) -> list[str]:
+    text = path.read_text(encoding="utf-8")
+    return [block.strip("\n") for block in re.findall(r"```\n(.*?)\n```", text, re.S)]
+
+
+def extra_stems() -> set[str]:
+    return {path.stem for path in EXTRA.glob("*.md")}
+
+
+def cover_files() -> list[Path]:
+    planned = extra_stems()
+    return [path for path in sorted(COVERS.glob("2026-*.png")) if path.stem not in planned]
+
+
+def slug_from_cover(cover: Path) -> str:
+    return cover.stem
+
+
+def post_date(cover: Path) -> datetime:
+    return datetime.strptime(cover.name[:10], "%Y-%m-%d")
+
+
+def human_date(value: datetime) -> str:
+    return f"{value.day} {MONTHS[value.month]} {value.year}"
+
+
+def first_line(text: str) -> str:
+    line = next((line.strip() for line in text.splitlines() if line.strip()), "Без назви")
+    return line.replace("**", "")
+
+
+def excerpt(text: str, limit: int = 180) -> str:
+    body = " ".join(line.strip() for line in text.splitlines() if line.strip()).replace("**", "")
+    if len(body) <= limit:
+        return body
+    cut = body[:limit].rsplit(" ", 1)[0]
+    return cut + "…"
+
+
+def body_excerpt(text: str, limit: int = 180) -> str:
+    """Опис без першого рядка-заголовка (щоб не дублювати h1)."""
+    lines = text.splitlines()
+    start = 0
+    for i, line in enumerate(lines):
+        if line.strip():
+            start = i + 1
+            break
+    return excerpt("\n".join(lines[start:]), limit)
+
+
+def esc(value: str) -> str:
+    return html.escape(value, quote=True)
+
+
+def paragraphs(text: str) -> str:
+    """Перший рядок — жирний, решта — як є, зі збереженням переносів.
+
+    Підтримує **жирний** усередині рядка (markdown-файли з content/extra).
+    """
+    lines = text.splitlines()
+    out: list[str] = []
+    first_done = False
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            out.append("")
+            continue
+        safe = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(line))
+        if not first_done and "<strong>" not in safe:
+            out.append(f"<strong>{safe}</strong>")
+        else:
+            out.append(safe)
+        first_done = True
+    return "\n".join(out)
+
+
+def italian_texts() -> dict[str, str]:
+    """Переклади постів: content/it/<slug>.md → текст."""
+    if not IT_CONTENT.exists():
+        return {}
+    return {
+        path.stem: path.read_text(encoding="utf-8").strip()
+        for path in sorted(IT_CONTENT.glob("*.md"))
+        if path.read_text(encoding="utf-8").strip()
+    }
+
+
+def load_posts() -> list[dict]:
+    texts = code_blocks(CONTENT)
+    covers = cover_files()
+    if len(texts) != len(covers):
+        raise SystemExit(
+            f"Постів {len(texts)}, обкладинок {len(covers)} — кількість має збігатися."
+        )
+    translations = italian_texts()
+    posts = []
+    for text, cover in zip(texts, covers):
+        posts.append(make_post(text, cover, translations.get(cover.stem)))
+    posts.extend(extra_posts(translations))
+    posts.sort(key=lambda post: (post["date"], post["slug"]))
+    unknown = set(translations) - {post["slug"] for post in posts}
+    if unknown:
+        raise SystemExit(
+            "Переклад без відповідного поста: " + ", ".join(sorted(unknown))
+        )
+    return posts
+
+
+def make_post(text: str, cover: Path, text_it: str | None = None) -> dict:
+    slug = slug_from_cover(cover)
+    post = {
+        "text": text,
+        "cover": cover,
+        "slug": slug,
+        "date": post_date(cover),
+        "title": first_line(text),
+        "excerpt": body_excerpt(text),
+        "url": f"{SITE_URL}/posts/{slug}.html",
+        "text_it": text_it or "",
+        "title_it": first_line(text_it) if text_it else "",
+        "excerpt_it": body_excerpt(text_it) if text_it else "",
+        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+    }
+    return post
+
+
+def extra_posts(translations: dict[str, str] | None = None) -> list[dict]:
+    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+    translations = translations or {}
+    posts = []
+    for path in sorted(EXTRA.glob("*.md")):
+        cover = COVERS / f"{path.stem}.png"
+        if not cover.exists():
+            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+        text = path.read_text(encoding="utf-8").strip()
+        if not text:
+            continue
+        posts.append(make_post(text, cover, translations.get(path.stem)))
+    return posts
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.100presepi.va/it/come-raggiungerci.html 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.amaroma.it/it/news-ed-eventi/prenotazioni?bookingID=360-presepe-dei-netturbini-periodo-natalizio-6-dicembre-6-gennaio failed
+[91m[1mError: [0mStatusCode: non 2xx status code (403 GET https://www.amaroma.it/it/news-ed-eventi/prenotazioni?bookingID=360-presepe-dei-netturbini-periodo-natalizio-6-dicembre-6-gennaio)
+> build · deepseek-v4.1-flash-free
+I have enough verified material. Now creating the post files.
+[0m← [0mWrite content/extra/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+Created file successfully: content/extra/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+Created file successfully: content/it/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+Created file successfully: content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+p='content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md'
+t=open(p,encoding='utf-8').read()
+print(len(t), len(t.strip()))
+PY
+1050 1049
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+Index: content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+===================================================================
+--- content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
++++ content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+@@ -1,7 +1,7 @@
+ 🎄 **Рим 8 грудня: 126 вертепів у Ватикані, ялинка на Popolo і крижаний ранок**
+ 
+-🎄 100 Presepi in Vaticano: з 9.12 до 8.01 під лівим крилом колонади Берніні — 126 вертепів з 26 країн. Щодня 10:00–19:00, вхід безкоштовний. Сьогодні о 16:00 урочисте відкриття, для публіки — з 9.12. Метро A Ottaviano/San Pietro.
++🎄 100 Presepi in Vaticano: з 9.12 до 8.01 під лівим крилом колонади Берніні — 126 вертепів з 26 країн. Щодня 10:00–19:00, вхід безкоштовний. Сьогодні о 16:00 відкриття, для публіки — з 9.12. Метро A Ottaviano/San Pietro.
+ 
+ ✨ Сьогодні о 18:30 запалюють ялинку на Piazza del Popolo і вогні via del Corso: хор Театру опери, з 15:30 вуличні артисти. Безкоштовно. Метро A Flaminio.
+ 
+ 🧹 Вертеп римських комунальників, via dei Cavalleggeri 5: 6.12–6.01, щодня 9–12 і 15–18, вхід вільний, але потрібна броня на сайті AMA.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+Index: content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+===================================================================
+--- content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
++++ content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+@@ -5,11 +5,11 @@
+ ✨ Сьогодні о 18:30 запалюють ялинку на Piazza del Popolo і вогні via del Corso: хор Театру опери, з 15:30 вуличні артисти. Безкоштовно. Метро A Flaminio.
+ 
+ 🧹 Вертеп римських комунальників, via dei Cavalleggeri 5: 6.12–6.01, щодня 9–12 і 15–18, вхід вільний, але потрібна броня на сайті AMA.
+ 
+-🪄 Два дерева Гаррі Поттера в Galleria Alberto Sordi (piazza Colonna) до 10.01 і прогулянка Триденте — безкоштовно.
++🪄 Гаррі Поттер у Galleria Alberto Sordi (piazza Colonna) до 10.01 + прогулянка Триденте, безкоштовно.
+ 
+ 🌡 Рекордний холод: уночі до -1 у центрі, на східних околицях до -6, уранці ожеледиця. З четверга-п'ятниці дощ, 13–15°.
+ 
+-⚠️ Сьогодні метро A «Spagna» зачинене з полудня, у Триденте перекриття — заходьте з Barberini, Repubblica або Flaminio.
++⚠️ Метро A «Spagna» сьогодні зачинене з полудня; заходьте з Barberini, Repubblica або Flaminio.
+ 
+ Повністю: https://ucrainiroma.it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+p='content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md'
+t=open(p,encoding='utf-8').read()
+print(len(t), len(t.strip()))
+print(t)
+PY
+1004 1003
+🎄 **Рим 8 грудня: 126 вертепів у Ватикані, ялинка на Popolo і крижаний ранок**
+
+🎄 100 Presepi in Vaticano: з 9.12 до 8.01 під лівим крилом колонади Берніні — 126 вертепів з 26 країн. Щодня 10:00–19:00, вхід безкоштовний. Сьогодні о 16:00 відкриття, для публіки — з 9.12. Метро A Ottaviano/San Pietro.
+
+✨ Сьогодні о 18:30 запалюють ялинку на Piazza del Popolo і вогні via del Corso: хор Театру опери, з 15:30 вуличні артисти. Безкоштовно. Метро A Flaminio.
+
+🧹 Вертеп римських комунальників, via dei Cavalleggeri 5: 6.12–6.01, щодня 9–12 і 15–18, вхід вільний, але потрібна броня на сайті AMA.
+
+🪄 Гаррі Поттер у Galleria Alberto Sordi (piazza Colonna) до 10.01 + прогулянка Триденте, безкоштовно.
+
+🌡 Рекордний холод: уночі до -1 у центрі, на східних околицях до -6, уранці ожеледиця. З четверга-п'ятниці дощ, 13–15°.
+
+⚠️ Метро A «Spagna» сьогодні зачинене з полудня; заходьте з Barberini, Repubblica або Flaminio.
+
+Повністю: https://ucrainiroma.it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -419,8 +419,17 @@
+         "date": "8–13 ГРУДНЯ 2026",
+         "accent": "#E5C07B",
+         "icon": "pin",
+     },
++    {
++        "file": "2026-12-08-rome-presepi-vaticano-popolo-freddo",
++        "kicker": "РИМ 8 ГРУДНЯ",
++        "title": ["ВЕРТЕПИ", "Й ЯЛИНКА"],
++        "sub": "Ватикан · Piazza del Popolo · мороз",
++        "date": "8 ГРУДНЯ 2026",
++        "accent": "#8FD3FF",
++        "icon": "frame",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 covers/generate.py && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.svg -o covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png && ls -la covers/2026-12-08-*
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-09-intro.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-transport.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-rent.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-events.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-codice-fiscale.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-10-italy-military-aid.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-21-rome-weekend-parade-fl1.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-20-rome-weekend-cie-museums.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-19-shenzhen-berlin.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-18-rome-newcomer-events.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-18-kerch-summit-museums.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-17-inflation-strike.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-16-week-ahead.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-13-weekend-14-15.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-13-peace-talks-eu.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-12-school-alerts.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-11-lazio-irpef.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-11-rent-long-term.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-11-kids.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-12-exhibitions.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-13-money.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-14-weekend.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-15-digest.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-21-rome-open-day-markets-closures.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-22-rome-week-panettone-bazar.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-23-rome-tram3-free-exhibitions-25nov.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-24-rome-parking-free-museums-chocolate-ensemble.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-25-rome-fl1-airport-borromini-ice-rink.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-25-rome-weekend-cie-christmas-chocolate.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-27-rome-bus-lanes-free-weekend-terzini.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-27-rome-weekend-harry-potter-eur-carme.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-28-rome-christmas-world-chocolate-fotonica.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-29-rome-strike-free-museums-navona.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-30-rome-antropocine-piu-libri-auditorium.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-11-30-rome-weekend-free-fairs-ukulele.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-01-rome-irpef-villa-lante-parco-bird.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-01-rome-weekend-cie-eur-tiziano.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-02-rome-chanel-eco-natale-castel.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-03-rome-natale-mobilita-scuole-munari.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-03-rome-weekend-strike-lunapart-gazometro.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-05-rome-ponte-immacolata-sette-sale.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-06-rome-adams-belvedere-artigiano.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-06-rome-giftland-ficus-lego.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-07-rome-ludus-magnus-papa-derby.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.svg
+-rw-r--r--@ 1 terkin  staff  180955 Dec  8 09:07 covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png
+-rw-r--r--@ 1 terkin  staff    2777 Dec  8 09:07 covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.svg
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 automation/site.py 2>&1 | tail -20 && ls docs/posts/2026-12-08* docs/it/posts/2026-12-08* 2>&1
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 47 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 40 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+docs/it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+docs/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+import re
+for p in ['docs/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html','docs/it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html']:
+    t=open(p,encoding='utf-8').read()
+    print(p, len(t))
+    print('title:', re.search(r'<title>(.*?)</title>',t).group(1)[:160])
+    print('h1:', re.search(r'<h1>(.*?)</h1>',t).group(1)[:160])
+    print('img:', re.search(r'og:image" content="([^"]+)"',t).group(1) if re.search(r'og:image" content="([^"]+)"',t) else None)
+PY
+docs/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html 19574
+title: 🎄 Рим, 8 грудня: 126 вертепів у Ватикані, ялинка на Piazza del Popolo і крижаний ранок — Рим для своїх
+h1: 🎄 Рим, 8 грудня: 126 вертепів у Ватикані, ялинка на Piazza del Popolo і крижаний ранок
+img: https://ucrainiroma.it/covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png
+docs/it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html 20979
+title: 🎄 Roma, 8 dicembre: 126 presepi in Vaticano, l&#x27;albero a Piazza del Popolo e la mattina di ghiaccio — Rim per i nostri
+h1: 🎄 Roma, 8 dicembre: 126 presepi in Vaticano, l&#x27;albero a Piazza del Popolo e la mattina di ghiaccio
+img: https://ucrainiroma.it/covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit status --short | head -40 && echo "---" && git log --oneline -3
+M automation/candidates.json
+ D automation/logs/2026-11-22-1930-evening.log
+ M automation/logs/2026-12-07-1925-evening.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-07-rome-ludus-magnus-papa-derby.html
+ M docs/posts/2026-12-07-rome-ludus-magnus-papa-derby.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-08-0900-morning.log
+?? content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+?? content/extra/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+?? content/it/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+?? covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png
+?? covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.svg
+?? docs/covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png
+?? docs/it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+?? docs/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+---
+793c2fb Вечірній випуск 7.12: Ludus Magnus, Папа на площі Іспанії, безкоштовні концерти, дербі (uk+it)
+289c6ef Вечірній випуск 6.12: GIFTLANDino, Ficus al Massimo, LEGO у Віллі Боргезе, Natale in tour (uk+it)
+61a1aba Ранковий випуск 6.12: Bryan Adams, Giardino Belvedere, Natale Artigiano, OFFI, Rifugi
+> build · deepseek-v4.1-flash-free
