@@ -2664,3 +2664,115 @@ Cover looks good. Now generate the site.
 -rw-r--r--@ 1 terkin  staff  21606 Dec  8 21:52 docs/it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
 -rw-r--r--@ 1 terkin  staff  26589 Dec  8 21:52 docs/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git status --short | head -30 && git commit -q -m "Вечірній випуск 9.12: Japan Days, Unique Market, EVOOTRENDS, Avantgarde, Corti da Mare (uk+it)" && git push origin main 2>&1 | tail -5
+warning: in the working copy of 'automation/logs/2026-12-08-1939-evening.log', CRLF will be replaced by LF the next time Git touches it
+M  automation/candidates.json
+D  automation/logs/2026-11-23-0900-morning.log
+M  automation/logs/2026-12-08-0900-morning.log
+A  automation/logs/2026-12-08-1939-evening.log
+A  content/channel/2026-12-09-rome-weekend-japan-unique-avantgarde-post.md
+A  content/extra/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+A  content/it/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+A  covers/2026-12-09-rome-weekend-japan-unique-avantgarde.png
+A  covers/2026-12-09-rome-weekend-japan-unique-avantgarde.svg
+M  covers/generate.py
+A  docs/covers/2026-12-09-rome-weekend-japan-unique-avantgarde.png
+M  docs/index.html
+M  docs/it/index.html
+M  docs/it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+A  docs/it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
+M  docs/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+A  docs/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
+M  docs/rss.xml
+M  docs/sitemap.xml
+To github.com:terkin/rim-dlia-svoih.git
+   678b808..53fe653  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-09-rome-weekend-japan-unique-avantgarde-post.md --cover covers/2026-12-09-rome-weekend-japan-unique-avantgarde.png 2>&1 | tail -20
+Пост: 1017 символів · 2026-12-09-rome-weekend-japan-unique-avantgarde-post.md · обкладинка 2026-12-09-rome-weekend-japan-unique-avantgarde.png
+  message_id=48
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 20); do code=$(curl -s -o /tmp/live.html -w "%{http_code}" "https://ucrainiroma.it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html"); echo "try $i: $code"; if [ "$code" = "200" ] && grep -q "Japan Days" /tmp/live.html; then echo LIVE; break; fi; sleep 15; done
+try 1: 404
+try 2: 404
+try 3: 200
+LIVE
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 91
+  HTTP 200
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://ucrainiroma.it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html" "https://ucrainiroma.it/it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html" "https://ucrainiroma.it/covers/2026-12-09-rome-weekend-japan-unique-avantgarde.png" "https://ucrainiroma.it/sitemap.xml"; do printf "%s -> " "$u"; curl -s -o /dev/null -w "%{http_code} %{size_download}b\n" "$u"; done; echo "--- sitemap entry ---"; curl -s https://ucrainiroma.it/sitemap.xml | grep -c "2026-12-09-rome-weekend"
+https://ucrainiroma.it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html -> 200 26589b
+https://ucrainiroma.it/it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html -> 200 21606b
+https://ucrainiroma.it/covers/2026-12-09-rome-weekend-japan-unique-avantgarde.png -> 200 192385b
+https://ucrainiroma.it/sitemap.xml -> 200 43225b
+--- sitemap entry ---
+2
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s -A "Mozilla/5.0" "https://t.me/s/rim_dlia_svoih" -o tg.html && python3 - <<'EOF'
+import re,html
+h=open('tg.html',encoding='utf-8',errors='ignore').read()
+print('len',len(h))
+msgs=re.findall(r'(?s)<div class="tgme_widget_message_wrap.*?</div>\s*</div>\s*</div>', h)
+print('messages found', len(msgs))
+for m in msgs[-2:]:
+    t=re.sub(r'(?s)<br\s*/?>','\n',m)
+    t=re.sub(r'(?s)<[^>]+>',' ',t)
+    t=html.unescape(t); t=re.sub(r'[ \t]+',' ',t)
+    print('-----')
+    print(t.strip()[:900])
+    print('photo:', 'photo' in m)
+EOF
+len 132524
+messages found 20
+-----
+Рим для своїх | Українці в Римі 
+
+
+ 
+ 
+ 🎄 Рим 8 грудня: 126 вертепів у Ватикані, ялинка на Popolo і крижаний ранок 
+
+ 🎄 100 Presepi in Vaticano: з 9.12 до 8.01 під лівим крилом колонади Берніні — 126 вертепів з 26 країн. Щодня 10:00–19:00, вхід безкоштовний. Сьогодні о 16:00 відкриття, для публіки — з 9.12. Метро A Ottaviano/San Pietro.
+
+ ✨ Сьогодні о 18:30 запалюють ялинку на Piazza del Popolo і вогні via del Corso: хор Театру опери, з 15:30 вуличні артисти. Безкоштовно. Метро A Flaminio.
+
+ 🧹 Вертеп римських комунальників, via dei Cavalleggeri 5: 6.12–6.01, щодня 9–12 і 15–18, вхід вільний, але потрібна броня на сайті AMA.
+
+ 🪄 Гаррі Поттер у Galleria Alberto Sordi (piazza Colonna) до 10.01 + прогулянка Триденте, безкоштовно.
+
+ 🌡 Рекордний холод: уночі до -1 у центрі, на східних околицях до -6, уранці ожеледиця. З четверга-п'ятниці дощ, 13–15°.
+
+ ⚠️ Метро A «Spagna» сьогодні зачинене з п
+photo: True
+-----
+Рим для своїх | Українці в Римі 
+
+
+ 
+ 
+ 🎌 Рим 9–13 грудня: Japan Days, Unique Market, олія і театр 
+
+ 🎌 Japan Days for Christmas — 12–13.12, Atlantico Live (EUR), 10–19:30: market, майстер-класи, косплей, їжа. Від 5 €/день + збір. Метро B EUR Fermi + автобус 706.
+
+ 🎁 Unique Market — 12–13.12, Industrie Fluviali, via del Porto Fluviale 35: сб 11–20, нд 10–19:30, вхід — добровільний внесок. Метро B Piramide.
+
+ 🫒 EVOOTRENDS — 11–13.12, Campagna Amica, via di San Teodoro 74 (Circo Massimo), з 9:30, безкоштовно: дегустації олії від фермерів Лаціо.
+
+ 🎭 Avantgarde — 9–13.12, Teatro Olimpico: ср–пт 20:30, сб 16:30 і 20:30, нд 17:30, 25–37 €.
+
+ 🎬 Corti da Mare — 9–10.12, Casa del Cinema, безкоштовно: 9.12 з 15:00 короткометражки, 10.12 гала. Метро A Spagna.
+
+ 🚆 З 9.12 до 18.01 — зміни в електричках Roma–Nettuno, Latina, Formia: +до 5 хв, окремі поїзди не заходять на Termini.
+
+ 🌡 Завтра вранці бли
+photo: True
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short && echo "--- IT title ---" && curl -s https://ucrainiroma.it/it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html | grep -o "<title>[^<]*</title>" && curl -s https://ucrainiroma.it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html | grep -o "<title>[^<]*</title>"
+M automation/logs/2026-12-08-1939-evening.log
+--- IT title ---
+<title>🎌 Roma, 9–13 dicembre: Japan Days, Unique Market, l&#x27;olio al Circo Massimo e il teatro senza gravità — Rim per i nostri</title>
+<title>🎌 Рим, 9–13 грудня: Japan Days, Unique Market, олія на Circo Massimo і театр без гравітації — Рим для своїх</title>
+> build · deepseek-v4.1-flash-free
