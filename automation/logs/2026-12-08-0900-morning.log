@@ -833,3 +833,73 @@ M automation/candidates.json
 289c6ef Вечірній випуск 6.12: GIFTLANDino, Ficus al Massimo, LEGO у Віллі Боргезе, Natale in tour (uk+it)
 61a1aba Ранковий випуск 6.12: Bryan Adams, Giardino Belvedere, Natale Artigiano, OFFI, Rifugi
 > build · deepseek-v4.1-flash-free
+[0m$ [0mgit add -A && git commit -m "Ранковий випуск 8.12: 100 Presepi у Ватикані, ялинка на Popolo, вертеп комунальників, мороз (uk+it)" && git push origin main 2>&1 | tail -5
+[main 678b808] Ранковий випуск 8.12: 100 Presepi у Ватикані, ялинка на Popolo, вертеп комунальників, мороз (uk+it)
+ 19 files changed, 1611 insertions(+), 722 deletions(-)
+ delete mode 100644 automation/logs/2026-11-22-1930-evening.log
+ create mode 100644 automation/logs/2026-12-08-0900-morning.log
+ create mode 100644 content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+ create mode 100644 content/extra/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+ create mode 100644 content/it/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+ create mode 100644 covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png
+ create mode 100644 covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.svg
+ create mode 100644 docs/covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png
+ create mode 100644 docs/it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+ create mode 100644 docs/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+To github.com:terkin/rim-dlia-svoih.git
+   793c2fb..678b808  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 publish.py file content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md --cover covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png 2>&1 | tail -20
+Пост: 1003 символів · 2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md · обкладинка 2026-12-08-rome-presepi-vaticano-popolo-freddo.png
+  message_id=47
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.builds[0:3][] | {status, created_at, updated_at, commit}' 2>&1 | tail -20
+expected an object but got: array ([{"commit":"678b808f4daad ...])
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0:3][] | {status, created_at, updated_at, commit}'
+{"commit":"678b808f4daaddd5039b981982c45f6abf40e62d","created_at":"2026-12-08T08:07:44Z","status":"building","updated_at":"2026-12-08T08:07:44Z"}
+{"commit":"793c2fba59a7b6c8e83099f592a331c1189c0117","created_at":"2026-12-07T18:34:34Z","status":"built","updated_at":"2026-12-07T18:34:59Z"}
+{"commit":"289c6effac5c7e1ea6f56ef2ba2c19aa88a0f07a","created_at":"2026-12-06T19:25:30Z","status":"built","updated_at":"2026-12-06T19:25:47Z"}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mfor i in $(seq 1 30); do s=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0].status'); echo "$i $s"; [ "$s" = "built" ] && break; [ "$s" = "errored" ] && break; sleep 5; done
+1 building
+2 building
+3 built
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 89
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n\"https://ucrainiroma.it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html\",\n\"https://ucrainiroma.it/it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html\",\n\"https://ucrainiroma.it/covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png\",\n\"https://ucrainiroma.it/\"\n];\nconst out={};\nawait Promise.allSettled(urls.map(async u=>{const r=await fetch(u); out[u]={status:r.status, type:r.headers.get('content-type'), len:(await r.text()).length};}));\nreturn out;"} 
+[0m$ [0mcurl -s https://t.me/s/rim_dlia_svoih | grep -o 'data-post="rim_dlia_svoih/[0-9]*"' | head -3
+data-post="rim_dlia_svoih/28"
+data-post="rim_dlia_svoih/29"
+data-post="rim_dlia_svoih/30"
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t=await r.text();\nconst idx=t.indexOf(\"126 вертепів\");\nreturn {status:r.status,len:t.length, found:idx>=0, around: idx>=0 ? t.slice(Math.max(0,idx-500), idx+500).replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ') : t.slice(-1500).replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ')};"} 
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 8 грудня опубліковано.
+
+**Тема:** Рим, Іммаколата — 5 локальних блоків:
+1. **100 Presepi in Vaticano** — 126 вертепів з 26 країн, під колонадою Берніні; для публіки з 9.12 до 8.01, щодня 10:00–19:00, безкоштовно.
+2. **Ялинка на Piazza del Popolo** — сьогодні о 18:30, хор Театру опери, з 15:30 Circo Verde.
+3. **Вертеп римських комунальників** — via dei Cavalleggeri 5, 6.12–6.01, 9–12 і 15–18, вхід вільний, потрібна броня AMA.
+4. **Гаррі Поттер у Galleria Alberto Sordi + прогулянка Триденте** — безкоштовно, до 10.01.
+5. **Рекордний холод і ожеледиця** — до -6 на околицях, з четверга-п’ятниці дощ.
+
+**Файли:**
+- `content/extra/2026-12-08-rome-presepi-vaticano-popolo-freddo.md`
+- `content/it/2026-12-08-rome-presepi-vaticano-popolo-freddo.md`
+- `content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md` — **1003 символи**
+- `covers/2026-12-08-rome-presepi-vaticano-popolo-freddo.png`
+
+**Публікація:**
+- Telegram: `message_id=47`, перевірено в `t.me/s/rim_dlia_svoih`
+- Сайт: https://ucrainiroma.it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+- IT: https://ucrainiroma.it/it/posts/2026-12-08-rome-presepi-vaticano-popolo-freddo.html
+- GitHub Pages: білд `built`, IndexNow — HTTP 200 (89 URL)
+
+Тем із постів за 6–7 грудня (Ludus Magnus, Папа на площі Іспанії, дербі, FRA, LEGO, GIFTLANDino) не повторював.
+exit=0

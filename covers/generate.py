@@ -429,6 +429,15 @@ COVERS = [
         "accent": "#8FD3FF",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-09-rome-weekend-japan-unique-avantgarde",
+        "kicker": "РИМ 9–13 ГРУДНЯ",
+        "title": ["ВИХІДНІ", "В РИМІ"],
+        "sub": "Japan Days · Unique Market · олія · театр",
+        "date": "9–13 ГРУДНЯ 2026",
+        "accent": "#FFA6C1",
+        "icon": "pin",
+    },
 ]
 
 
