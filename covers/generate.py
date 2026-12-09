@@ -447,6 +447,15 @@ COVERS = [
         "accent": "#A78BFA",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-09-rome-natale-giubbonari-odifreddi-rivera",
+        "kicker": "ВИХІДНІ",
+        "title": ["РІЗДВО", "БЕЗ КВИТКА"],
+        "sub": "Вертеп · Одіфредді · останні дні Рівери",
+        "date": "10–13 ГРУДНЯ",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
 ]
 
 

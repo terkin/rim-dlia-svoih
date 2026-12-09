@@ -1,0 +1,2797 @@
+=== 2026-12-09 19:17:55 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead README.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls && git status --short | head -20 && git log --oneline -5
+README.md
+__pycache__
+ai-promotion.md
+analysis
+automation
+brand
+catalog-submission.md
+content
+covers
+docs
+preview.html
+promotion-catalogs.md
+promotion.md
+publish.py
+reports
+ D automation/logs/2026-11-24-0900-morning.log
+ M automation/logs/2026-12-09-0900-morning.log
+?? automation/logs/2026-12-09-1917-evening.log
+e2694ca Ранковий випуск 9.12: Incontr'Arti, фінал SanROMA, Musica&Musei (uk+it)
+089c73a Лог вечірнього випуску 8.12
+53fe653 Вечірній випуск 9.12: Japan Days, Unique Market, EVOOTRENDS, Avantgarde, Corti da Mare (uk+it)
+678b808 Ранковий випуск 8.12: 100 Presepi у Ватикані, ялинка на Popolo, вертеп комунальників, мороз (uk+it)
+793c2fb Вечірній випуск 7.12: Ludus Magnus, Папа на площі Іспанії, безкоштовні концерти, дербі (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && cat automation/logs/2026-12-09-0900-morning.log | tail -30
+[0m⚙ [0mexecute {"code":"const urls=[\n \"https://ucrainiroma.it/posts/2026-12-09-rome-free-theatre-sanroma-museums.html\",\n \"https://ucrainiroma.it/it/posts/2026-12-09-rome-free-theatre-sanroma-museums.html\",\n \"https://t.me/s/rim_dlia_svoih\"\n];\nfor(const u of urls){\n try{const r=await fetch(u,{redirect:\"follow\"});const t=await r.text();\n  const title=(t.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/)||[])[1]||\"\";\n  console.log(u, r.status, title.slice(0,120));\n  if(u.includes(\"t.me\")){\n    const posts=[...t.matchAll(/<div class=\"tgme_widget_message_text[^\"]*\"[^>]*>([\\s\\S]*?)<\\/div>/g)].slice(-3).map(m=>m[1].replace(/<br\\s*\\/?>/g,\"\\n\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \").slice(0,200));\n    console.log(posts);\n  }\n }catch(e){console.log(u,String(e));}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t=await r.text();\nconst idx=t.indexOf('data-post=\"rim_dlia_svoih/49\"');\nconsole.log(\"idx\",idx);\nif(idx>0){\n  const chunk=t.slice(Math.max(0,idx-1500), idx+2500);\n  console.log(\"photo:\", chunk.includes(\"tgme_widget_message_photo\"));\n  const m=chunk.match(/<a[^>]*class=\"tgme_widget_message_photo_wrap[^\"]*\"[^>]*style=\"([^\"]*)\"/);\n  console.log(\"style:\", m?m[1].slice(0,160):\"none\");\n  const link=(chunk.match(/https:\\/\\/ucrainiroma\\.it\\/posts\\/[^\"'<]+/)||[])[0];\n  console.log(\"link:\",link);\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t=await r.text();\nconst ids=[...t.matchAll(/data-post=\"rim_dlia_svoih\\/(\\d+)\"/g)].map(m=>m[1]);\nconsole.log(ids.slice(-5));\nconst start=t.lastIndexOf('data-post=\"rim_dlia_svoih/49\"');\nconst chunk=t.slice(start, start+6000);\nconsole.log(\"chunk len\",chunk.length);\nconsole.log(\"photo class\",/tgme_widget_message_photo_wrap/.test(chunk));\nconsole.log(\"text snippet\",chunk.replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(0,400));\nconsole.log(\"site link\",(chunk.match(/https:\\/\\/ucrainiroma\\.it\\/posts\\/[^\"'<]+/)||[])[0]);"} 
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 9 грудня опубліковано.
+
+**Тема дня (5 римських блоків, без повторів із 7–8 грудня):**
+1. **Incontr'Arti… a Natale** — безкоштовні лабораторії й вистави у Pisana, Casalotti, Magliana (9–18.12).
+2. **Фінал SanROMA** — 10.12, 18:00, Auditorium Ennio Morricone (Tor Vergata), вхід вільний.
+3. **Roma Borgata Festival** — різдвяна версія 10–20.12 у Villa Lais і Circolo Le Mura (безкоштовно з бронею).
+4. **Musica&Musei** — концерти в музеях до 15.12, входять у квиток (сьогодні Castel Sant'Angelo).
+5. **Практичний блок** — що забронювати заздалегідь і як дістатися периферією.
+
+**Створено:**
+- `content/extra/2026-12-09-rome-free-theatre-sanroma-museums.md` (повний текст + джерела)
+- `content/it/2026-12-09-rome-free-theatre-sanroma-museums.md` (італійський переклад)
+- `content/channel/2026-12-09-rome-free-theatre-sanroma-museums-post.md` — **1003 символи** (ліміт 1024)
+- `covers/2026-12-09-rome-free-theatre-sanroma-museums.png` + запис у `covers/generate.py`
+
+**Публікація та перевірка:**
+- Telegram: `message_id=49`, з обкладинкою, посилання на повну версію коректне.
+- Коміт і push: `e2694ca` → `main`.
+- GitHub Pages: білд `built` для цього коміту.
+- IndexNow: HTTP 200, 93 URL.
+- Живі сторінки: UA 200, IT 200; пост видно на `t.me/s/rim_dlia_svoih`.
+
+Вміст `.env` і токени не читалися й не друкувалися.
+exit=0
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -1 content/extra | tail -20 && echo "--- channel ---" && ls -1 content/channel | tail -20 && echo "--- it ---" && ls -1 content/it | tail -10 && date
+2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+2026-11-27-rome-weekend-harry-potter-eur-carme.md
+2026-11-28-rome-christmas-world-chocolate-fotonica.md
+2026-11-29-rome-strike-free-museums-navona.md
+2026-11-30-rome-antropocine-piu-libri-auditorium.md
+2026-11-30-rome-weekend-free-fairs-ukulele.md
+2026-12-01-rome-irpef-villa-lante-parco-bird.md
+2026-12-01-rome-weekend-cie-eur-tiziano.md
+2026-12-02-rome-chanel-eco-natale-castel.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-06-rome-giftland-ficus-lego.md
+2026-12-07-rome-ludus-magnus-papa-derby.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+--- channel ---
+2026-11-27-rome-bus-lanes-free-weekend-terzini-post.md
+2026-11-27-rome-weekend-harry-potter-eur-carme-post.md
+2026-11-28-rome-christmas-world-chocolate-fotonica-post.md
+2026-11-29-rome-strike-free-museums-navona-post.md
+2026-11-30-rome-antropocine-piu-libri-auditorium-post.md
+2026-11-30-rome-weekend-free-fairs-ukulele-post.md
+2026-12-01-rome-irpef-villa-lante-parco-bird-post.md
+2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+2026-12-02-rome-chanel-eco-natale-castel-post.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+2026-12-05-rome-ponte-immacolata-sette-sale-post.md
+2026-12-06-rome-adams-belvedere-artigiano-post.md
+2026-12-06-rome-giftland-ficus-lego-post.md
+2026-12-07-rome-ludus-magnus-papa-derby-post.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+2026-12-09-rome-free-theatre-sanroma-museums-post.md
+2026-12-09-rome-weekend-japan-unique-avantgarde-post.md
+--- it ---
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-06-rome-giftland-ficus-lego.md
+2026-12-07-rome-ludus-magnus-papa-derby.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+Wed Dec  9 19:18:04 CET 2026
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && cat content/extra/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+🎌 **Рим, 9–13 грудня: Japan Days, Unique Market, олія на Circo Massimo і театр без гравітації**
+
+Завтра середа, і після святкового понеділка місто повертається до робочого ритму. Але на вихідних у Римі знову людно: на EUR працює різдвяний Japan Days, в Ostiense — маркет незалежних майстрів, біля Circo Massimo — безкоштовний ярмарок оливкової олії. Із завтрашнього дня змінюються розклади регіональних електричок, а в Teatro Olimpico стартує шоу NoGravity з живою музикою Boosta. Нижче — п'ять приводів вийти з дому й одна транспортна зміна, яку варто знати заздалегідь.
+
+**🎌 Japan Days for Christmas: 12–13 грудня на EUR**
+Різдвяна версія одного з найбільших фестивалів японської культури в Італії цього разу проходить не на іподромі, а в Atlantico Live на via dell'Oceano Atlantico 271/d, у кварталі EUR. Обидва дні, у суботу й неділю, двері відчинені з 10:00 до 19:30.
+
+Всередині — великий market: кераміка, текстиль, одяг, прикраси, колекційні фігурки й речі ручної роботи від незалежних майстрів. Окремо працюють майстер-класи з традиційних японських мистецтв, показові виступи з бойових мистецтв, сцена з косплеєм, J-pop і K-pop, аркади й настільні ігри, дитяча зона. Їжа — японський стрітфуд: рамен, гйодза, такоякі, десерти з матчею.
+
+Практично: денний квиток коштує від 5 € плюс збір за онлайн-купівлю, квитки краще брати заздалегідь на japandays.it або Boxol — у суботу вдень на вході буде черга. Найзручніше метро B до EUR Fermi, далі автобус 706 або 705 кілька зупинок у бік Piermarini; від метро пішки — 20–25 хвилин. На машині біля Atlantico є паркінг, але в неділю він заповнюється швидко.
+
+**🎁 Unique Market Christmas Edition: 12–13 грудня в Ostiense**
+Колишня фабрика Industrie Fluviali на via del Porto Fluviale 35 перетворюється на трирівневий різдвяний маркет незалежних майстрів. Цього року він працює три вихідні — 5–6, 12–13 і 19–20 грудня, і головна особливість у тому, що склад учасників щоразу змінюється: можна прийти двічі й побачити різні речі.
+
+У суботу маркет відкритий з 11:00 до 20:00, у неділю — з 10:00 до 19:30. Вхід — добровільний внесок, без фіксованого квитка. На столах — ювелірні прикраси, ілюстрації, кераміка, лампи, свічки, одяг і аксесуари, предмети дизайну для дому, а також гастрономічні делікатеси від малих виробників. Є окрема винтажна добірка й куточок здорової їжі з вегетаріанськими стравами, біологічним вином і гарячим вином.
+
+Варто піднятися на терасу: це одна з локацій фільму Ферзана Озпетека «Le fate ignoranti». Протягом усіх трьох вихідних ідуть майстер-класи — ціанотипія, кінцуґі та лабораторії кольору. Дістатися просто: метро B до Piramide або електричка до Roma Ostiense, далі 7–10 хвилин пішки. Поруч два охоронювані паркінги приблизно за 200 метрів, для відвідувачів діє знижка 25%.
+
+**🫒 EVOOTRENDS: 11–13 грудня на Circo Massimo — безкоштовно**
+На Mercato di Campagna Amica на via di San Teodoro 74, просто біля Circo Massimo, з 11 по 13 грудня проходить сьома виставка-ярмарок оливкової олії extra virgin. Щодня з 9:30, вхід вільний.
+
+Це не ресторанний фестиваль, а ярмарок виробників: фермери з Лаціо привозять олію, яку можна продегустувати перед покупкою, порівняти сорти й поговорити про те, чим відрізняється олія першого холодного віджиму від звичайної. Паралельно йдуть короткі зустрічі про якість, здоров'я й ціни на олію. Для тих, хто шукає практичний подарунок з Рима, це кращий варіант, ніж магніт: пляшка гарної олії від конкретного господарства коштує помірно й не займає місця в валізі.
+
+Практично: метро B до Circo Massimo, далі 5 хвилин пішки. Ярмарок критий, але частина стендів стоїть під навісом, тож у холодний ранок краще вдягнутися тепліше. Логічно поєднати з прогулянкою центром або з різдвяним ярмарком на Piazza Navona.
+
+**🎭 Avantgarde: NoGravity і Boosta, 9–13 грудня**
+У Teatro Olimpico на piazza Gentile da Fabriano 17 з середи по неділю йде «Avantgarde — Sound in Motion» — шоу, присвячене двадцятиріччю трупи NoGravity. Це суміш сучасної хореографії, акробатики, оптичних ілюзій і живої електронної музики: за пультом грає Boosta, клавішник Subsonica.
+
+Розклад: з середи по п'ятницю о 20:30, у суботу дві вистави — о 16:30 і о 20:30, у неділю о 17:30. Квитки коштують 25–37 € плюс збір за передпродаж, залежно від сектора. Якщо хочете потрапити на прем'єру, беріть на середу: у вихідні зал заповнюється щільніше.
+
+Як дістатися: метро A до Flaminio, далі трамвай 2 до кінцевої на piazza Mancini і приблизно 500 метрів пішки вздовж lungotevere. Можна й просто пройтися від Flaminio 20 хвилин. На машині врахуйте, що вечорами вулиці навколо piazza Gentile da Fabriano забиті, а паркування там майже немає.
+
+**🎬 Corti da Mare: 9–10 грудня в Casa del Cinema — безкоштовно**
+У Casa del Cinema у Віллі Боргезе, в залі Cinecittà, проходить четвертий міжнародний фестиваль короткометражного кіно Corti da Mare. Тема — море та його збереження, але програма ширша: ігрові короткометражки, анімація й документальні стрічки з різних країн.
+
+У середу 9 грудня покази йдуть з 15:00 до 19:00, у четвер 10 грудня — підсумкова конференція і Gran Galà з нагородженням переможців. Вхід безкоштовний, квиток не потрібен, але краще прийти за 15–20 хвилин: зал невеликий.
+
+Адреса — largo Marcello Mastroianni 1, пішохідний вхід із piazzale del Brasile, з верхньої частини via Veneto. Найпростіше метро A до Spagna, далі 4–5 хвилин пішки; також підходять автобуси до зупинки S. Paolo del Brasile. Це гарний безкоштовний варіант на середу, якщо не хочете платити за кіно.
+
+**🚆 З 9 грудня змінюються розклади регіональних електричок**
+З 9 грудня 2026 до 18 січня 2027 через планові роботи на станції Roma Casilina змінюються час і зупинки частини регіональних поїздів. Це стосується ліній Roma – Napoli via Formia, Roma – Nettuno, Roma – Latina, Roma – Formia, Roma – Minturno, Roma – Sessa Aurunca, Roma – Villa Literno і Roma – Benevento. У більшості випадків час у дорозі збільшується до 5 хвилин, але окремі поїзди змінюють станцію відправлення чи прибуття.
+
+Два конкретні приклади на цьому тижні: поїзд R 21053 10 і 11 грудня вирушає з Roma Tiburtina о 05:29, а не з Roma Termini о 05:31; поїзд R 21038 9 і 10 грудня завершує маршрут на Roma Tiburtina о 23:40 і не заходить на Termini.
+
+Практично: якщо ви щодня їздите до Latina, Nettuno, Formia чи далі на південь, перевірте свій поїзд у застосунку Trenitalia або на сайті RFI перед покупкою квитка й закладіть зайві 10 хвилин. Розклад у касах і на табло оновлено, але старі звичні часи ще кілька днів будуть плутати.
+
+**🌡 Погода: морозний ранок, дощ у п'ятницю, сухі вихідні**
+Завтра вранці в Римі близько нуля, на околицях до мінус 3, у низинах туман і ожеледиця на тротуарах. Удень до 11 °C. У п'ятницю 11 грудня приходить перший дощ і поривчастий вітер, потеплішає до 13–14 °C. На вихідних опади майже не очікуються: 14 °C удень, але ранки холодні, 0–2 °C, із туманом до обіду й заморозками в парках.
+
+Практично: у середу вранці взуття з нескользькою підошвою важливіше за теплу куртку — на sampietrini лід у тіні тримається до обіду. Для Japan Days це не критично, бо всередині тепло, але на терасі Unique Market і на ярмарку біля Circo Massimo знадобиться теплий шар. У неділю вранці в парках і на кам'яних сходах будьте особливо уважні.
+
+**Коротко:**
+• Japan Days for Christmas — 12–13.12, Atlantico Live (EUR), via dell'Oceano Atlantico 271/d, 10:00–19:30, від 5 € за день + збір; метро B EUR Fermi, далі автобус 706/705.
+• Unique Market — 12–13.12 (і 19–20.12), Industrie Fluviali, via del Porto Fluviale 35: сб 11:00–20:00, нд 10:00–19:30, вхід — добровільний внесок; метро B Piramide.
+• EVOOTRENDS — 11–13.12, Mercato di Campagna Amica, via di San Teodoro 74 (Circo Massimo), з 9:30, безкоштовно; дегустації олії.
+• Avantgarde — 9–13.12, Teatro Olimpico: ср–пт 20:30, сб 16:30 і 20:30, нд 17:30; 25–37 € + збір.
+• Corti da Mare — 9–10.12, Casa del Cinema, безкоштовно: 9.12 з 15:00 покази, 10.12 конференція і Gran Galà.
+• З 9.12 до 18.01 — зміни в регіональних електричках Roma – Nettuno, Latina, Formia/Napoli: +до 5 хв, окремі поїзди не заходять на Termini; перевіряйте Trenitalia.
+• Завтра вранці близько 0 і ожеледиця; у п'ятницю дощ і вітер; вихідні сухі, до 14 °C, ранки 0–2 °C.
+
+Джерела: japandays.it, Boxol і Turismo Roma (Japan Days for Christmas 12–13.12 в Atlantico Live, via dell'Oceano Atlantico 271/d, 10:00–19:30, market, майстер-класи традиційних мистецтв, бойові мистецтва, косплей, сімейна програма; денний квиток від 5 € + збір), Romeing (Unique Market Christmas Edition 5–6, 12–13 і 19–20.12, Industrie Fluviali, via del Porto Fluviale 35, сб 11–20, нд 10–19:30, offerta libera, три рівні, змінні учасники, ціанотипія, кінцуґі, тераса з «Le fate ignoranti», метро B Piramide, два паркінги зі знижкою 25%), RomaToday і EVOOTRENDS (11–13.12, Mercato di Campagna Amica Circo Massimo, via di San Teodoro 74, з 9:30, вхід вільний, сьома виставка олії extra virgin), Teatro Olimpico, estateromana і Boxol (Avantgarde 9–13.12, piazza Gentile da Fabriano 17, ср–пт 20:30, сб 16:30 і 20:30, нд 17:30, 25–37 € + передпродаж, музика Boosta наживо, метро A Flaminio + трамвай 2 до piazza Mancini), Casa del Cinema і culture.roma.it (Corti da Mare 9–10.12, Sala Cinecittà, безкоштовно, покази 9.12 з 15:00, 10.12 конференція і Gran Galà, largo Marcello Mastroianni 1, метро A Spagna), Trenitalia і RFI (PDF від 7.12 — роботи на Roma Casilina 9.12.2026–18.01.2027, лінії Roma – Napoli via Formia, Roma – Nettuno, Roma – Latina, Roma – Formia, Roma – Minturno, Roma – Sessa Aurunca, Roma – Villa Literno, Roma – Benevento, +до 5 хв, R 21053 10–11.12 з Tiburtina 05:29, R 21038 9–10.12 до Tiburtina 23:40), Open-Meteo (прогноз для Рима 9–14.12).
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git log --format='%h %ad %s' --date=iso -8 && echo "--- files mtime ---" && ls -l content/extra/2026-12-09* content/channel/2026-12-09* content/it/2026-12-09*
+e2694ca 2026-12-09 09:08:13 +0100 Ранковий випуск 9.12: Incontr'Arti, фінал SanROMA, Musica&Musei (uk+it)
+089c73a 2026-12-08 21:53:22 +0100 Лог вечірнього випуску 8.12
+53fe653 2026-12-08 21:52:21 +0100 Вечірній випуск 9.12: Japan Days, Unique Market, EVOOTRENDS, Avantgarde, Corti da Mare (uk+it)
+678b808 2026-12-08 09:07:38 +0100 Ранковий випуск 8.12: 100 Presepi у Ватикані, ялинка на Popolo, вертеп комунальників, мороз (uk+it)
+793c2fb 2026-12-07 19:34:29 +0100 Вечірній випуск 7.12: Ludus Magnus, Папа на площі Іспанії, безкоштовні концерти, дербі (uk+it)
+289c6ef 2026-12-06 20:24:03 +0100 Вечірній випуск 6.12: GIFTLANDino, Ficus al Massimo, LEGO у Віллі Боргезе, Natale in tour (uk+it)
+61a1aba 2026-12-06 12:31:58 +0100 Ранковий випуск 6.12: Bryan Adams, Giardino Belvedere, Natale Artigiano, OFFI, Rifugi
+1741b06 2026-12-05 19:26:39 +0100 Пост: Рим 6–8 грудня — Sette Sale, Art is Light, безкоштовні ринки, Іммаколата (uk+it)
+--- files mtime ---
+-rw-r--r--@ 1 terkin  staff   1309 Dec  9 09:07 content/channel/2026-12-09-rome-free-theatre-sanroma-museums-post.md
+-rw-r--r--@ 1 terkin  staff   1384 Dec  8 21:52 content/channel/2026-12-09-rome-weekend-japan-unique-avantgarde-post.md
+-rw-r--r--@ 1 terkin  staff  11946 Dec  9 09:06 content/extra/2026-12-09-rome-free-theatre-sanroma-museums.md
+-rw-r--r--@ 1 terkin  staff  14959 Dec  8 21:51 content/extra/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+-rw-r--r--@ 1 terkin  staff   8815 Dec  9 09:07 content/it/2026-12-09-rome-free-theatre-sanroma-museums.md
+-rw-r--r--@ 1 terkin  staff  10600 Dec  8 21:51 content/it/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for q in "Roma+eventi+domani" "Roma+weekend" "Roma+sciopero+trasporti"; do echo "=== $q ==="; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,xml.etree.ElementTree as ET
+d=sys.stdin.read()
+try:
+  r=ET.fromstring(d)
+except Exception as e:
+  print('ERR',e); sys.exit()
+for it in r.iter('item'):
+  t=it.findtext('title'); p=it.findtext('pubDate'); s=it.find('source')
+  print('-',t,'|',p,'|',s.text if s is not None else '')
+" | head -20; done
+=== Roma+eventi+domani ===
+- Cosa fare l'8 dicembre a Roma e dintorni: 17 eventi per la festa dell'Immacolata - RomaToday | Tue, 08 Dec 2026 23:40:33 GMT | RomaToday
+- Sito Istituzionale | Christmas Parade, Roma si unisce per il Bambino Gesù - Roma Capitale | Sun, 22 Nov 2026 08:00:00 GMT | Roma Capitale
+- Weekend a Roma: 25 eventi da non perdere sabato 28 e domenica 29 novembre - RomaToday | Sat, 28 Nov 2026 08:00:00 GMT | RomaToday
+- Roma d'autunno - Manifestazioni in programma dal 9 al 22 ottobre - Oggi Roma | Thu, 08 Oct 2026 14:56:16 GMT | Oggi Roma
+- Tra cortei ed eventi socio-culturali ecco la mobilità per la giornata di oggi - Roma Servizi per la Mobilità | Fri, 02 Oct 2026 08:02:56 GMT | Roma Servizi per la Mobilità
+- Via Roma: inizia una nuova storia - Comune di Torino | Fri, 28 Aug 2026 12:04:49 GMT | Comune di Torino
+- Weekend 25-26-27 settembre: cosa fare a Roma tra storia, cultura e tanti eventi - Roma.Com | Tue, 22 Sep 2026 06:45:04 GMT | Roma.Com
+- Weekend a Roma: 20 eventi da non perdere sabato 21 e domenica 22 novembre - RomaToday | Sat, 21 Nov 2026 08:00:00 GMT | RomaToday
+- Weekend a Roma: 18 eventi da non perdere sabato 10 e domenica 11 ottobre - RomaToday | Sat, 10 Oct 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 18 eventi da non perdere sabato 3 e domenica 4 ottobre - RomaToday | Sat, 03 Oct 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 20 eventi da non perdere sabato 26 e domenica 27 settembre - RomaToday | Sat, 26 Sep 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 13 eventi da non perdere sabato 5 e domenica 6 settembre - RomaToday | Sat, 05 Sep 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 20 eventi da non perdere sabato 12 e domenica 13 settembre - RomaToday | Thu, 10 Sep 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 15 eventi da non perdere sabato 22 e domenica 23 agosto - RomaToday | Sat, 22 Aug 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 15 eventi da non perdere sabato 8 e domenica 9 agosto - RomaToday | Sat, 08 Aug 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 13 eventi da non perdere sabato 1 e domenica 2 agosto - RomaToday | Sat, 01 Aug 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 17 eventi da non perdere sabato 20 e domenica 21 giugno - RomaToday | Sun, 21 Jun 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 14 eventi da non perdere sabato 25 e domenica 26 luglio - RomaToday | Sat, 25 Jul 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 15 eventi da non perdere sabato 4 e domenica 5 luglio - RomaToday | Sat, 04 Jul 2026 07:00:00 GMT | RomaToday
+- Weekend a Roma: 12 eventi da non perdere sabato 11 e domenica 12 luglio - RomaToday | Sat, 11 Jul 2026 07:00:00 GMT | RomaToday
+=== Roma+weekend ===
+- Weekend 11-12-13 dicembre: cosa fare a Roma e dintorni tra il derby, Irama e il Natale all’Auditorium - Roma.Com | Mon, 07 Dec 2026 07:03:24 GMT | Roma.Com
+- Derby Lazio-Roma in chiaro su Dazn - RomaToday | Wed, 09 Dec 2026 14:44:40 GMT | RomaToday
+- Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini - romaweekend.it | Wed, 09 Dec 2026 08:19:00 GMT | romaweekend.it
+- Turismo dei matrimoni, Green Weekend al forum di Roma - TalkCity.it | Wed, 09 Dec 2026 09:15:35 GMT | TalkCity.it
+- Sito Istituzionale | Mobilità e trasporti, weekend 5 e 6 dicembre - Roma Capitale | Sun, 06 Dec 2026 08:00:00 GMT | Roma Capitale
+- Mostre Roma a dicembre 2026, via al nuovo weekend - The Parallel Vision | Wed, 09 Dec 2026 13:10:00 GMT | The Parallel Vision
+- Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio - Il Messaggero | Sun, 06 Dec 2026 08:00:00 GMT | Il Messaggero
+- Weekend di formazione per tecnici di 2° e 3° livello al Centro di Preparazione Olimpica “Giulio Onesti” di Roma - Federscherma | Sun, 06 Dec 2026 08:00:56 GMT | Federscherma
+- Roma, weekend tra musei gratis, Patti Smith e Natale - Italia Informa | Fri, 04 Dec 2026 03:00:00 GMT | Italia Informa
+- Weekend dell'8 dicembre 2026 a Roma: cosa fare in città - Moveo by Telepass | Tue, 08 Dec 2026 07:17:17 GMT | Moveo by Telepass
+- Il weekend da single di Meghan a Roma, tra trattorie, shopping e qualche selfie poco royal - L'Identità | Tue, 08 Dec 2026 11:04:56 GMT | L'Identità
+- Cosa fare l'8 dicembre a Roma e dintorni: 17 eventi per la festa dell'Immacolata - RomaToday | Tue, 08 Dec 2026 23:40:33 GMT | RomaToday
+- Sito Istituzionale | Mobilità e trasporti, weekend 28 e 29 novembre - Roma Capitale | Sun, 29 Nov 2026 08:00:00 GMT | Roma Capitale
+- Weekend 27-28-29 novembre: cosa fare a Roma e dintorni tra Christmas World, i futuristi al MAXXI e i mercatini dei Castelli - Roma.Com | Mon, 23 Nov 2026 16:13:07 GMT | Roma.Com
+- Villaggi di Babbo Natale a Roma 2026: dove portare i bambini - RomaWeekend.it | Sun, 06 Dec 2026 09:21:43 GMT | RomaWeekend.it
+- Weekend a Roma: 25 eventi da non perdere sabato 28 e domenica 29 novembre - RomaToday | Sat, 28 Nov 2026 08:00:00 GMT | RomaToday
+- Weekend 4-5-6 dicembre: cosa fare a Roma e dintorni tra Più libri più liberi, Patti Smith e i musei gratis - Roma.Com | Tue, 01 Dec 2026 09:26:06 GMT | Roma.Com
+- Weekend a Roma: 20 eventi da non perdere sabato 21 e domenica 22 novembre - RomaToday | Sat, 21 Nov 2026 08:00:00 GMT | RomaToday
+- Weekend 20-21-22 novembre: cosa fare a Roma e dintorni tra Roma Arte in Nuvola, Marina Abramović e il jazz a Fossanova - Roma.Com | Tue, 17 Nov 2026 07:37:02 GMT | Roma.Com
+- Amazing Wonders, Flo e il Premio Pallacorda: gli eventi a Roma nel weekend - RomaWeekend.it | Thu, 19 Nov 2026 08:00:00 GMT | RomaWeekend.it
+=== Roma+sciopero+trasporti ===
+- Sciopero trasporti a Roma domani 4 dicembre: bus, metro, Cotral e treni a rischio - RomaToday | Thu, 03 Dec 2026 13:35:00 GMT | RomaToday
+- Sciopero oggi a Roma, chiuse le metro A e C, corse ridotte sulla B. Disagi per bus e treni - la Repubblica | Fri, 04 Dec 2026 07:39:40 GMT | la Repubblica
+- Sciopero generale 4 dicembre 2026: metro Roma a rischio - Metropolitana di Roma | Fri, 04 Dec 2026 08:00:00 GMT | Metropolitana di Roma
+- Sciopero generale del 4 dicembre: a Roma e nel Lazio a rischio bus, metro, treni e aerei - Radio Globo - Solo le Migliori | Fri, 04 Dec 2026 08:00:00 GMT | Radio Globo - Solo le Migliori
+- Sciopero a Roma del 4 dicembre, disagi per i trasporti: chiusa la metro A, rallentata la linea B. Guasto alla Metromare: indagini - Corriere Roma | Fri, 04 Dec 2026 15:26:30 GMT | Corriere Roma
+- Sciopero 4 dicembre 2026, bus-metro caos: fasce di garanzia Roma, Milano, Napoli, Torino, Bologna, Palermo. Stop anche ai treni - Il Messaggero | Fri, 04 Dec 2026 08:00:00 GMT | Il Messaggero
+- Sito Istituzionale | Mobilità e trasporti, weekend 21 e 22 novembre - Roma Capitale | Sun, 22 Nov 2026 08:00:00 GMT | Roma Capitale
+- Nuovo sciopero generale: rischio disagi per trasporti, scuola e sanità - RaiNews | Fri, 04 Dec 2026 06:24:19 GMT | RaiNews
+- Sciopero generale 4 dicembre: treni, autostrade e Atac - UniversiNet Magazine | Fri, 04 Dec 2026 13:19:10 GMT | UniversiNet Magazine
+- Roma, sciopero dei trasporti: a rischio bus, metro e rete notturna Atac. Ecco le fasce garantite - - Quotidiano La Voce | Fri, 04 Dec 2026 06:31:28 GMT | Quotidiano La Voce
+- Sciopero generale oggi a Roma: stop mezzi Atac, treni e aerei. Orari e fasce garantite - Moveo by Telepass | Fri, 04 Dec 2026 05:02:15 GMT | Moveo by Telepass
+- Roma, sciopero dei mezzi: venerdì 4 dicembre metro e bus a rischio. Orari e fasce di garanzia - RomaToday | Fri, 04 Dec 2026 08:00:00 GMT | RomaToday
+- Sciopero generale 4 dicembre, Linea A e linea C della metro chiuse a Roma - Radio Globo - Solo le Migliori | Fri, 04 Dec 2026 08:56:49 GMT | Radio Globo - Solo le Migliori
+- Sito Istituzionale | Venerdì 20 sciopero generale nazionale, TPL a rischio - Roma Capitale | Fri, 13 Nov 2026 08:00:00 GMT | Roma Capitale
+- Sciopero mezzi a Roma oggi 4 dicembre: bus, metro, Cotral e treni a rischio. I dettagli - RomaToday | Thu, 03 Dec 2026 13:39:45 GMT | RomaToday
+- Nuovo venerdì a rischio disagi a Roma: il 4 dicembre sarà sciopero generale - RomaToday | Thu, 26 Nov 2026 08:00:00 GMT | RomaToday
+- Sciopero dei mezzi, Roma verso la paralisi. Oggi, venerdì 20 novembre, a rischio metro, bus, tram e treni per 24 ore - RomaToday | Fri, 20 Nov 2026 08:00:00 GMT | RomaToday
+- Sciopero dei trasporti a Roma, venerdì tram, bus e metro a rischio per 24 ore. I servizi a rischio e le fasce di garanzia - RomaToday | Mon, 16 Nov 2026 08:00:00 GMT | RomaToday
+- Sciopero generale 4 dicembre, dai treni a metro e aerei: orari e fasce di garanzia da Milano a Roma e Napoli - Virgilio | Fri, 04 Dec 2026 06:37:00 GMT | Virgilio
+- Sciopero generale 20 novembre 2026: metro Roma a rischio - Metropolitana di Roma | Fri, 20 Nov 2026 08:00:00 GMT | Metropolitana di Roma
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+items=d if isinstance(d,list) else d.get('items',d)
+print(type(items), len(items))
+for it in items[:40]:
+    print('-',it.get('source'),'|',it.get('published','')[:25],'|',it.get('title'))
+    print('  ',it.get('link',''))
+"
+<class 'list'> 40
+- Il Messaggero Roma | mer, 09 dic 2026 18:01:23 | «Il Mistero dei Numeri» al Teatro Vittoria di Roma con Piergiorgio Odifreddi ed Elio Crifò
+   https://www.ilmessaggero.it/roma/centro_storico/mistero_dei_numeri_teatro_vittoria_roma_piergiorgio_odifreddi_elio_crifo-9941083.html
+- Il Messaggero Roma | mer, 09 dic 2026 17:53:22 | Roma, uomo trovato morto sul cavalcavia del Ponte Delle Valli: è giallo sulle cause del decesso
+   https://www.ilmessaggero.it/roma/montesacro/roma_uomo_trovato_morto_cavalcavia_ponte_delle_valli_chi_e_cosa_e_successo-9941068.html
+- Il Messaggero Roma | mer, 09 dic 2026 16:50:37 | Presepi, laboratori e teatro con "Roma racconta il Natale ai bambini": le famiglie alla scoperta delle tradizioni storiche della Capitale
+   https://www.ilmessaggero.it/roma/centro_storico/presepi_laboratori_teatro_roma_racconta_natale_ai_bambini_le_famiglie_piu_piccoli_scoperta_delle_tradizioni_storiche_capitale-9940997.html
+- Il Messaggero Roma | mer, 09 dic 2026 16:15:49 | Roma, due turiste derubate al Gianicolo mentre scattano delle foto: sparite le borse, un iPhone e 350 euro
+   https://www.ilmessaggero.it/roma/centro_storico/turiste_derubate_gianicolo_foto_borse_350_euro_iphone-9940894.html
+- Il Messaggero Roma | mer, 09 dic 2026 15:43:58 | Torna a Roma ?Ritmi del Cuore?: lunedì 14 dicembre all'Università La Sapienza il concerto di beneficenza
+   https://www.ilmessaggero.it/roma/eventi/ritmi_del_cuore_evento_roma_sapienza-9940926.html
+- Il Fatto Quotidiano | 2026-12-09T18:10:03+00:00 | Next Gen Atp Finals, esordio a Reggio Calabria in un palazzetto deserto. Becker: “Questo sì che è uno stadio vuoto”
+   https://www.ilfattoquotidiano.it/2026/12/09/next-gen-atp-finals-reggio-calabria-spalti-vuoti-notizie/8597311/
+- Il Fatto Quotidiano | 2026-12-09T17:36:34+00:00 | “Si sono presentati con 12 ragazze”, Palmer e Rogers cacciati da un hotel a Londra: il caos alle 5 del mattino
+   https://www.ilfattoquotidiano.it/2026/12/09/palmer-rogers-hotel-londra-dodici-ragazze/8597612/
+- Il Fatto Quotidiano | 2026-12-09T17:34:48+00:00 | Tre lune attorno a un super-Giove nella Nebulosa di Orione: la possibile scoperta del telescopio James Webb
+   https://www.ilfattoquotidiano.it/2026/12/09/esolune-james-webb-nebulosa-orione-notizie/8597478/
+- AGI | 2026-12-09T17:27:25+00:00 | La frana di Niscemi continua a muoversi ma il centro è stabile
+   https://www.agi.it/cronaca/news/2026-12-09/frana-niscemi-monitoraggio-centro-40363486/
+- ANSA Lazio | 2026-12-09T17:22:10+00:00 | "Allenarsi alla legalità", lo sport come palestra di educazione civile
+   https://www.ansa.it/lazio/notizie/2026/12/09/allenarsi-alla-legalita-lo-sport-come-palestra-di-educazione-civile_324cc309-c224-46d7-a57b-5f72fdf27914.html
+- Adnkronos | 2026-12-09T17:17:08+00:00 | Tre proposte all'Europa su Ets marittimo, Latrofa: "Meno ideologia e più pragmatismo"
+   https://www.adnkronos.com/economia/tre-proposte-alleuropa-su-ets-marittimo-latrofa-meno-ideologia-e-piu-pragmatismo_2cOTHhoKX3XzkdEzHVKTty
+- Adnkronos | 2026-12-09T17:14:00+00:00 | Champions League, Betis Siviglia-Como 0-0 - Diretta
+   https://www.adnkronos.com/sport/diretta-betis-siviglia-como-oggi-champions-league-risultato-live_1SpIBtrBiCLGf667jSRepC
+- Adnkronos | 2026-12-09T17:08:00+00:00 | Manovra 2027, mozione unitaria delle opposizioni in Senato contro il condono: "Faremo una sorpresa di Natale"
+   https://www.adnkronos.com/politica/manovra-2027-condono-mozione-unitaria-opposizioni_4uj7C4ErLXvS1GrlPQ6HCQ
+- Adnkronos | 2026-12-09T17:00:00+00:00 | Lazio, l'urlo per Floriani-Mussolini finisce sul New York Times: "Ricorda un passato oscuro"
+   https://www.adnkronos.com/sport/lazio-urlo-floriani-mussolini-new-york-times_29f15qE2WSeAgH62tqB6te
+- Il Fatto Quotidiano | 2026-12-09T16:57:52+00:00 | Marelli chiude Venaria Reale dove produceva i proiettori del Ducato. Ora Stellantis li comprerà in Romania
+   https://www.ilfattoquotidiano.it/2026/12/09/marelli-venaria-reale-chiusura-ducato-stellantis-fari-elba-romania-notizie/8597531/
+- Adnkronos | 2026-12-09T16:45:48+00:00 | Ancona, ragazze aggrediscono 17enne e le strappano l'hijab. L'assessore all'integrazione: "Bullismo, non discriminazione"
+   https://www.adnkronos.com/cronaca/ancona-17enne-aggredita-hijab_3RdbMsXTX9FCJXv9Ugd4cd
+- Il Tempo | 2026-12-09T16:42:52+00:00 | Terzo Settore e sostenibilità, al via il Corso Executive Luiss-UniCredit
+   https://www.iltempo.it/news/italpress/terzo-settore-e-sostenibilita-al-via-il-corso-executive-luiss-unicredit/
+- Corriere Roma | 2026-12-09T16:38:45+00:00 | «Raffaella Carrà-The show must go on», a Roma il grande concerto olografico
+   https://roma.corriere.it/notizie/cultura-e-spettacoli/26_dicembre_09/raffaella-carra-the-show-must-go-on-a-roma-il-grande-concerto-olografico-eedf259d-79d2-49ab-86fc-94c98a687xlk.shtml
+- Il Fatto Quotidiano | 2026-12-09T16:34:30+00:00 | “Ci avrete sempre vicini”: Mattarella incontra al Quirinale i ragazzi sopravvissuti alla strage di Crans Montana
+   https://www.ilfattoquotidiano.it/2026/12/09/strage-crans-montana-mattarella-sopravvissuti-notizie/8597529/
+- AGI | 2026-12-09T16:29:48+00:00 | Milano, 16enne accoltellato a morte in strada. In casa aveva un etto di hashish e 1.000 eu...
+   https://www.agi.it/cronaca/news/2026-12-09/accoltellato-16-anni-milano-40356191/
+- Corriere Roma | 2026-12-09T16:19:21+00:00 | Calcio e fatture false, oltre a Galliani indagato anche Mauro Baldissoni, ad del Monza e ex vice presidente della Roma
+   https://roma.corriere.it/notizie/cronaca/26_dicembre_09/calcio-e-fatture-false-oltre-a-galliani-indagato-anche-mauro-baldissoni-ad-del-monza-e-ex-vice-presidente-della-roma-b69a43de-86bc-411e-be5d-c2f28717cxlk.shtml
+- ANSA Lazio | 2026-12-09T16:12:04+00:00 | 'Raffaella Carrà-The show must go on', a Roma il grande concerto olografico
+   https://www.ansa.it/lazio/notizie/2026/12/09/raffaella-carra-the-show-must-go-on-a-roma-il-grande-concerto-olografico_0c082a68-51ac-4787-a5d7-27aa5d5c4c7a.html
+- Il Sole 24 Ore | 2026-12-09T16:03:00+00:00 | Carbosulcis, per la miniera in dismissione datacenter, rinnovabili e investimenti da 1,49 miliardi
+   https://www.ilsole24ore.com/art/carbosulcis-la-miniera-dismissione-datacenter-rinnovabili-e-investimenti-149-miliardi-AJxeEugC
+- Il Tempo | 2026-12-09T15:51:54+00:00 | Spazio, la prima casa sulla Luna sarà italiana. Urso: “Verrà costruita a Torino”
+   https://www.iltempo.it/news/attualita/spazio-la-prima-casa-sulla-luna-sara-italiana-urso-verra-costruita-a-torino/
+- Il Tempo | 2026-12-09T15:47:58+00:00 | Pietrantonio (Unrae) “La priorità è il rinnovo del parco circolante”
+   https://www.iltempo.it/news/italpress/pietrantonio-unrae-la-priorita-e-il-rinnovo-del-parco-circolante/
+- Il Tempo | 2026-12-09T15:21:05+00:00 | Comunicato Stampa: Fuori regola, il dark romance di Rita Migliaccio tra polo, potere e segreti
+   https://www.iltempo.it/news/press-release/comunicato-stampa-fuori-regola-il-dark-romance-di-rita-migliaccio-tra-polo-potere-e-segreti/
+- ANSA Lazio | 2026-12-09T15:01:24+00:00 | Pro Vita, annullata multa del Campidoglio su manifesto contro utero in affitto
+   https://www.ansa.it/lazio/notizie/2026/12/09/pro-vita-annullata-multa-del-campidoglio-su-manifesto-contro-utero-in-affitto_b31cd75f-930c-4c8a-9203-410f1ca864bd.html
+- ANSA Lazio | 2026-12-09T15:01:10+00:00 | Ucciso a colpi di forbici a Roma, fermato in Svizzera il presunto killer
+   https://www.ansa.it/lazio/notizie/2026/12/09/ucciso-a-colpi-di-forbici-a-roma-fermato-in-svizzera-il-presunto-killer_4fa1d5aa-41be-4c6b-a6be-132c1da8fded.html
+- ANSA Lazio | 2026-12-09T14:44:00+00:00 | Dal profondo blu ai fiumi in secca, a Roma L'acqua che ci unisce
+   https://www.ansa.it/lazio/notizie/2026/12/09/dal-profondo-blu-ai-fiumi-in-secca-a-roma-lacqua-che-ci-unisce_345694fe-7286-4b95-9411-031497b32e92.html
+- Corriere Roma | 2026-12-09T14:39:54+00:00 | Festive Season al Sofitel Roma Villa Borghese: l'eleganza dell'art de vivre francese incontra il Natale nella Capitale
+   https://roma.corriere.it/notizie/tempo-libero/26_dicembre_09/festive-season-al-sofitel-roma-villa-borghese-l-eleganza-dell-art-de-vivre-francese-incontra-il-natale-nella-capitale-7bd9a3ac-e400-4e61-8f29-56f4f28e3xlk.shtml
+- Corriere Roma | 2026-12-09T14:38:24+00:00 | Zerocalcare torna a «Più libri più liberi»: «Si può perdere una battaglia, ma la partita rimane aperta»
+   https://video.corriere.it/roma/zerocalcare-torna-a-piu-libri-piu-liberi-si-puo-perdere-una-battaglia-ma-la-partita-rimane-aperta/95248fb0-f2de-4479-bbe4-4d6531689xlk
+- Il Sole 24 Ore | 2026-12-09T14:37:12+00:00 | Minacce alle imprese ed elezioni in arrivo: il governo rilancia le difese cyber
+   https://www.ilsole24ore.com/art/minacce-imprese-ed-elezioni-arrivo-governo-rilancia-difese-cyber-AJrBeyfC
+- Corriere Roma | 2026-12-09T14:21:12+00:00 | Omicidio a Torpignattara, preso il killer con le forbici: si nascondeva in un centro d'accoglienza in Svizzera
+   https://roma.corriere.it/notizie/cronaca/26_dicembre_09/omicidio-a-torpignattara-preso-il-killer-con-le-forbici-si-nascondeva-in-un-centro-d-accoglienza-in-svizzera-cf12b180-9f5e-49c0-b614-4bdbb91ccxlk.shtml
+- Il Sole 24 Ore | 2026-12-09T13:26:00+00:00 | La forza gentile dell’educazione. Università, intelligenza artificiale, generazioni, bene comune
+   https://www.ilsole24ore.com/art/la-forza-gentile-dell-educazione-universita-intelligenza-artificiale-generazioni-bene-comune-AJbKocgC
+- Il Tempo | 2026-12-09T12:53:03+00:00 | Lazio, Gattuso si gioca tutto
+   https://www.iltempo.it/news/sport/gattuso-si-gioca-tutto/
+- Il Sole 24 Ore | 2026-12-09T10:57:18+00:00 | Fisco, dall’ecobonus alle tasse ridotte: al via la super banca dati delle risposte
+   https://www.ilsole24ore.com/art/fisco-dall-ecobonus-tasse-ridotte-via-super-banca-dati-risposte-AJrhKhfC
+- Il Sole 24 Ore | 2026-12-09T09:51:00+00:00 | Casa in affitto, nelle grandi città se ne va in media il 51% dello stipendio
+   https://www.ilsole24ore.com/art/l-affitto-una-casa-citta-rischia-assorbire-oltre-meta-stipendio-AJc9bXgC
+- AGI | 2026-12-08T19:16:44+00:00 | Natale a Roma, acceso l'albero in piazza del Popolo. Due km di luminarie fino a piazza Ven...
+   https://www.agi.it/cronaca/news/2026-12-08/natale-roma-albero-40352170/
+- AGI | 2026-12-08T13:36:45+00:00 | Napoli: la villa romana nascosta nel complesso di Santa Chiara
+   https://www.agi.it/cronaca/news/2026-12-08/napoli-santa-chiara-villa-romana-40348138/
+- AGI | 2026-12-07T19:27:28+00:00 | Rapina finisce in tragedia nel Napoletano, 61enne ucciso con due colpi al petto
+   https://www.agi.it/cronaca/news/2026-12-07/rapina-napoli-ucciso-61enne-40340524/
+[0m✗ [0mWebFetch https://www.roma.com/weekend-11-12-13-dicembre-cosa-fare-a-roma-e-dintorni-tra-il-derby-irama-e-il-natale-allauditorium/ failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.roma.com/weekend-11-12-13-dicembre-cosa-fare-a-roma-e-dintorni-tra-il-derby-irama-e-il-natale-allauditorium/)
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.ilmessaggero.it/roma/centro_storico/mistero_dei_numeri_teatro_vittoria_roma_piergiorgio_odifreddi_elio_crifo-9941083.html 
+[0m% [0mWebFetch https://roma.corriere.it/notizie/cultura-e-spettacoli/26_dicembre_09/raffaella-carra-the-show-must-go-on-a-roma-il-grande-concerto-olografico-eedf259d-79d2-49ab-86fc-94c98a687xlk.shtml 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s "https://news.google.com/rss/search?q=Roma+12+13+dicembre+eventi+gratis&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:25]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+" ; echo "=== mobilita ==="; curl -s "https://news.google.com/rss/search?q=Roma+mobilita+weekend+12+13+dicembre+2026&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:15]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+"
+- Lazio-Roma e Milan-Como in streaming gratis: su DAZN due big match di Serie A in chiaro | DAZN News Italia - DAZN | Wed, 09 Dec 2026 14:25:12 GMT
+- Derby Lazio-Roma in chiaro su Dazn - RomaToday | Wed, 09 Dec 2026 14:44:40 GMT
+- Cosa fare gratis a Roma questa settimana - Sulle Strade del Mondo | Mon, 07 Dec 2026 08:00:00 GMT
+- Natale 2026 a Roma, cosa fare fino alla Befana: mercatini, villaggi incantati, concerti gratis e spettacoli di luce - Il Messaggero | Mon, 07 Dec 2026 19:14:00 GMT
+- Melendugno accende le feste con “Dolce Natale”: tre giorni di eventi il 7, 8 e 13 dicembre - LeccePrima | Sun, 06 Dec 2026 10:50:00 GMT
+- Dicembre 2026 a Roma: scopri e vivi Roma dal 1° al 31 dicembre 2026 - Turismo Roma | Fri, 27 Nov 2026 14:29:07 GMT
+- Cosa fare con i bambini a Roma nei weekend di dicembre 2026 e a Natale - RomaWeekend.it | Sun, 29 Nov 2026 18:05:18 GMT
+- Cosa fare gratis a Roma 30 novembre-6 dicembre, musei e teatro - Vivere Roma | Mon, 30 Nov 2026 08:00:00 GMT
+- Il truck di Natale Lego arriva a Roma: due giorni di giochi e costruzioni a Villa Borghese - RomaToday | Fri, 04 Dec 2026 10:16:00 GMT
+- Arriva a Genova il camion Lego a due piani con giochi gratis per tutti - GenovaToday | Sun, 29 Nov 2026 08:00:00 GMT
+- Il camion gigante della LEGO® arriva a Roma per un intero weekend di giochi e sorprese - Roma Pop | Mon, 16 Nov 2026 17:14:37 GMT
+- Weekend 11-12-13 settembre: cosa fare a Roma tra Jovanotti, Björk, Vinòforum e il vino di Nemi - Roma.Com | Mon, 07 Sep 2026 08:15:58 GMT
+- Cosa fare (anche gratis) a Bologna nel weekend 11-13 dicembre e a dicembre 2026 - BolognaWeekend.it | Thu, 26 Nov 2026 05:56:28 GMT
+- Cosa fare (anche gratis) a Firenze nel weekend 11-13 dicembre e a dicembre 2026 - FirenzeWeekend.it | Thu, 26 Nov 2026 05:56:22 GMT
+- Cosa fare a Roma (anche gratis) venerdì 4, sabato 5 e domenica 6 dicembre? Dai musei gratuiti al bazaar per sognatori a Testaccio - Il Messaggero | Fri, 04 Dec 2026 07:28:05 GMT
+- Weekend a Roma: 20 eventi da non perdere sabato 21 e domenica 22 novembre - RomaToday | Sat, 21 Nov 2026 08:00:00 GMT
+- Cosa fare a Roma questo weekend con i bambini 12-13 dicembre - Viaggiapiccoli | Wed, 11 Mar 2026 06:03:09 GMT
+- Cosa fare a Roma(anche gratis) venerdì 16, sabato 17 e domenica 18 ottobre: Carbonara Festival, Bonfire Market, il Teatro va al mercato... - Il Messaggero | Fri, 16 Oct 2026 07:00:00 GMT
+- Dicembre 2025 a Roma: scopri e vivi Roma dal 1° al 31 dicembre 2025 - Turismo Roma | Wed, 31 Dec 2025 08:00:00 GMT
+- Weekend a Roma: 18 eventi da non perdere sabato 13 e domenica 14 dicembre - RomaToday | Sat, 13 Dec 2025 08:00:00 GMT
+- Sito Istituzionale | Festività natalizie a Roma: eventi e iniziative - Roma Capitale | Fri, 12 Dec 2025 08:00:00 GMT
+- Novembre 2026 a Roma: scopri e vivi Roma dal 1° al 30 novembre 2026 - Turismo Roma | Mon, 30 Nov 2026 08:00:00 GMT
+- Weekend 13 e 14 dicembre 2025: cosa fare con i bambini 3+ a Roma e dintorni - Roma 03 | Sun, 14 Dec 2025 08:00:00 GMT
+- Weekend e Ponte dell'Immacolata a Roma: 16 eventi da non perdere dal 6 all'8 dicembre - RomaToday | Mon, 08 Dec 2025 08:00:00 GMT
+- Natale a Roma: tutti gli eventi del 7 e 8 dicembre - Roma.Com | Sun, 07 Dec 2025 08:00:00 GMT
+=== mobilita ===
+- Sito Istituzionale | Mobilità e trasporti, weekend 5 e 6 dicembre - Roma Capitale | Sun, 06 Dec 2026 08:00:00 GMT
+- Le strade chiuse a Roma sabato 5 e domenica 6 dicembre 2026 - RomaToday | Sun, 06 Dec 2026 15:20:26 GMT
+- Apre la Pagoda Teresa Sarti Strada in piazza Gramsci: tre giorni di porte aperte dall’11 al 13 dicembre - Milano Weekend | Wed, 09 Dec 2026 07:54:48 GMT
+- Maratona di Roma: terminata la manifestazione, riaperte le strade - Roma Servizi per la Mobilità | Mon, 09 Mar 2026 11:42:06 GMT
+- Jovanotti a Roma: strade chiuse e bus deviati per il concerto al Circo Massimo - RomaToday | Wed, 09 Sep 2026 07:00:00 GMT
+- Dal 6 dicembre al via il piano mobilità per le festività natalizie - Roma Servizi per la Mobilità | Wed, 03 Dec 2025 08:00:00 GMT
+- Stop alla circolazione dei treni per lavori sulla Roma- Firenze nel weekend - ANSA | Thu, 09 Apr 2026 07:00:00 GMT
+- Sciopero treni 11 aprile 2026: orari, treni garantiti e info - Quotidiano Motori | Fri, 03 Apr 2026 07:00:00 GMT
+- Settimana della mobilità a Roma: oltre 100 iniziative in città - RomaToday | Sat, 12 Sep 2026 07:00:00 GMT
+- Roma, trasporti festività natalizie 2025–2026: linee gratuite, potenziamenti e abbonamento speciale - Metropolitana di Roma | Thu, 04 Dec 2025 08:00:00 GMT
+- Le strade chiuse a Roma sabato 16 e domenica 17 maggio 2026 - RomaToday | Sun, 17 May 2026 07:00:00 GMT
+- Festa della Liberazione: gli eventi, il meteo, i trasporti. La guida completa per il 25 aprile a Roma - RomaToday | Sat, 25 Apr 2026 07:00:00 GMT
+- Le strade chiuse a Roma sabato 7 e domenica 8 marzo 2026 - RomaToday | Sun, 08 Mar 2026 08:00:00 GMT
+- Carta d'identità a Roma: open day sabato 13 e domenica 14 giugno 2026 - RomaToday | Sun, 14 Jun 2026 07:00:00 GMT
+- Le strade chiuse a Roma sabato 13 e domenica 14 dicembre 2025 - RomaToday | Sun, 14 Dec 2025 08:00:00 GMT
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+urls=[
+ "https://www.ilmessaggero.it/roma/centro_storico/presepi_laboratori_teatro_roma_racconta_natale_ai_bambini_le_famiglie_piu_piccoli_scoperta_delle_tradizioni_storiche_capitale-9940997.html",
+ "https://www.ansa.it/lazio/notizie/2026/12/09/dal-profondo-blu-ai-fiumi-in-secca-a-roma-lacqua-che-ci-unisce_345694fe-7286-4b95-9411-031497b32e92.html",
+]
+for u in urls:
+    try:
+        req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+        h=urllib.request.urlopen(req,timeout=25).read().decode('utf-8','ignore')
+        t=re.sub(r'<script[\s\S]*?</script>','',h)
+        t=re.sub(r'<style[\s\S]*?</style>','',t)
+        t=re.sub(r'<[^>]+>','\n',t)
+        t=re.sub(r'\n{2,}','\n',t)
+        # find body-ish part
+        i=t.find('Minuti di Lettura')
+        if i<0: i=t.find('Il Mistero') 
+        print("=====",u)
+        print(t[max(0,i-6000):i+3000][:6000])
+    except Exception as e:
+        print(u,"ERR",e)
+EOF
+===== https://www.ilmessaggero.it/roma/centro_storico/presepi_laboratori_teatro_roma_racconta_natale_ai_bambini_le_famiglie_piu_piccoli_scoperta_delle_tradizioni_storiche_capitale-9940997.html
+      
+            
+        
+ 
+        
+
+
+    
+
+                    
+
+                
+ Più popolari
+
+                
+    
+
+                    
+
+                
+Garlasco
+
+            
+
+                    
+
+                
+Covid
+
+            
+
+                    
+
+                
+Riccardo Argint
+
+            
+
+                    
+
+                
+Estrazioni Lotto
+
+            
+
+                    
+
+                
+Meteo
+
+            
+
+                    
+
+                
+Viaggi
+
+            
+
+            
+
+            
+
+                    
+
+                                    
+IN EVIDENZA
+
+                
+
+                
+
+                    
+Archivio Storico
+Newsletter
+Le Mie Notizie
+Le Lezioni
+Storia
+Letteratura
+Filosofia
+Arte
+Scienze e matematica
+Diritto ed Economia
+Educazione Civica
+Autori
+                
+
+            
+
+                    
+
+                                    
+SEZIONI
+
+                
+
+                
+
+                    
+Persone
+Italia
+Mondo
+Economia
+News
+Moltoeconomia
+Numeri Veri
+Welfare
+Risparmio
+Politica
+Salute
+Focus
+Moltosalute
+Medicina
+Bambini e Adolescenza
+Benessere e fitness
+Prevenzione
+Alimentazione
+Storie
+Schede
+Sport
+Calcio
+News
+Serie A
+Serie B
+Europa League
+Champions League
+Europei
+Mondiali
+Mercato
+SS Lazio
+AS Roma
+Olimpiadi
+Nazionali
+Formula 1
+Moto
+Tennis
+Rugby
+Ciclismo
+Basket
+Altri Sport
+Statistiche
+Spettacoli
+Cinema
+cultura
+Serietv
+Musica
+Eventi
+Giorno & notte
+Ambiente
+Donna
+Moltodonna
+Mind the gap
+Vaticano
+Motori
+Costruttori
+News
+Anteprime
+Prove
+Speciali
+Motorsport
+Dueruote
+Economia
+Sicurezza
+Ecologia
+Eventi
+Normative
+Interviste
+Storiche
+Sharing
+Pneumatici
+Commerciali
+Nautica
+Video
+Foto
+Gossip
+Blog
+Social
+Animali
+Alimentazione
+Televisione
+Libri
+Scienza
+Tecnologia
+Moltofuturo
+PC
+Scuola
+Moda
+Sfilate
+Tendenze
+News
+Casa
+Viaggi
+Italia
+Mondo
+Speciali
+Weekend
+News
+Ultimissime
+Partner
+Teatri
+Videogames
+Europa
+                
+
+            
+
+                    
+
+                                    
+EDIZIONI LOCALI
+
+                
+
+                
+
+                    
+Roma
+Metropoli
+Politica
+Eventi
+Spettacoli
+Senza rete
+Roma segreta
+Viterbo
+Rieti
+Latina
+Frosinone
+Abruzzo
+Marche
+Umbria
+                
+
+            
+
+                    
+
+                                    
+MULTIMEDIA
+
+                
+
+                
+
+                    
+Video
+Cronaca
+Politica
+Mondo
+Roma
+Vaticano
+Sport
+Società
+Gossip
+Tech
+Spettacoli
+Cultura
+Motori
+Salute
+Viaggi
+Moda
+Mind the gap
+Animali
+In vista
+Adnkronos
+Webinar
+Podcast
+Prima Pagina
+Molto
+L'interrogazione di Alvaro Moretti
+Decoder
+Dicono di te
+Foto
+Roma
+Italia
+Mondo
+Spettacoli
+Cultura
+Persone
+Sport
+Moda
+Mind the gap
+Salute
+Viaggi
+Tecnologia
+Gossip
+Motori
+                
+
+            
+
+                    
+
+                                    
+SERVIZI
+
+                
+
+                
+
+                    
+Meteo
+Oroscopo
+Sondaggi
+Abbonamento
+Necrologie
+Legalmente
+Guidalloshopping
+Giochi
+                
+
+            
+
+                    
+
+                                    
+NETWORK
+
+                
+
+                
+
+                    
+Il Mattino
+Corriere Adriatico
+Il Gazzettino
+Quotidiano di Puglia
+Leggo
+Caltagirone editore
+PIEMME
+Rome & Vatican Card
+Venice Visit Pass
+                
+
+            
+
+            
+
+    
+
+    
+
+        
+
+            
+ Centro storico
+        
+
+         
+    
+
+
+    
+
+ 
+ 
+        
+
+                
+
+                                
+
+                    
+
+                        
+
+                            
+
+                            
+MAPPA
+ARGOMENTI
+METROPOLI
+POLITICA
+EVENTI
+SPETTACOLI
+SENZA RETE
+ROMA SEGRETA
+CENTRO STORICO
+MONTI
+NAVONA
+TESTACCIO
+PANTHEON
+PRATI
+TREVI
+FLAMINIO
+FLAMINIO
+NOMENTANO
+PARIOLI
+SALARIO
+TRIESTE
+EUR
+EUR
+CECCHIGNOLA
+COLOMBO
+LAURENTINA
+MOSTACCIANO
+GARBATELLA
+GARBATELLA
+OSTIENSE
+SAN PAOLO
+TOR MARANCIA
+MONTEVERDE
+MONTEVERDE
+BRAVETTA
+COLLI PORTUENSI
+GIANICOLENSE
+PISANA
+MONTESACRO
+MONTESACRO
+CASTEL GIUBILEO
+CONCA D'ORO
+FIDENE
+TALENTI
+SETTEBAGNI
+TIBURTINO
+TIBURTINO
+PIETRALATA
+REBIBBIA
+SAN BASILIO
+SETTECAMINI
+OSTIA
+OSTIA
+ACILIA
+AXA
+CASAL PALOCCO
+INFERNETTO
+TUTTE LE ZONE
+                        
+
+                    
+
+                
+
+                                
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                        
+
+                                            
+
+                                                
+
+                                            
+
+                                        
+
+                                    
+
+                                
+
+                                
+
+    
+
+                    
+
+
+
+            
+
+                    
+Centro storico
+
+            
+
+            
+
+                                
+Presepi, laboratori e teatro con &quot;Roma racconta il Natale ai...
+
+                            
+
+                        
+
+                        
+
+                            
+NATALE
+   
+                        
+
+                    
+
+
+                    
+                
+
+        
+
+        
+  
+    
+
+        
+
+            
+        
+
+    
+            
+
+                
+
+                    
+ -->
+
+    
+
+            
+                            
+Presepi, laboratori e teatro con &quot;Roma racconta il Natale ai bambini&quot;: le famiglie alla scoperta delle tradizioni storiche della Capitale
+
+            
+Dal 12 al 20 dicembre 2026 il progetto presentato dall'associazione culturale Deneb ETs, in collaborazione con ILove Rome e sostenuto dalla Regione Lazio
+
+        
+            
+
+
+ -->                    
+
+                        
+
+    
+
+            
+
+            
+
+        
+
+    
+        
+            
+
+            
+
+                                    
+
+                        
+di Alessia Perreca
+                    
+
+                    
+4 
+===== https://www.ansa.it/lazio/notizie/2026/12/09/dal-profondo-blu-ai-fiumi-in-secca-a-roma-lacqua-che-ci-unisce_345694fe-7286-4b95-9411-031497b32e92.html
+
+    
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+            
+            
+                
+                
+            
+        
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                    
+                
+            
+        
+        
+        
+        
+        
+            
+            
+                
+Dal profondo blu ai fiumi in secca, a Roma L'acqua che ci unisce - Notizie - Ansa.it
+CLOSE_CSS_PRELOAD_ALL-->
+CLOSE_JS_PRELOAD_ALL-->
+CLOSE_CSS_ALL-->
+    
+    
+    
+    
+    
+    
+    
+    
+-->
+-->
+            
+        
+        
+        
+        
+            
+            
+            
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    
+    
+        
+Salta al contenuto principale
+        
+                  
+      
+            
+      
+        
+          
+          
+            
+Se hai scelto di non accettare i cookie di  profilazione e tracciamento, puoi aderire all&rsquo;abbonamento "Consentless" a un  costo molto accessibile, oppure scegliere un altro abbonamento per accedere ad ANSA.it.
+            
+Ti invitiamo a leggere le 
+Condizioni  Generali di Servizio
+, la 
+Cookie Policy
+ e l'
+Informativa Privacy
+. 
+          
+          
+            
+              
+                
+Accesso Consentless
+              
+-->
+              
+ 
+                  
+ABBONAMENTO CONSENTLESS
+ 
+              
+                  
+Puoi leggere tutti i titoli di ANSA.it
+ e 10  contenuti ogni 30 giorni
+a &euro;16,99/anno
+                
+ 
+                    
+Servizio  equivalente a quello accessibile prestando il consenso ai cookie di profilazione pubblicitaria e tracciamento
+                    
+Durata annuale (senza rinnovo automatico)
+                    
+Un pop-up ti  avvertir&agrave; che hai raggiunto i contenuti consentiti in 30 giorni (potrai  continuare a vedere tutti i titoli del sito, ma per aprire altri contenuti  dovrai attendere il successivo periodo di 30 giorni)
+                    
+Pubblicit&agrave; presente ma non profilata o gestibile mediante il pannello delle preferenze
+                    
+Iscrizione alle Newsletter tematiche curate dalle redazioni ANSA.
+                 
+              
+            
+            
+              
+ 
+ALTRI ABBONAMENTI
+ 
+                
+              
+                
+Per accedere senza limiti a tutti i contenuti di ANSA.it
+                
+Scegli il piano di  abbonamento pi&ugrave; adatto alle tue esigenze.
+              
+            
+            
+          
+          
+            
+Se hai cambiato idea e
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+def get(u):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'})
+    h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+    t=re.sub(r'<script[\s\S]*?</script>',' ',h)
+    t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+    t=re.sub(r'<[^>]+>','\n',t)
+    t=re.sub(r'&nbsp;',' ',t); t=re.sub(r'&#39;',"'",t); t=re.sub(r'&quot;','"',t); t=re.sub(r'&amp;','&',t)
+    lines=[l.strip() for l in t.split('\n')]
+    lines=[l for l in lines if len(l)>60]
+    return '\n'.join(lines)
+for u in ["https://www.ilmessaggero.it/roma/centro_storico/presepi_laboratori_teatro_roma_racconta_natale_ai_bambini_le_famiglie_piu_piccoli_scoperta_delle_tradizioni_storiche_capitale-9940997.html"]:
+    print("=====",u)
+    try: print(get(u)[:5000])
+    except Exception as e: print("ERR",e)
+EOF
+===== https://www.ilmessaggero.it/roma/centro_storico/presepi_laboratori_teatro_roma_racconta_natale_ai_bambini_le_famiglie_piu_piccoli_scoperta_delle_tradizioni_storiche_capitale-9940997.html
+Presepi, laboratori e teatro con Roma racconta il Natale ai bambini: le famiglie alla scoperta delle tradizioni storiche della Capitale
+Presepi, laboratori e teatro con "Roma racconta il Natale ai...
+Presepi, laboratori e teatro con "Roma racconta il Natale ai bambini": le famiglie alla scoperta delle tradizioni storiche della Capitale
+Dal 12 al 20 dicembre 2026 il progetto presentato dall'associazione culturale Deneb ETs, in collaborazione con ILove Rome e sostenuto dalla Regione Lazio
+Le feste natalizie diventano l&rsquo;occasione per riscoprire storie e tradizioni che appartengono a Roma. Un viaggio nella cultura popolare, pensato soprattutto per i bambini, prender&agrave; vita dal 12 al 20 dicembre 2026 nel cuore della Capitale, dove il passato incontrer&agrave; la magia del Natale. Si chiama &ldquo;Roma racconta il Natale ai bambini&rdquo; ed &egrave; il progetto presentato dall&rsquo;Associazione culturale Deneb Est, in collaborazione con ILove Rome e sostenuto dalla Regione Lazio (tramite l&rsquo;Avviso pubblico per progetti operativi di promozione turistica per il Natale 2026, DGR 850/2026, istanza n. 24574). Per una settimana le famiglie saranno immerse in un tour completamente gratuito tra laboratori, passeggiate accompagnate del suono della zampogna,  la possibilit&agrave; di poter ammirare lo storico presepe &ldquo;Nativit&agrave;&rdquo; - realizzato da Leonardo Trotta de l&rsquo;Associazione Italiana Amici del Presepe  - e la mostra fotografica dedicata al Natale Romano di un tempo.  Per i pi&ugrave; piccoli, immancabile, sar&agrave; la Casa di Babbo Natale. Per ammirare la bellezza del Natale baster&agrave; raggiungere la Casa della Resistenza, in via dei Giubbonari, 38, che si conferma la sede centrale dell&rsquo;iniziativa per tutta la settimana. &laquo;Curare il progetto &ldquo;Roma racconta il Natale ai bambini&rdquo; significa per noi di ILove Rome costruire un ponte tra generazioni, restituendo alle famiglie la bellezza di vivere il centro storico con lentezza e meraviglia&raquo;,  sottolinea in una nota Laura Scoccia, responsabile culturale dell&rsquo;associazione. &laquo;Le nostre tradizioni non sono semplici ricordi da custodire, ma un patrimonio vivo che continua a respirare se c&rsquo;&egrave; qualcuno che lo racconta, lo suona, lo mette in scena e lo guarda con gli occhi curiosi dell&rsquo;infanzia. E proporre una settimana di iniziative gratuite - tra presepi, teatro e passeggiate - vuol dire rendere la magia del Natale davvero accessibile a tutti, trasformando i luoghi simbolo di Roma in una casa condivisa per le feste&raquo;, ha aggiunto.
+Tante le occasioni in calendario. Dal 12 al 20 dicembre 2026, alla Casa della Resistenza sar&agrave; possibile visitare gratuitamente il Presepe storico A.I.A.P. e la mostra fotografica dedicata alle tradizioni del Natale romano, con un focus sulle fiere natalizie e sulla Befana di Piazza Navona. Non mancheranno le animazioni per i bambini e la possibilit&agrave; di lasciare la letterina a Babbo Natale. L&rsquo;ingresso &egrave; gratuito. Sabato 19 dicembre l&rsquo;appuntamento per tutti &egrave; alle 15.20 in via degli Staderari con la passeggiata narrata "Roma!Raccontami il tuo Natale" presso la fontana vicino alla chiesa di Sant&rsquo;Eustachio. Un percorso che si snoder&agrave; attraverso quattro siti emblematici del centro storico -da Sant&rsquo;Eustachio e Piazza Navona fino alla basilica di Sant&rsquo;Andrea della Valle (dove fino al prossimo 31 gennaio 2027 sar&agrave; visitabile la mostra internazionale di presepi &ldquo;La luce del Mondo&rdquo;). E tappa finale a Santa Maria in Aracoeli, alla scoperta delle leggende legate al celebre Santo Bambino, conosciuto da tutti i romani come "Er Pupo&rdquo;. Ad accompagnare mamme, pap&agrave; e bambini il suono dal vivo di zampogna e ciaramella. L&rsquo;evento &egrave; gratuito e rivolto ai bambini dai 6 agli 11 anni accompagnati e per un massimo di 25 partecipanti a gruppo. La durata &egrave; di 90 minuti.  Domenica 20 dicembre, alle 11, i bambini saranno invece i protagonisti di un&rsquo;avventura alla scoperta di un mondo magico, ricco dei dolci pi&ugrave; irresistibili e prelibati del pianeta. Un luogo che tutti sognano e dove ogni bambino vorrebbe trovarsi, ma dove solo chi sar&agrave; in grado di affrontare le sfide e resistere alle tante tentazioni riuscir&agrave; a conquistare il dolcissimo premio finale. &Egrave; lo spettacolo &ldquo;La fabbrica di Natale&rdquo;, ispirato all'universo di Roald Dah. L'adattamento e la regia sono curati da Marco Zordan e la produzione &egrave; del Teatro Trastevere. In scena Valerio Di Benedetto. Appuntamento alla Casa della Resistenza, ingresso gratuito. Per tutte le info e le prenotazioni
+Oppure scrivere all&rsquo;indirizzo e-mail: info@passeggiandoconlastoria.it o chiamare al numero: 06. 97624747.
+Hong Kong, luminarie e alberi di Natale giganti: il WinterFest attira migliaia di turisti
+Regalare rende felici, gratifica non solo chi riceve il dono ma an
+[0m$ [0mcd /tmp && curl -s "https://news.google.com/rss/search?q=Ecce+Homo+Vespignani+Centrale+Montemartini&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:8]: print('-',it.findtext('title'),'|',it.findtext('pubDate'),'|',it.findtext('link'))
+"
+- Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini - romaweekend.it | Wed, 09 Dec 2026 08:19:00 GMT | https://news.google.com/rss/articles/CBMiggFBVV95cUxPTy1abEkwZEttbE1DSURBWUM4R0FzWjRlQmhvams3cFFrMGp5OXNDN1RYYXZBN1JCR2swR3lDSHpWX0FxYi1MY3BMVDMtUVBGYy1IbmJyS3V0QmkxUGVFN0kyVWU2VXhEbnE5bFFmOGptTWU2aktsc0phTHQ0aXBkamtB?oc=5
+- Sito Istituzionale | Ecce Homo. Renzo Vespignani, alla Centrale Montemartini - Roma Capitale | Fri, 04 Dec 2026 11:09:57 GMT | https://news.google.com/rss/articles/CBMimgFBVV95cUxOX0ZhU18xMUZfc2R3eEV5ZEM4MGNUWk9LRnA5dUhmaHlmRWpkVjRNVGgyWkV5ZW44cl9tSVFuYTFCMTVpQTRieUcyRDVUdUxBcmZVZ3NFcFJCVGpwbDFXQkEtNnhLXzJOTnRza2xGck1oT2NMUm9iakNPQjFzMlRZbXZSYklOeVBWUEVCYUZPUjlPN2NHc0ppd2ZR?oc=5
+- Ecce Homo: a Roma la mostra dedicata a Renzo Vespignani - inITALY | Fri, 04 Dec 2026 20:17:33 GMT | https://news.google.com/rss/articles/CBMimwFBVV95cUxQNXB0ZzU0QUREY25lSEduZUJ0cUt5aWRNQmdPcUhrSFMyRU5rTV9fNFBWaFl5RUNSN0wtYXJxN2xpeVI3WUhhT0NmQ0hVdjVGQ2RPNG1BLS1lYzJ2NGQ5QUJOQlRoX0pMeG11R2NkYmJxV2VnOTM3N2RNbUlfQ2M5azZBOEgxZ281QVExdF9jZ0h2aENnNXRfYmRUYw?oc=5
+- La Centrale Montemartini si prepara ad accogliere una mostra dedicata a Renzo Vespignani - Radio Roma Capitale | Fri, 04 Dec 2026 11:31:00 GMT | https://news.google.com/rss/articles/CBMiywFBVV95cUxNcGdkNW90Z01YclNTNGh6eC0xZTUxbGlUbTZrZFF2Wi1DUlBJZ284WjBQN28zU1o2emZCRWd6ZnBBb3BxMmRCQnhadUdXdnpqYk1jcVFJcHRpODBWWW1URlE1Zm90aFV6cTYzejEyZ0lhako4SXRyTHlXRFpaQThBbU41dlRqUGJxRWN0N3V4UWJLOFlhdzRqMmtJU2k2QkNTNkxyeXNEcmhxMEVmZWFGMEVyVzJQck4zOWlLM0FfTkNfWDlmTmEzRHhwbw?oc=5
+- Ecce Homo: a Renzo Vespignani exhibition in Rome - inITALY | Fri, 04 Dec 2026 22:47:13 GMT | https://news.google.com/rss/articles/CBMimwFBVV95cUxNeVoxTk1WMDdWUUp4Y1BKd3pOTXpZanczS1lvd1U4V0tPaVZ5ampYaU5jeFgtMG93U2tNS2NoTVNOZS1EN1lSYmtvWVNuSlJUczlMNlJXRF9yS1p4cnZaZ2pRcldLWFhMRmREU0tLWUlQckJIVTFxLV9ibk95VEppcnYzM1h2S1pfSms0aFdXMWc1dExBNTY1NnNDaw?oc=5
+- Novecento in mostra a Roma (e non solo). Dal Maxxi alla Centrale Montemartini, l'arte del secolo breve - Il Messaggero | Thu, 02 Jul 2026 07:00:00 GMT | https://news.google.com/rss/articles/CBMi5gFBVV95cUxOUjlFN0NNMl83dFdZalhmcXFENEhVVXY4bmFhUTliTENSOHBra0ZySEF5UXJHdWcxV1FXaFhQd1FWVk1TZ1FnWk0zT1ZtVEVxaUlld0NQYWZBYXZRejJSRndxb1NhR0NuSktlYkJsQzlvSWlwS01OdXBMZHpyalE5cHQxdXhkeVFERVF5blVZckZxLVBJUEtxQ1BHbTBENHJBV3FSamh2RGF6cENHZE5HalNjTEk5bGs3TkFYWjBHcnVoWmpkMV83ejJRU2hHMWpjeVZfY082VVFNNkZ6Y2Z5eTJSTEktQdIB4gFBVV95cUxOSXNHcVhLMm1OaFR4dUh0RzR4VnNiX0VwYThHWk5kbWRSMUlzRlJfUXY4RmNpX2F4TDdSRHp3RGNodlA4aHMxQURXbjFRdmtxRlJ5NDloa2NBckkwYUZMSDE3d0g1NFlfWGdiRHR5ZzJ6eHVGZ05CQkhNYU5lb05YU3o5eHREdVVWLV9POFJKQVF5LWJvNkdxcTZXOFU5U2RCdXdLVk9JeHUxVVJ1aHRYSEJkWUJWY2hHZHVwNllHTTRoeWZZdnNhcUFKWUVKaUpWWC1xYjdmQ3U1SU1ka0d0QUJ3?oc=5
+- Roma, oltre cento opere di Renzo Vespignani alla Centrale Montemartini - Abruzzo24ore | Fri, 04 Dec 2026 11:13:00 GMT | https://news.google.com/rss/articles/CBMiswFBVV95cUxQRjNyRGlTaWoxTS1WMHFzcWpidlNxMHhDUUc4WVloWnJnM0ZDSmNHT0pXcDloLUx4YVZQNkJaUHE1Vk5oRHRKblpWbTdSN3ZxMS10THozY3B2ZFk3MXg4Z3c1S0dXUkJ4LTNKUXFRWXE3V3BERnVfYWFwVzByb1BwTm1MMVlDTG5Wd0I3SFlCNUZhYzRJV0J6QnZlbTZTVGpZZ2ZwT25xWGhja284NXFFd0hzSQ?oc=5
+- Roma, 11-17 dicembre 2026: Ecce Homo di Renzo Vespignani ai Musei Capitolini e nuove visite ai siti antichi - La Cronaca di Roma | Wed, 09 Dec 2026 14:42:48 GMT | https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcGhDNzVWZnhjdm9sNUU5dHJveWM1Ulo1Q194bXlReTRab1djYlJEYUpuZG45SUxndGRCZjhXcmNHNmptQjdTYXFDcW1ueVVHTy01MV9jbUpiOXdUeko1UzQxZ0llVlhQUGFURnFjNUI4dmhhM2N5dmFmMUdpempqWnEyNG9nVmloVllnX0ZjTDZpWmdMeU1YNm40SUdyLThjaUQzd25xUGh5ekJpSnVFZC1adC1TNmVRRTN4c2I3UmxZakQ2MHU5dVR4cDZGMmtxczZBNVZUdkx2c0w2?oc=5
+> build · deepseek-v4.1-flash-free
+[0m✗ [0m failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+def get(u):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'})
+    h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+    t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+    t=re.sub(r'<[^>]+>','\n',t); t=re.sub(r'&nbsp;',' ',t)
+    lines=[l.strip() for l in t.split('\n')]
+    return '\n'.join([l for l in lines if len(l)>50])
+for u in ["https://www.comune.roma.it/web/it/notizia.page?contentId=NWS972813",
+          "https://www.romaweekend.it/"]:
+    print("=====",u)
+    try: print(get(u)[:3000])
+    except Exception as e: print("ERR",e)
+EOF
+===== https://www.comune.roma.it/web/it/notizia.page?contentId=NWS972813
+ERR HTTP Error 404: 
+===== https://www.romaweekend.it/
+Eventi Roma Weekend - Cosa fare nel fine settimana e non solo
+Cosa fare in citt&agrave; e dintorni nel fine settimana (e non solo)
+Bryan Adams fotografo: la mostra #SHOTBYADAMS al WeGil di Roma
+Villaggi di Babbo Natale a Roma 2026: dove portare i bambini
+Cosa fare con i bambini a Roma nei weekend di dicembre 2026 e a Natale
+La scelta del SUV usato: criteri tecnici e versatilit&agrave; su strada
+Acqua &amp; Sapone apre a Roma: il nuovo store di Via Portuense, 323
+Supplemento plurisettimanale del quotidiano telematico digitale MilanoWeekend.it
+P. Iva 05774970825 - Registrazione al Tribunale di Milano n. 338 del 25 ottobre 2013
+[0m$ [0mcd /tmp && curl -s "https://news.google.com/rss/search?q=sciopero+Roma+dicembre+2026+Atac&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:12]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+"; echo "=== metro chiusure ==="; curl -s "https://news.google.com/rss/search?q=metro+Roma+chiusa+lavori+dicembre+2026&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:12]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+"
+- Sciopero generale 4 dicembre 2026: metro Roma a rischio - Metropolitana di Roma | Fri, 04 Dec 2026 08:00:00 GMT
+- Roma, sciopero dei mezzi: venerdì 4 dicembre metro e bus a rischio. Orari e fasce di garanzia - RomaToday | Fri, 04 Dec 2026 08:00:00 GMT
+- Sciopero 4 dicembre 2026 a Roma: fasce Atac e Cotral, metro e corteo - Metro Italia | Thu, 03 Dec 2026 12:02:45 GMT
+- Scioperi di dicembre 2026, tutte le date da conoscere prima delle vacanze di Natale - Panorama | Sat, 05 Dec 2026 09:00:00 GMT
+- Sciopero generale del 4 dicembre: a Roma e nel Lazio a rischio bus, metro, treni e aerei - Radio Globo - Solo le Migliori | Fri, 04 Dec 2026 08:00:00 GMT
+- Sciopero generale 4 dicembre: treni, autostrade e Atac - UniversiNet Magazine | Fri, 04 Dec 2026 13:19:10 GMT
+- Sciopero oggi a Roma, chiuse le metro A e C, corse ridotte sulla B. Disagi per bus e treni - la Repubblica | Fri, 04 Dec 2026 07:39:40 GMT
+- Sciopero mezzi pubblici e taxi dicembre 2026: date, orari e fasce garantite - missionline | Thu, 26 Nov 2026 08:00:00 GMT
+- Sciopero a Roma del 4 dicembre, disagi per i trasporti: chiusa la metro A, rallentata la linea B. Guasto alla Metromare: indagini - Corriere Roma | Fri, 04 Dec 2026 15:26:30 GMT
+- Sciopero generale oggi a Roma: stop mezzi Atac, treni e aerei. Orari e fasce garantite - Moveo by Telepass | Fri, 04 Dec 2026 05:02:15 GMT
+- Scioperi mezzi Roma 4 dicembre: gli orari e le fasce di garanzia - La Gazzetta dello Sport | Thu, 03 Dec 2026 15:31:28 GMT
+- Sciopero oggi 4 dicembre a Roma, metro chiuse e fasce Atac - Vivere Roma | Fri, 04 Dec 2026 08:34:01 GMT
+=== metro chiusure ===
+- Tramvia Togliatti: prima tratta pronta entro fine anno e completamento entro il 2027 - Odissea Quotidiana | Sat, 28 Nov 2026 08:00:00 GMT
+- Chiusura Metro A Roma 22‑23 maggio 2026 - Metro Italia | Sat, 23 May 2026 07:00:00 GMT
+- Sei stato fuori Roma ad agosto? Ecco 5 cose cambiate sui trasporti - Odissea Quotidiana | Sun, 23 Aug 2026 07:00:00 GMT
+- Addio Roma - Giardinetti, ultime corse nel 2026 per fare spazio alla linea G - RomaToday | Fri, 16 Jan 2026 08:00:00 GMT
+- Sciopero generale 4 dicembre 2026: metro Roma a rischio - Metropolitana di Roma | Fri, 04 Dec 2026 08:00:00 GMT
+- Metro C chiusura 18 aprile 2026 Giardinetti Pantano: servizio sostituito da bus MC9 - Metro Italia | Sun, 12 Apr 2026 07:00:00 GMT
+- Linea G, avanti tutta. L'assessore Patanè annuncia la chiusura della Termini Centocelle: tutti i dettagli - RomaToday | Fri, 23 Jan 2026 08:00:00 GMT
+- Torino: si fermano i lavori del prolungamento della linea 1 della metro - Odissea Quotidiana | Thu, 30 Jul 2026 07:00:00 GMT
+- Metro C: lavori in piazza S. Silvestro, il Metastasio torna a casa - Odissea Quotidiana | Sat, 22 Aug 2026 07:00:00 GMT
+- Roma-Viterbo: dall'8 giugno al 6 settembre servizio parzialmente interrotto - Odissea Quotidiana | Fri, 22 May 2026 07:00:00 GMT
+- Metro A, quanto durano davvero i cantieri? Il confronto tra Spagna, Ottaviano, Anagnina e Lepanto - Odissea Quotidiana | Wed, 16 Sep 2026 07:00:00 GMT
+- Tramvia Tiburtina: lo stato avanzamento lavori a settembre - Odissea Quotidiana | Mon, 28 Sep 2026 07:00:00 GMT
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s "https://news.google.com/rss/search?q=%22La+luce+del+Mondo%22+presepi+Sant%27Andrea+della+Valle+Roma&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:8]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+"; echo "=== roma servizi mobilita ==="; curl -s "https://news.google.com/rss/search?q=site:romaservizimobilita.it+weekend+dicembre+2026&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:10]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+"
+- Presepi, laboratori e teatro con Roma racconta il Natale ai bambini: le famiglie alla scoperta delle tradizioni storiche della Capitale - Il Messaggero | Wed, 09 Dec 2026 15:50:37 GMT
+- Mercatini Natale Bergamo 2025: tutte le iniziative in città e nei paesi tra bancarelle, concerti, pattini, luci e spettacoli - Corriere Bergamo | Fri, 14 Nov 2025 08:00:00 GMT
+=== roma servizi mobilita ===
+[0m$ [0mcd /tmp && curl -s "https://www.romaweekend.it/" | grep -oE 'href="https://www.romaweekend.it/[^"]+"' | sort -u | head -40
+href="https://www.romaweekend.it/articoli/acqua-sapone-apre-store-portuense/"
+href="https://www.romaweekend.it/articoli/bryan-adams-mostra-roma/"
+href="https://www.romaweekend.it/articoli/eventi-bambini-roma/"
+href="https://www.romaweekend.it/articoli/mercatini-di-natale-a-roma/"
+href="https://www.romaweekend.it/articoli/mostre-roma-2026/"
+href="https://www.romaweekend.it/articoli/scegliere-suv-usato-versatile/"
+href="https://www.romaweekend.it/articoli/villaggi-babbo-natale-roma/"
+href="https://www.romaweekend.it/author/andreapaternostro/"
+href="https://www.romaweekend.it/author/news-dai-nostri-partner/"
+href="https://www.romaweekend.it/author/redazionerw/"
+href="https://www.romaweekend.it/categoria/bambini/"
+href="https://www.romaweekend.it/categoria/cinema/"
+href="https://www.romaweekend.it/categoria/concerti/"
+href="https://www.romaweekend.it/categoria/evergreen/"
+href="https://www.romaweekend.it/categoria/food/"
+href="https://www.romaweekend.it/categoria/mercatini/"
+href="https://www.romaweekend.it/categoria/mostre/"
+href="https://www.romaweekend.it/categoria/news/"
+href="https://www.romaweekend.it/categoria/sport/"
+href="https://www.romaweekend.it/categoria/teatro/"
+href="https://www.romaweekend.it/chi-siamo/"
+href="https://www.romaweekend.it/tag/spiegone-bambini/"
+href="https://www.romaweekend.it/tag/spiegone-cinema/"
+href="https://www.romaweekend.it/tag/spiegone-food/"
+href="https://www.romaweekend.it/tag/spiegone-mostre/"
+href="https://www.romaweekend.it/tag/spiegone-teatri/"
+href="https://www.romaweekend.it/tag/spiegone-weekend/"
+href="https://www.romaweekend.it/wp-content/plugins/js_composer/assets/css/js_composer.min.css"
+href="https://www.romaweekend.it/wp-content/plugins/newsletter/style.css"
+href="https://www.romaweekend.it/wp-content/plugins/qibla-framework/assets/css/vendor/select2.min.css"
+href="https://www.romaweekend.it/wp-content/plugins/sassy-social-share/public/css/sassy-social-share-public.css"
+href="https://www.romaweekend.it/wp-content/plugins/user-submitted-posts/resources/usp.css"
+href="https://www.romaweekend.it/wp-content/plugins/wp-user-avatar/assets/css/frontend.min.css"
+href="https://www.romaweekend.it/wp-content/plugins/wp-user-avatar/assets/flatpickr/flatpickr.min.css"
+href="https://www.romaweekend.it/wp-content/plugins/wp-user-avatar/assets/select2/select2.min.css"
+href="https://www.romaweekend.it/wp-content/themes/MW-qibla-child/assets/css/dynamic.min.css"
+href="https://www.romaweekend.it/wp-content/themes/qibla/assets/css/vendor/vendor.min.css"
+href="https://www.romaweekend.it/wp-content/uploads/sites/3/2017/11/rm-wk-marchio-1-128x128.jpg"
+href="https://www.romaweekend.it/wp-content/uploads/sites/3/2017/11/rm-wk-marchio-1-180x180.jpg"
+href="https://www.romaweekend.it/wp-content/uploads/sites/3/2017/11/rm-wk-marchio-1-250x250.jpg"
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s "https://news.google.com/rss/search?q=Irama+Auditorium+Roma+dicembre+2026&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:10]: print('-',it.findtext('title'),'|',it.findtext('pubDate'),'|',(it.findtext('source')))
+"
+- Cosa fare a Roma questa settimana? Gli eventi dal 9 al 13 dicembre 2026 - Roma Pop | Wed, 09 Dec 2026 08:50:38 GMT | Roma Pop
+- Weekend 11-12-13 dicembre: cosa fare a Roma e dintorni tra il derby, Irama e il Natale all’Auditorium - Roma.Com | Mon, 07 Dec 2026 07:03:24 GMT | Roma.Com
+- DENTE & GUIDO CATALANO Ancora Insieme in tour - www.insidemusic.it | Tue, 08 Dec 2026 20:51:38 GMT | www.insidemusic.it
+- Concerti da vedere a Bologna nel 2026-2027 - Bologna Welcome | Wed, 02 Dec 2026 08:00:00 GMT | Bologna Welcome
+- Auditorium e Casa del Jazz, da Patti Smith a Paolo Fresu: gli appuntamenti dal 6 al 13 dicembre - Spettacolo.eu | Sat, 05 Dec 2026 21:46:28 GMT | Spettacolo.eu
+- Da Più Libri più Liberi al concerto de Il Volo, tutti gli eventi di dicembre da non perdere a Roma - Moveo by Telepass | Fri, 04 Dec 2026 10:02:44 GMT | Moveo by Telepass
+- I concerti da non perdere in autunno: da Irama a Rkomi. FOTO - Sky TG24 | Wed, 30 Sep 2026 07:00:00 GMT | Sky TG24
+- Concerti a Roma di Dicembre 2026: tutti i live da non perdere questo mese - Roma Pop | Sun, 06 Dec 2026 19:05:29 GMT | Roma Pop
+- Concerti a Bologna e in Emilia-Romagna: i migliori live dell’inverno 2026-2027 - BolognaWeekend.it | Thu, 26 Nov 2026 21:35:14 GMT | BolognaWeekend.it
+- IRAMA: la festa e non il traguardo di San Siro Recensione concerto e scaletta live Milano - Musica Dal Palco | Fri, 12 Jun 2026 07:00:00 GMT | Musica Dal Palco
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+def get(u):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+    t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+    t=re.sub(r'<[^>]+>','\n',t)
+    for a,b in [('&nbsp;',' '),('&#8217;',"'"),('&rsquo;',"'"),('&agrave;','à'),('&egrave;','è'),('&igrave;','ì'),('&ograve;','ò'),('&ugrave;','ù'),('&quot;','"'),('&amp;','&'),('&ldquo;','"'),('&rdquo;','"')]:
+        t=t.replace(a,b)
+    lines=[l.strip() for l in t.split('\n')]
+    return '\n'.join([l for l in lines if len(l)>45])
+for u in ["https://www.romaweekend.it/articoli/mostre-roma-2026/",
+          "https://www.romaweekend.it/articoli/villaggi-babbo-natale-roma/"]:
+    print("=====",u)
+    try: print(get(u)[:4500])
+    except Exception as e: print("ERR",e)
+EOF
+===== https://www.romaweekend.it/articoli/mostre-roma-2026/
+Le mostre da vedere a Roma durante l'autunno 2026
+Cosa fare in città e dintorni nel fine settimana (e non solo)
+Le mostre da vedere a Roma durante l'autunno 2026
+A Roma l'autunno 2026 è la stagione delle grandi mostre: il Pontormo delle Scuderie del Quirinale, il Kandinsky di Palazzo Bonaparte, Keith Haring a Palazzo Braschi, la retrospettiva di Sophie Calle al MAXXI e, dal 18 novembre, Marina Abramovi&#263; alla Galleria Nazionale d'Arte Moderna.
+Qui trovi le mostre aperte adesso in ordine di chiusura. Le prime a chiudere sono Tiziano alla Galleria Borghese (martedì 8 dicembre), Diego Rivera ai Musei Capitolini (13 dicembre), Gaud&iacute; alla Galleria dei Miracoli (15 dicembre) e Flavia Rossi a San Francesco a Ripa (19 dicembre).
+Galleria Borghese, piazzale del Museo Borghese 5
+L'Annunciazione di Tiziano della cattedrale di Treviso dialoga per la prima volta con Amor sacro e amor profano e con gli altri Tiziano della collezione.
+Diego Rivera e la costruzione dell'arte moderna in Messico nel XX secolo
+Diego Rivera e la nascita dell'arte moderna messicana del Novecento.
+Un percorso sull'architetto catalano e sul linguaggio simbolico delle sue opere.
+Galleria affrescata del Monastero di San Francesco a Ripa, Trastevere
+Le opere dell'artista negli spazi affrescati del monastero francescano di Trastevere, ultime due settimane per vederle.
+Artista alla GNAMC. Marinella Senatore artista dell'anno 2026
+Galleria Nazionale d'Arte Moderna e Contemporanea, viale delle Belle Arti 131
+Il progetto che ogni anno affida la Galleria Nazionale a un artista: nel 2026 è il turno di Marinella Senatore. Si visita insieme alla mostra di Marina Abramovi&#263;.
+Il non finito: fra poetica e tecnica esecutiva
+Opere lasciate incompiute, per scelta o per caso, raccontate come chiave per capire il lavoro degli artisti e la loro tecnica.
+Le figure angeliche dall'arte antica fino al contemporaneo.
+Futura umanità. Il movimento delle lavoratrici e dei lavoratori
+Mattatoio di Roma, piazza Orazio Giustiniani 4
+Aperta dal 20 novembre, la mostra racconta la storia del movimento dei lavoratori e delle lavoratrici negli spazi dell'ex macello di Testaccio.
+La fotografa campana al centro della stagione autunnale del museo d'arte contemporanea di Roma.
+Richard Avedon. In the American West 1979-1984
+I ritratti realizzati da Avedon nell'Ovest americano tra il 1979 e il 1984.
+La prima grande mostra dedicata al pittore fiorentino: dipinti e disegni dagli Uffizi e da prestatori internazionali, con al centro la Visitazione di Carmignano.
+Sophie Calle. Matrimoni, rotture e funerali inclusi
+La più ampia retrospettiva italiana dell'artista francese: otto progetti dal 1978 al 2026 tra fotografia, testi, video e installazioni su amore, perdita e memoria.
+Per la nona edizione di NATURE l'architetta messicana intreccia natura, materiali e architettura in uno spazio pensato come luogo di relazione.
+La mostra dedicata a Vassily Kandinsky nella sede di piazza Venezia.
+Un percorso nel lavoro dell'artista romana negli spazi del Casino dei Principi a Villa Torlonia.
+Il cibo come soggetto e materia dell'arte, dal Cinquecento al contemporaneo, tra nature morte, installazioni e cinema.
+Da domenica a giovedì 9.30-20, venerdì e sabato 9.30-21
+Marina Abramovi&#263;. Historical Works and Transforming Energy
+Galleria Nazionale d'Arte Moderna e Contemporanea, viale delle Belle Arti 131
+Aperta dal 18 novembre, la mostra dedicata a Marina Abramovi&#263; ha aperture serali il giovedì fino al 17 dicembre.
+Da martedì a domenica, 9-19; giovedì fino alle 23 fino al 17 dicembre
+Il potere del ritratto. Egitto e Roma, i volti del Fayum
+Orari e biglietti possono cambiare: prima di andare conviene controllare i siti ufficiali di musei e sedi.
+Prima versione articolo a cura di Beatrice Curti (2022)
+Rezza e Mastrella al Teatro Vascello: 7 14 21 28, Metadietro e lo speciale di Capodanno
+Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini
+"Che ne sarà di noi?": al Teatro Valle Antonio Galdo con Piccolo, Botteri, Giordano e Moro
+Natale al Luneur Park: giostre, Grinch e lo show di Ninna e Matti il 19 dicembre
+Cisterna delle Sette Sale, apre al pubblico il serbatoio delle Terme di Traiano
+Supermercati e negozi aperti a Roma a Natale e Capodanno: gli orari delle feste
+Villaggi di Babbo Natale a Roma 2026: dove portare i bambini
+Domenica al Museo a Roma: i musei gratuiti domenica 6 dicembre 2026
+Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini
+Cisterna delle Sette Sale, apre al
+===== https://www.romaweekend.it/articoli/villaggi-babbo-natale-roma/
+Villaggi di Babbo Natale a Roma 2026: dove portare i bambini - Roma Weekend
+Cosa fare in città e dintorni nel fine settimana (e non solo)
+Villaggi di Babbo Natale a Roma 2026: dove portare i bambini
+Non sono mercatini: sono posti pensati per i bambini, dove il cuore della visita è l'incontro con Babbo Natale, gli elfi e le attrazioni, più che lo shopping. Ecco i villaggi di Natale per famiglie a Roma, con date, orari e quello che serve sapere prima di partire.
+: nella Lapponia del villaggio, con la sua casa e gli elfi.
+Il più grande: dal 28 novembre 2026 al 10 gennaio 2027 il Galoppatoio di Villa Borghese ospita il villaggio prodotto da Lux Entertainment, con scenografie dedicate alle città del mondo, spettacoli dal vivo, giostre, scivoli e piste di ghiaccio. Si entra solo con biglietto, da comprare online sul sito ufficiale christmasworld.net, dove sono indicati prezzi e orari.
+: nella Casa di Babbo Natale, dove i bambini possono incontrarlo e raccontargli i loro desideri.
+Il parco del cinema e della TV si veste a festa fino al 6 gennaio 2027. &Egrave; aperto nei weekend, nei festivi e per tutte le vacanze di Natale, dalle 11 alle 18: i giorni esatti sono nel calendario di apertura sul sito ufficiale cinecittaworld.it, dove si comprano anche i biglietti.
+: nella sua casa con gli elfi, dentro il villaggio.
+Il villaggio del Natale diffuso del IX Municipio, tra viale Oceania e viale America, vicino al Laghetto dell'EUR, dal 27 novembre 2026 al 10 gennaio 2027. Oltre alla Casa di Babbo Natale ci sono la ruota panoramica, un presepe monumentale e un'area food riscaldata. L'8 dicembre alle 18.30 si accende l'albero sulla scalinata della Basilica dei Santi Pietro e Paolo.
+Nei parchi a pagamento compra online con data e fascia oraria: nei weekend di dicembre gli ingressi si esauriscono.
+Cinecittà World non apre tutti i giorni fino alle vacanze: controlla il calendario prima di partire.
+Dopo il 24 dicembre in molti villaggi Babbo Natale lascia il posto ad altri personaggi.
+Rezza e Mastrella al Teatro Vascello: 7 14 21 28, Metadietro e lo speciale di Capodanno
+Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini
+"Che ne sarà di noi?": al Teatro Valle Antonio Galdo con Piccolo, Botteri, Giordano e Moro
+Natale al Luneur Park: giostre, Grinch e lo show di Ninna e Matti il 19 dicembre
+Cisterna delle Sette Sale, apre al pubblico il serbatoio delle Terme di Traiano
+Supermercati e negozi aperti a Roma a Natale e Capodanno: gli orari delle feste
+Villaggi di Babbo Natale a Roma 2026: dove portare i bambini
+Domenica al Museo a Roma: i musei gratuiti domenica 6 dicembre 2026
+Supermercati e negozi aperti a Roma a Natale e Capodanno: gli orari delle feste
+Più libri più liberi, Lucio Corsi e Bryan Adams fotografo: gli eventi a Roma nel weekend
+Buenos Aires Tango, Shiva e Han Kang al Valle: gli eventi a Roma nel weekend
+&copy; RomaWeekend.it - Tutti i diritti riservati
+Supplemento plurisettimanale del quotidiano telematico digitale MilanoWeekend.it
+P. Iva 05774970825 - Registrazione al Tribunale di Milano n. 338 del 25 ottobre 2013
+> build · deepseek-v4.1-flash-free
+[0m✗ [0m failed
+[91m[1mError: [0mTimed out waiting for response data
+[0m✗ [0m failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for k in Rivera Vespignani Odifreddi Vittoria Giubbonari "della Valle" Montemartini Irama Capodanno "7 dicembre" Carrà; do echo "-- $k"; grep -ril "$k" content/extra content/channel 2>/dev/null | tail -3; done
+-- Rivera
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+content/channel/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+-- Vespignani
+-- Odifreddi
+-- Vittoria
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-- Giubbonari
+-- della Valle
+-- Montemartini
+content/extra/2026-11-29-rome-strike-free-museums-navona.md
+content/extra/2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+content/channel/2026-11-24-rome-parking-free-museums-chocolate-ensemble-post.md
+-- Irama
+content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md
+content/channel/2026-12-07-rome-ludus-magnus-papa-derby-post.md
+-- Capodanno
+-- 7 dicembre
+-- Carrà
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+u="https://www.romapop.it/eventi-roma/cosa-fare-a-roma-questa-settimana-gli-eventi-dal-9-al-13-dicembre-2026/"
+def get(u):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+    t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+    t=re.sub(r'<[^>]+>','\n',t)
+    for a,b in [('&nbsp;',' '),('&#8217;',"'"),('&rsquo;',"'"),('&quot;','"'),('&amp;','&'),('&ldquo;','"'),('&rdquo;','"'),('&agrave;','à'),('&egrave;','è')]:
+        t=t.replace(a,b)
+    lines=[l.strip() for l in t.split('\n')]
+    return '\n'.join([l for l in lines if len(l)>40])
+print(get(u)[:6000])
+EOF
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 5, in get
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -i "rivera\|irama" content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md | head -20
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md:12:Платно залишаються окремі виставки: Keith Haring у Palazzo Braschi, «Fayum» в Ara Pacis, Diego Rivera у Villa Caffarelli, бункер у Villa Torlonia (потрібне бронювання) і Circo Maximo Experience (10:00–16:00, кожні 15 хвилин, останній вхід о 14:50).
+content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md:41:**🚇 Вихідні на транспорті: дербі 13.12 і Irama 12.12**
+content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md:44:У суботу 12 грудня о 21:00 в Palazzo dello Sport в EUR співає Irama — єдина римська дата туру, і вона sold out. Двері відчиняють о 19:00, адреса — piazzale Pier Luigi Nervi 1. Їдьте метро B до EUR Palasport або EUR Fermi й далі 15 хвилин пішки; після концерту метро працює до пів на другу ночі. Паркінг біля палацу заповнюється задовго до початку.
+content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md:56:• 12.12 о 21:00 — Irama в Palazzo dello Sport (EUR), sold out; метро B до EUR Palasport/Fermi.
+content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md:59:Джерела: Sovrintendenza Capitolina, RaiNews, Corriere Roma і RomaToday (7.12 — Ludus Magnus відкривається 8.12: вт–нд 9:30–16:00, останній вхід 15:30, зачинено в понеділок і 25.12, безкоштовно для резидентів Рима й метрополії та з MIC Card, 12/8 € для нерезидентів, 1 € передпродаж, лише готівка на місці, групи до 40 осіб через 060608, сеанси кожні 45 хвилин, пандуси й підйомна платформа, вечірнє підсвічування, вхід із via Labicana), Roma Servizi per la Mobilità і Polizia Locale Roma Capitale (5–7.12 — церемонія 8.12 о 16:00 на piazza Mignanelli, перекриття з 10:00 і 12:00, закриття метро A «Spagna» з 12:00, відхилення ліній 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, Free1, Free2 до 17:00, ZTL 6:30–20:00), Vatican News (3.12 — програма: Unitalsi о 14:00, Гуальтьєрі о 15:30, Папа о 16:00), ATAC (7.12 — via dei Fori Imperiali пішохідна 8.12, об'їзди 51 Express, 75, 85, 87, 118, nMB), auditorium.com і culture.roma.it (5.12 — Natale all'Auditorium, безкоштовні концерти в Cavea: 8.12 о 17:00 Flowing Chords, 12.12 о 19:00 EtnoMuSa, 13.12 о 17:00 Coro di Santa Lucia, вхід без бронювання; вогні в Giardini Pensili до 6.01), Fusolab, Turismo Roma і ViverRoma (2.12 — FRA', 12–13.12, 10–20, вхід безкоштовний, понад 200 учасників, ціни до 50 €, viale della Bella Villa 94, метро C Alessandrino, автобуси 106, 213, 313, 450, 552, паркінг Ipercoop), Turismo Roma і Roma.Com (7.12 — дербі Lazio — Roma 13.12 о 12:30 на Олімпіко), Vivo Concerti, Ticketmaster і GuidaRoma (12.12 о 21:00 Irama, Palazzo dello Sport, EUR, sold out, двері о 19:00), Open-Meteo (прогноз 8–14.12).
+[0m$ [0mcd /tmp && curl -sL "https://www.romapop.it/?s=eventi+9+13+dicembre+2026" -A "Mozilla/5.0" | grep -oE 'https://www.romapop.it/[^"]*dicembre-2026[^"]*' | sort -u | head
+https://www.romapop.it/cosa-fare-a-roma-questa-settimana-gli-eventi-dal-9-al-13-dicembre-2026/
+https://www.romapop.it/cosa-fare-a-roma-questa-settimana-gli-eventi-dal-9-al-13-dicembre-2026/#more-40498
+https://www.romapop.it/wp-content/uploads/2026/12/cosa-fare-roma-9-13-dicembre-2026-226x143.jpg
+https://www.romapop.it/wp-content/uploads/2026/12/cosa-fare-roma-9-13-dicembre-2026-226x143.jpg 226w, https://www.romapop.it/wp-content/uploads/2026/12/cosa-fare-roma-9-13-dicembre-2026-633x400.jpg 633w, https://www.romapop.it/wp-content/uploads/2026/12/cosa-fare-roma-9-13-dicembre-2026-768x485.jpg 768w, https://www.romapop.it/wp-content/uploads/2026/12/cosa-fare-roma-9-13-dicembre-2026.jpg 1200w
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+u="https://www.romapop.it/cosa-fare-a-roma-questa-settimana-gli-eventi-dal-9-al-13-dicembre-2026/"
+req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+t=re.sub(r'<[^>]+>','\n',t)
+for a,b in [('&nbsp;',' '),('&#8217;',"'"),('&rsquo;',"'"),('&quot;','"'),('&amp;','&'),('&ldquo;','"'),('&rdquo;','"'),('&agrave;','à'),('&egrave;','è'),('&igrave;','ì'),('&ograve;','ò'),('&ugrave;','ù'),('&#039;',"'")]:
+    t=t.replace(a,b)
+lines=[l.strip() for l in t.split('\n')]
+print('\n'.join([l for l in lines if len(l)>30])[:9000])
+EOF
+Cosa fare a Roma questa settimana? Gli eventi dal 9 al 13 dicembre 2026
+Eventi Gastronomici, Fiere e Mercatini
+Cosa fare a Roma questa settimana? Gli eventi dal 9 al 13 dicembre 2026
+Le luci delle feste scaldano ormai l’aria invernale di Roma, accompagnando la seconda settimana di dicembre con un calendario molto interessante. Tra grandi retrospettive d’arte, concerti, spettacoli
+teatrali e mercatini natalizi, le occasioni per uscire di casa non mancano. Scopri qui di seguito tutte le proposte selezionate dalla nostra redazione.
+Eventi a Roma di questa settimana
+Questa lista è in continuo aggiornamento. Tanti altri eventi si aggiungeranno nei prossimi giorni!
+Altro: Fiere, Sagre, Festival, Sport&#8230;
+Angeli - Messaggeri, custodi e viandanti
+13 Maggio 2026 - 10 Gennaio 2027
+Diego Rivera e la costruzione dell’arte moderna in Messico nel XX secolo
+9 Giugno 2026 - 13 Dicembre 2026
+Musei Capitolini &#8211; Palazzo Caffarelli
+11 Settembre 2026 - 28 Marzo 2027
+11 Settembre 2026 - 10 Gennaio 2027
+15 Settembre 2026 - 14 Febbraio 2027
+Marialba Russo - Sguardo rovescio
+24 Settembre 2026 - 31 Gennaio 2027
+Macro &#8211; Museo di Arte Contemporanea di Roma
+25 Settembre 2026 - 14 Maggio 2027
+Elisa Montessori - Nel corso del tempo
+30 Settembre 2026 - 28 Febbraio 2027
+Musei di Villa Torlonia &#8211; Casino dei Principi
+Keith Haring - Art Without Borders
+6 Ottobre 2026 - 11 Aprile 2027
+Museo di Roma &#8211; Palazzo Braschi
+Sulle tracce di Francesco - Arte, Restauro e Contemporaneità
+7 Ottobre 2026 - 10 Gennaio 2027
+9 Ottobre 2026 - 7 Febbraio 2027
+Richard Avedon in the American West - 1979-1984
+9 Ottobre 2026 - 31 Gennaio 2027
+Saffo - Lo spirito della poesia
+15 Ottobre 2026 - 31 Gennaio 2027
+Parco archeologico del Colosseo
+17 Ottobre 2026 - 28 Marzo 2027
+Renato Guttuso - Anima mediterranea
+17 Ottobre 2026 - 28 Febbraio 2027
+AURA. Valentino Garavani - Ewa Juszkiewicz
+18 Ottobre 2026 - 21 Febbraio 2027
+28 Ottobre 2026 - 21 Febbraio 2027
+Fireworks - Ileana Sonnabend e il boom dell'arte contemporanea
+3 Novembre 2026 - 4 Aprile 2027
+Il potere del ritratto - Egitto e Roma - I volti del Fayum
+5 Novembre 2026 - 2 Maggio 2027
+12 Novembre 2026 - 10 Gennaio 2027
+Macro &#8211; Museo di Arte Contemporanea di Roma
+Marina Abramović - Historical Works and Transforming Energy
+18 Novembre 2026 - 4 Aprile 2027
+Galleria Nazionale d’Arte Moderna e Contemporanea
+Frammenti, citazioni e passaggi. Artisti spagnoli nella Collezione d’Arte Contemporanea della Fondazione ”la Caixa”
+19 Novembre 2026 - 14 Febbraio 2027
+Ambasciata del Regno di Spagna a Roma
+Amazing Wonders - Immersive Experience
+20 Novembre 2026 - 30 Aprile 2027
+4 Dicembre 2026 - 25 Aprile 2027
+6 Dicembre 2026 - 24 Gennaio 2027
+1 Dicembre 2026 - 31 Dicembre 2026
+Auditorium Parco della Musica &#8211; Teatro Studio Borgna
+22 Ottobre 2026 - 13 Dicembre 2026
+15 Novembre 2026 - 18 Dicembre 2026
+Carlo Buccirosso - L'esorcismo di Don Tonino
+9 Dicembre 2026 - 10 Gennaio 2027
+Auditorium Parco della Musica &#8211; Sala Petrassi
+Altro: Sport, Fiere, Sagre, &#8230;
+30 Ottobre 2026 - 11 Dicembre 2026
+5 Novembre 2026 - 10 Dicembre 2026
+7 Novembre 2026 - 6 Gennaio 2027
+19 Novembre 2026 - 10 Gennaio 2027
+Black Market - Vintage Under The Counter
+27 Novembre 2026 - 10 Gennaio 2027
+27 Novembre 2026 - 10 Gennaio 2027
+28 Novembre 2026 - 10 Gennaio 2027
+Espresso Natale - Il treno speciale da Roma ai mercatini di Arezzo
+29 Novembre 2026 - 27 Dicembre 2026
+1 Dicembre 2026 - 6 Gennaio 2027
+Pista di Pattinaggio e Curling gratuita a Colle Oppio
+4 Dicembre 2026 - 28 Febbraio 2027
+4 Dicembre 2026 - 9 Gennaio 2027
+Albero di Natale in Piazza San Pietro
+7 Dicembre 2026 - 10 Gennaio 2027
+7 Dicembre 2026 - 20 Dicembre 2026
+8 Dicembre 2026 - 6 Gennaio 2027
+12 Dicembre 2026 - 13 Dicembre 2026
+Questa lista è in continuo aggiornamento
+. Se volete conoscere tutti gli appuntamenti in corso e in arrivo nella Città Eterna, non dimenticare di consultare la pagina
+Per restare aggiornati sulle prossime novità, iscrivetevi alla nostra
+. E non dimenticate di seguirci sulle nostre pagine
+Cosa fare a Roma questa settimana? Gli eventi dal 9 al 13 dicembre 2026
+Saldi Invernali 2027 a Roma (e nel Lazio): il calendario ufficiale per darsi allo shopping
+Roma conquista il trono globale: è la città più bella del pianeta secondo il voto dei turisti
+Riccardo Cocciante a Roma per la sera di Capodanno 2027 con un grande concerto alla Nuvola
+A Roma 6 tour gratuiti nei luoghi dei grandi capolavori del cinema: info e prenotazioni
+I 5 Seconds of Summer saranno in concerto al Roma Summer Fest per un'imperdibile serata pop punk
+Il camion gigante della LEGO® arriva a Roma per un intero weekend di giochi e sorprese
+Rock in Roma 2027: date, biglietti, artisti e programma aggiornato
+The Cardigans in concerto al Rock in Roma 2027 per una grande serata anni Novanta
+Madame in concerto al Palazzo dello Sport di Roma con i brani del nuovo album “Notti Bianche”
+Carlo Buccirosso torna a Roma con la nuova esilarante commedia “L’esorcismo di Don Tonino”
+© Roma Pop - P.IVA: 11657680010 -
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for k in "Colle Oppio" "ковзан" "підлід" "tour gratuiti" "екскурсі"; do echo "-- $k"; grep -ril "$k" content/extra | tail -3; done; echo; grep -n "Teatro Vittoria" -r content/extra | head
+-- Colle Oppio
+content/extra/2026-12-05-rome-ponte-immacolata-sette-sale.md
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-- ковзан
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+-- підлід
+-- tour gratuiti
+-- екскурсі
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+content/extra/2026-11-23-rome-tram3-free-exhibitions-25nov.md
+[0m$ [0mcd /tmp && for q in "Teatro+Vittoria+Il+mistero+dei+numeri+biglietti" "pista+ghiaccio+gratuita+Colle+Oppio+2026" "tour+gratuiti+cinema+Roma+2026+prenotazioni"; do echo "=== $q"; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:6]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+"; done
+=== Teatro+Vittoria+Il+mistero+dei+numeri+biglietti
+- Il Mistero dei Numeri al Teatro Vittoria, Odifreddi in scena - Vivere Roma | Wed, 09 Dec 2026 08:13:01 GMT
+- Nei letti degli altri, spettacolo con Noemi Apuzzo tratto da Giovanni Testori - Mentelocale.it | Mon, 07 Dec 2026 13:34:52 GMT
+- Speciale Capodanno 2027, show di Enrico Brignano - Mentelocale.it | Fri, 04 Dec 2026 11:40:11 GMT
+- La Sciamana, spettacolo teatrale di Massimo Giannini - Mentelocale.it | Fri, 04 Dec 2026 11:36:48 GMT
+- Archimede: la solitudine di un genio, spettacolo con Mario Incudine - Mentelocale.it | Mon, 30 Nov 2026 08:00:00 GMT
+- The Cult in concerto al Roma Summer Fest 2027 - Mentelocale.it | Thu, 03 Dec 2026 13:09:42 GMT
+=== pista+ghiaccio+gratuita+Colle+Oppio+2026
+- Il 15 dicembre le stelle degli sport del ghiaccio a Colle Oppio a Roma. Medagliati olimpici, mondiali ed europei protagonisti di un grande show inaugurale con vista sul Colosseo. Iniziativa gratuita fino al 28 febbraio - Sport e Salute S.p.A. | Wed, 02 Dec 2026 13:32:24 GMT
+- I campioni degli sport invernali arrivano a Roma: lo show sul ghiaccio a Colle Oppio - RomaToday | Wed, 02 Dec 2026 22:08:30 GMT
+- Pattinare sul ghiaccio ammirando il Colosseo: ecco la pista nel parco - la Repubblica | Sun, 22 Nov 2026 08:00:00 GMT
+- 10 cose da fare a Roma e dintorni l’8 Dicembre 2026, festa dell’Immacolata (anche gratis) - Roma Pop | Mon, 07 Dec 2026 13:15:17 GMT
+- Colosseo, l’inverno si accende sul ghiaccio: nuova pista di pattinaggio a ingresso gratuito - Radio Globo - Solo le Migliori | Sun, 22 Nov 2026 17:56:23 GMT
+- Kostner, Mosaner e tanti campioni: il 15 dicembre le stelle del ghiaccio a Colle Oppio - ANSA | Wed, 02 Dec 2026 13:48:00 GMT
+=== tour+gratuiti+cinema+Roma+2026+prenotazioni
+- A Roma 6 tour gratuiti nei luoghi dei grandi capolavori del cinema: info e prenotazioni - Roma Pop | Wed, 09 Dec 2026 15:57:56 GMT
+- Cosa fare gratis a Roma questa settimana - Sulle Strade del Mondo | Mon, 07 Dec 2026 08:00:00 GMT
+- Auditorium Albergotti, concerti gratis a dicembre 2026 - Vivere Roma | Wed, 09 Dec 2026 08:07:01 GMT
+- Avengers: Doomsday, fan event gratis a Roma il 6 dicembre: come prenotare - SpazioGames | Tue, 17 Nov 2026 08:00:00 GMT
+- "Se domani non torno", il film su Giulia Cecchettin arriva a Roma: ecco dove vederlo gratis e come prenotare - IlFaroOnline | Thu, 19 Nov 2026 14:14:00 GMT
+- Il grande freddo - Culture.roma.it | Wed, 22 Jul 2026 13:23:03 GMT
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+def get(u,n=4500):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+    t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+    t=re.sub(r'<[^>]+>','\n',t)
+    for a,b in [('&nbsp;',' '),('&#8217;',"'"),('&rsquo;',"'"),('&quot;','"'),('&amp;','&'),('&ldquo;','"'),('&rdquo;','"'),('&agrave;','à'),('&egrave;','è'),('&igrave;','ì'),('&ograve;','ò'),('&ugrave;','ù'),('&#039;',"'"),('&ndash;','–'),('&#8211;','–')]:
+        t=t.replace(a,b)
+    lines=[l.strip() for l in t.split('\n')]
+    return '\n'.join([l for l in lines if len(l)>40])[:n]
+for u in ["https://www.vivereroma.net/il-mistero-dei-numeri-al-teatro-vittoria-odifreddi-in-scena/",
+          "https://www.romapop.it/a-roma-6-tour-gratuiti-nei-luoghi-dei-grandi-capolavori-del-cinema-info-e-prenotazioni/",
+          "https://www.romaweekend.it/articoli/ecce-homo-vespignani-centrale-montemartini/"]:
+    print("=====",u)
+    try: print(get(u))
+    except Exception as e: print("ERR",e)
+EOF
+===== https://www.vivereroma.net/il-mistero-dei-numeri-al-teatro-vittoria-odifreddi-in-scena/
+ERR <urlopen error [Errno 8] nodename nor servname provided, or not known>
+===== https://www.romapop.it/a-roma-6-tour-gratuiti-nei-luoghi-dei-grandi-capolavori-del-cinema-info-e-prenotazioni/
+ERR HTTP Error 404: Not Found
+===== https://www.romaweekend.it/articoli/ecce-homo-vespignani-centrale-montemartini/
+ERR HTTP Error 404: Not Found
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import urllib.request, urllib.parse, re, xml.etree.ElementTree as ET
+def rss(q,n=5):
+    u="https://news.google.com/rss/search?q="+urllib.parse.quote(q)+"&hl=it&gl=IT&ceid=IT:it"
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    r=ET.fromstring(urllib.request.urlopen(req,timeout=25).read().decode('utf-8','ignore'))
+    out=[]
+    for it in list(r.iter('item'))[:n]:
+        out.append((it.findtext('title'), it.findtext('link')))
+    return out
+def resolve(u):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    try:
+        r=urllib.request.urlopen(req,timeout=25)
+        return r.geturl()
+    except Exception as e:
+        return "ERR "+str(e)
+for q in ["6 tour gratuiti nei luoghi dei grandi capolavori del cinema Roma",
+          "Ecce Homo Renzo Vespignani Centrale Montemartini romaweekend",
+          "Il Mistero dei Numeri Vivere Roma Teatro Vittoria"]:
+    print("=== ",q)
+    for t,l in rss(q,4):
+        print(" -",t)
+        print("   ->",resolve(l))
+EOF
+===  6 tour gratuiti nei luoghi dei grandi capolavori del cinema Roma
+ - A Roma 6 tour gratuiti nei luoghi dei grandi capolavori del cinema: info e prenotazioni - Roma Pop
+   -> https://news.google.com/rss/articles/CBMimAFBVV95cUxNZ1FNQ0hrMlZ1bm1SNS05RDB1QlB2UU5Ob0syaHRSM0x4MnBBajdSSEFPY3p5YlFKd0N0dkpWaFNHUnNoZVlWVThiZV80bFlyNURnSVAzXzVLRVVQVG5pclAtNVdsaDl2SWFtNTJyVWlZalJTR2N3NERTY0c4RndYS1NHUEVaYm85bDRCSExEREtlSjRmV0NIeA?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+ - Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday
+   -> https://news.google.com/rss/articles/CBMigwFBVV95cUxOSHZGM0FPc0Y5dVhqWW5qcFA2djFlX1BZQy1tanVROUtTU2hkMXRYVzZZRGZ1RTA4Nzg5U3ZDbzN6Zno1eXp5OFF6ZDVrek5LYWVoU09abmhLM01JSF9oSmltYUlxb1ljaHU1X0lFUlF1bG9SdTJDYzlGYTNwV21rQW9vcw?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+ - Novembre 2026 a Roma: scopri e vivi Roma dal 1° al 30 novembre 2026 - Turismo Roma
+   -> https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWkhCYnZzcy1ldEZhTXFVVlhCVnpHeXpENUdXeW9VMEl5NHlzM2xsd1dualdGSHN3QlhRSDB3ajFMMUFua05RYlVwN3FfMGNzbmpZX185cUdfLVB5WmxndTc4WUJudm42NVRlbzVUYW9aTmJiWUExYk5HWV9vYkpRU1V4R240djd1ZV9FM1htZWI0MG9ScWl0ck1Bdzl1eW9Pb2hqbm1NdzhaUQ?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+ - Roma, eventi dicembre 2026: concerti, teatro, cinema e mostre - La Nouvelle Vague Magazine
+   -> https://news.google.com/rss/articles/CBMi0gFBVV95cUxNaHNCWFBRSDRsWmlRUDd3dXF6U2Q3V2tLMjJMTlZLLXpNTE9NTzFGQTlLRm9kQnRVT0NjemFRLUVfbVluN0swXzFNRGRuU0FQeUx0cE1BZ18ycmM4MDN2T3FNZzdac1h6a3JnV3NhSkpud3k2LVVpOWF4OEI4Njk0V05jdXVaNlBVek1qckNLek1waWxhX3FMbVR5RXlYNGEzUV9faTBtWkFQT1NNM0gzcFN4ekh1NVJabGR1TWJfejNfMlNsRDdMeEdQZWUyM0VxMVHSAdIBQVVfeXFMTWhzQlhQUUg0bFppUVA3d3VxelNkN1drSzIyTE5WSy16TUxPTU8xRkE5S0ZvZEJ0VU9DY3phUS1FX21ZbjdLMF8xTURkblNBUHlMdHBNQWdfMnJjODAzdk9xTWc3WnNYemtyZ1dzYUpKbnd5Ni1VaTlheDhCODY5NFdOY3V1WjZQVXpNanJDS3pNcGlsYV9xTG1UeUV5WDRhM1FfX2kwbVpBUE9TTTNIM3BTeHpIdTVSWmxkdU1iX3ozXzJTbEQ3THhHUGVlMjNFcTFR?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+===  Ecce Homo Renzo Vespignani Centrale Montemartini romaweekend
+ - Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini - romaweekend.it
+   -> https://news.google.com/rss/articles/CBMiggFBVV95cUxPTy1abEkwZEttbE1DSURBWUM4R0FzWjRlQmhvams3cFFrMGp5OXNDN1RYYXZBN1JCR2swR3lDSHpWX0FxYi1MY3BMVDMtUVBGYy1IbmJyS3V0QmkxUGVFN0kyVWU2VXhEbnE5bFFmOGptTWU2aktsc0phTHQ0aXBkamtB?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+===  Il Mistero dei Numeri Vivere Roma Teatro Vittoria
+ - Il Mistero dei Numeri al Teatro Vittoria, Odifreddi in scena - Vivere Roma
+   -> https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTlhjMEJ3bGNnc2Jhc0VVYm45UUFYM3ZTRHhaeER1YzRXZmxfREtXOVdPY3E3Q1ViTWVuU3V2UnJtWVUzZEU1ZXZnRnlBenY0Ylp4NWJDeXl6UDJ2YjY4ZXVFemJOQ0hFRXNhdlFXd2RFSVVTLUZlUTBHZ2dqT0xQeFNRa3lEWGswb3Yxd3lsYjZOci04UVE3TWoyaDJHMEozMjY1YUY0UmM?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+ - «Il Mistero dei Numeri» al Teatro Vittoria di Roma con Piergiorgio Odifreddi ed Elio Crifò - Il Messaggero
+   -> https://news.google.com/rss/articles/CBMizgFBVV95cUxPcUpRZTI2dEUxZWV5Qjc1MzJTeHQxME5Fd2ozdURjOE1qbmlJS3hCQmlJUERXak9tY2JaR0JKWDdvXzJOS2hFajRYNGNvSEFuVFo2NkczbkRiVS1wMlRpR1J6a25uSEROZlUyWmRyQlBzcm96RGVmSlFjNnRtOTk3anVRYTlKU3JuVkpOVnI4czZNeWluQ2paUDI4YVBpUkxzYmlicC1uQ3ZsZW1QVHlUWm55dk1FUXJKMEo0UzlvZi1iMENwVm1DYU9xMWlCZ9IBvwFBVV95cUxQWjhxczRwdnRuSGsyZkVkU21qMGhWQWtoZFNLbmZPT1VqLVg4cHd1ODNQenpCTXB3UXlzSlVYWXhVVU5zalFFaWI3ZC1XUXIyelk5cjJYazVGcVlkRjJvcmtkUzluLUE0dHpPTnBULTFwQl9Mblc2bUF1b0YwT2dGVDJQUUlUN0dpbnRqaUVUTkJmTUh6Ukh5bksyZXdnLWlLUWVFUlJfeWxUMktmX1BtTndrWWtNalZYUHNCLXBaaw?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+ - Mistero dei numeri - Oggi Roma
+   -> https://news.google.com/rss/articles/CBMie0FVX3lxTFBmV2ZiNUxUYXZ6UWZlSjI5VGExalY5a003RlBzT1FOVnIyQ2lLVWZfcU1tWmU2amxKdjV2UkNZRHZFZXpnWW81a1BMaFMtT050NzdIdnR4VmdQQndKTjd5LXdHQU52c0VkR0hsR3NEcF9Mdm5Pb2FOeWJwb9IBe0FVX3lxTFBmV2ZiNUxUYXZ6UWZlSjI5VGExalY5a003RlBzT1FOVnIyQ2lLVWZfcU1tWmU2amxKdjV2UkNZRHZFZXpnWW81a1BMaFMtT050NzdIdnR4VmdQQndKTjd5LXdHQU52c0VkR0hsR3NEcF9Mdm5Pb2FOeWJwbw?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+ - IL MISTERO DEI NUMERI - https://www.corrierediroma.org/
+   -> https://news.google.com/rss/articles/CBMiY0FVX3lxTE1IY21LNFNYQjRaaEVWQy0zUkRuY3pIWXB2N0Zrbkd4SXBFT0FuX1VNamRtRW4zdUZsVDVwVXRCTUVNQjczMUFOazllRzN4c0lBQW1IUUI5VjdrTzg0dko0SEVpcw?oc=5&ucbcb=1&hl=en-US&gl=US&ceid=US:en
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL "https://www.romapop.it/?s=tour+gratuiti+cinema" -A "Mozilla/5.0" | grep -oE 'https://www.romapop.it/[a-z0-9-]+/' | sort -u | head -20
+https://www.romapop.it/cerca/
+https://www.romapop.it/chi-siamo/
+https://www.romapop.it/contatti/
+https://www.romapop.it/cookie-policy/
+https://www.romapop.it/cosa-fare-a-roma-questa-settimana-gli-eventi-dal-9-al-13-dicembre-2026/
+https://www.romapop.it/eventi-roma-dicembre/
+https://www.romapop.it/eventi-roma-domani/
+https://www.romapop.it/eventi-roma-oggi/
+https://www.romapop.it/eventi-roma/
+https://www.romapop.it/eventi/
+https://www.romapop.it/feed/
+https://www.romapop.it/iscrizione-newsletter/
+https://www.romapop.it/lavora-con-noi/
+https://www.romapop.it/mappa-del-sito/
+https://www.romapop.it/note-legali/
+https://www.romapop.it/privacy-policy/
+https://www.romapop.it/pubblicita/
+https://www.romapop.it/roma-conquista-il-trono-globale-e-la-citta-piu-bella-del-pianeta-secondo-il-voto-dei-turisti/
+https://www.romapop.it/roma/
+https://www.romapop.it/saldi-invernali-roma-lazio-2027/
+[0m$ [0mcd /tmp && curl -sL "https://www.romaweekend.it/articoli/mostre-roma-2026/" -A "Mozilla/5.0" | grep -oE '<a[^>]+href="[^"]*"[^>]*>[^<]*Ecce[^<]*</a>' | head -5; echo "---"; curl -sL "https://www.romaweekend.it/?s=Ecce+Homo" -A "Mozilla/5.0" | grep -oE 'https://www.romaweekend.it/articoli/[a-z0-9-]+/' | sort -u | head -20
+Command moved to the background (shell ID: sh_25c772978001n9otaMNPiwiNLw).
+PID: 36062
+Output is streaming to: /Users/terkin/.local/share/opencode/shell/aa8e047669bdad0a803f2911ad0ce4d18bcf7981/sh_25c772978001n9otaMNPiwiNLw.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+def get(u,n=4000):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+    t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+    t=re.sub(r'<[^>]+>','\n',t)
+    for a,b in [('&nbsp;',' '),('&#8217;',"'"),('&rsquo;',"'"),('&quot;','"'),('&amp;','&'),('&ldquo;','"'),('&rdquo;','"'),('&agrave;','à'),('&egrave;','è'),('&igrave;','ì'),('&ograve;','ò'),('&ugrave;','ù'),('&#039;',"'"),('&ndash;','–'),('&#8211;','–')]:
+        t=t.replace(a,b)
+    lines=[l.strip() for l in t.split('\n')]
+    return '\n'.join([l for l in lines if len(l)>35])[:n]
+print(get("https://www.romaweekend.it/articoli/vespignani-mostra-centrale-montemartini/"))
+EOF
+Vespignani mostra Roma: Ecce Homo alla Centrale Montemartini - Roma Weekend
+Cosa fare in città e dintorni nel fine settimana (e non solo)
+Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini
+, la mostra dedicata a uno dei protagonisti dell’arte italiana del Novecento. Il percorso riunisce
+: quadri, disegni, incisioni, costumi, bozzetti per il teatro e il cinema e foto di scena.
+Vespignani fu pittore, disegnatore e incisore, ma anche scrittore, poeta, illustratore e scenografo per teatro e cinema. Il titolo
+riassume circa sessant’anni di ricerca sulla condizione dell’uomo contemporaneo, sulle trasformazioni della città e sulle contraddizioni della società. Nel 1957 si definì “spettatore di un mondo feroce e fluido, dalle linee incerte, semicancellate, contorte”.
+L’ex centrale termoelettrica dei Musei Capitolini è una sede “periferica”, vicina allo spirito della ricerca di Vespignani, e sorge accanto al
+, presenza ricorrente nel suo lavoro. La mostra è curata da Luigi Martini e Gabriele Simongini ed è promossa da Roma Capitale con la Sovrintendenza Capitolina.
+alla Centrale Montemartini, in via Ostiense. Orari e biglietti sono sui canali ufficiali dei Musei Capitolini. Le altre esposizioni in città sono nella nostra guida
+Rezza e Mastrella al Teatro Vascello: 7 14 21 28, Metadietro e lo speciale di Capodanno
+Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini
+“Che ne sarà di noi?”: al Teatro Valle Antonio Galdo con Piccolo, Botteri, Giordano e Moro
+Natale al Luneur Park: giostre, Grinch e lo show di Ninna e Matti il 19 dicembre
+Cisterna delle Sette Sale, apre al pubblico il serbatoio delle Terme di Traiano
+Supermercati e negozi aperti a Roma a Natale e Capodanno: gli orari delle feste
+Villaggi di Babbo Natale a Roma 2026: dove portare i bambini
+Domenica al Museo a Roma: i musei gratuiti domenica 6 dicembre 2026
+Cisterna delle Sette Sale, apre al pubblico il serbatoio delle Terme di Traiano
+Domenica al Museo a Roma: i musei gratuiti domenica 6 dicembre 2026
+Bryan Adams fotografo: la mostra #SHOTBYADAMS al WeGil di Roma
+© RomaWeekend.it - Tutti i diritti riservati
+Supplemento plurisettimanale del quotidiano telematico digitale MilanoWeekend.it
+P. Iva 05774970825 - Registrazione al Tribunale di Milano n. 338 del 25 ottobre 2013
+[0m$ [0mcd /tmp && for q in "piano+mobilita+natale+Roma+2026+ZTL+bus+gratis" "Roma+piano+natale+2026+trasporti+potenziamento"; do echo "=== $q"; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:10]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+"; done
+=== piano+mobilita+natale+Roma+2026+ZTL+bus+gratis
+- A Natale, scegli come muoverti - Roma Servizi per la Mobilità | Wed, 02 Dec 2026 18:01:48 GMT
+- ZTL e navette di Natale a Roma 2026, il piano dal 5 dicembre - Vivere Roma | Fri, 04 Dec 2026 09:04:00 GMT
+- Roma, ecco il Piano Natale 2026 per la mobilità: navette gratuite, pass da 10 euro e ZTL estese fino alle 20 - Abitare A Roma | Wed, 02 Dec 2026 16:19:20 GMT
+- Patané e Baglio presentano in Campidoglio il Piano Natale 2026. Mezzi gratis per la partita di Champions - RomaToday | Wed, 02 Dec 2026 17:36:00 GMT
+- Roma: nuovi orari Ztl e mezzi pubblici per Natale 2026 - SICURAUTO.it | Thu, 03 Dec 2026 12:00:00 GMT
+- Roma, arriva il Christmas Mobility Pass: abbonamenti agevolati, parcheggi gratis e ZTL estesa. Tutte le novità - Moveo by Telepass | Thu, 03 Dec 2026 12:33:37 GMT
+- Piano Natale 2026: bus gratis e pass da 10 euro - www.romaretenews24.it | Fri, 04 Dec 2026 21:11:00 GMT
+- Piano della Mobilità per le Festività Natalizie 2025-26 - Turismo Roma | Fri, 12 Dec 2025 07:13:13 GMT
+- Sito Istituzionale | Il Piano interventi Mobilità per il periodo festivo - Roma Capitale | Tue, 02 Dec 2025 08:00:00 GMT
+- Dal 6 dicembre al via il piano mobilità per le festività natalizie - Roma Servizi per la Mobilità | Wed, 03 Dec 2025 08:00:00 GMT
+=== Roma+piano+natale+2026+trasporti+potenziamento
+- Sito Istituzionale | Festività natalizie, presentato il piano mobilità - Roma Capitale | Wed, 02 Dec 2026 15:29:03 GMT
+- Festività 2026, il piano della mobilità fino al 6 gennaio - Roma Servizi per la Mobilità | Wed, 02 Dec 2026 15:06:03 GMT
+- Dal Campidoglio il piano mobilità per le feste di Natale - RomaSette | Thu, 03 Dec 2026 11:43:42 GMT
+- Piano Natale 2026: bus gratis e pass da 10 euro - www.romaretenews24.it | Fri, 04 Dec 2026 21:11:00 GMT
+- Roma: nuovi orari Ztl e mezzi pubblici per Natale 2026 - SICURAUTO.it | Thu, 03 Dec 2026 12:00:00 GMT
+- Treni straordinari per le feste in Puglia, arrivano i Frecciarossa scontati dell'80% per gli under 30 - BariToday | Fri, 04 Dec 2026 15:47:00 GMT
+- Domenica ecologica a Roma, il piano di potenziamento per bus e metro: tutti i dettagli - RomaToday | Sun, 15 Nov 2026 08:00:00 GMT
+- Sant’Ambrogio e Immacolata a Milano: metro potenziate, orari e deviazioni - MilanoToday | Mon, 30 Nov 2026 08:00:00 GMT
+- Trasporti per la Commemorazione dei Defunti: potenziate le linee bus verso i cimiteri capitolini - Abitare A Roma | Mon, 26 Oct 2026 07:00:00 GMT
+- Roma, trasporti a Natale 2025: guida completa al piano ATAC e alle agevolazioni - metroitalia.info | Wed, 17 Dec 2025 08:00:00 GMT
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "Mobility Pass\|navett\|Piano Natale\|ZTL" content/extra | tail -5; echo "---"; grep -n -i "pass\|navett" content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md | head -10
+content/extra/2026-12-06-rome-giftland-ficus-lego.md
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+content/extra/2026-11-17-inflation-strike.md
+content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+---
+15:**Christmas Mobility Pass** — проїзний за 10 € на всю мережу Риму. Діє 17 днів: 5, 6, 8, 12, 13, 19, 20, 24, 25, 26, 27 і 31 грудня, а також 1, 2, 3, 5 і 6 січня. З ним безкоштовні паркувальні майданчики перехоплення. Не діє в Cotral і в потягах Ferrovie.
+70:**Коротко:** з 5.12 до 6.01 — Free1 (Termini–largo Chigi, кожні 10 хв, 9–21), Free2 (Partigiani–largo Chigi, кожні 13 хв, 9–21), лінія 100 (Villa Borghese, 9–20). Christmas Mobility Pass — 10 € на 17 святкових днів, з безкоштовними паркінгами перехоплення; не діє в Cotral і потягах. ZTL Centro Storico і Tridente — 7–26.12, 6:30–20:00 щодня, крім 25.12. Метро підсилене по святкових суботах і святах; 8.12 — до 1:30. 24.12 транспорт до 21:00, 25.12 — 8:30–13:00 і 16:30–21:00, 31.12 — метро до 2:30. Eduscopio: Tasso і Righi — перші серед класичних і наукових ліцеїв Риму. Мунарі в Casina di Raffaello — 5.12–9.05.2027, безкоштовна гра-екскурсія 5.12 о 11:30 і 12:15 (бронь 060608). Luneur Park — до 6.01, 5–8.12 щодня. Cantamondo — безкоштовний хор для дітей 8–11, дебют 6.01 в Auditorium. Ночами до −2 °C, без дощу.
+72:Джерела: Roma Servizi per la Mobilità (2–3.12 — Piano Natale 5.12–6.01: Free1/Free2/100, маршрути й інтервали, Christmas Mobility Pass на 17 днів, ZTL 6:30–20:00, метро й автобуси, графік 24–26.12 і 31.12, паркінги, car sharing), Il Quotidiano del Lazio (2.12 — презентація плану, проїзний 10 €, парковки, ZTL до 20:00), Roma Capitale (2.12 — офіційне повідомлення про план мобільності), RomaToday (2.12 — план перевезень на свята), la Repubblica (2.12 — навєтти, знижки на паркінг, sharing), Agenzia Nova (2.12 — ZTL до 26.12), Abitare a Roma (2.12 — pass 10 € і ZTL), Il Messaggero (3.12 — рейтинг Eduscopio у Римі: Tasso, Righi, Visconti, Mamiani, Cannizzaro, Arangio Ruiz, Matteucci; 3.12 — технічні й приватні школи), Corriere Roma (3.12 — Tasso і Righi перші, деталі по інших напрямках), Sky TG24 (3.12 — Eduscopio 2026, Tasso попереду Visconti й Mamiani), Skuola.net (3.12 — класифікація ліцеїв, технічних і професійних шкіл Риму), Eduscopio/Fondazione Agnelli (платформа eduscopio.it, методологія), RomaToday (30.11 — виставка «Toc Toc. Bruno Munari 1945», дати, години, ціни, бронювання 060608), Casina di Raffaello (програма відкриття 5.12 і освітні активності з 6.12), Agenzia Cult (5.12–9.05.2027, Villa Borghese), Turismo Roma (виставка для дітей), askanews (30.11 — Luneur «Natale dei Desideri», Грінч, шоу, майстер-класи, графік 5–8.12 і 26.12–6.01), Il Messaggero (30.11 — програма Luneur і шоу Ninna & Matti 19.12), Luneur Park (години шоу 12:00 і 15:00, квитки), ANSA (2.12 — Cantamondo 2027, чотири райони, безкоштовна участь, дебют 6.01, диригенти, метод Абреу), Teatro dell'Opera di Roma (2.12 — партнерство Cantamondo), Auditorium Parco della Musica (деталі проєкту), Open-Meteo (прогноз 3–9.12).
+[0m$ [0mcurl -s "https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FRome&start_date=2026-12-10&end_date=2026-12-14" | python3 -m json.tool
+{
+    "latitude": 41.895107,
+    "longitude": 12.526347,
+    "generationtime_ms": 0.2186298370361328,
+    "utc_offset_seconds": 3600,
+    "timezone": "Europe/Rome",
+    "timezone_abbreviation": "GMT+1",
+    "elevation": 58.0,
+    "daily_units": {
+        "time": "iso8601",
+        "weather_code": "wmo code",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "precipitation_sum": "mm",
+        "precipitation_probability_max": "%",
+        "wind_speed_10m_max": "km/h"
+    },
+    "daily": {
+        "time": [
+            "2026-12-10",
+            "2026-12-11",
+            "2026-12-12",
+            "2026-12-13",
+            "2026-12-14"
+        ],
+        "weather_code": [
+            45,
+            61,
+            45,
+            3,
+            45
+        ],
+        "temperature_2m_max": [
+            13.0,
+            14.4,
+            14.6,
+            15.3,
+            14.6
+        ],
+        "temperature_2m_min": [
+            0.8,
+            4.6,
+            1.3,
+            4.0,
+            3.9
+        ],
+        "precipitation_sum": [
+            0.0,
+            3.1,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "precipitation_probability_max": [
+            0,
+            65,
+            0,
+            10,
+            14
+        ],
+        "wind_speed_10m_max": [
+            4.0,
+            11.9,
+            5.6,
+            7.3,
+            5.8
+        ]
+    }
+}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for q in "Ecce+Homo+Vespignani+11+dicembre+2026+biglietti+orari" "La+luce+del+Mondo+mostra+presepi+Sant+Andrea+della+Valle+2026+orari"; do echo "=== $q"; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:8]: print('-',it.findtext('title'),'|',it.findtext('pubDate'))
+"; done
+=== Ecce+Homo+Vespignani+11+dicembre+2026+biglietti+orari
+- Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini - romaweekend.it | Wed, 09 Dec 2026 08:19:00 GMT
+=== La+luce+del+Mondo+mostra+presepi+Sant+Andrea+della+Valle+2026+orari
+- Ad Avigliana ha preso il via “Vivi il Natale 2026” - Il Torinese | Wed, 09 Dec 2026 07:29:04 GMT
+- Weekend in Veneto: 127 appuntamenti tra sagre, feste, mercatini, fiere e marce dal 10 al 13 dicembre 2026 - TViWeb | Mon, 07 Dec 2026 15:37:00 GMT
+- Ferragosto 2026 ad Assisi, cosa fare? La guida agli eventi in programma in centro e frazioni - Assisi News | Thu, 13 Aug 2026 07:00:00 GMT
+- Presepi in Liguria: guida completa 2025-2026 da Ponente a Levante - Radio Babboleo | Tue, 30 Dec 2025 08:00:00 GMT
+- Che fare nel weekend a Varese e nel Varesotto il 25, 26, 27, 28 dicembre - VareseNews | Wed, 24 Dec 2025 08:00:00 GMT
+- MERCATINI DI NATALE IN EMILIA ED EVENTI NATALE TRA BORGHI E CASTELLI, PROPOSTE BIMBI, VISITE ANIMATE - Castelli del Ducato | Mon, 24 Nov 2025 10:30:49 GMT
+- Mercatini Natale Bergamo 2025: tutte le iniziative in città e nei paesi tra bancarelle, concerti, pattini, luci e spettacoli - Corriere Bergamo | Fri, 14 Nov 2025 08:00:00 GMT
+- Natale a Genova 2025: programma degli eventi del Comune, iniziative e novità per le feste - Mentelocale.it | Tue, 02 Dec 2025 08:00:00 GMT
+[0m$ [0mcd /tmp && curl -sL "https://www.teatrovittoria.it/" -A "Mozilla/5.0" | python3 -c "
+import sys,re
+h=sys.stdin.read()
+t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<[^>]+>','\n',t)
+lines=[l.strip() for l in t.split('\n')]
+print('\n'.join([l for l in lines if len(l)>25])[:2500])
+"
+Teatro Vittoria Roma - Stagione teatrale 2026&ndash;2027
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+img.wp-smiley, img.emoji {
+display: inline !important;
+box-shadow: none !important;
+margin: 0 0.07em !important;
+vertical-align: -0.1em !important;
+background: none !important;
+/*# sourceURL=wp-emoji-styles-inline-css */
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+.e-heading-base a, .e-paragraph-base a { all: unset; cursor: pointer; }.elementor :where(.e-svg-base) { width: var(--e-svg-width, 65px); height: var(--e-svg-height, 65px); }form[data-element_type="e-form"].form-state-success [data-element_type="e-form-success-message"],form[data-element_type="e-form"].form-state-error [data-element_type="e-form-error-message"]{ display: block; }.elementor-edit-mode [data-element_type="e-form-success-message"]:is(.elementor-element-editable, :has(.elementor-element-editable), :has(> .elementor-empty-view)),.elementor-edit-mode [data-element_type="e-form-error-message"]:is(.elementor-element-editable, :has(.elementor-element-editable), :has(> .elementor-empty-view)){ display: block; }.e-background-video { position: relative; overflow: hidden; }.e-background-video__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }.e-background-video__content { position: relative; z-index: 1; flex: 1 1 auto; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) > .elementor-empty-view.elementor-empty-view { position: relative; flex: 1 1 auto; min-height: 120px; height: auto; width: 100%; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) > .elementor-empty-view > .elementor-first-add { position: absolute; inset: 0; width: 100%; height: 100%; }.e-background-video__controls { z-index: 2; }.e-background-video__play, .e-background-video__pau
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL "https://www.060608.it/it/eventi-e-spettacoli.html?q=mistero+dei+numeri" -A "Mozilla/5.0" -m 40 | python3 -c "
+import sys,re
+h=sys.stdin.read(); t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<[^>]+>','\n',t)
+lines=[l.strip() for l in t.split('\n')]
+print('\n'.join([l for l in lines if len(l)>20])[:1500])
+"
+060608 « Scopri e acquista il turismo la cultura e gli eventi di Roma » informazioni ufficiali - 060608.it
+Scopri e acquista i servizi turistici,
+l’offerta culturale e gli spettacoli di Roma
+Manifestazioni e appuntamenti in corso e in arrivo in città
+Alberghiero, extra alberghiero, all’aria aperta e locazioni temporanee
+Strutture di ristorazione, bar, locali e prodotti tipici
+Beni culturali, archeologi, musei, teatri, luoghi di culto
+Natura, sport e tempo libero
+Impianti, stabilimenti, parchi e aree verdi
+Botteghe storiche, negozi e centri commerciali
+Servizi e operatori dedicati, punti assistenza e infopoint
+Spostarsi in città, servizi pubblici e privati
+Viabilità e trasporti
+TUTTI GLI AGGIORNAMENTI
+Il contact center di informazione turistica e culturale di Roma Capitale
+è attivo tutti i giorni dalle 9.00 alle 19.00 al costo di una telefonata urbana.
+Per informazioni sul servizio:
+Per pubblicare la tua attività sul portale:
+https://060608.comune.roma.it/esercenti
+©2024 - Roma Capitale
+[0m$ [0mcd /tmp && curl -sL "https://www.museicapitolini.org/it/mostra-e-eventi" -A "Mozilla/5.0" -m 40 | python3 -c "
+import sys,re
+h=sys.stdin.read(); t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<[^>]+>','\n',t)
+lines=[l.strip() for l in t.split('\n')]
+print('\n'.join([l for l in lines if len(l)>15])[:2500])
+"
+Pagina non trovata | Musei Capitolini
+@import url("https://www.museicapitolini.org/modules/system/system.base.css?tpdeon");
+@import url("https://www.museicapitolini.org/modules/system/system.menus.css?tpdeon");
+@import url("https://www.museicapitolini.org/modules/system/system.messages.css?tpdeon");
+@import url("https://www.museicapitolini.org/modules/system/system.theme.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/jquery_update/replace/ui/themes/base/minified/jquery.ui.core.min.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/jquery_update/replace/ui/themes/base/minified/jquery.ui.theme.min.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/jquery_update/replace/ui/themes/base/minified/jquery.ui.datepicker.min.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/date/date_popup/themes/jquery.timeentry.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/simplenews/simplenews.css?tpdeon");
+@import url("https://www.museicapitolini.org/modules/aggregator/aggregator.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/calendar/css/calendar_multiday.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/date/date_repeat_field/date_repeat_field.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/domain/domain_nav/domain_nav.css?tpdeon");
+@import url("https://www.museicapitolini.org/modules/field/theme/field.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/menu_attach_block/menu_attach_block.css?tpdeon");
+@import url("https://www.museicapitolini.org/modules/node/node.css?tpdeon");
+@import url("https://www.museicapitolini.org/modules/search/search.css?tpdeon");
+@import url("https://www.museicapitolini.org/modules/user/user.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/views/css/views.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/ckeditor/css/ckeditor.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/libraries/colorbox/example3/colorbox.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/ctools/css/ctools.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/jcarousel/skins/default/jcarousel-default.css?tpdeon");
+@import url("https://www.museicapitolini.org/sites/all/modules/lang_dropdown/lang_dropdown.css?tp
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for q in "Vespignani+Centrale+Montemartini+inaugura+mostra+RomaToday" "Ecce+Homo+Vespignani+%22fino+al%22+2027"; do echo "=== $q"; curl -s "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,xml.etree.ElementTree as ET
+r=ET.fromstring(sys.stdin.read())
+for it in list(r.iter('item'))[:8]: print('-',it.findtext('title'),'|',it.findtext('pubDate'),'|',it.findtext('source'))
+"; done; echo "=== sovrintendenza try"; curl -sL "https://www.sovraintendenzaroma.it/i_luoghi/musei/centrale_montemartini" -A "Mozilla/5.0" -m 30 | python3 -c "
+import sys,re
+h=sys.stdin.read(); t=re.sub(r'<[^>]+>','\n',t)
+lines=[l.strip() for l in t.split('\n')]
+print('\n'.join([l for l in lines if len(l)>25])[:1200])
+"
+=== Vespignani+Centrale+Montemartini+inaugura+mostra+RomaToday
+=== Ecce+Homo+Vespignani+%22fino+al%22+2027
+- Addio a Elena Cerasi, il nuovo allestimento del Sarcofago degli Sposi, Aldo Cazzullo tra Rinascimento e Farinetti - Il Giornale dell'Arte | Wed, 09 Dec 2026 09:47:55 GMT | Il Giornale dell'Arte
+- Roma, dall’11 al 17 dicembre mostre, visite archeologiche e appuntamenti nei musei: il programma - lextra.news | Wed, 09 Dec 2026 18:18:32 GMT | lextra.news
+- Mostre dicembre 2026 a Roma: la guida aggiornata - Revenews Arts | Mon, 07 Dec 2026 09:25:17 GMT | Revenews Arts
+- La Centrale Montemartini si prepara ad accogliere una mostra dedicata a Renzo Vespignani - Radio Roma Capitale | Fri, 04 Dec 2026 11:31:00 GMT | Radio Roma Capitale
+- Quali mostre vedere a Roma questo a novembre - Sulle Strade del Mondo | Sun, 29 Nov 2026 08:00:00 GMT | Sulle Strade del Mondo
+- Roma, eventi cultura dall'11 al 17 dicembre 2026 - Oblo.it | Wed, 09 Dec 2026 16:27:09 GMT | Oblo.it
+- A Milano una mostra racconta il teatro fotografico di Mario Carrieri - inITALY | Thu, 12 Nov 2026 16:19:11 GMT | inITALY
+- Roma, oltre cento opere di Renzo Vespignani alla Centrale Montemartini - Abruzzo24ore | Fri, 04 Dec 2026 11:13:00 GMT | Abruzzo24ore
+=== sovrintendenza try
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    h=sys.stdin.read(); t=re.sub(r'<[^>]+>','\n',t)
+                                                 ^
+NameError: name 't' is not defined
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+def get(u,n=6000):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    h=urllib.request.urlopen(req,timeout=35).read().decode('utf-8','ignore')
+    t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+    t=re.sub(r'<[^>]+>','\n',t)
+    for a,b in [('&nbsp;',' '),('&#8217;',"'"),('&rsquo;',"'"),('&quot;','"'),('&amp;','&'),('&ldquo;','"'),('&rdquo;','"'),('&agrave;','à'),('&egrave;','è'),('&igrave;','ì'),('&ograve;','ò'),('&ugrave;','ù'),('&#039;',"'"),('&ndash;','–'),('&#8211;','–')]:
+        t=t.replace(a,b)
+    lines=[l.strip() for l in t.split('\n')]
+    return '\n'.join([l for l in lines if len(l)>30])[:n]
+for u in ["https://lextra.news/roma-dall11-al-17-dicembre-mostre-visite-archeologiche-e-appuntamenti-nei-musei-il-programma/",
+          "https://www.oblò.it/"]:
+    try: print("=====",u); print(get(u))
+    except Exception as e: print("ERR",u,e)
+EOF
+===== https://lextra.news/roma-dall11-al-17-dicembre-mostre-visite-archeologiche-e-appuntamenti-nei-musei-il-programma/
+ERR https://lextra.news/roma-dall11-al-17-dicembre-mostre-visite-archeologiche-e-appuntamenti-nei-musei-il-programma/ HTTP Error 404: Not Found
+===== https://www.oblò.it/
+ERR https://www.oblò.it/ <urlopen error [Errno 8] nodename nor servname provided, or not known>
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s -A "Mozilla/5.0" "https://html.duckduckgo.com/html/?q=Vespignani+Centrale+Montemartini+mostra+date" | python3 -c "
+import sys,re,html
+h=sys.stdin.read()
+for m in re.finditer(r'<a rel=\"nofollow\" class=\"result__a\" href=\"([^\"]+)\">([\s\S]*?)</a>',h):
+    print(html.unescape(re.sub('<[^>]+>','',m.group(2))), '|', m.group(1)[:160])
+" | head -10
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for u in "https://www.museicapitolini.org/it/ricerca?keys=Vespignani" "https://www.comune.roma.it/web/it/ricerca.page?q=Ecce+Homo+Vespignani"; do echo "=== $u"; curl -sL -m 30 -A "Mozilla/5.0" "$u" | python3 -c "
+import sys,re
+h=sys.stdin.read(); t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t); t=re.sub(r'<[^>]+>','\n',t)
+lines=[l.strip() for l in t.split('\n')]
+print('\n'.join([l for l in lines if len(l)>25])[:1800])
+"; done
+=== https://www.museicapitolini.org/it/ricerca?keys=Vespignani
+Pagina non trovata | Musei Capitolini
+Musei Capitolini  Centrale Montemartini
+Mercati di Traiano Museo dei Fori Imperiali
+Museo di Scultura Antica Giovanni Barracco
+Museo della Civiltà Romana
+Museo di Casal de&#039; Pazzi
+Museo della Repubblica Romana e della memoria garibaldina
+Galleria d&#039;Arte Moderna
+Museo Pietro Canonica a Villa Borghese
+Museo di Roma in Trastevere
+Casa Museo Alberto Moravia
+Museo Carlo Bilotti Aranciera di Villa Borghese
+Sistema Musei di Roma Capitale
+Autorizzazione riprese fotografiche
+Incontri per docenti e studenti universitari
+Caravaggio (Michelangelo Merisi, Milan 1571 - Porto Ercole 1610)
+Statua della Venere Capitolina
+Statua del Galata Capitolino
+Gian Lorenzo Bernini (1598-1680)
+La nascita dei Musei Capitoli viene fatta
+risalire al 1271, quando il papa Sisto IV dono..
+La pagina richiesta "/it/ricerca?keys=Vespignani" non è stata trovata.
+Il Sistema Musei sui social network
+7 nuovi in-painting tour sulla piattaforma Google Arts &amp; Culture
+Informazioni via smartphone
+La musica si fa strada tra le sale dei musei, si mescola alle voci del pubblico, riempie cortili e spazi monumentali. C'è chi ascolta rapito, chi segue il ritmo con…
+La Lupa Capitolina, conservata nei Musei Capitolini, è una scultura in bronzo del V sec. a.C., realizzata con tecnica della cera persa che raffigura una lupa che ha da poco partorito, come indicano&amp;#8230; &lt;a class=&quot;read-more&quot; href=&quot;https://museiincomuneroma.wordpress.com/2023/09/19/le-lupe-di-roma/&quot;&gt;Continua a leggere &lt;span class=&quot;meta-nav&quot;&gt;&amp;#8594;&lt;/span&gt;&lt;/a&gt;
+MUSEO DELLA REPUBBLICA ROMANA E DELLA MEMORIA GARIBALDINA
+Ormai da anni la Sovrintendenza Capitolina mette a disposizione dei cittadini e dei turisti spazi espositivi e collezioni d’arte ad entr
+=== https://www.comune.roma.it/web/it/ricerca.page?q=Ecce+Homo+Vespignani
+Roma Capitale | Sito Istituzionale | Pagina non trovata
+Vai alla navigazione del sito
+Casa Digitale del Cittadino
+Per utilizzare il traduttore Ã¨ necessario accettare i
+Use Google to translate the web site.
+We take no responsibility for the accuracy of the translation.
+Organi politici dei Municipi
+Enti e società del Gruppo Roma Capitale
+Statuto e Ordinamento di Roma Capitale
+Deliberazioni, atti e regolamenti
+Notifica unica atti giudiziari
+Servizio notificazione, deposito e pubblicità legale degli atti
+Amministrazione Trasparente
+Presenze dei consiglieri dell'Assemblea Capitolina
+Progetti PNRR e altri Fondi straordinari
+Geoportale di Roma Capitale
+Tutte le informazioni di servizio
+Tutti i bandi, avvisi e concorsi
+Gallerie multimediali storiche
+Albo della cittadinanza attiva
+Iniziative Popolari e Referendum
+PEC, posta elettronica certificata
+URP - Uffici Relazioni con il Pubblico
+URP online - FAQ servizi e attività
+URC, Ufficio per i Rapporti con i Cittadini
+Direzione Ufficio Stampa e Media
+Responsabile Protezione Dati (RPD/DPO)
+Organi politici dei Municipi
+Enti e società del Gruppo Roma Capitale
+Statuto e Ordinamento di Roma Capitale
+Deliberazioni, atti e regolamenti
+Notifica unica atti giudiziari
+Servizio notificazione, deposito e pubblicità legale degli atti
+Amministrazione Trasparente
+Presenze dei consiglieri dell&#039;Assemblea Capitolina
+Progetti PNRR e altri Fondi straordinari
+Geoportale di Roma Capitale
+Tutte le informazioni di servizio
+Tutti i bandi, avvisi e concorsi
+Gallerie multimediali storiche
+Albo della cittadinanza attiva
+Iniziative Popolari e Referendum
+PEC, posta elettronica certificata
+URP - Uffici Relazioni con il Pubblico
+URP online - FAQ servizi e attività
+URC, Ufficio per i Rapporti con i Cittadini
+Direzione Ufficio Stampa e Media
+Responsabile Prote
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+u="https://www.romaweekend.it/articoli/vespignani-mostra-centrale-montemartini/"
+req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+# keep inline tags flattened without newline
+t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+t=re.sub(r'<(br|/p|/div|/h[1-6]|/li)[^>]*>','\n',t)
+t=re.sub(r'<[^>]+>','',t)
+for a,b in [('&nbsp;',' '),('&#8217;',"'"),('&rsquo;',"'"),('&quot;','"'),('&amp;','&'),('&ldquo;','"'),('&rdquo;','"'),('&agrave;','à'),('&egrave;','è'),('&igrave;','ì'),('&ograve;','ò'),('&ugrave;','ù'),('&#039;',"'"),('&ndash;','–'),('&#8211;','–')]: t=t.replace(a,b)
+lines=[l.strip() for l in t.split('\n') if l.strip()]
+for l in lines:
+    if any(k in l.lower() for k in ['vespignani','mostra','dicembre','marzo','gennaio','opere','orari','bigliett','via ostiense','centrale montemartini']):
+        print('-',l[:400])
+EOF
+- Vespignani mostra Roma: Ecce Homo alla Centrale Montemartini - Roma Weekend
+- Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini
+- Pubblicato il 9 dicembre 2026
+- Chi era Renzo Vespignani
+- Perché alla Centrale Montemartini
+- Dal 15 dicembre al 2 maggio la Centrale Montemartini di via Ostiense ospita “Ecce Homo. Renzo Vespignani”, la mostra dedicata a uno dei protagonisti dell’arte italiana del Novecento. Il percorso riunisce oltre 100 opere: quadri, disegni, incisioni, costumi, bozzetti per il teatro e il cinema e foto di scena.
+- Chi era Renzo Vespignani
+- Vespignani fu pittore, disegnatore e incisore, ma anche scrittore, poeta, illustratore e scenografo per teatro e cinema. Il titolo Ecce Homo riassume circa sessant’anni di ricerca sulla condizione dell’uomo contemporaneo, sulle trasformazioni della città e sulle contraddizioni della società. Nel 1957 si definì “spettatore di un mondo feroce e fluido, dalle linee incerte, semicancellate, contorte”.
+- Perché alla Centrale Montemartini
+- L’ex centrale termoelettrica dei Musei Capitolini è una sede “periferica”, vicina allo spirito della ricerca di Vespignani, e sorge accanto al Gazometro, presenza ricorrente nel suo lavoro. La mostra è curata da Luigi Martini e Gabriele Simongini ed è promossa da Roma Capitale con la Sovrintendenza Capitolina.
+- La mostra è aperta dal 15 dicembre 2026 al 2 maggio 2027 alla Centrale Montemartini, in via Ostiense. Orari e biglietti sono sui canali ufficiali dei Musei Capitolini. Le altre esposizioni in città sono nella nostra guida Le mostre da vedere a Roma.
+- Ecce Homo, Renzo Vespignani in mostra alla Centrale Montemartini
+- Natale al Luneur Park: giostre, Grinch e lo show di Ninna e Matti il 19 dicembre
+- Supermercati e negozi aperti a Roma a Natale e Capodanno: gli orari delle feste
+- Domenica al Museo a Roma: i musei gratuiti domenica 6 dicembre 2026
+- Domenica al Museo a Roma: i musei gratuiti domenica 6 dicembre 2026
+- Bryan Adams fotografo: la mostra #SHOTBYADAMS al WeGil di Roma
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,60p' content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md
+🏛 **Рим, 8–13 грудня: відкривають Ludus Magnus, Папа на площі Іспанії й дербі**
+
+У вівторок 8 грудня місто святкує Іммаколату — і саме цього дня вперше за два роки відкривають школу гладіаторів біля Колізею. У центрі буде тісно: о 16:00 Папа приїде до колони Непорочної на piazza Mignanelli, і з полудня закриють пів площі Іспанії разом зі станцією метро. А на вихідних Рим ділиться навпіл: у неділю о 12:30 на Олімпіко дербі Lazio — Roma. Нижче — що відкривається, куди йти безкоштовно і як об'їхати натовп.
+
+**🏛 Ludus Magnus: найбільша школа гладіаторів — з 8 грудня**
+Просто за рогом від Колізею, між via Labicana і via di San Giovanni in Laterano, два роки стояла закрита археологічна зона. Це Ludus Magnus — найбільша гладіаторська школа античного Рима, збудована за Доміціана й перебудована за Траяна. Саме тут гладіатори жили, тренувалися й готувалися до боїв, а з амфітеатром школу з'єднував підземний хід.
+
+Північна половина комплексу збереглася: це прямокутний двір з портиком, колонами з травертину й трикутними фонтанчиками на перехрестях, навколо — залишки казарм. Друга половина й досі лежить під будинками кварталу. Донедавна все це можна було роздивитися лише зверху, крізь огорожу з вулиці.
+
+Після реставрації за програмою PNRR Caput Mundi всередині зробили новий маршрут: доріжки на рівні розкопок, пандуси, вертикальні переходи й підйомну платформу для тих, хто не може йти сходами. Додали вечірнє підсвічування, яке підкреслює план стародавньої палестри.
+
+Практично: відкрито з вівторка по неділю, 9:30–16:00, останній вхід о 15:30. Понеділок і 25 грудня — зачинено. Для мешканців Рима й міської метрополії вхід безкоштовний — достатньо показати документ із римською адресою; безкоштовно також із MIC Card. Для нерезидентів квиток 12 € (пільговий 8 €), онлайн є збір 1 €. На місці поки приймають лише готівку. Індивідуальним відвідувачам бронювати не треба, запускають сеансами приблизно кожні 45 хвилин, тож у святковий день можлива черга. Групи до 40 осіб бронюють на 060608.
+
+Як дістатися: метро B до Colosseo, далі 5 хвилин пішки вбік via Labicana — вхід просто навпроти автобусної зупинки. Якщо 8 грудня центр перекриють, метро все одно працює, а від Colosseo до площі Іспанії можна дійти пішки за 20–25 хвилин.
+
+**⛪ 8 грудня: Папа о 16:00, закрита станція Spagna**
+О 16:00 Папа Леоне XIV приїде на piazza Mignanelli — маленьку площу за рогом від piazza di Spagna, де стоїть 12-метрова колона з бронзовою статуєю Непорочної. Мера Роберто Гуальтьєрі очікують о 15:30, а о 14:00 туди прийде хода Unitalsi — близько 200 осіб від largo del Tritone.
+
+Через це рух у Tridente перекривають поступово. З 10:00 закривають piazza di Spagna, piazza Mignanelli, via Capo le Case, via dei Due Macelli і вулиці шопінгу між сходами й Корсо: Frattina, Borgognona, Condotti, della Vite, delle Carrozze, della Croce, а також via della Propaganda, in Arcione, di San Sebastianello, Mario de' Fiori, Bocca di Leone, Belsiana й Tomacelli.
+
+З 12:00 зону розширюють: via del Corso, largo del Tritone, via del Traforo, відрізок via Milano між тунелем і via Nazionale, via della Mercede, Sant'Andrea delle Fratte, largo del Nazzareno, частина via della Fontanella Borghese й via del Leoncino. З полудня до кінця церемонії закривають і станцію метро A «Spagna». Приблизно до 17:00 можливі відхилення й затримки на 15 автобусних лініях: 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, а також безкоштовні шатли Free1 і Free2.
+
+Окремо: увесь день 8 грудня пішохідною буде via dei Fori Imperiali, через що 51 Express, 75, 85, 87, 118 і нічний nMB їдуть об'їзними маршрутами.
+
+Практично: якщо вам треба в центр — їдьте метро A до Barberini, Flaminio або Repubblica, а не до Spagna; далі пішки. Хто працює в районі Корсо, нехай закладе зайві 15–20 хвилин. Автівку того дня краще не брати взагалі: ZTL Centro Storico і Tridente працюють 6:30–20:00, а в'їзди в зону перекриттів перекриті фізично.
+
+**🎶 Auditorium: безкоштовні концерти й різдвяні вогні**
+На Parco della Musica вже працює «Natale all'Auditorium» — до 6 січня. У Giardini Pensili щодня світяться тисячі вогнів та інсталяції, натхненні музикою; вхід вільний.
+
+Головне для тих, хто шукає безкоштовний вечір: у Cavea, просто неба, три концерти цього тижня. У вівторок 8 грудня о 17:00 грає Flowing Chords (поп-рок). У суботу 12 грудня о 19:00 — EtnoMuSa, подорож музичними традиціями світу разом із Musica Sapienza. У неділю 13 грудня о 17:00 виступає Coro di Santa Lucia — хор шведських студентів з Уппсали, який привозить до Рима свято світла: хода зі свічками й різдвяні пісні, приблизно 30 хвилин. Концерт організовує посольство Швеції.
+
+Вхід на всі три — безкоштовний, без бронювання, доки є місця. Адреса: viale Pietro de Coubertin 30; найпростіше трамваєм 2 до зупинки Apollodoro. Увечері в Cavea холодно, бо це відкрита арена — беріть те, в чому не страшно просидіти годину.
+
+**🎁 FRA: безкоштовний ярмарок подарунків у Fusolab (12–13 грудня)**
+У суботу й неділю на сході міста працює FRA' — Fiera del Regalo Accessibile, одинадцята виставка-ярмарок у Fusolab на viale della Bella Villa 94, у кварталі Alessandrino. Це не різдвяні будиночки, а великий критий дах: понад 200 майстрів, ілюстраторів і незалежних майстерень.
+
+Правило ярмарку незмінне: жоден товар не коштує більше 50 €. Кераміка, прикраси, книжки, косметика, речі з перероблених матеріалів — усе ручне й доступне за ціною. Вхід безкоштовний, працює 10:00–20:00, бронювання на сайті Fusolab рекомендують, але не вимагають.
+
+Як дістатися: метро C до Alessandrino й далі пішки за вказівниками; або автобуси 106, 213, 313, 450, 552. На машині — безкоштовний паркінг Ipercoop поруч, поверхи 1–3 (на −1 краще не ставити).
+
+**🚇 Вихідні на транспорті: дербі 13.12 і Irama 12.12**
+У неділю 13 грудня о 12:30 на Олімпіко грають Lazio — Roma. Це не просто матч: обидві команди йдуть у верхівці таблиці, квитки розійшлися, а місто з обіду живе за футбольним графіком. Найзручніше — метро A до Flaminio або Lepanto і далі трамваєм 2 чи пішки через Foro Italico. Автобуси 32, 280 і 628 теж везуть до стадіону, але після матчу вони стоять у заторах. Біля Олімпіко з ранку перекривають частину вулиць, тож якщо ви просто їдете через Flaminio, Ponte Milvio чи piazzale Clodio — закладайте запас і не плануйте там справ на 11:00–15:00.
+
+У суботу 12 грудня о 21:00 в Palazzo dello Sport в EUR співає Irama — єдина римська дата туру, і вона sold out. Двері відчиняють о 19:00, адреса — piazzale Pier Luigi Nervi 1. Їдьте метро B до EUR Palasport або EUR Fermi й далі 15 хвилин пішки; після концерту метро працює до пів на другу ночі. Паркінг біля палацу заповнюється задовго до початку.
+
+**🌡 Погода**
+Тиждень буде сухий: у вівторок і середу 11 °C удень, із четверга тепліше — 13–14 °C, у неділю 13 °C. Ночами холодно: від 0 до 3 °C, у низинах і за містом можливі заморозки. З четверга щоранку ймовірний туман, який у Римі тримається до обіду. Дощу в прогнозі немає, але для вечірніх концертів у Cavea й для черги до Ludus Magnus потрібні шапка й тепла куртка.
+
+**Коротко:**
+• Ludus Magnus — via Labicana, біля Колізею: з 8.12, вт–нд 9:30–16:00, останній вхід 15:30, резидентам Рима безкоштовно, нерезидентам 12/8 €, на місці лише готівка.
+• 8.12 о 16:00 — Папа на piazza Mignanelli; з 10:00 перекриття в Tridente, з 12:00 закрита метро A «Spagna», автобуси 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, Free1, Free2 — до 17:00.
+• 8.12 — via dei Fori Imperiali пішохідна весь день; 51 Express, 75, 85, 87, 118, nMB їдуть об'їздом.
+• Auditorium, Cavea, безкоштовно: 8.12 о 17:00 Flowing Chords, 12.12 о 19:00 EtnoMuSa, 13.12 о 17:00 Coro di Santa Lucia.
+• FRA у Fusolab, viale della Bella Villa 94: 12–13.12, 10:00–20:00, вхід вільний, усе до 50 €, метро C Alessandrino.
+• 13.12 о 12:30 — дербі Lazio — Roma на Олімпіко: метро A до Flaminio, перекриття біля Foro Italico.
+• 12.12 о 21:00 — Irama в Palazzo dello Sport (EUR), sold out; метро B до EUR Palasport/Fermi.
+• Сухо, 11–14 °C, ночі 0–3 °C, із четверга вранці туман.
+
+Джерела: Sovrintendenza Capitolina, RaiNews, Corriere Roma і RomaToday (7.12 — Ludus Magnus відкривається 8.12: вт–нд 9:30–16:00, останній вхід 15:30, зачинено в понеділок і 25.12, безкоштовно для резидентів Рима й метрополії та з MIC Card, 12/8 € для нерезидентів, 1 € передпродаж, лише готівка на місці, групи до 40 осіб через 060608, сеанси кожні 45 хвилин, пандуси й підйомна платформа, вечірнє підсвічування, вхід із via Labicana), Roma Servizi per la Mobilità і Polizia Locale Roma Capitale (5–7.12 — церемонія 8.12 о 16:00 на piazza Mignanelli, перекриття з 10:00 і 12:00, закриття метро A «Spagna» з 12:00, відхилення ліній 51, 52, 53, 62, 63, 71, 80, 83, 85, 100, 160, 492, C3, Free1, Free2 до 17:00, ZTL 6:30–20:00), Vatican News (3.12 — програма: Unitalsi о 14:00, Гуальтьєрі о 15:30, Папа о 16:00), ATAC (7.12 — via dei Fori Imperiali пішохідна 8.12, об'їзди 51 Express, 75, 85, 87, 118, nMB), auditorium.com і culture.roma.it (5.12 — Natale all'Auditorium, безкоштовні концерти в Cavea: 8.12 о 17:00 Flowing Chords, 12.12 о 19:00 EtnoMuSa, 13.12 о 17:00 Coro di Santa Lucia, вхід без бронювання; вогні в Giardini Pensili до 6.01), Fusolab, Turismo Roma і ViverRoma (2.12 — FRA', 12–13.12, 10–20, вхід безкоштовний, понад 200 учасників, ціни до 50 €, viale della Bella Villa 94, метро C Alessandrino, автобуси 106, 213, 313, 450, 552, паркінг Ipercoop), Turismo Roma і Roma.Com (7.12 — дербі Lazio — Roma 13.12 о 12:30 на Олімпіко), Vivo Concerti, Ticketmaster і GuidaRoma (12.12 о 21:00 Irama, Palazzo dello Sport, EUR, sold out, двері о 19:00), Open-Meteo (прогноз 8–14.12).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+u="https://www.romapop.it/cosa-fare-a-roma-questa-settimana-gli-eventi-dal-9-al-13-dicembre-2026/"
+req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+# find blocks: link + date range
+for m in re.finditer(r'<h[34][^>]*>([\s\S]{0,300}?)</h[34]>',h):
+    txt=re.sub('<[^>]+>','',m.group(1)).strip()
+    txt=re.sub(r'\s+',' ',txt)
+    if 5<len(txt)<120: print(txt)
+EOF
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+u="https://www.romapop.it/cosa-fare-a-roma-questa-settimana-gli-eventi-dal-9-al-13-dicembre-2026/"
+req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+# split on date patterns and look backwards for anchor text
+for m in re.finditer(r'(\d{1,2} (?:Novembre|Dicembre|Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre) 20\d\d)\s*-\s*(\d{1,2} (?:Novembre|Dicembre|Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre) 20\d\d)?',h):
+    start=max(0,m.start()-1200)
+    chunk=h[start:m.start()+len(m.group(0))]
+    links=re.findall(r'href="(https://www.romapop.it/[^"]+)"[^>]*>([^<]{3,90})<',chunk)
+    title=links[-1][1].strip() if links else '?'
+    url=links[-1][0] if links else ''
+    print(f"{m.group(0):45s} | {title[:70]}")
+EOF
+13 Maggio 2026 - 10 Gennaio 2027              | Angeli - Messaggeri, custodi e viandanti
+9 Giugno 2026 - 13 Dicembre 2026              | Diego Rivera e la costruzione dell’arte moderna in Messico nel XX seco
+11 Settembre 2026 - 28 Marzo 2027             | Andy Warhol - Forever Love
+11 Settembre 2026 - 10 Gennaio 2027           | Frank Horvat
+15 Settembre 2026 - 14 Febbraio 2027          | Kandinsky
+24 Settembre 2026 - 31 Gennaio 2027           | Marialba Russo - Sguardo rovescio
+25 Settembre 2026 - 14 Maggio 2027            | AQVA. Catastrofe e Meraviglia
+30 Settembre 2026 - 28 Febbraio 2027          | Elisa Montessori - Nel corso del tempo
+6 Ottobre 2026 - 11 Aprile 2027               | Keith Haring - Art Without Borders
+7 Ottobre 2026 - 10 Gennaio 2027              | Sulle tracce di Francesco - Arte, Restauro e Contemporaneità
+9 Ottobre 2026 - 7 Febbraio 2027              | Pontormo
+9 Ottobre 2026 - 31 Gennaio 2027              | Richard Avedon in the American West - 1979-1984
+15 Ottobre 2026 - 31 Gennaio 2027             | Saffo - Lo spirito della poesia
+17 Ottobre 2026 - 28 Marzo 2027               | Food - Il gusto nell'arte
+17 Ottobre 2026 - 28 Febbraio 2027            | Renato Guttuso - Anima mediterranea
+18 Ottobre 2026 - 21 Febbraio 2027            | AURA. Valentino Garavani - Ewa Juszkiewicz
+28 Ottobre 2026 - 21 Febbraio 2027            | The Thin Line
+3 Novembre 2026 - 4 Aprile 2027               | Fireworks - Ileana Sonnabend e il boom dell'arte contemporanea
+5 Novembre 2026 - 2 Maggio 2027               | Il potere del ritratto - Egitto e Roma - I volti del Fayum
+12 Novembre 2026 - 10 Gennaio 2027            | Palestinian Sound Archive
+18 Novembre 2026 - 4 Aprile 2027              | Marina Abramović - Historical Works and Transforming Energy
+19 Novembre 2026 - 14 Febbraio 2027           | Marina Abramović - Historical Works and Transforming Energy
+20 Novembre 2026 - 30 Aprile 2027             | Amazing Wonders - Immersive Experience
+4 Dicembre 2026 - 25 Aprile 2027              | Luna P'Art
+6 Dicembre 2026 - 24 Gennaio 2027             | Bryan Adams - #shotbyadams
+1 Dicembre 2026 - 31 Dicembre 2026            | I concerti al Quirinale
+22 Ottobre 2026 - 13 Dicembre 2026            | Dylan Dog Horror Show
+15 Novembre 2026 - 18 Dicembre 2026           | Visioni in Scena
+9 Dicembre 2026 - 10 Gennaio 2027             | Carlo Buccirosso - L'esorcismo di Don Tonino
+30 Ottobre 2026 - 11 Dicembre 2026            | Vado al Massima
+5 Novembre 2026 - 10 Dicembre 2026            | Antichi cammini d'Italia
+7 Novembre 2026 - 6 Gennaio 2027              | Natale a Cinecittà World
+19 Novembre 2026 - 10 Gennaio 2027            | Christmas Garden
+27 Novembre 2026 - 10 Gennaio 2027            | Black Market - Vintage Under The Counter
+27 Novembre 2026 - 10 Gennaio 2027            | Natale all'EUR
+28 Novembre 2026 - 10 Gennaio 2027            | Christmas World
+29 Novembre 2026 - 27 Dicembre 2026           | Espresso Natale - Il treno speciale da Roma ai mercatini di Arezzo
+1 Dicembre 2026 - 6 Gennaio 2027              | Festa di Piazza Navona
+4 Dicembre 2026 - 28 Febbraio 2027            | Pista di Pattinaggio e Curling gratuita a Colle Oppio
+4 Dicembre 2026 - 9 Gennaio 2027              | Art is Light
+7 Dicembre 2026 - 10 Gennaio 2027             | Albero di Natale in Piazza San Pietro
+7 Dicembre 2026 - 20 Dicembre 2026            | Giftlandino
+8 Dicembre 2026 - 6 Gennaio 2027              | 100 Presepi in Vaticano
+12 Dicembre 2026 - 13 Dicembre 2026           | LEGO® Truck
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "Christmas Garden\|Black Market\|Dylan Dog" content/extra | tail -3; echo "---"; cd /tmp && python3 - <<'EOF'
+import re,urllib.request
+u="https://www.romapop.it/cosa-fare-a-roma-questa-settimana-gli-eventi-dal-9-al-13-dicembre-2026/"
+req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+for key in ["Christmas Garden","Black Market","Dylan Dog"]:
+    i=h.find(key)
+    print("=====",key,i)
+    if i>0:
+        chunk=h[max(0,i-800):i+500]
+        links=re.findall(r'href="(https://www.romapop.it/[^"]+)"',chunk)
+        print(links[-3:] if links else None)
+EOF
+content/extra/2026-11-19-shenzhen-berlin.md
+content/extra/2026-11-20-rome-weekend-cie-museums.md
+content/extra/2026-11-18-rome-newcomer-events.md
+---
+===== Christmas Garden 47075
+['https://www.romapop.it/eventi-roma/natale-a-cinecitta-world-2026/', 'https://www.romapop.it/eventi-roma/christmas-garden-roma-2026/', 'https://www.romapop.it/eventi-roma/black-market-roma-2026-2027/']
+===== Black Market 47362
+['https://www.romapop.it/eventi-roma/christmas-garden-roma-2026/', 'https://www.romapop.it/eventi-roma/black-market-roma-2026-2027/', 'https://www.romapop.it/eventi-roma/natale-alleur-2026/']
+===== Dylan Dog 44672
+['https://www.romapop.it/eventi-roma/irama-roma-2026/', 'https://www.romapop.it/eventi-roma/dylan-dog-horror-show-2026/', 'https://www.romapop.it/eventi-roma/visioni-in-scena-2026/']
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,urllib.request
+def get(u,n=2500):
+    req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    h=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+    t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+    t=re.sub(r'<(br|/p|/div|/h[1-6]|/li)[^>]*>','\n',t); t=re.sub(r'<[^>]+>','',t)
+    for a,b in [('&nbsp;',' '),('&#8217;',"'"),('&rsquo;',"'"),('&quot;','"'),('&amp;','&'),('&ldquo;','"'),('&rdquo;','"'),('&agrave;','à'),('&egrave;','è'),('&igrave;','ì'),('&ograve;','ò'),('&ugrave;','ù'),('&#039;',"'"),('&ndash;','–'),('&#8211;','–')]: t=t.replace(a,b)
+    lines=[l.strip() for l in t.split('\n') if len(l.strip())>30]
+    return '\n'.join(lines)[:n]
+print(get("https://www.romapop.it/eventi-roma/black-market-roma-2026-2027/"))
+EOF
+“Black Market”: a Roma il grande mercatino vintage con 5000 metri quadrati di stile e moda sostenibile (27 Novembre 2026 - 10 Gennaio 2027)
+Eventi a Roma: Dicembre			Mostre a Roma
+Eventi Gastronomici, Fiere e Mercatini
+“Black Market”: a Roma il grande mercatino vintage con 5000 metri quadrati di stile e moda sostenibile
+5 Stelle4 Stelle3 Stelle2 Stelle1 Stella (Voti: 20. Media: 3,45 su 5)
+Rovistare tra enormi ceste colme di giacche in pelle, denim d’epoca e maglioni d’altri tempi alla ricerca del pezzo perfetto per il proprio armadio ha il fascino di una grande caccia al tesoro. Proprio questa esperienza arriverà nella Capitale con “Black Market – Vintage Under The Counter”, il grande appuntamento ideato da Lux Entertainment insieme a Millesime Vintage, storica realtà europea attiva dal 1997 nel rifornimento dei negozi di tutto il mondo. L’evento prenderà il via venerdì 27 novembre 2026 e proseguirà fino a domenica 10 gennaio 2027 presso il PratiBus District a Roma, in viale Angelico 52.
+Per oltre sei settimane, cinquemila metri quadrati dallo stile industriale e urbano ospiteranno container, allestimenti scenografici e mostre di abiti d’archivio, accogliendo da subito dieci tonnellate di vestiti e accessori pronti per essere scelti del pubblico. La formula del mercato alternerà grandi ceste organizzate per categoria dove i capi vengono pesati alla bilancia e venduti a 35€ al Kg e relle dedicate ai pezzi singoli più ricercati, tra cui firme celebri come Levi’s, Carhartt, Ralph Lauren, Dior e Valentino. Nuovi carichi arriveranno inoltre di continuo durante tutto il periodo di apertura, rendendo ogni passaggio diverso dal precedente.
+Una visita al PratiBus District tra fine novembre e inizio gennaio offrirà dunque un’alternativa sostenibile al solito giro nei negozi del centro, perfetta anche per scovare qualche idea regalo originale in vista delle feste.
+Data/e: 27 Novembre 2026 - 10 Gennaio 2027
+(Il venerdì e il sabato aperto fino alle 22:00)
+Ingressi illimitati con tessera BLACK MARKET dal costo di 10€.
+Eventi Gastronomici, Fiere e Mercatini
+Per restare aggiornati sulle prossime novità, iscrivetevi alla nostra Newsletter e aggiungete Romapop.it alle Fonti preferite di Google. E non dimenticate di seguirci sulle nostre pagine Facebook e Instagram!
+Cosa fare a Roma questa settimana? Gli eventi dal 9 al 13 dicembre 2026
+Saldi Invernali 2027 a Roma (e nel Lazio): il calendario ufficiale per darsi allo shopping
+Roma conquista il trono globale: è la città più b
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -i "black market" content/extra/2026-11-19-shenzhen-berlin.md content/extra/2026-11-20-rome-weekend-cie-museums.md content/extra/2026-11-18-rome-newcomer-events.md | cut -c1-300
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "Black Market" content/ | head; echo "--- Christmas Garden"; grep -ril "Christmas Garden" content/ | head; echo "--- Dylan"; grep -ril "Dylan Dog" content/ | head
+content/it/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+--- Christmas Garden
+content/it/2026-11-22-rome-week-panettone-bazar.md
+content/it/2026-11-10-events.md
+content/it/2026-11-19-shenzhen-berlin.md
+content/it/2026-11-20-rome-weekend-cie-museums.md
+content/it/2026-11-18-rome-newcomer-events.md
+content/channel/2026-11-20-rome-weekend-cie-museums-post.md
+content/channel/2026-11-18-rome-newcomer-events-post.md
+content/channel/2026-11-19-shenzhen-berlin-post.md
+content/channel/2026-11-22-rome-week-panettone-bazar-post.md
+content/extra/2026-11-22-rome-week-panettone-bazar.md
+--- Dylan
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n -i -A2 -B2 "Black Market" content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md | cut -c1-400
+46-Сьогодні в Римі 7–15 °C, мінлива хмарність, імовірність дощу низька (до 18%). Неділя — 5–15 °C, сухо, але з вітром: на ярмарках увечері буде холодно. З понеділка холоднішає: вдень близько 12 °C, уночі до 5 °C, можливий дощ. Зимова 
+47-
+48:**На горизонті:** до 10 січня в PratiBus District працює Black Market — 5 000 м² вінтажу, речі можна купити на кіло (преміум-вінтаж — 35 €/кг), є фуд-зона. Це недільний варіант для тих, хто не любить натовп у центрі.
+49-
+50-**Коротко:** сб — відкриття Christmas World у Віллі Боргезе (10:00–20:00, від 12,50 €); до нд — безкоштовний Roma Chocolate на piazza Risorgimento (10:00–23:00); сб — останній день FOTONICA у MAM (виставка 11:00–19:00, вечірні сети, 16,35 €); нд 11:00–20:00 — Panettone Maximo в EUR (15 �
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,80p' covers/generate.py
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "shield",
+    },
+    {
+        "file": "2026-11-21-rome-weekend-parade-fl1",
+        "kicker": "ВИХІДНІ",
+        "title": ["ПАРАД І", "МАРКЕТИ"],
+        "sub": "Christmas Parade · Ficus · Vegan Village · FL1",
+        "date": "21–22 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-20-rome-weekend-cie-museums",
+        "kicker": "РИМ",
+        "title": ["ВИХІДНІ", "21–22 ЛИСТОПАДА"],
+        "sub": "Страйк · CIE · Ніч музеїв",
+        "date": "20 ЛИСТОПАДА",
+        "accent": "#F0A868",
+        "icon": "metro",
+    },
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -20 content/extra/2026-12-09-rome-free-theatre-sanroma-museums.md && echo "=== CHANNEL" && cat content/channel/2026-12-09-rome-free-theatre-sanroma-museums-post.md && echo "=== IT head" && head -14 content/it/2026-12-09-rome-free-theatre-sanroma-museums.md
+🎭 **Рим, 9 грудня: безкоштовний театр у трьох передмістях, фінал SanROMA і музика в музеях**
+
+Після святкового понеділка місто повертається до буднів, але тиждень виходить насиченим культурою поза центром. Сьогодні стартує «Incontr'Arti… a Natale» — безкоштовні лабораторії й вистави в трьох периферійних соціальних центрах. Завтра — фінал першого міського конкурсу SanROMA у Tor Vergata і відкриття різдвяного Roma Borgata Festival на південному сході. А до 15 грудня в музеях іде серія концертів Musica&Musei, які входять у звичайний квиток. Нижче — п'ять приводів вийти з дому, які не б'ють по гаманцю.
+
+**🎭 Incontr'Arti… a Natale: 9–18 грудня, Pisana, Casalotti і Magliana — безкоштовно**
+Програму робить асоціація Artenova за підтримки Assessorato alle Periferie Риму: театр і музику привозять просто в центри для людей похилого віку та сусідські центри трьох околиць. Формат скрізь однаковий: спочатку лабораторія «Musica e Poesia» з Сандро Скапіккіо — про Трілуссу, Беллі й Петроліні, де учасники читають вірші та співають, а не просто слухають. Потім — вистава «Dal Vesuvio al Cupolone» у виконанні Скапіккіо й Джино Ауріузо: неаполітанський і римський діалекти, репертуар Петроліні, Вівіані, Тото й Трілусси під живу музику.
+
+Розклад: Pisana, via Baldassarre Longhena 98 — лабораторія 9 грудня о 16:30, вистава 16 грудня о 17:30. Casalotti, via Gattico 9 — лабораторія 10 грудня о 16:30, вистава 11 грудня о 17:30. Magliana, CSAQ «Serafino Mancini», via Greve 63 — лабораторія 17 грудня о 16:30, вистава 18 грудня о 17:30.
+
+Вхід вільний, без квитків і бронювання, доки є місця. Це не центральні театри, а зали в житлових кварталах, тож зал заповнюється швидко: приходьте за 15–20 хвилин. Якщо живете в Pisana, Casalotti чи Magliana — це найближча безкоштовна культура цього тижня. З інших районів їхати варто лише якщо поєднуєте з прогулянкою: Pisana — автобус 881 до зупинки Longhena/Moretti, Casalotti — 146, 025 або 027 до Casalotti/Ormea, Magliana — від метро B EUR Magliana далі автобусом; маршрут краще перевірити в ATAC або Moovit напередодні.
+
+**🎤 SanROMA: фінал першого конкурсу міста — 10 грудня, вхід вільний**
+У четвер о 18:00 в Auditorium Ennio Morricone Університету Tor Vergata (via Columbia 1) відбудеться фінал SanROMA 2026 — першого конкурсу співаків міста Рима. На сцену вийдуть 15 фіналістів, відібраних по двох учасниках з кожного з 15 муніципіїв; співатимуть із живим оркестром, оцінюватиме журі з музичної індустрії. Конкурс безкоштовний на всіх етапах, і фінал теж: квиток не потрібен, вхід вільний.
+
+Це рідкісний випадок, коли міський захід такого формату не продає квитки, а просто відкриває 400 місць залу. Приходьте до 17:30–17:40: після початку вільні місця ще є, але стояти доведеться в проходах.
+
+Як дістатися: метро C до Torrenova, далі 6–8 хвилин пішки; або метро A до Anagnina і автобус 20 чи 20L до зупинки Cambridge. На машині — паркінг кампусу Tor Vergata, але ввечері він заповнюється через події університету.
+
+**🎪 Roma Borgata Festival: різдвяна версія, 10–20 грудня — безкоштовно, але з бронюванням**
+Фестиваль, який улітку їздив римськими borgate, на десять днів осідає в Municipio VII — між Villa Lais (вхід з via Deruta) і Circolo Sportivo Le Mura (via Piegaro 184). Програма безкоштовна: театр, музика, сучасний цирк, лабораторії та перформанси просто неба й у приміщенні.
+=== CHANNEL
+🎭 **Рим 9 грудня: безкоштовний театр у передмістях, фінал SanROMA і музика в музеях**
+
+🎭 Incontr'Arti… a Natale, 9–18.12, вхід вільний: Pisana (via Longhena 98) 9.12 о 16:30 і 16.12 о 17:30; Casalotti (via Gattico 9) 10.12 о 16:30 і 11.12 о 17:30; Magliana (via Greve 63) 17.12 о 16:30 і 18.12 о 17:30.
+
+🎤 Фінал SanROMA — 10.12 о 18:00, Auditorium Ennio Morricone, via Columbia 1 (Tor Vergata): 15 фіналістів, живий оркестр, вхід вільний. Метро C Torrenova + 7 хв.
+
+🎪 Roma Borgata Festival — 10–20.12, Villa Lais (via Deruta) і Circolo Le Mura (via Piegaro 184): театр, музика, цирк. Безкоштовно з обов'язковою бронею на romaborgatafestival.it. Метро A Furio Camillo.
+
+🎺 Musica&Musei до 15.12: сьогодні 17:30 джаз у Castel Sant'Angelo (18 € / 2 € / до 18 безкоштовно), 11.12 о 18:00 Christmas Brass, 12.12 о 12:00 Casa Pasolini. Концерт входить у квиток музею.
+
+🧭 Бронюйте заздалегідь, на периферію — +20–30 хв.
+
+Повністю: https://ucrainiroma.it/posts/2026-12-09-rome-free-theatre-sanroma-museums.html
+=== IT head
+🎭 **Roma, 9 dicembre: teatro gratis in tre periferie, la finale di SanROMA e la musica nei musei**
+
+Dopo il lunedì festivo la città torna al ritmo feriale, ma la settimana si annuncia piena di cultura fuori dal centro. Oggi parte «Incontr'Arti… a Natale»: laboratori e spettacoli gratuiti in tre centri sociali di periferia. Domani è il giorno della finale del primo concorso cittadino SanROMA a Tor Vergata e dell'apertura del Roma Borgata Festival nel sud-est della città. Fino al 15 dicembre, poi, i musei ospitano i concerti di Musica&Musei, compresi nel normale biglietto d'ingresso. Cinque occasioni per uscire di casa senza spendere.
+
+**🎭 Incontr'Arti… a Natale: 9–18 dicembre a Pisana, Casalotti e Magliana — gratis**
+Il programma è curato dall'associazione Artenova con il sostegno dell'Assessorato alle Periferie di Roma Capitale e porta teatro e musica direttamente nelle Case Sociali delle Persone Anziane e del Quartiere di tre zone. Il format è lo stesso ovunque: prima il laboratorio «Musica e Poesia» condotto da Sandro Scapicchio, dedicato a Trilussa, Belli e Petrolini, dove i partecipanti leggono versi e cantano invece di limitarsi ad ascoltare. Poi lo spettacolo «Dal Vesuvio al Cupolone» con Scapicchio e Gino Auriuso: napoletano e romanesco a confronto, repertorio di Petrolini, Viviani, Totò e Trilussa con musica dal vivo.
+
+Calendario: Pisana, via Baldassarre Longhena 98 — laboratorio il 9 dicembre alle 16.30, spettacolo il 16 dicembre alle 17.30. Casalotti, via Gattico 9 — laboratorio il 10 dicembre alle 16.30, spettacolo l'11 dicembre alle 17.30. Magliana, CSAQ «Serafino Mancini», via Greve 63 — laboratorio il 17 dicembre alle 16.30, spettacolo il 18 dicembre alle 17.30.
+
+Ingresso libero, senza biglietti né prenotazione, fino a esaurimento posti. Non sono teatri del centro ma sale dentro i quartieri, e si riempiono in fretta: arrivate 15–20 minuti prima. Se vivete a Pisana, Casalotti o Magliana è la cultura gratuita più vicina questa settimana. Da altri quartieri vale la pena solo se unite l'evento a una passeggiata: per Pisana il bus 881 fino a Longhena/Moretti, per Casalotti il 146, il 025 o il 027 fino a Casalotti/Ormea, per Magliana dalla metro B EUR Magliana e poi bus; conviene controllare il percorso su ATAC o Moovit il giorno prima.
+
+**🎤 SanROMA: la finale del primo concorso della città — 10 dicembre, ingresso libero**
+Giovedì alle 18 nell'Auditorium Ennio Morricone dell'Università di Tor Vergata (via Columbia 1) si terrà la finale di SanROMA 2026, il primo concorso canoro della città di Roma. Sul palco saliranno 15 finalisti, selezionati con due partecipanti per ciascuno dei 15 municipi; canteranno con un'orchestra dal vivo e saranno valutati da una giuria del settore musicale. Il concorso è gratuito in tutte le sue fasi, finale compresa: non serve il biglietto, l'ingresso è libero.
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for u in "https://www.teatrovittoria.it/contatti/" "https://www.teatrovittoria.it/"; do echo "=== $u"; curl -sL -m 25 -A "Mozilla/5.0" "$u" | python3 -c "
+import sys,re
+h=sys.stdin.read(); t=re.sub(r'<script[\s\S]*?</script>',' ',h); t=re.sub(r'<style[\s\S]*?</style>',' ',t); t=re.sub(r'<[^>]+>','\n',t)
+lines=[l.strip() for l in t.split('\n') if l.strip()]
+txt='\n'.join(lines)
+for m in re.finditer(r'[^\n]*(Francesco a Ripa|San Cosimato|Vittoria)[^\n]*',txt):
+    print('-',m.group(0)[:200])
+" | head -12; done
+=== https://www.teatrovittoria.it/contatti/
+- contatti - Teatro Vittoria - Roma
+- Teatro Vittoria Streaming
+- Teatro Vittoria Streaming
+- La storia del Vittoria
+- Amici del Vittoria
+- scuola@teatro - matin&egrave;e del Vittoria
+- FESR POR Lazio - Teatro Vittoria LED
+=== https://www.teatrovittoria.it/
+- Teatro Vittoria Roma - Stagione teatrale 2026&ndash;2027
+- Teatro Vittoria Streaming
+- Teatro Vittoria Streaming
+- La storia del Vittoria
+- Amici del Vittoria
+- scuola@teatro - matin&egrave;e del Vittoria
+- FESR POR Lazio - Teatro Vittoria LED
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "icons\|def icon\|ICONS" covers/generate.py | head -20 && sed -n '/^ICONS/,/^}/p' covers/generate.py | head -40 && tail -60 covers/generate.py
+453:def icon(kind: str, accent: str) -> str:
+
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '440,500p' covers/generate.py && grep -n '"icon"' covers/generate.py | tail -12 && tail -30 covers/generate.py | head -5 && grep -n "2026-12-09" covers/generate.py
+},
+    {
+        "file": "2026-12-09-rome-free-theatre-sanroma-museums",
+        "kicker": "РИМ",
+        "title": ["БЕЗ КВИТКА", "ПОЗА ЦЕНТРОМ"],
+        "sub": "Incontr'Arti · SanROMA · Musica&Musei",
+        "date": "9 ГРУДНЯ",
+        "accent": "#A78BFA",
+        "icon": "pin",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+    if kind == "wheel":
+        spokes = []
+        for angle in range(0, 360, 45):
+            import math
+            a = math.radians(angle)
+            x = cx + 74 * math.cos(a)
+            y = cy + 74 * math.sin(a)
+            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+    if kind == "frame":
+        return base + (
+            f'<rect x="{cx-72}" y="{cy-60}" width="144" height="120" rx="6" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<circle cx="{cx-34}" cy="{cy-24}" r="10" fill="{accent}"/>'
+            f'<path d="M{cx-60} {cy+44} L{cx-14} {cy-4} L{cx+18} {cy+26} L{cx+46} {cy-10} L{cx+60} {cy+44} Z" fill="{accent}" opacity="0.85"/>'
+        )
+    if kind == "pin":
+        return base + (
+            f'<path d="M{cx} {cy-78} C{cx-46} {cy-78} {cx-62} {cy-34} {cx-62} {cy-8} C{cx-62} {cy+38} {cx} {cy+82} {cx} {cy+82} C{cx} {cy+82} {cx+62} {cy+38} {cx+62} {cy-8} C{cx+62} {cy-34} {cx+46} {cy-78} {cx} {cy-78} Z" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<circle cx="{cx}" cy="{cy-16}" r="22" fill="{accent}"/>'
+        )
+    if kind == "home":
+        return base + (
+            f'<path d="M{cx-70} {cy+10} L{cx} {cy-62} L{cx+70} {cy+10}" fill="none" stroke="{accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M{cx-52} {cy-2} L{cx-52} {cy+66} L{cx+52} {cy+66} L{cx+52} {cy-2}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<rect x="{cx-16}" y="{cy+22}" width="32" height="44" rx="4" fill="{accent}"/>'
+        )
+    if kind == "wallet":
+        return base + (
+            f'<rect x="{cx-70}" y="{cy-46}" width="140" height="92" rx="14" fill="none" stroke="{accent}" stroke-width="4"/>'
+            f'<path d="M{cx-70} {cy-16} L{cx+70} {cy-16}" stroke="{accent}" stroke-width="3" stroke-opacity="0.5"/>'
+            f'<rect x="{cx+22}" y="{cy-6}" width="48" height="32" rx="8" fill="{accent}"/>'
+            f'<circle cx="{cx+46}" cy="{cy+10}" r="5" fill="#0A1424"/>'
+        )
+    if kind == "doc":
+        return base + (
+            f'<path d="M{cx-52} {cy-72} L{cx+24} {cy-72} L{cx+56} {cy-40} L{cx+56} {cy+72} L{cx-52} {cy+72} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<path d="M{cx+24} {cy-72} L{cx+24} {cy-40} L{cx+56} {cy-40}" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<line x1="{cx-28}" y1="{cy-16}" x2="{cx+32}" y2="{cy-16}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+            f'<line x1="{cx-28}" y1="{cy+8}" x2="{cx+32}" y2="{cy+8}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+            f'<line x1="{cx-28}" y1="{cy+32}" x2="{cx+12}" y2="{cy+32}" stroke="{accent}" stroke-width="5" stroke-linecap="round"/>'
+        )
+    if kind == "shield":
+        return base + (
+            f'<path d="M{cx} {cy-78} L{cx+66} {cy-48} L{cx+66} {cy+4} C{cx+66} {cy+42} {cx+28} {cy+68} {cx} {cy+84} C{cx-28} {cy+68} {cx-66} {cy+42} {cx-66} {cy+4} L{cx-66} {cy-48} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+358:        "icon": "pin",
+367:        "icon": "metro",
+376:        "icon": "frame",
+385:        "icon": "frame",
+394:        "icon": "pin",
+403:        "icon": "frame",
+412:        "icon": "pin",
+421:        "icon": "pin",
+430:        "icon": "frame",
+439:        "icon": "pin",
+448:        "icon": "pin",
+572:  {icon(c["icon"], accent)}
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+433:        "file": "2026-12-09-rome-weekend-japan-unique-avantgarde",
+442:        "file": "2026-12-09-rome-free-theatre-sanroma-museums",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n 'if kind == ' covers/generate.py
+456:    if kind == "wheel":
+466:    if kind == "frame":
+472:    if kind == "pin":
+477:    if kind == "home":
+483:    if kind == "wallet":
+490:    if kind == "doc":
+498:    if kind == "shield":
+503:    if kind == "mail":
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+Created file successfully: content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+Created file successfully: content/it/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md
+Created file successfully: content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md'
+s=open(p,encoding='utf-8').read()
+print('len',len(s))
+print('len stripped', len(s.strip()))
+"
+len 955
+len stripped 954
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -c "Одїфредді" content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md
+content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md:4
+content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md:2
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import pathlib
+for p in ["content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md",
+          "content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md"]:
+    f=pathlib.Path(p); s=f.read_text(encoding='utf-8')
+    s=s.replace("Одїфредді","Одіфредді")
+    f.write_text(s,encoding='utf-8')
+    print(p, len(s))
+EOF
+content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md 7915
+content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md 955
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -446,8 +446,17 @@
+         "date": "9 ГРУДНЯ",
+         "accent": "#A78BFA",
+         "icon": "pin",
+     },
++    {
++        "file": "2026-12-09-rome-natale-giubbonari-odifreddi-rivera",
++        "kicker": "ВИХІДНІ",
++        "title": ["РІЗДВО", "БЕЗ КВИТКА"],
++        "sub": "Вертеп · Одіфредді · останні дні Рівери",
++        "date": "10–13 ГРУДНЯ",
++        "accent": "#FFD166",
++        "icon": "frame",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh/covers && python3 generate.py | tail -3 && rsvg-convert -w 1080 -h 810 2026-12-09-rome-natale-giubbonari-odifreddi-rivera.svg -o 2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png && ls -l 2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-09-rome-weekend-japan-unique-avantgarde.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-09-rome-free-theatre-sanroma-museums.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.svg
+-rw-r--r--@ 1 terkin  staff  184977 Dec  9 22:21 2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -15
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 50 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 43 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free

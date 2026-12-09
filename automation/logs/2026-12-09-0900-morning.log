@@ -671,3 +671,52 @@ M automation/candidates.json
 ?? docs/it/posts/2026-12-09-rome-free-theatre-sanroma-museums.html
 ?? docs/posts/2026-12-09-rome-free-theatre-sanroma-museums.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -m "Ранковий випуск 9.12: Incontr'Arti, фінал SanROMA, Musica&Musei (uk+it)" -q && git push origin main 2>&1 | tail -5
+warning: in the working copy of 'automation/logs/2026-12-08-1939-evening.log', CRLF will be replaced by LF the next time Git touches it
+To github.com:terkin/rim-dlia-svoih.git
+   089c73a..e2694ca  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-09-rome-free-theatre-sanroma-museums-post.md --cover covers/2026-12-09-rome-free-theatre-sanroma-museums.png 2>&1 | tail -20
+Пост: 1001 символів · 2026-12-09-rome-free-theatre-sanroma-museums-post.md · обкладинка 2026-12-09-rome-free-theatre-sanroma-museums.png
+  message_id=49
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in 1 2 3 4 5 6 7 8 9 10; do out=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | "\(.status) \(.commit) \(.updated_at)"'); echo "$out"; case "$out" in built*) break;; esac; sleep 20; done
+building e2694cac5b9f60bc9bd73a36dc4f98392fd527d2 2026-12-09T08:08:19Z
+built e2694cac5b9f60bc9bd73a36dc4f98392fd527d2 2026-12-09T08:08:42Z
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -15
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 93
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n \"https://ucrainiroma.it/posts/2026-12-09-rome-free-theatre-sanroma-museums.html\",\n \"https://ucrainiroma.it/it/posts/2026-12-09-rome-free-theatre-sanroma-museums.html\",\n \"https://t.me/s/rim_dlia_svoih\"\n];\nfor(const u of urls){\n try{const r=await fetch(u,{redirect:\"follow\"});const t=await r.text();\n  const title=(t.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/)||[])[1]||\"\";\n  console.log(u, r.status, title.slice(0,120));\n  if(u.includes(\"t.me\")){\n    const posts=[...t.matchAll(/<div class=\"tgme_widget_message_text[^\"]*\"[^>]*>([\\s\\S]*?)<\\/div>/g)].slice(-3).map(m=>m[1].replace(/<br\\s*\\/?>/g,\"\\n\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \").slice(0,200));\n    console.log(posts);\n  }\n }catch(e){console.log(u,String(e));}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t=await r.text();\nconst idx=t.indexOf('data-post=\"rim_dlia_svoih/49\"');\nconsole.log(\"idx\",idx);\nif(idx>0){\n  const chunk=t.slice(Math.max(0,idx-1500), idx+2500);\n  console.log(\"photo:\", chunk.includes(\"tgme_widget_message_photo\"));\n  const m=chunk.match(/<a[^>]*class=\"tgme_widget_message_photo_wrap[^\"]*\"[^>]*style=\"([^\"]*)\"/);\n  console.log(\"style:\", m?m[1].slice(0,160):\"none\");\n  const link=(chunk.match(/https:\\/\\/ucrainiroma\\.it\\/posts\\/[^\"'<]+/)||[])[0];\n  console.log(\"link:\",link);\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t=await r.text();\nconst ids=[...t.matchAll(/data-post=\"rim_dlia_svoih\\/(\\d+)\"/g)].map(m=>m[1]);\nconsole.log(ids.slice(-5));\nconst start=t.lastIndexOf('data-post=\"rim_dlia_svoih/49\"');\nconst chunk=t.slice(start, start+6000);\nconsole.log(\"chunk len\",chunk.length);\nconsole.log(\"photo class\",/tgme_widget_message_photo_wrap/.test(chunk));\nconsole.log(\"text snippet\",chunk.replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(0,400));\nconsole.log(\"site link\",(chunk.match(/https:\\/\\/ucrainiroma\\.it\\/posts\\/[^\"'<]+/)||[])[0]);"} 
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 9 грудня опубліковано.
+
+**Тема дня (5 римських блоків, без повторів із 7–8 грудня):**
+1. **Incontr'Arti… a Natale** — безкоштовні лабораторії й вистави у Pisana, Casalotti, Magliana (9–18.12).
+2. **Фінал SanROMA** — 10.12, 18:00, Auditorium Ennio Morricone (Tor Vergata), вхід вільний.
+3. **Roma Borgata Festival** — різдвяна версія 10–20.12 у Villa Lais і Circolo Le Mura (безкоштовно з бронею).
+4. **Musica&Musei** — концерти в музеях до 15.12, входять у квиток (сьогодні Castel Sant'Angelo).
+5. **Практичний блок** — що забронювати заздалегідь і як дістатися периферією.
+
+**Створено:**
+- `content/extra/2026-12-09-rome-free-theatre-sanroma-museums.md` (повний текст + джерела)
+- `content/it/2026-12-09-rome-free-theatre-sanroma-museums.md` (італійський переклад)
+- `content/channel/2026-12-09-rome-free-theatre-sanroma-museums-post.md` — **1003 символи** (ліміт 1024)
+- `covers/2026-12-09-rome-free-theatre-sanroma-museums.png` + запис у `covers/generate.py`
+
+**Публікація та перевірка:**
+- Telegram: `message_id=49`, з обкладинкою, посилання на повну версію коректне.
+- Коміт і push: `e2694ca` → `main`.
+- GitHub Pages: білд `built` для цього коміту.
+- IndexNow: HTTP 200, 93 URL.
+- Живі сторінки: UA 200, IT 200; пост видно на `t.me/s/rim_dlia_svoih`.
+
+Вміст `.env` і токени не читалися й не друкувалися.
+exit=0
