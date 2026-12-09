@@ -2776,3 +2776,25 @@ M automation/logs/2026-12-08-1939-evening.log
 <title>🎌 Roma, 9–13 dicembre: Japan Days, Unique Market, l&#x27;olio al Circo Massimo e il teatro senza gravità — Rim per i nostri</title>
 <title>🎌 Рим, 9–13 грудня: Japan Days, Unique Market, олія на Circo Massimo і театр без гравітації — Рим для своїх</title>
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Лог вечірнього випуску 8.12" && git push origin main 2>&1 | tail -2 && git status --short
+warning: in the working copy of 'automation/logs/2026-12-08-1939-evening.log', CRLF will be replaced by LF the next time Git touches it
+To github.com:terkin/rim-dlia-svoih.git
+   53fe653..089c73a  main -> main
+> build · deepseek-v4.1-flash-free
+Вечірній випуск опубліковано ✅
+
+**Пост:** «Рим 9–13 грудня: Japan Days, Unique Market, олія і театр»
+- Telegram: `message_id=48`, з обкладинкою, 1017 символів (ліміт 1024)
+- Сайт: https://ucrainiroma.it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
+- IT: https://ucrainiroma.it/it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
+
+**Що в пості (усе нове, без повтору ранкового випуску):**
+1. 🎌 **Japan Days for Christmas** — 12–13.12, Atlantico Live (EUR), 10:00–19:30, від 5 €/день, метро B EUR Fermi + автобус 706
+2. 🎁 **Unique Market Christmas Edition** — 12–13.12 (і 19–20.12), Industrie Fluviali, вхід — добровільний внесок, метро B Piramide
+3. 🫒 **EVOOTRENDS** — 11–13.12, Campagna Amica біля Circo Massimo, безкоштовно, дегустації олії
+4. 🎭 **Avantgarde** (NoGravity + Boosta) — 9–13.12, Teatro Olimpico, 25–37 €
+5. 🎬 **Corti da Mare** — 9–10.12, Casa del Cinema, безкоштовно
+6. 🚆 **Зміни розкладів регіональних електричок** з 9.12 до 18.01 (Roma–Nettuno/Latina/Formia/Napoli) + погода
+
+**Перевірки:** Pages-білд дочекався (200), IndexNow — HTTP 200 (91 URL), `t.me/s/rim_dlia_svoih` показує пост з фото, обидві мовні сторінки й обкладинка живі. Commit + push виконано (`089c73a`).
+exit=1

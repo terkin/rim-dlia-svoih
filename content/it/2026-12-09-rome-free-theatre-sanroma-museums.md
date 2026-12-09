@@ -1,0 +1,43 @@
+🎭 **Roma, 9 dicembre: teatro gratis in tre periferie, la finale di SanROMA e la musica nei musei**
+
+Dopo il lunedì festivo la città torna al ritmo feriale, ma la settimana si annuncia piena di cultura fuori dal centro. Oggi parte «Incontr'Arti… a Natale»: laboratori e spettacoli gratuiti in tre centri sociali di periferia. Domani è il giorno della finale del primo concorso cittadino SanROMA a Tor Vergata e dell'apertura del Roma Borgata Festival nel sud-est della città. Fino al 15 dicembre, poi, i musei ospitano i concerti di Musica&Musei, compresi nel normale biglietto d'ingresso. Cinque occasioni per uscire di casa senza spendere.
+
+**🎭 Incontr'Arti… a Natale: 9–18 dicembre a Pisana, Casalotti e Magliana — gratis**
+Il programma è curato dall'associazione Artenova con il sostegno dell'Assessorato alle Periferie di Roma Capitale e porta teatro e musica direttamente nelle Case Sociali delle Persone Anziane e del Quartiere di tre zone. Il format è lo stesso ovunque: prima il laboratorio «Musica e Poesia» condotto da Sandro Scapicchio, dedicato a Trilussa, Belli e Petrolini, dove i partecipanti leggono versi e cantano invece di limitarsi ad ascoltare. Poi lo spettacolo «Dal Vesuvio al Cupolone» con Scapicchio e Gino Auriuso: napoletano e romanesco a confronto, repertorio di Petrolini, Viviani, Totò e Trilussa con musica dal vivo.
+
+Calendario: Pisana, via Baldassarre Longhena 98 — laboratorio il 9 dicembre alle 16.30, spettacolo il 16 dicembre alle 17.30. Casalotti, via Gattico 9 — laboratorio il 10 dicembre alle 16.30, spettacolo l'11 dicembre alle 17.30. Magliana, CSAQ «Serafino Mancini», via Greve 63 — laboratorio il 17 dicembre alle 16.30, spettacolo il 18 dicembre alle 17.30.
+
+Ingresso libero, senza biglietti né prenotazione, fino a esaurimento posti. Non sono teatri del centro ma sale dentro i quartieri, e si riempiono in fretta: arrivate 15–20 minuti prima. Se vivete a Pisana, Casalotti o Magliana è la cultura gratuita più vicina questa settimana. Da altri quartieri vale la pena solo se unite l'evento a una passeggiata: per Pisana il bus 881 fino a Longhena/Moretti, per Casalotti il 146, il 025 o il 027 fino a Casalotti/Ormea, per Magliana dalla metro B EUR Magliana e poi bus; conviene controllare il percorso su ATAC o Moovit il giorno prima.
+
+**🎤 SanROMA: la finale del primo concorso della città — 10 dicembre, ingresso libero**
+Giovedì alle 18 nell'Auditorium Ennio Morricone dell'Università di Tor Vergata (via Columbia 1) si terrà la finale di SanROMA 2026, il primo concorso canoro della città di Roma. Sul palco saliranno 15 finalisti, selezionati con due partecipanti per ciascuno dei 15 municipi; canteranno con un'orchestra dal vivo e saranno valutati da una giuria del settore musicale. Il concorso è gratuito in tutte le sue fasi, finale compresa: non serve il biglietto, l'ingresso è libero.
+
+È uno dei rari casi in cui un evento cittadino di questo formato non vende biglietti ma apre semplicemente i 400 posti della sala. Arrivate per le 17.30–17.40: dopo l'inizio qualche posto libero resta, ma si finisce in piedi nei corridoi.
+
+Come arrivare: metro C fino a Torrenova, poi 6–8 minuti a piedi; oppure metro A fino ad Anagnina e bus 20 o 20L fino alla fermata Cambridge. In auto c'è il parcheggio del campus di Tor Vergata, ma la sera si riempie per gli eventi dell'università.
+
+**🎪 Roma Borgata Festival: edizione di Natale, 10–20 dicembre — gratis ma con prenotazione**
+Il festival che d'estate girava per le borgate romane si ferma per dieci giorni nel Municipio VII, tra Villa Lais (ingresso da via Deruta) e il Circolo Sportivo Le Mura (via Piegaro 184). Il programma è gratuito: teatro, musica, circo contemporaneo, laboratori e performance all'aperto e al chiuso.
+
+Le date chiave: 10 dicembre alle 19 al Circolo Le Mura c'è Bar Campioni con «Il ciclista incatenato», monologo sul corridore Vito Taccone. Il 13 dicembre «Soliloqui Positronici», passeggiata teatrale nel parco con le cuffie ispirata ad Asimov, e «Botanical Soundscape», dove Mario Russo traduce in musica i segnali bioelettrici delle piante. Il 19 dicembre «Pacifer» del Collettivo Flaan: circo contemporaneo ispirato agli specchi di Escher. Il 20 dicembre pranzo di Natale a Villa Lais con il concerto a cappella de Le Mani Avanti e una tombola performativa.
+
+Attenzione: l'ingresso è gratuito, ma per tutti gli eventi è obbligatoria la prenotazione su romaborgatafestival.it. I laboratori sono ad accesso libero e senza iscrizione. Metro A fino a Furio Camillo, poi 10–12 minuti a piedi; valgono anche il treno fino a Roma Tuscolana e i bus 16 e 85.
+
+**🎺 Musica&Musei: concerti nei musei fino al 15 dicembre — con il biglietto del museo**
+Otto concerti di Natale in otto musei, dal Pantheon e Castel Sant'Angelo alla Casa Pasolini a Rebibbia. Non c'è un sovrapprezzo per il concerto: basta il normale biglietto d'ingresso al museo, e i posti si occupano fino a esaurimento.
+
+Le prossime date: oggi alle 17.30 a Castel Sant'Angelo suona l'Alba Armengou Trio con «Blancos y Grafitos», tromba, voce, chitarra e percussioni tra jazz e ritmi iberici. Il 10 dicembre alle 17.30 alla Casa Museo Hendrik Christian Andersen c'è Dario Guidi con «Lacrimae Extremorum». L'11 dicembre alle 18 al Museo Nazionale degli Strumenti Musicali il Quintetto Colosseo presenta «Christmas Brass». Il 12 dicembre alle 12 alla Casa Pasolini soprano e arpa con «Natale di Muse e Leggende».
+
+In pratica: per Castel Sant'Angelo prendete su Coopculture la formula «Museo + concerto» — biglietto intero 18 €, ridotto 2 € per i cittadini UE tra 18 e 25 anni, gratis sotto i 18. Per gli altri concerti servono biglietto e prenotazione su museiitaliani.it o con l'app «Musei italiani». Castel Sant'Angelo: metro A Lepanto o Ottaviano e 12–15 minuti a piedi; Casa Pasolini: metro B Rebibbia.
+
+**🧭 Un promemoria pratico: tre cose da fare in anticipo**
+Primo, prenotare il Roma Borgata Festival: senza prenotazione anche gli eventi gratuiti restano chiusi, e per il 13 e il 20 dicembre i posti finiscono in fretta. Secondo, comprare online il biglietto del concerto a Castel Sant'Angelo invece che in biglietteria: il giorno del concerto la fila si mescola con i visitatori del museo. Terzo, mettere in conto il viaggio: Tor Vergata, Rebibbia e Villa Lais non sono in centro, e dalla metro si cammina comunque. Controllate indirizzi e orari sulle pagine ufficiali prima di partire: a dicembre gli orari cambiano spesso per le feste.
+
+**In breve:**
+• Incontr'Arti… a Natale — 9–18.12, gratis: Pisana (via Longhena 98) 9.12 alle 16.30 e 16.12 alle 17.30; Casalotti (via Gattico 9) 10.12 alle 16.30 e 11.12 alle 17.30; Magliana (via Greve 63) 17.12 alle 16.30 e 18.12 alle 17.30.
+• SanROMA, finale — 10.12 alle 18, Auditorium Ennio Morricone, via Columbia 1 (Tor Vergata), ingresso libero; metro C Torrenova o bus 20/20L da Anagnina.
+• Roma Borgata Festival — 10–20.12, Villa Lais (via Deruta) e Circolo Le Mura (via Piegaro 184), gratis con prenotazione obbligatoria su romaborgatafestival.it; metro A Furio Camillo.
+• Musica&Musei — fino al 15.12: 9.12 alle 17.30 Castel Sant'Angelo (18 € / 2 € / gratis sotto i 18), 10.12 Andersen, 11.12 Strumenti Musicali, 12.12 Casa Pasolini; il concerto è compreso nel biglietto del museo.
+• Prenotate Borgata e il biglietto di Castel Sant'Angelo in anticipo; per le periferie calcolate 20–30 minuti in più di viaggio.
+
+Fonti: lentepubblica.it (2.12 — programma completo di Incontr'Arti: date, indirizzi, orari di laboratori e spettacoli, ingresso libero fino a esaurimento posti), la Repubblica Roma (5.12 — conferma delle date 9, 10, 11, 16, 17 e 18 dicembre, obiettivo del progetto contro l'isolamento degli anziani), Roma Capitale (elenco CSAQ: Pisana via Longhena 98, Casalotti via Gattico 9, Magliana via Greve 63), sanroma.it (finale 10.12 alle 18, Auditorium Ennio Morricone, Tor Vergata, 15 finalisti, ingresso gratuito, Sicily Orchestra), Adnkronos e comunicati-online (7–8.12 — formula del concorso, 15 municipi, partecipazione gratuita), Moovit e Turismo Roma (metro C Torrenova, bus 20/20L, via Columbia 1), romaborgatafestival.it (programma 10–20.12, gratuito con prenotazione obbligatoria), FarodiRoma e Radio Roma (1.12 — Villa Lais, ingresso da via Deruta; Circolo Le Mura, via Piegaro 184; Bar Campioni 10 e 17.12 alle 19; Soliloqui Positronici e Botanical Soundscape il 13.12; Pacifer il 19.12; pranzo il 20.12; metro A Furio Camillo, bus 16 e 85), Direzione Musei nazionali della città di Roma (Musica&Musei 5–15.12: calendario, artisti, modalità di ingresso, formula Museo + concerto a Castel Sant'Angelo, museiitaliani.it per gli altri), inITALY e Leggo (1–7.12 — programma e conferma delle date).
