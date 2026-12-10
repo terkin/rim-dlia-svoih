@@ -2795,3 +2795,103 @@ Index: covers/generate.py
   IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
   SITE_URL: https://ucrainiroma.it
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git status --short | head -20 && git commit -q -m "Вечірній випуск 9.12: різдвяний тиждень на Giubbonari, Одїфредді, останні дні Рівери (uk+it)" && git log --oneline -2
+warning: in the working copy of 'automation/logs/2026-12-09-1917-evening.log', CRLF will be replaced by LF the next time Git touches it
+M  automation/candidates.json
+D  automation/logs/2026-11-24-0900-morning.log
+M  automation/logs/2026-12-09-0900-morning.log
+A  automation/logs/2026-12-09-1917-evening.log
+A  content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md
+A  content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+A  content/it/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+A  covers/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png
+A  covers/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.svg
+M  covers/generate.py
+A  docs/covers/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png
+M  docs/index.html
+M  docs/it/index.html
+M  docs/it/posts/2026-12-09-rome-free-theatre-sanroma-museums.html
+A  docs/it/posts/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.html
+M  docs/it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
+M  docs/posts/2026-12-09-rome-free-theatre-sanroma-museums.html
+A  docs/posts/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.html
+M  docs/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
+M  docs/rss.xml
+bdd86aa Вечірній випуск 9.12: різдвяний тиждень на Giubbonari, Одїфредді, останні дні Рівери (uk+it)
+e2694ca Ранковий випуск 9.12: Incontr'Arti, фінал SanROMA, Musica&Musei (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git commit -q --amend -m "Вечірній випуск 9.12: різдвяний тиждень на Giubbonari, Одіфредді, останні дні Рівери (uk+it)" && git push origin main 2>&1 | tail -3
+To github.com:terkin/rim-dlia-svoih.git
+   e2694ca..6dd967c  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md --cover covers/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png 2>&1 | tail -15
+Пост: 954 символів · 2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md · обкладинка 2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png
+  message_id=50
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 20); do s=$(curl -s "https://api.github.com/repos/terkin/rim-dlia-svoih/pages/builds/latest" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('status'),d.get('commit'))"); echo "$i $s"; case "$s" in built*|errored*) break;; esac; sleep 15; done
+1 404 None
+2 404 None
+3 404 None
+4 404 None
+5 404 None
+6 404 None
+7 404 None
+8 404 None
+9 404 None
+10 404 None
+11 404 None
+12 404 None
+13 404 None
+14 404 None
+15 404 None
+16 404 None
+17 404 None
+18 404 None
+19 404 None
+20 404 None
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for i in $(seq 1 24); do code=$(curl -s -o /dev/null -w "%{http_code}" "https://ucrainiroma.it/posts/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.html"); echo "$i $code"; [ "$code" = "200" ] && break; sleep 15; done
+1 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\"https://ucrainiroma.it/posts/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.html\",\n\"https://ucrainiroma.it/it/posts/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.html\"];\nfor(const u of urls){\n  const r=await fetch(u); const t=await r.text();\n  const title=(t.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/)||[])[1]||\"\";\n  console.log(u, r.status, title.slice(0,90));\n  console.log(\"  hreflang it:\", /hreflang=\"it\"/.test(t), \"| cover:\", /2026-12-09-rome-natale-giubbonari-odifreddi-rivera\\.png/.test(t));\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -6
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 95
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t=await r.text();\nconst ids=[...t.matchAll(/data-post=\"rim_dlia_svoih\\/(\\d+)\"/g)].map(m=>m[1]);\nconsole.log(\"ids\", ids.slice(-6));\nconst start=t.lastIndexOf('data-post=\"rim_dlia_svoih/50\"');\nconst chunk=t.slice(start, start+7000);\nconsole.log(\"photo\", /tgme_widget_message_photo_wrap/.test(chunk));\nconsole.log(\"site link\", (chunk.match(/https:\\/\\/ucrainiroma\\.it\\/posts\\/[^\"'<]+/)||[])[0]);\nconsole.log(chunk.replace(/<br\\s*\\/?>/g,\"\\n\").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(0,600));"} 
+> build · deepseek-v4.1-flash-free
+Готово — вечірній випуск за 9 грудня опубліковано (пост №50).
+
+**Тема: Рим 10–13 грудня — різдвяний тиждень, театр і останні дні виставки**
+
+| Блок | Суть |
+|---|---|
+| 🎄 Roma racconta il Natale ai bambini | 12–20.12, Casa della Resistenza, via dei Giubbonari 38 (біля Кампо де' Фйорі) — історичний вертеп A.I.A.P., виставка про старе римське Різдво, листи Бабусі Наталлі, вхід вільний |
+| 🚶 Прогулянка «Roma! Raccontami il tuo Natale» | 19.12 о 15:20 з via degli Staderari: Sant'Eustachio → Навона → Sant'Andrea della Valle («La luce del Mondo») → Аракоєлі; 6–11 років, до 25 осіб, бронь 06 97624747 |
+| 🎩 Il Mistero dei Numeri | Teatro Vittoria (Трастевере), 10–13.12: чт/пт 21:00, сб 19:00, нд 17:30 — Одіфредді + менталізм |
+| 🖼 Diego Rivera | Musei Capitolini, Palazzo Caffarelli — останній день 13.12 |
+| 🚇 ZTL/транспорт | ZTL 6:30–20:00 до 26.12; Christmas Mobility Pass 10 € діє саме 12 і 13.12 |
+| 🌡 Погода | пт дощ (65%), сб 1–15 °C сухо, нд 4–15 °C |
+| На горизонті | 15.12 — «Ecce Homo. Renzo Vespignani» у Centrale Montemartini |
+
+**Перевірка на дублі:** ранковий пост 9.12 (Incontr'Arti, SanROMA, Roma Borgata, Musica&Musei) і вечірній 8.12 (Japan Days, Unique Market, EVOOTRENDS, Avantgarde, Corti da Mare, електрички) не повторюються — усі теми нові.
+
+**Створено:**
+- `content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md`
+- `content/it/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md`
+- `content/channel/2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md` — **954 символи** (ліміт 1024)
+- `covers/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.png` (1080×810) + запис у `covers/generate.py`
+
+**Публікація та перевірка:**
+- Telegram: `message_id=50`, з обкладинкою, посилання на повну версію коректне
+- Коміт `6dd967c` → `main`, push виконано
+- Сайт: 50 постів, 43 італійські переклади
+- Живі URL: UA 200, IT 200 (hreflang обидва, обкладинка на місці)
+- IndexNow: HTTP 200, 95 URL
+- Пост видно на `t.me/s/rim_dlia_svoih`
+
+`.env` і токени не читалися й не друкувалися.
+exit=1

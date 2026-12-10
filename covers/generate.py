@@ -456,6 +456,15 @@ COVERS = [
         "accent": "#FFD166",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-10-rome-mic-card-cie-derby-imu",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["MIC ЗА 5 €", "ДЕРБІ 13.12"],
+        "sub": "CIE · IMU · кіно про права",
+        "date": "10 ГРУДНЯ",
+        "accent": "#5FD3C4",
+        "icon": "wallet",
+    },
 ]
 
 
