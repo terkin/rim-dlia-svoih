@@ -1,0 +1,893 @@
+=== 2026-12-10 19:09:30 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the project's process.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh && ls /Users/terkin/rim-dlia-svoikh/content/extra | tail -20
+total 288
+drwxr-xr-x@  21 terkin  staff    672 Dec 10 12:14 .
+drwxr-x---+ 167 terkin  staff   5344 Dec 10 18:53 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec 10 09:07 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  14 terkin  staff    448 Dec 10 12:14 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@ 105 terkin  staff   3360 Dec 10 09:05 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec 10 09:05 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+2026-11-28-rome-christmas-world-chocolate-fotonica.md
+2026-11-29-rome-strike-free-museums-navona.md
+2026-11-30-rome-antropocine-piu-libri-auditorium.md
+2026-11-30-rome-weekend-free-fairs-ukulele.md
+2026-12-01-rome-irpef-villa-lante-parco-bird.md
+2026-12-01-rome-weekend-cie-eur-tiziano.md
+2026-12-02-rome-chanel-eco-natale-castel.md
+2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+2026-12-03-rome-natale-mobilita-scuole-munari.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-06-rome-giftland-ficus-lego.md
+2026-12-07-rome-ludus-magnus-papa-derby.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+2026-12-10-rome-mic-card-cie-derby-imu.md
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-10-rome-mic-card-cie-derby-imu.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -30
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 38 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d), len(d))
+for c in d:
+    print('---')
+    for k,v in c.items():
+        print(k,':',str(v)[:300])
+" | head -200
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+    for k,v in c.items():
+               ^^^^^^^
+AttributeError: 'str' object has no attribute 'items'
+<class 'dict'> 3
+---
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(d.keys())
+items=d.get('candidates') or d.get('items')
+print(len(items))
+for c in items:
+    print(c.get('source'),'|',c.get('title')[:120],'|',c.get('link','')[:80])
+"
+dict_keys(['generated_at', 'count', 'items'])
+38
+Il Messaggero Roma | Roma, uomo trovato morto sul cavalcavia del Ponte Delle Valli: è giallo sulle cause del decesso | https://www.ilmessaggero.it/roma/montesacro/roma_uomo_trovato_morto_cavalcavia_p
+Il Messaggero Roma | Roma, omicidio a Torpignattara: il sospetto killer arrestato in Svizzera. È accusato di aver aveva ucciso un uomo con un | https://www.ilmessaggero.it/roma/centocelle/omicidio_torpignattara_forbici_kille
+Il Messaggero Roma | Deputato derubato mentre prende un Ncc a Fiumicino. Saverio Romano: «Ho inseguito il ladro, ora sono in ospedale frattur | https://www.ilmessaggero.it/roma/metropoli/deputato_furto_ncc_fiumicino_saverio_
+Il Messaggero Roma | Botte a Cicalone e allo youtuber Mervin (picchiato con bastoni e pugni): la fuga dei campanellari nel cuore di Roma | https://www.ilmessaggero.it/roma/centro_storico/cicalone_botte_mervin_roma_fori_
+Il Messaggero Roma | "Ritmi del Cuore", il tradizionale concerto natalizio di beneficenza a Roma: il 14 dicembre presso l'Aula Magna dell'Uni | https://www.ilmessaggero.it/roma/tiburtino/ritmi_del_cuore_la_sapienza-9943367.h
+Il Fatto Quotidiano | De Cristofaro (Avs): “Da Meloni teppismo istituzionale. Siamo al Senato, non ad Atreju” | https://www.ilfattoquotidiano.it/2026/12/10/de-cristofaro-meloni-teppismo-istitu
+Il Tempo | Sanità, Zullo (FdI): "Componente psicologica sia strutturale sul territorio" | https://www.iltempo.it/news/adnkronos/sanita-zullo-fdi-componente-psicologica-si
+Il Tempo | Sanità, Di Mattei (Cnop): "Con servizio psicologico attivato, la domanda emerge con forza" | https://www.iltempo.it/news/adnkronos/sanita-di-mattei-cnop-con-servizio-psicolo
+Il Tempo | Sanità, Ciocchetti (FdI): "Psicologo di base gratuito con accesso libero in Case della comunità" | https://www.iltempo.it/news/adnkronos/sanita-ciocchetti-fdi-psicologo-di-base-gr
+Adnkronos | Roma, incendio in Rsa di Trevignano: 50 ospiti evacuati | https://www.adnkronos.com/cronaca/roma-rsa-trevignano-incendio_5VS9BjpxzSutHRoip
+ANSA Lazio | Incendio in una Rsa a Trevignano Romano, spento e nessun ferito | https://www.ansa.it/lazio/notizie/2026/12/10/incendio-in-una-rsa-a-trevignano-ro
+Il Fatto Quotidiano | Il senatore Licheri (M5s) furioso contro la premier Meloni: La Russa lo fa allontanare dall’Aula | https://www.ilfattoquotidiano.it/2026/12/10/licheri-espulso-senato-meloni-notizi
+Adnkronos | Sanità, Zullo (FdI): "Componente psicologica sia strutturale sul territorio" | https://www.adnkronos.com/cronaca/sanita-zullo-fdi-componente-psicologica-sia-st
+Il Tempo | Sanità, Amich (FdI): "L'accesso a psicologo non dipenda da residenza o reddito" | https://www.iltempo.it/news/adnkronos/sanita-amich-fdi-laccesso-a-psicologo-non-
+Il Tempo | Sanità, Gulino (Cnop): "Ssn copre solo il 20% del fabbisogno di psicoterapia per ansia e depressione" | https://www.iltempo.it/news/adnkronos/sanita-gulino-cnop-ssn-copre-solo-il-20-de
+Adnkronos | Sanità, Ciocchetti (FdI): "Psicologo di base gratuito con accesso libero in Case della comunità" | https://www.adnkronos.com/cronaca/sanita-ciocchetti-fdi-psicologo-di-base-gratui
+Adnkronos | Roma, youtuber mr Beast affitta Colosseo come set del suo game show. Il Campidoglio: "Non ne sapevamo nulla" | https://www.adnkronos.com/cronaca/mr-beast-colosseo-affittato-game-show-campidog
+Adnkronos | Sanità, Amich (FdI): "L'accesso a psicologo non dipenda da residenza o reddito" | https://www.adnkronos.com/cronaca/sanita-amich-fdi-laccesso-a-psicologo-non-dipe
+Il Fatto Quotidiano | Sanità territoriale, la riforma è in alto mare: incomplete 3 Case di comunità su 10. E mancano 4mila posti letto | https://www.ilfattoquotidiano.it/2026/12/10/gimbe-sanita-territoriale-riforma-ss
+Il Fatto Quotidiano | Burnout a scuola, l’indagine: “Segnali di malessere per un lavoratore su due tra prof e personale Ata” | https://www.ilfattoquotidiano.it/2026/12/10/burnout-a-scuola-lindagine-segnali-d
+Il Fatto Quotidiano | “Ucciso per una piazza di spaccio”: l’omicidio Riccardo Argint per la contesa di quattro panchine del parco Solari | https://www.ilfattoquotidiano.it/2026/12/10/ucciso-per-una-piazza-di-spaccio-lom
+AGI | La protesta pacifica dei 'Precari uniti' del Cnr, interrotto ad Atreju il panel con la min... | https://www.agi.it/cronaca/video/2026-12-10/precati-uniti-cnr-bernini-40375847/
+ANSA Lazio | Tess Masazza a teatro con 'Sorridi, Stupida' tra ironia e ambizioni disattese | https://www.ansa.it/lazio/notizie/2026/12/10/tess-masazza-a-teatro-con-sorridi-s
+Il Sole 24 Ore | Difesa, l’acquisto di 20 «Nuova Blindo Centauro» per l’Esercito italiano cerca l’ok del Parlamento | https://www.ilsole24ore.com/art/difesa-l-acquisto-20-nuova-blindo-centauro-l-ese
+AGI | Bus diretto in Sicilia si ribalta sull'A2 a Villa San Giovanni: 8 feriti gravi, svincolo c... | https://www.agi.it/cronaca/news/2026-12-10/incidente-a2-bus-ribaltato-40369303/
+AGI | Topicida, doppia vita e aborto mancato: così Impagnatiello premeditò l'omicidio di Giulia Tramontano | https://www.agi.it/cronaca/news/2026-12-10/giulia-tramontano-motivazioni-appello
+Corriere Roma | «Roma. The infinite city», ecco il nuovo marchio turistico della Capitale. Un investimento da 1,2 milioni di euro | https://roma.corriere.it/notizie/cronaca/26_dicembre_10/roma-the-infinite-city-e
+Corriere Roma | Roma, George Clooney a cena al ristorante l'Antica Pesa. Sabato sarà premiato con la moglie Amal in Campidoglio | https://roma.corriere.it/notizie/cronaca/26_dicembre_10/roma-george-clooney-a-ce
+Il Sole 24 Ore | Assistenza agli anziani, se la badante va in ferie il costo può superare 2.300 euro al mese | https://www.ilsole24ore.com/art/assistenza-anziani-se-badante-va-ferie-costo-puo
+ANSA Lazio | Maserati, a Cassino il Grecale, il nuovo Levante e nel 2030 il crossover | https://www.ansa.it/lazio/notizie/2026/12/10/maserati-a-cassino-il-grecale-il-nu
+ANSA Lazio | A Viterbo dottorato honoris causa al comandante generale dei Carabinieri | https://www.ansa.it/lazio/notizie/2026/12/10/a-viterbo-dottorato-honoris-causa-a
+ANSA Lazio | Enrico Rava, "Mi manca il futuro, un po' di anni in più da vivere" | https://www.ansa.it/lazio/notizie/2026/12/10/enrico-rava-mi-manca-il-futuro-un-p
+Il Sole 24 Ore | Settimana bianca, Cortina guida le ricerche: Livigno e Bormio sul podio | https://www.ilsole24ore.com/art/vacanze-neve-e-cortina-localita-montana-piu-cerc
+Corriere Roma | Roma, cenano per 800 euro e non pagano il conto. Il proprietario del ristorante: «Venite a saldare, o diffondiamo le imm | https://roma.corriere.it/notizie/cronaca/26_dicembre_10/roma-cenano-per-800-euro
+Corriere Roma | I pullman di Roma e Lazio lasciano il Vaticano dopo l'incontro con Papa Leone XIV | https://video.corriere.it/roma/i-pullman-di-roma-e-lazio-lasciano-il-vaticano-do
+Corriere Roma | A Roma «Impronte di Natale - Pet & Family Party», red carpet a quattro zampe: vip e animali alla festa di Natale | https://video.corriere.it/roma/a-roma-impronte-di-natale-pet-family-party-red-ca
+AGI | Furgone viaggia contromano per due km sulla A1, poi si schianta in curva: muore il conducente | https://www.agi.it/cronaca/news/2026-12-10/contromano-autostrada-a1-morto-403694
+AGI | Rogo in un appartamento a Napoli, muore una bambina di 10 anni | https://www.agi.it/cronaca/news/2026-12-10/rogo-in-appartamento-a-napoli-muore-a
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const queries = [\"Roma+eventi+domani\",\"Roma+weekend\",\"Roma+sciopero+trasporti\",\"Roma+mostre+dicembre+2026\",\"Roma+Natale+eventi+gratis\"];\nconst out = {};\nfor (const q of queries) {\n  const url = `https://news.google.com/rss/search?q=${q}&hl=it&gl=IT&ceid=IT:it`;\n  try {\n    const r = await fetch(url);\n    const t = await r.text();\n    out[q] = t.slice(0, 6000);\n  } catch (e) { out[q] = \"ERR \" + e.message; }\n}\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://www.romatoday.it/eventi/\",\n  \"https://www.romatoday.it/cosa-fare-a-roma/weekend/\",\n  \"https://www.roma.com/weekend/\",\n  \"https://www.romatoday.it/attualita/mobilita/\",\n];\nconst out = {};\nawait Promise.allSettled(urls.map(async u => {\n  try {\n    const r = await fetch(u, {headers:{\"user-agent\":\"Mozilla/5.0\"}});\n    const t = await r.text();\n    // strip tags roughly\n    const clean = t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ');\n    out[u] = {status:r.status, text: clean.slice(0,5000)};\n  } catch(e){ out[u] = \"ERR \"+e.message; }\n}));\nreturn out;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://www.romatoday.it/eventi/weekend/\",\n  \"https://www.romatoday.it/eventi/domani/\",\n];\nconst out = {};\nawait Promise.allSettled(urls.map(async u => {\n  try {\n    const r = await fetch(u, {headers:{\"user-agent\":\"Mozilla/5.0\"}});\n    const t = await r.text();\n    const clean = t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&igrave;/g,'ì').replace(/&agrave;/g,'à').replace(/&egrave;/g,'è').replace(/&ograve;/g,'ò').replace(/&ugrave;/g,'ù').replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');\n    const lines = clean.split('\\n').map(s=>s.trim()).filter(s=>s.length>1);\n    out[u] = {status:r.status, lines: lines.slice(0,400)};\n  } catch(e){ out[u] = \"ERR \"+e.message; }\n}));\nreturn JSON.stringify(out).slice(0,30000);"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls content/extra | tail -6 && echo "---" && head -20 content/extra/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+2026-12-07-rome-ludus-magnus-papa-derby.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+2026-12-10-rome-mic-card-cie-derby-imu.md
+---
+🎌 **Рим, 9–13 грудня: Japan Days, Unique Market, олія на Circo Massimo і театр без гравітації**
+
+Завтра середа, і після святкового понеділка місто повертається до робочого ритму. Але на вихідних у Римі знову людно: на EUR працює різдвяний Japan Days, в Ostiense — маркет незалежних майстрів, біля Circo Massimo — безкоштовний ярмарок оливкової олії. Із завтрашнього дня змінюються розклади регіональних електричок, а в Teatro Olimpico стартує шоу NoGravity з живою музикою Boosta. Нижче — п'ять приводів вийти з дому й одна транспортна зміна, яку варто знати заздалегідь.
+
+**🎌 Japan Days for Christmas: 12–13 грудня на EUR**
+Різдвяна версія одного з найбільших фестивалів японської культури в Італії цього разу проходить не на іподромі, а в Atlantico Live на via dell'Oceano Atlantico 271/d, у кварталі EUR. Обидва дні, у суботу й неділю, двері відчинені з 10:00 до 19:30.
+
+Всередині — великий market: кераміка, текстиль, одяг, прикраси, колекційні фігурки й речі ручної роботи від незалежних майстрів. Окремо працюють майстер-класи з традиційних японських мистецтв, показові виступи з бойових мистецтв, сцена з косплеєм, J-pop і K-pop, аркади й настільні ігри, дитяча зона. Їжа — японський стрітфуд: рамен, гйодза, такоякі, десерти з матчею.
+
+Практично: денний квиток коштує від 5 € плюс збір за онлайн-купівлю, квитки краще брати заздалегідь на japandays.it або Boxol — у суботу вдень на вході буде черга. Найзручніше метро B до EUR Fermi, далі автобус 706 або 705 кілька зупинок у бік Piermarini; від метро пішки — 20–25 хвилин. На машині біля Atlantico є паркінг, але в неділю він заповнюється швидко.
+
+**🎁 Unique Market Christmas Edition: 12–13 грудня в Ostiense**
+Колишня фабрика Industrie Fluviali на via del Porto Fluviale 35 перетворюється на трирівневий різдвяний маркет незалежних майстрів. Цього року він працює три вихідні — 5–6, 12–13 і 19–20 грудня, і головна особливість у тому, що склад учасників щоразу змінюється: можна прийти двічі й побачити різні речі.
+
+У суботу маркет відкритий з 11:00 до 20:00, у неділю — з 10:00 до 19:30. Вхід — добровільний внесок, без фіксованого квитка. На столах — ювелірні прикраси, ілюстрації, кераміка, лампи, свічки, одяг і аксесуари, предмети дизайну для дому, а також гастрономічні делікатеси від малих виробників. Є окрема винтажна добірка й куточок здорової їжі з вегетаріанськими стравами, біологічним вином і гарячим вином.
+
+Варто піднятися на терасу: це одна з локацій фільму Ферзана Озпетека «Le fate ignoranti». Протягом усіх трьох вихідних ідуть майстер-класи — ціанотипія, кінцуґі та лабораторії кольору. Дістатися просто: метро B до Piramide або електричка до Roma Ostiense, далі 7–10 хвилин пішки. Поруч два охоронювані паркінги приблизно за 200 метрів, для відвідувачів діє знижка 25%.
+
+**🫒 EVOOTRENDS: 11–13 грудня на Circo Massimo — безкоштовно**
+На Mercato di Campagna Amica на via di San Teodoro 74, просто біля Circo Massimo, з 11 по 13 грудня проходить сьома виставка-ярмарок оливкової олії extra virgin. Щодня з 9:30, вхід вільний.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -il -E "japan|lego|testaccio|streghe|monk|vivaldi|evootrends|circo massimo|campagna amica|palladium|pamphili" content/extra/*.md | tail -20
+content/extra/2026-11-10-events.md
+content/extra/2026-11-13-weekend-14-15.md
+content/extra/2026-11-21-rome-open-day-markets-closures.md
+content/extra/2026-11-21-rome-weekend-parade-fl1.md
+content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+content/extra/2026-11-28-rome-christmas-world-chocolate-fotonica.md
+content/extra/2026-11-30-rome-antropocine-piu-libri-auditorium.md
+content/extra/2026-11-30-rome-weekend-free-fairs-ukulele.md
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+content/extra/2026-12-06-rome-giftland-ficus-lego.md
+content/extra/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/eventi/domani/\", {headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t = await r.text();\nconst re = /<a[^>]+href=\"([^\"]+)\"[^>]*>([\\s\\S]{0,200}?)<\\/a>/gi;\nlet m, out=[];\nwhile((m=re.exec(t))){\n  const txt = m[2].replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim();\n  if (txt.length>20 && /eventi|cosa-fare/.test(m[1])) out.push([txt.slice(0,140), m[1]]);\n}\n// dedupe\nconst seen=new Set(); const res=[];\nfor(const [txt,h] of out){ if(seen.has(h))continue; seen.add(h); res.push(txt+\" :: \"+h); }\nreturn res.slice(0,120).join(\"\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const paths = [\n\"/eventi/from-vivaldi-to-traditionals-king-s-school-chiesa-san-paolo-entro-mura-11-dicembre-2026.html\",\n\"/eventi/apertura-straordinaria-monte-testaccio-13-dicembre-2026.html\",\n\"/eventi/natale-vintage-monk-13-dicembre-2026.html\",\n\"/eventi/mercatino-streghe-citta-altra-economia-12-13-dicembre-2026.html\",\n\"/eventi/movie-to-music-peyote-silvestri-teatro-palladium-12-dicembre-2026.html\",\n\"/eventi/armonie-cerchio-disney-jazz-12-dicembre-2026.html\",\n\"/eventi/jingle-jungle-not-your-usual-christmas-market-12-dicembre-2026.html\",\n\"/eventi/laboratorio-origami-natale-di-carta-13-dicembre-2026.html\"\n];\nconst out={};\nawait Promise.allSettled(paths.map(async p=>{\n  const r = await fetch(\"https://www.romatoday.it\"+p,{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n  const t = await r.text();\n  // take article body\n  const m = t.match(/<article[\\s\\S]*?<\\/article>/i) || t.match(/<main[\\s\\S]*?<\\/main>/i);\n  let body = m? m[0] : t;\n  body = body.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ')\n    .replace(/<[^>]+>/g,'\\n')\n    .replace(/&igrave;/g,'ì').replace(/&agrave;/g,'à').replace(/&egrave;/g,'è').replace(/&ograve;/g,'ò').replace(/&ugrave;/g,'ù')\n    .replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&ndash;/g,'–').replace(/&rsquo;/g,\"'\");\n  const lines = body.split('\\n').map(s=>s.trim()).filter(s=>s.length>2);\n  out[p]=lines.slice(0,120);\n}));\nreturn JSON.stringify(out).slice(0,26000);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/eventi/apertura-straordinaria-monte-testaccio-13-dicembre-2026.html\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t = await r.text();\nconst i = t.indexOf(\"Monte Testaccio\");\nreturn JSON.stringify({len:t.length, i, chunk: t.slice(Math.max(0,i-1500), i+6000)});"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/eventi/apertura-straordinaria-monte-testaccio-13-dicembre-2026.html\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t = await r.text();\nconst idxs=[]; let i=-1; while((i=t.indexOf(\"Testaccio\",i+1))!==-1 && idxs.length<12) idxs.push(i);\nreturn JSON.stringify(idxs.map(i=>t.slice(i-600,i+400).replace(/\\s+/g,' ')));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/rss/channels/eventi/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t = await r.text();\nreturn t.slice(0,2000) + \"\\n\\nLEN \" + t.length;"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n \"https://www.ottavocolle.com/\",\n \"https://www.monkroma.it/\",\n \"https://www.cittadellaltraeconomia.it/\",\n \"https://www.teatropalladium.com/\",\n \"https://www.stpaulsrome.it/\"\n];\nconst out={};\nawait Promise.allSettled(urls.map(async u=>{\n try{\n  const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n  const t=await r.text();\n  const clean=t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"');\n  const lines=clean.split('\\n').map(s=>s.trim()).filter(s=>s.length>3);\n  out[u]={s:r.status,l:lines.slice(0,120)};\n }catch(e){out[u]=\"ERR \"+e.message}\n}));\nreturn JSON.stringify(out).slice(0,22000);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs=[\n \"Mercatino delle Streghe Città dell'Altra Economia 12 13 dicembre 2026 orari\",\n \"Domenica Vintage Monk Roma 13 dicembre 2026 orario ingresso\",\n \"Movie to Music Willie Peyote Daniele Silvestri Teatro Palladium 12 dicembre 2026 biglietti\",\n \"King's School Australia Vivaldi San Paolo entro le Mura Roma 11 dicembre 2026\",\n];\nconst out={};\nfor(const q of qs){\n try{const r=await fetch(\"https://duckduckgo.com/html/?q=\"+encodeURIComponent(q),{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n const t=await r.text();\n const clean=t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&amp;/g,'&').replace(/&#x27;/g,\"'\").replace(/&quot;/g,'\"');\n const lines=clean.split('\\n').map(s=>s.trim()).filter(s=>s.length>20);\n out[q]=lines.slice(0,60);\n }catch(e){out[q]=\"ERR \"+e.message}\n}\nreturn JSON.stringify(out).slice(0,15000);"} 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily ""Movie to Music" Willie Peyote Daniele Silvestri Teatro Palladium 12 dicembre 2026" 
+[0m◈ [0mWeb Search via Tavily "Mercatino delle Streghe Città dell'Altra Economia 12 13 dicembre 2026 orari ingresso" 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n \"https://teatropalladium.uniroma3.it/programma/\",\n \"https://teatropalladium.uniroma3.it/eventi/\",\n \"https://www.monkroma.it/programma/\",\n \"https://www.ottavocolle.com/appuntamenti/\",\n \"http://www.stpaulsrome.it/\"\n];\nconst out={};\nawait Promise.allSettled(urls.map(async u=>{\n try{\n  const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"},redirect:\"follow\"});\n  const t=await r.text();\n  const clean=t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&rsquo;/g,\"'\");\n  const lines=clean.split('\\n').map(s=>s.trim()).filter(s=>s.length>3);\n  out[u]={s:r.status,url:r.url,l:lines.slice(0,150)};\n }catch(e){out[u]=\"ERR \"+e.message}\n}));\nreturn JSON.stringify(out).slice(0,20000);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n \"https://teatropalladium.uniroma3.it/?s=Movie+to+Music\",\n \"https://teatropalladium.uniroma3.it/evento/movie-to-music/\",\n \"https://www.stpaulsrome.it/?s=Vivaldi\"\n];\nconst out={};\nawait Promise.allSettled(urls.map(async u=>{\n try{\n  const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n  const t=await r.text();\n  const clean=t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&#8217;/g,\"'\");\n  const lines=clean.split('\\n').map(s=>s.trim()).filter(s=>s.length>3);\n  const hits=lines.filter(l=>/movie|music|vivaldi|palladium|dicembre|ore |bigliett|prezzo|ingresso/i.test(l)).slice(0,80);\n  out[u]={s:r.status,url:r.url,hits};\n }catch(e){out[u]=\"ERR \"+e.message}\n}));\nreturn JSON.stringify(out).slice(0,12000);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://teatropalladium.uniroma3.it/?s=Movie+to+Music\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t = await r.text();\nconst re=/<a[^>]+href=\"([^\"]*movie[^\"]*)\"[^>]*>([\\s\\S]{0,300}?)<\\/a>/gi;\nlet m,out=[];\nwhile((m=re.exec(t))){ out.push([m[1], m[2].replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim().slice(0,120)]); }\nreturn JSON.stringify(out.slice(0,10));"} 
+[0m◈ [0mWeb Search via Tavily ""King's School" Vivaldi "San Paolo entro le Mura" 11 dicembre 2026 concerto gratuito ora" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "Roma trasporti 12 13 dicembre 2026 metro bus chiusure deviazioni weekend" 
+[0m⚙ [0mexecute {"code":"const urls=[\n \"https://www.teatropalladium.uniroma3.it/evento/premio-movie-to-music-3/\",\n \"https://www.teatropalladium.uniroma3.it/evento/movie-to-music-v-edizione/\"\n];\nconst out={};\nawait Promise.allSettled(urls.map(async u=>{\n const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});const t=await r.text();\n const clean=t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&#8217;/g,\"'\");\n const lines=clean.split('\\n').map(s=>s.trim()).filter(s=>s.length>3);\n out[u]=lines.filter(l=>/dicembre|ore |gratuit|bigliett|ingresso|prenot|posti|Palladium|Peyote|Silvestri/i.test(l)).slice(0,60);\n}));\nreturn JSON.stringify(out).slice(0,8000);"} 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "sciopero Roma 11 dicembre 2026 trasporti metro bus" 
+[0m◈ [0mWeb Search via Tavily ""Domenica ecologica" Roma "13 dicembre 2026" fascia verde" 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://api.open-meteo.com/v1/forecast?latitude=41.8933&longitude=12.4829&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,weathercode&timezone=Europe/Rome&start_date=2026-12-10&end_date=2026-12-14\");\nconst j = await r.json();\nreturn JSON.stringify(j.daily);"} 
+[0m◈ [0mWeb Search via Tavily "sciopero generale 12 dicembre 2026 CGIL Roma Atac fasce garanzia treni" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily "comune.roma.it piano mobilità Natale 2026 navette Free1 Free2 ZTL Centro Storico orari" 
+[0m⚙ [0mexecute {"code":"const urls=[\"https://www.comune.roma.it/web/it/notizie.page\",\"https://www.comune.roma.it/web/it/notizia.page\"];\nfor(const u of urls){try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});const t=await r.text();return u+\" \"+r.status+\" len \"+t.length+\"\\n\"+t.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,2000);}catch(e){return \"ERR \"+e.message}}"} 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.ottavocolle.com/appuntamenti/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nconst re=/<a[^>]+href=\"([^\"]+)\"[^>]*>([\\s\\S]{0,250}?)<\\/a>/gi;let m,out=[];\nwhile((m=re.exec(t))){const txt=m[2].replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim();if(/testaccio|apri|13/i.test(txt+m[1]))out.push(m[1]+\" | \"+txt.slice(0,100));}\nreturn [...new Set(out)].slice(0,20).join(\"\\n\");"} 
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://teatropalladium.uniroma3.it/evento/premio-movie-to-music-3/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nconst i=t.indexOf(\"12 dicembre\");\nreturn t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&#8217;/g,\"'\")\n .split('\\n').map(s=>s.trim()).filter(s=>s.length>3 && /gratuit|ingress|prenot|posti|dicembre|ore 21|Peyote|Silvestri|Palladium|premio/i.test(s)).join(\"\\n\").slice(0,3000);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.ottavocolle.com/appuntamenti/apertura-straordinaria-di-monte-testaccio-4/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nconst clean=t.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&#8217;/g,\"'\").replace(/&rsquo;/g,\"'\");\nreturn clean.split('\\n').map(s=>s.trim()).filter(s=>s.length>2).slice(20,90).join(\"\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://teatropalladium.uniroma3.it/evento/premio-movie-to-music-3/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\n// find main content area around \"sesta edizione\"\nconst i=t.indexOf(\"sesta edizione\");\nconst chunk = i>0? t.slice(i-3000,i+5000) : t.slice(0,4000);\nreturn chunk.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&#8217;/g,\"'\").replace(/\\n{2,}/g,'\\n').split('\\n').map(s=>s.trim()).filter(s=>s.length>2).join(\"\\n\").slice(0,3500);"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"try{\nconst r=await fetch(\"https://teatropalladium.uniroma3.it/evento/premio-movie-to-music-3/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nreturn JSON.stringify({s:r.status,len:t.length,has: t.includes(\"sesta\"), idx:t.indexOf(\"sesta\")});\n}catch(e){return \"ERR \"+e.message}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://teatropalladium.uniroma3.it/evento/premio-movie-to-music-3/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nconst i=t.indexOf(\"sesta edizione\");\nconst chunk=t.slice(i-1000,i+6000);\nconst clean=chunk.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#8217;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nreturn clean;"} 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mexecute Unknown failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://teatropalladium.uniroma3.it/evento/premio-movie-to-music-3/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nconst i=t.indexOf(\"Peyote\");\nconst chunk=t.slice(i-4000,i+3000);\nconst clean=chunk.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&#8217;/g,\"'\").replace(/&amp;/g,'&').replace(/&quot;/g,'\"');\nreturn clean.split('\\n').map(s=>s.trim()).filter(s=>s.length>2).join(\"\\n\").slice(-3000);"} 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m✗ [0m failed
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -sL --max-time 25 "https://teatropalladium.uniroma3.it/evento/premio-movie-to-music-3/" -o pall.html && python3 - <<'EOF'
+import re,html
+t=open('/tmp/pall.html',encoding='utf-8',errors='ignore').read()
+i=t.find('Peyote')
+seg=t[max(0,i-6000):i+4000]
+seg=re.sub(r'<script[\s\S]*?</script>',' ',seg)
+seg=re.sub(r'<style[\s\S]*?</style>',' ',seg)
+seg=re.sub(r'<[^>]+>','\n',seg)
+seg=html.unescape(seg)
+lines=[l.strip() for l in seg.split('\n') if len(l.strip())>2]
+print("\n".join(lines)[-3000:])
+EOF
+i luoghi della musica alle canzoni per il cinema. Tra gli ospiti di quest’anno:
+Willie Peyote, Donatella Finocchiaro, Franco Piersanti, Nicola Prosatore, Walter Fasano, Antonia Truppo, Rocco Centrella, Paolo Licata, Roberto Delvoi, Daniele Silvestri e Giuseppe William Lombardo
+Ideato da
+Luca Aversano
+Giandomenico Celata
+, con la direzione artistica della giornalista e critica cinematografica
+Paola Casella
+, Movie to Music torna sul palco del teatro di Garbatella con un appuntamento che riunisce protagonisti di differenti generazioni, sensibilità artistiche e percorsi professionali, offrendo uno spaccato
+della pluralità di linguaggi che attraversano oggi la scena cinematografica e musicale italiana.
+Dal cantautorato al rap, dalla composizione per il cinema alla sperimentazione audiovisiva, dalla regia alla recitazione e al montaggio, sul palco del Palladium si incontreranno personalità che, attraverso stili e forme espressive differenti, hanno contribuito a raccontare il nostro tempo. Dalla scrittura musicale di Willie Peyote, in cui il rap incontra la tradizione cantautorale e l’osservazione critica della società contemporanea, all’universo sonoro di Franco Piersanti, tra i più autorevoli compositori per il cinema italiano passando per la sensibilità interpretativa di attrici come
+Donatella Finocchiaro
+Antonia Truppo
+, fino a
+John Vignola
+, tra le voci più riconoscibili della radio italiana, giornalista e conduttore radiofonico da anni impegnato nel racconto e nell’approfondimento della cultura musicale, e
+Rocco Centrella
+, Manager Music Creative and Production di Netflix
+Un racconto a più voci che coinvolge musicisti, ma anche registi, autori e professionisti del cinema, restituendo la complessità del processo creativo attraverso cui suono e immagine concorrono alla costruzione di una narrazione. Al centro della serata e del premio stesso, il rapporto di reciproca contaminazione tra cinema e musica: se da una parte il linguaggio cinematografico permette di raccontare le storie degli artisti, la nascita di un’opera musicale, i luoghi e i fenomeni culturali che hanno segnato intere generazioni, dall’altra la musica diventa essa stessa materia narrativa del cinema, capace di definire l’identità di un personaggio, evocare un’epoca, orientare lo sguardo dello spettatore e dare voce a ciò che le immagini non raccontano. Attraverso l’incontro tra protagonisti, generazioni e linguaggi diversi, Movie to Music rinnova così la propria vocazione: raccontare l’evoluzione della cultura musicale attraverso lo sguardo del cinema e, al tempo stesso, esplorare il ruolo della musica nella costruzione del racconto cinematografico, delle identità culturali e della memoria collettiva.
+realizzato con il contributo del
+Ministero della Cultura – Direzione Generale Cinema e Audiovisivo
+Torna a Accordi
+<div class="elementor-element elementor-element-4ad04f3 elementor-widget elementor-widget-shortcode" data-id="4ad04f3" data-element_type="widget" data-e-type="widget" data-
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && python3 - <<'EOF'
+import re,html
+t=open('/tmp/pall.html',encoding='utf-8',errors='ignore').read()
+t=re.sub(r'<script[\s\S]*?</script>',' ',t); t=re.sub(r'<style[\s\S]*?</style>',' ',t)
+t=re.sub(r'<[^>]+>','\n',t); t=html.unescape(t)
+lines=[l.strip() for l in t.split('\n') if l.strip()]
+for i,l in enumerate(lines):
+    if re.search(r'gratuit|ingresso|prenot|posti|bigliett|ore 21|21\.00',l,re.I):
+        print(i, l[:200])
+EOF
+78 Biglietti
+156 Biglietti
+164 21.00
+169 Sabato 12 dicembre alle ore 21.00 torna al Teatro Palladium con la partecipazione dell’Università Roma Tre, per la sesta edizione, Movie to Music, il premio che ogni anno seleziona e celebra le miglio
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Tavily ""Movie to Music" Palladium "12 dicembre" 2026 ingresso gratuito prenotazione" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -80 covers/generate.py && echo "..." && grep -n "2026-12" covers/generate.py | tail -20
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "shield",
+    },
+    {
+        "file": "2026-11-21-rome-weekend-parade-fl1",
+        "kicker": "ВИХІДНІ",
+        "title": ["ПАРАД І", "МАРКЕТИ"],
+        "sub": "Christmas Parade · Ficus · Vegan Village · FL1",
+        "date": "21–22 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-20-rome-weekend-cie-museums",
+        "kicker": "РИМ",
+        "title": ["ВИХІДНІ", "21–22 ЛИСТОПАДА"],
+        "sub": "Страйк · CIE · Ніч музеїв",
+        "date": "20 ЛИСТОПАДА",
+        "accent": "#F0A868",
+        "icon": "metro",
+    },
+...
+325:        "file": "2026-12-01-rome-irpef-villa-lante-parco-bird",
+334:        "file": "2026-12-01-rome-weekend-cie-eur-tiziano",
+343:        "file": "2026-12-02-rome-chanel-eco-natale-castel",
+352:        "file": "2026-12-02-rome-weekend-terra-chiamo-goethe-presepe",
+361:        "file": "2026-12-03-rome-natale-mobilita-scuole-munari",
+370:        "file": "2026-12-03-rome-weekend-strike-lunapart-gazometro",
+379:        "file": "2026-12-04-rome-weekend-free-museums-elisa-eco-sunday",
+388:        "file": "2026-12-05-rome-ponte-immacolata-sette-sale",
+397:        "file": "2026-12-06-rome-adams-belvedere-artigiano",
+406:        "file": "2026-12-06-rome-giftland-ficus-lego",
+415:        "file": "2026-12-07-rome-ludus-magnus-papa-derby",
+424:        "file": "2026-12-08-rome-presepi-vaticano-popolo-freddo",
+433:        "file": "2026-12-09-rome-weekend-japan-unique-avantgarde",
+442:        "file": "2026-12-09-rome-free-theatre-sanroma-museums",
+451:        "file": "2026-12-09-rome-natale-giubbonari-odifreddi-rivera",
+460:        "file": "2026-12-10-rome-mic-card-cie-derby-imu",
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls content/it | tail -5 && echo "=====" && cat content/it/2026-12-09-rome-weekend-japan-unique-avantgarde.md | head -30 && echo "=====CHANNEL" && cat content/channel/2026-12-09-rome-weekend-japan-unique-avantgarde-post.md | head -40
+2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+2026-12-10-rome-mic-card-cie-derby-imu.md
+=====
+🎌 **Roma, 9–13 dicembre: Japan Days, Unique Market, l'olio al Circo Massimo e il teatro senza gravità**
+
+Domani è mercoledì e, dopo il lunedì festivo, la città torna al ritmo di sempre. Ma nel fine settimana Roma si riempie di nuovo: all'EUR c'è il Japan Days in versione natalizia, a Ostiense il mercato dei creativi indipendenti, al Circo Massimo una fiera gratuita dell'olio extravergine. Da domani cambiano anche gli orari dei treni regionali, e al Teatro Olimpico debutta lo spettacolo dei NoGravity con la musica dal vivo di Boosta. Cinque motivi per uscire e un cambio di orari da sapere in anticipo.
+
+**🎌 Japan Days for Christmas: 12–13 dicembre all'EUR**
+L'edizione natalizia di uno dei più grandi festival della cultura giapponese in Italia stavolta non si tiene all'ippodromo, ma all'Atlantico Live in via dell'Oceano Atlantico 271/d, nel quartiere EUR. Sabato e domenica le porte sono aperte dalle 10 alle 19.30.
+
+Dentro c'è un grande market: ceramiche, tessuti, abbigliamento, gioielli, action figure da collezione e oggetti fatti a mano da artigiani indipendenti. A parte funzionano i laboratori di arti tradizionali giapponesi, le esibizioni di arti marziali, un palco con cosplay, J-pop e K-pop, le arcade e i giochi da tavolo, lo spazio famiglie. Per mangiare c'è street food giapponese: ramen, gyoza, takoyaki, dolci al matcha.
+
+In pratica: il biglietto giornaliero costa da 5 € più il diritto di prevendita; conviene comprarlo in anticipo su japandays.it o Boxol, perché sabato a metà giornata all'ingresso si forma la coda. Il modo più semplice è la metro B fino a EUR Fermi, poi l'autobus 706 o 705 per qualche fermata in direzione Piermarini; a piedi dalla metro sono 20–25 minuti. In auto c'è un parcheggio accanto all'Atlantico, ma la domenica si riempie presto.
+
+**🎁 Unique Market Christmas Edition: 12–13 dicembre a Ostiense**
+L'ex fabbrica Industrie Fluviali, in via del Porto Fluviale 35, diventa un mercato natalizio su tre livelli dedicato ai creativi indipendenti. Quest'anno lavora per tre fine settimana — 5–6, 12–13 e 19–20 dicembre — e la novità è che gli espositori cambiano ogni volta: si può tornare e trovare cose diverse.
+
+Il sabato il mercato è aperto dalle 11 alle 20, la domenica dalle 10 alle 19.30. L'ingresso è a offerta libera, senza biglietto fisso. Sui banchi ci sono gioielli artigianali, illustrazioni, ceramiche, lampade, candele, abiti e accessori, oggetti di design per la casa e specialità gastronomiche di piccoli produttori. C'è una selezione vintage e un punto ristoro healthy con piatti vegetariani, vino biologico e vin brulè.
+
+Vale la pena salire sulla terrazza: è una delle location del film «Le fate ignoranti» di Ferzan Özpetek. Durante i tre fine settimana si tengono laboratori di cianotipia, kintsugi e colore. Per arrivare: metro B fino a Piramide oppure treno fino a Roma Ostiense, poi 7–10 minuti a piedi. Vicino ci sono due parcheggi custoditi a circa 200 metri, con uno sconto del 25% per i visitatori.
+
+**🫒 EVOOTRENDS: 11–13 dicembre al Circo Massimo — gratis**
+Al Mercato di Campagna Amica di via di San Teodoro 74, proprio accanto al Circo Massimo, dall'11 al 13 dicembre c'è la settima fiera dell'olio extravergine di oliva. Ogni giorno dalle 9.30, ingresso libero.
+
+Non è un festival gastronomico da ristorante, ma una fiera di produttori: gli agricoltori del Lazio portano l'olio da degustare prima dell'acquisto, si possono confrontare le varietà e parlare di cosa distingue un olio di prima spremitura a freddo da uno comune. In parallelo ci sono incontri brevi su qualità, salute e prezzi dell'olio. Per chi cerca un regalo pratico da Roma è meglio di un magnete: una bottiglia di buon olio da un'azienda precisa costa il giusto e non occupa spazio in valigia.
+
+In pratica: metro B fino a Circo Massimo, poi 5 minuti a piedi. La fiera è coperta, ma parte degli stand è sotto una pensilina: in una mattina fredda meglio vestirsi pesante. Si può abbinare a una passeggiata in centro o al mercatino di Natale di piazza Navona.
+
+**🎭 Avantgarde: NoGravity e Boosta, 9–13 dicembre**
+Al Teatro Olimpico, in piazza Gentile da Fabriano 17, da mercoledì a domenica va in scena «Avantgarde — Sound in Motion», lo spettacolo per i vent'anni della compagnia NoGravity. È un misto di coreografia contemporanea, acrobazia, illusioni ottiche e musica elettronica dal vivo: al mixer suona Boosta, tastierista dei Subsonica.
+
+Orari: da mercoledì a venerdì alle 20.30, sabato due repliche alle 16.30 e alle 20.30, domenica alle 17.30. I biglietti costano 25–37 € più il diritto di prevendita, a seconda del settore. Se volete la prima, scegliete mercoledì: nel fine settimana la sala si riempie di più.
+
+=====CHANNEL
+🎌 **Рим 9–13 грудня: Japan Days, Unique Market, олія і театр**
+
+🎌 Japan Days for Christmas — 12–13.12, Atlantico Live (EUR), 10–19:30: market, майстер-класи, косплей, їжа. Від 5 €/день + збір. Метро B EUR Fermi + автобус 706.
+
+🎁 Unique Market — 12–13.12, Industrie Fluviali, via del Porto Fluviale 35: сб 11–20, нд 10–19:30, вхід — добровільний внесок. Метро B Piramide.
+
+🫒 EVOOTRENDS — 11–13.12, Campagna Amica, via di San Teodoro 74 (Circo Massimo), з 9:30, безкоштовно: дегустації олії від фермерів Лаціо.
+
+🎭 Avantgarde — 9–13.12, Teatro Olimpico: ср–пт 20:30, сб 16:30 і 20:30, нд 17:30, 25–37 €.
+
+🎬 Corti da Mare — 9–10.12, Casa del Cinema, безкоштовно: 9.12 з 15:00 короткометражки, 10.12 гала. Метро A Spagna.
+
+🚆 З 9.12 до 18.01 — зміни в електричках Roma–Nettuno, Latina, Formia: +до 5 хв, окремі поїзди не заходять на Termini.
+
+🌡 Завтра вранці близько 0, ожеледиця; п'ятниця — дощ; вихідні сухі, до 14°, ранки 0–2°.
+
+Повністю: https://ucrainiroma.it/posts/2026-12-09-rome-weekend-japan-unique-avantgarde.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '433,480p' covers/generate.py && echo "===TAIL" && tail -30 covers/generate.py
+"file": "2026-12-09-rome-weekend-japan-unique-avantgarde",
+        "kicker": "РИМ 9–13 ГРУДНЯ",
+        "title": ["ВИХІДНІ", "В РИМІ"],
+        "sub": "Japan Days · Unique Market · олія · театр",
+        "date": "9–13 ГРУДНЯ 2026",
+        "accent": "#FFA6C1",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-09-rome-free-theatre-sanroma-museums",
+        "kicker": "РИМ",
+        "title": ["БЕЗ КВИТКА", "ПОЗА ЦЕНТРОМ"],
+        "sub": "Incontr'Arti · SanROMA · Musica&Musei",
+        "date": "9 ГРУДНЯ",
+        "accent": "#A78BFA",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-09-rome-natale-giubbonari-odifreddi-rivera",
+        "kicker": "ВИХІДНІ",
+        "title": ["РІЗДВО", "БЕЗ КВИТКА"],
+        "sub": "Вертеп · Одіфредді · останні дні Рівери",
+        "date": "10–13 ГРУДНЯ",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
+    {
+        "file": "2026-12-10-rome-mic-card-cie-derby-imu",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["MIC ЗА 5 €", "ДЕРБІ 13.12"],
+        "sub": "CIE · IMU · кіно про права",
+        "date": "10 ГРУДНЯ",
+        "accent": "#5FD3C4",
+        "icon": "wallet",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+    if kind == "wheel":
+        spokes = []
+        for angle in range(0, 360, 45):
+            import math
+            a = math.radians(angle)
+            x = cx + 74 * math.cos(a)
+            y = cy + 74 * math.sin(a)
+===TAIL
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,40p' content/extra/2026-12-10-rome-mic-card-cie-derby-imu.md | head -3 && echo "--- frontmatter?" && head -5 content/it/2026-12-10-rome-mic-card-cie-derby-imu.md && echo "---site.py head" && head -60 automation/site.py
+🏛 **Рим, 10 грудня: MIC-картка за 5 €, скасований CIE-вікенд, дербі й IMU**
+
+Четвер у Римі — день, коли варто зазирнути в документи й календар: до кінця тижня два дедлайни, один скасований запис і один матч, який на кілька годин перекриє північ міста. Плюс головна новина для гаманця: міська культурна картка MIC за 5 € тепер відкриває не тільки музеї, а й театри, концерти та кіно. Нижче — п'ять речей, які реально впливають на плани на тиждень.
+--- frontmatter?
+🏛 **Roma, 10 dicembre: la MIC Card a 5 €, il weekend CIE annullato, il derby e l'IMU**
+
+Giovedì a Roma: il giorno giusto per controllare documenti e calendario. Entro la fine della settimana ci sono due scadenze, un appuntamento annullato e una partita che per qualche ora chiuderà la zona nord della città. E poi la notizia che fa bene al portafoglio: la MIC Card del Campidoglio, 5 € per 12 mesi, non è più solo una tessera dei musei, ma una tessera culturale che apre anche teatri, concerti e cinema. Qui sotto cinque cose che cambiano davvero i programmi della settimana.
+
+**🎫 MIC Card: 5 € l'anno — ora è tutta la cultura della città**
+---site.py head
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "def cmd_file\|--cover\|def main\|argparse" -A 20 publish.py | head -80
+27:import argparse
+28-import json
+29-import os
+30-import re
+31-import sys
+32-import urllib.error
+33-import urllib.request
+34-import uuid
+35-from pathlib import Path
+36-
+37-ROOT = Path(__file__).resolve().parent
+38-ENV_FILE = ROOT / ".env"
+39-DEFAULT_CHANNEL = "@rim_dlia_svoih"
+40-
+41-# 0-based індекси постів → обкладинки (тепер є в кожного поста)
+42-COVERS = {
+43-    0: ROOT / "covers/2026-11-09-intro.png",
+44-    1: ROOT / "covers/2026-11-10-transport.png",
+45-    2: ROOT / "covers/2026-11-11-kids.png",
+46-    3: ROOT / "covers/2026-11-12-exhibitions.png",
+47-    4: ROOT / "covers/2026-11-13-money.png",
+--
+261:        cmd_post(argparse.Namespace(number=number, dry_run=args.dry_run))
+262-
+263-
+264-def cmd_text(args) -> None:
+265-    path = Path(args.file)
+266-    if not path.is_absolute():
+267-        path = ROOT / path
+268-    if not path.exists():
+269-        sys.exit(f"Немає файлу: {path}")
+270-    text = path.read_text(encoding="utf-8").strip()
+271-    print(f"Текст: {len(text)} символів · {path.name}")
+272-    message_id = send_text(text, args.dry_run)
+273-    print(f"  message_id={message_id}")
+274-
+275-
+276:def cmd_file(args) -> None:
+277-    path = Path(args.file)
+278-    if not path.is_absolute():
+279-        path = ROOT / path
+280-    if not path.exists():
+281-        sys.exit(f"Немає файлу: {path}")
+282-    text = path.read_text(encoding="utf-8").strip()
+283-    cover = Path(args.cover) if args.cover else ROOT / "covers" / f"{path.stem}.png"
+284-    if not cover.is_absolute():
+285-        cover = ROOT / cover
+286-    if not cover.exists():
+287-        sys.exit(f"Немає обкладинки: {cover}")
+288-    print(f"Пост: {len(text)} символів · {path.name} · обкладинка {cover.name}")
+289-    if len(text) > 1024:
+290-        sys.exit(f"Підпис {len(text)} символів — більше ліміту 1024.")
+291-    message_id = send_photo(text, cover, args.dry_run)
+292-    print(f"  message_id={message_id}")
+293-
+294-
+295-def cmd_pin(args) -> None:
+296-    if args.dry_run:
+--
+310:def main() -> None:
+311-    load_env()
+312:    parser = argparse.ArgumentParser(description="Публікація в Telegram-канал «Рим для своїх»")
+313-    sub = parser.add_subparsers(dest="command", required=True)
+314-
+315-    p_check = sub.add_parser("check", help="перевірити бота, канал і права")
+316-    p_check.set_defaults(func=cmd_check)
+317-
+318-    p_setup = sub.add_parser("setup", help="поставити опис і аватар")
+319-    p_setup.add_argument("--skip-photo", action="store_true")
+320-    p_setup.set_defaults(func=cmd_setup)
+321-
+322-    p_pinned = sub.add_parser("pinned", help="опублікувати й закріпити пост-знайомство")
+323-    p_pinned.add_argument("--text-only", action="store_true")
+324-    p_pinned.add_argument("--no-pin", action="store_true")
+325-    p_pinned.add_argument("--dry-run", action="store_true")
+326-    p_pinned.set_defaults(func=cmd_pinned)
+327-
+328-    p_post = sub.add_parser("post", help="опублікувати один пост тижня")
+329-    p_post.add_argument("number", type=int, choices=range(1, 8))
+330-    p_post.add_argument("--dry-run", action="store_true")
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "channel\|-post" automation/site.py | head -30 && grep -rn "1024" automation/*.py publish.py | head
+784:  <channel>
+791:  </channel>
+publish.py:181:    if len(text) > 1024:
+publish.py:182:        sys.exit(f"Підпис {len(text)} символів — більше ліміту 1024.")
+publish.py:289:    if len(text) > 1024:
+publish.py:290:        sys.exit(f"Підпис {len(text)} символів — більше ліміту 1024.")
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+Created file successfully: content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+Created file successfully: content/it/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+Created file successfully: content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md'
+t=open(p,encoding='utf-8').read().strip()
+print(len(t), 'symbols')
+print(len(t.encode('utf-8')), 'bytes')
+"
+1331 symbols
+1826 bytes
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+Wrote file successfully: content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md'
+t=open(p,encoding='utf-8').read().strip()
+print(len(t), 'symbols')
+"
+1044 symbols
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+Index: content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+===================================================================
+--- content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
++++ content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+@@ -1,7 +1,7 @@
+ 🎻 **Рим 11–13 грудня: Вівальді, Movie to Music і маркет відьом**
+ 
+-🎻 **Пт 11.12, 17:00** — Вівальді у San Paolo entro le Mura, via Nazionale 16a. Оркестр і хор King's School (Сідней). Вхід вільний, приходьте за 20–30 хв. Метро A Repubblica.
++🎻 **Пт 11.12, 17:00** — Вівальді у San Paolo entro le Mura, via Nazionale 16a. Оркестр і хор King's School (Сідней). Вхід вільний, приходьте за 20 хв. Метро A Repubblica.
+ 
+ 🎬 **Сб 12.12, 21:00** — Movie to Music у Teatro Palladium, Garbatella: Willie Peyote, Daniele Silvestri. Безкоштовно, бронь обов'язкова: teatropalladium.uniroma3.it. Метро B Garbatella.
+ 
+ 🧙 **Сб–нд 12–13.12** — Mercatino delle Streghe, Largo Dino Frisullo (Testaccio). Сб 11–20, нд 10–19, вхід вільний. Метро B Piramide.
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+Index: content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+===================================================================
+--- content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
++++ content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+@@ -1,9 +1,9 @@
+ 🎻 **Рим 11–13 грудня: Вівальді, Movie to Music і маркет відьом**
+ 
+ 🎻 **Пт 11.12, 17:00** — Вівальді у San Paolo entro le Mura, via Nazionale 16a. Оркестр і хор King's School (Сідней). Вхід вільний, приходьте за 20 хв. Метро A Repubblica.
+ 
+-🎬 **Сб 12.12, 21:00** — Movie to Music у Teatro Palladium, Garbatella: Willie Peyote, Daniele Silvestri. Безкоштовно, бронь обов'язкова: teatropalladium.uniroma3.it. Метро B Garbatella.
++🎬 **Сб 12.12, 21:00** — Movie to Music у Teatro Palladium, Garbatella: Willie Peyote, Daniele Silvestri. Безкоштовно, бронь: teatropalladium.uniroma3.it. Метро B Garbatella.
+ 
+ 🧙 **Сб–нд 12–13.12** — Mercatino delle Streghe, Largo Dino Frisullo (Testaccio). Сб 11–20, нд 10–19, вхід вільний. Метро B Piramide.
+ 
+ 🏺 **Нд 13.12, 09:00** — Monte Testaccio з Ottavo Colle: 1 км, година, 25 € (20 € + 5 € картка), запис за 48 год, мін. 15 осіб.
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md'
+t=open(p,encoding='utf-8').read().strip()
+print(len(t))
+print(t)
+"
+1029
+🎻 **Рим 11–13 грудня: Вівальді, Movie to Music і маркет відьом**
+
+🎻 **Пт 11.12, 17:00** — Вівальді у San Paolo entro le Mura, via Nazionale 16a. Оркестр і хор King's School (Сідней). Вхід вільний, приходьте за 20 хв. Метро A Repubblica.
+
+🎬 **Сб 12.12, 21:00** — Movie to Music у Teatro Palladium, Garbatella: Willie Peyote, Daniele Silvestri. Безкоштовно, бронь: teatropalladium.uniroma3.it. Метро B Garbatella.
+
+🧙 **Сб–нд 12–13.12** — Mercatino delle Streghe, Largo Dino Frisullo (Testaccio). Сб 11–20, нд 10–19, вхід вільний. Метро B Piramide.
+
+🏺 **Нд 13.12, 09:00** — Monte Testaccio з Ottavo Colle: 1 км, година, 25 € (20 € + 5 € картка), запис за 48 год, мін. 15 осіб.
+
+👗 **Нд 13.12, 11:00** — Domenica Vintage у Monk, via G. Mirri 35, безкоштовно; о 19:00 Story Slam.
+
+🚇 ZTL до 20:00 щодня до 26.12. Free1/Free2 і лінія 100 безкоштовно. Метро A/B/C підсилені 12–13.12.
+
+🌡 Пт дощ, +15°; вихідні сухі, сб 15°, нд 13°, вранці 0–3°.
+
+Повністю: https://ucrainiroma.it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+Index: content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+===================================================================
+--- content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
++++ content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+@@ -5,9 +5,9 @@
+ 🎬 **Сб 12.12, 21:00** — Movie to Music у Teatro Palladium, Garbatella: Willie Peyote, Daniele Silvestri. Безкоштовно, бронь: teatropalladium.uniroma3.it. Метро B Garbatella.
+ 
+ 🧙 **Сб–нд 12–13.12** — Mercatino delle Streghe, Largo Dino Frisullo (Testaccio). Сб 11–20, нд 10–19, вхід вільний. Метро B Piramide.
+ 
+-🏺 **Нд 13.12, 09:00** — Monte Testaccio з Ottavo Colle: 1 км, година, 25 € (20 € + 5 € картка), запис за 48 год, мін. 15 осіб.
++🏺 **Нд 13.12, 09:00** — Monte Testaccio з Ottavo Colle: 1 км, 25 € (20 € + 5 € картка), запис за 48 год, мін. 15 осіб.
+ 
+ 👗 **Нд 13.12, 11:00** — Domenica Vintage у Monk, via G. Mirri 35, безкоштовно; о 19:00 Story Slam.
+ 
+ 🚇 ZTL до 20:00 щодня до 26.12. Free1/Free2 і лінія 100 безкоштовно. Метро A/B/C підсилені 12–13.12.
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md'
+t=open(p,encoding='utf-8').read().strip()
+print(len(t))
+"
+1021
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n 'if kind ==\|elif kind ==' covers/generate.py
+474:    if kind == "wheel":
+484:    if kind == "frame":
+490:    if kind == "pin":
+495:    if kind == "home":
+501:    if kind == "wallet":
+508:    if kind == "doc":
+516:    if kind == "shield":
+521:    if kind == "mail":
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -464,8 +464,17 @@
+         "date": "10 ГРУДНЯ",
+         "accent": "#5FD3C4",
+         "icon": "wallet",
+     },
++    {
++        "file": "2026-12-10-rome-weekend-vivaldi-streghe-testaccio",
++        "kicker": "ВИХІДНІ В РИМІ",
++        "title": ["ВІВАЛЬДІ", "І ВІДЬМИ"],
++        "sub": "Безкоштовні події 11–13 грудня",
++        "date": "11–13 ГРУДНЯ 2026",
++        "accent": "#A78BFA",
++        "icon": "pin",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py | tail -3 && rsvg-convert -w 1080 -h 810 covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.svg -o covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png && ls -la covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-10-rome-mic-card-cie-derby-imu.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.svg
+-rw-r--r--@ 1 terkin  staff  191827 Dec 10 20:25 covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 52 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 45 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -la docs/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html docs/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html && grep -o 'hreflang="[^"]*"' docs/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html && git status --short | head -30
+-rw-r--r--@ 1 terkin  staff  17549 Dec 10 20:25 docs/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+-rw-r--r--@ 1 terkin  staff  21210 Dec 10 20:25 docs/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+hreflang="uk"
+hreflang="it"
+hreflang="x-default"
+hreflang="it"
+ M automation/candidates.json
+ D automation/logs/2026-11-25-0900-morning.log
+ M automation/logs/2026-12-10-0900-morning.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-10-rome-mic-card-cie-derby-imu.html
+ M docs/posts/2026-12-10-rome-mic-card-cie-derby-imu.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-10-1909-evening.log
+?? content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+?? content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+?? content/it/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+?? covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png
+?? covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.svg
+?? docs/covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png
+?? docs/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+?? docs/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re,html
+for p in ["docs/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html","docs/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html"]:
+    t=open(p,encoding='utf-8').read()
+    m=re.search(r'<title>(.*?)</title>',t,re.S)
+    print(p)
+    print(" title:",html.unescape(m.group(1)).strip())
+    print(" h1:",re.findall(r'<h1[^>]*>(.*?)</h1>',t,re.S)[:1])
+    print(" len:",len(t))
+EOF
+docs/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+ title: 🎻 Рим, 11–13 грудня: Вівальді без квитка, маркет відьом і Монте-Тестаччо — Рим для своїх
+ h1: ['🎻 Рим, 11–13 грудня: Вівальді без квитка, маркет відьом і Монте-Тестаччо']
+ len: 16544
+docs/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+ title: 🎻 Roma, 11–13 dicembre: Vivaldi gratis, il mercato delle streghe e il Monte Testaccio — Rim per i nostri
+ h1: ['🎻 Roma, 11–13 dicembre: Vivaldi gratis, il mercato delle streghe e il Monte Testaccio']
+ len: 17331
+> build · deepseek-v4.1-flash-free

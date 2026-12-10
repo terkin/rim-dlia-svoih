@@ -465,6 +465,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "wallet",
     },
+    {
+        "file": "2026-12-10-rome-weekend-vivaldi-streghe-testaccio",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["ВІВАЛЬДІ", "І ВІДЬМИ"],
+        "sub": "Безкоштовні події 11–13 грудня",
+        "date": "11–13 ГРУДНЯ 2026",
+        "accent": "#A78BFA",
+        "icon": "pin",
+    },
 ]
 
 

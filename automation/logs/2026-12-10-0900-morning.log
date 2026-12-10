@@ -720,3 +720,73 @@ Index: covers/generate.py
   [dry-run] sendPhoto · 2026-12-10-rome-mic-card-cie-derby-imu.png · підпис 1009 символів
   message_id=0
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Ранковий випуск 10.12: MIC Card, скасований CIE-вікенд, дербі, IMU, Яesistenze (uk+it)" && git push -q origin main && git log --oneline -1
+warning: in the working copy of 'automation/logs/2026-12-09-1917-evening.log', CRLF will be replaced by LF the next time Git touches it
+d79c9c2 Ранковий випуск 10.12: MIC Card, скасований CIE-вікенд, дербі, IMU, Яesistenze (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-10-rome-mic-card-cie-derby-imu-post.md --cover covers/2026-12-10-rome-mic-card-cie-derby-imu.png 2>&1 | tail -10
+Пост: 1009 символів · 2026-12-10-rome-mic-card-cie-derby-imu-post.md · обкладинка 2026-12-10-rome-mic-card-cie-derby-imu.png
+  message_id=51
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0:3][] | [.status, .created_at, .updated_at, .commit] | @tsv'
+building	2026-12-10T08:06:06Z	2026-12-10T08:06:06Z	d79c9c27891b6b3769cc789742ec70ee453f73d0
+built	2026-12-09T21:22:54Z	2026-12-09T21:23:17Z	6dd967c327abd74069b5b3d7394d6d6422c5d7d2
+built	2026-12-09T08:08:19Z	2026-12-09T08:08:42Z	e2694cac5b9f60bc9bd73a36dc4f98392fd527d2
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in 1 2 3 4 5 6 7 8 9 10; do s=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0].status'); echo "$i $s"; [ "$s" = "built" ] && break; sleep 10; done
+1 building
+2 building
+3 built
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -15
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 97
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n 'https://ucrainiroma.it/posts/2026-12-10-rome-mic-card-cie-derby-imu.html',\n 'https://ucrainiroma.it/it/posts/2026-12-10-rome-mic-card-cie-derby-imu.html',\n 'https://ucrainiroma.it/',\n 'https://ucrainiroma.it/it/'\n];\nfor(const u of urls){\n  try{\n    const r=await fetch(u,{headers:{'user-agent':'Mozilla/5.0'}});\n    const t=await r.text();\n    console.log(u, r.status, t.length, /MIC Card|MIC Card|MIC спочатку|MIC/.test(t) ? 'contains-MIC' : 'NO-MIC');\n    const m=t.match(/<title>([^<]+)<\\/title>/);\n    console.log('  title:', m&&m[1]);\n  }catch(e){console.log(u,'ERR',e.message);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch('https://t.me/s/rim_dlia_svoih',{headers:{'user-agent':'Mozilla/5.0'}});\nconst t=await r.text();\nconsole.log('status',r.status,'len',t.length);\nfunction strip(h){return h.replace(/<br\\s*\\/?>/gi,'\\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'\"').replace(/&#39;/g,\"'\").replace(/&laquo;/g,'«').replace(/&raquo;/g,'»').replace(/&mdash;/g,'—').replace(/\\s+\\n/g,'\\n');}\nconst msgs=[...t.matchAll(/data-post=\"rim_dlia_svoih\\/(\\d+)\"[\\s\\S]*?<\\/div>\\s*<\\/div>/g)].slice(0,5);\nconst plain=strip(t);\nconst i=plain.indexOf('MIC за 5');\nconsole.log(plain.slice(Math.max(0,i-400), i+900));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch('https://t.me/s/rim_dlia_svoih',{headers:{'user-agent':'Mozilla/5.0'}});\nconst t=await r.text();\nconst idx=t.indexOf('rim_dlia_svoih/51');\nconsole.log('found msg51 nav:', idx>-1);\nconst block=t.slice(Math.max(0,t.lastIndexOf('data-post=',idx)), idx+6000);\nconsole.log(/tgme_widget_message_photo_wrap|background-image/.test(block)?'HAS PHOTO':'NO PHOTO');\nconst m=block.match(/background-image:url\\('([^']+)'\\)/);\nconsole.log('photo:',m&&m[1]);"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -3 content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md && git status --short | head -5
+🏛 **Рим, 8–13 грудня: відкривають Ludus Magnus, Папа на площі Іспанії й дербі**
+
+У вівторок 8 грудня місто святкує Іммаколату — і саме цього дня вперше за два роки відкривають школу гладіаторів біля Колізею. У центрі буде тісно: о 16:00 Папа приїде до колони Непорочної на piazza Mignanelli, і з полудня закриють пів площі Іспанії разом зі станцією метро. А на вихідних Рим ділиться навпіл: у неділю о 12:30 на Олімпіко дербі Lazio — Roma. Нижче — що відкривається, куди йти безкоштовно і як об'їхати натовп.
+ M automation/logs/2026-12-10-0900-morning.log
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://ucrainiroma.it/sitemap.xml | grep -c "2026-12-10-rome-mic-card-cie-derby-imu" && curl -s https://ucrainiroma.it/posts/2026-12-10-rome-mic-card-cie-derby-imu.html | grep -o 'hreflang="[a-z-]*" href="[^"]*"' | head -5 && curl -s https://ucrainiroma.it/it/ | grep -o "MIC Card a 5" | head -2
+2
+hreflang="uk" href="https://ucrainiroma.it/posts/2026-12-10-rome-mic-card-cie-derby-imu.html"
+hreflang="it" href="https://ucrainiroma.it/it/posts/2026-12-10-rome-mic-card-cie-derby-imu.html"
+hreflang="x-default" href="https://ucrainiroma.it/posts/2026-12-10-rome-mic-card-cie-derby-imu.html"
+MIC Card a 5
+MIC Card a 5
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -5 && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | [.status,.commit] | @tsv'
+M automation/logs/2026-12-10-0900-morning.log
+built	d79c9c27891b6b3769cc789742ec70ee453f73d0
+> build · deepseek-v4.1-flash-free
+Готово. Один новий ранковий пост за 10 грудня опубліковано.
+
+**Що в пості (5 римських тем + короткі пункти):**
+1. 🎫 **MIC Card** — 5 € на 12 місяців, відсьогодні це не лише музеї, а й театри, концерти, кіно (culture.roma.it, miccard.roma.it).
+2. 🪪 **CIE** — open day 12–13 грудня офіційно скасовано через роботи ANPR; запис не відкриється (Roma Capitale).
+3. ⚽ **Дербі Lazio–Roma 13.12 о 12:30** — перекриття й паркування біля Foro Italico, транспорт, безкоштовна трансляція на DAZN (Roma Capitale, DAZN/Adnkronos).
+4. 💰 **IMU** — saldo до 16.12, хто платить, орендарі — ні (Il Sole 24 Ore, CGIL Roma Lazio).
+5. 🎬 **Яesistenze** — кіно про права людини й клімат, 10–12.12, Nuovo Cinema Aquila, 6 € (cinemaaquila.it).
+   Плюс: безкоштовна інсталяція Terzo Paradiso Coppedè з 11.12, порада мерії про крани в мороз, прогноз.
+
+**Виконано:**
+- `content/extra/2026-12-10-rome-mic-card-cie-derby-imu.md` (повний текст)
+- `content/it/2026-12-10-rome-mic-card-cie-derby-imu.md` (італійський переклад)
+- `content/channel/2026-12-10-rome-mic-card-cie-derby-imu-post.md` — **1009 символів** (ліміт 1024)
+- обкладинка в `covers/generate.py` + PNG 1080×810
+- `site.py`, commit `d79c9c2`, push у `main`
+- публікація: **message_id=51**
+- білд GitHub Pages: `built`, IndexNow — HTTP 200 (97 URL)
+- живі сторінки: укр. і іт. версії — 200, hreflang uk/it/x-default коректні, sitemap містить обидва URL; пост із фото є в `t.me/s/rim_dlia_svoih`.
+
+Світових і загальноіталійських новин не публікував. Дербі згадувався 7.12 лише як анонс — тут подано новий офіційний план перекриттів і транспорт, без повтору тексту.
+exit=0
