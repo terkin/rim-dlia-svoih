@@ -1346,3 +1346,123 @@ Index: covers/generate.py
 -rw-r--r--@ 1 terkin  staff   23278 Dec 11 09:03 docs/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
 <title>🎄 Рим, 11 грудня: Via Veneto без квитка, Lego у Вілла-Боргезе, відкриті двори й новий Esselunga — Рим для своїх
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -30 && git add -A && git commit -m "Ранковий випуск 11.12: Via Veneto, Lego, Cortili Aperti, Esselunga, хода" -q && git push origin main 2>&1 | tail -3
+M automation/candidates.json
+ D automation/logs/2026-11-25-1913-evening.log
+ M automation/logs/2026-12-10-1909-evening.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+ M docs/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-11-0900-morning.log
+?? content/channel/2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md
+?? content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+?? content/it/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+?? covers/2026-12-11-rome-via-veneto-lego-cortili-esselunga.png
+?? covers/2026-12-11-rome-via-veneto-lego-cortili-esselunga.svg
+?? docs/covers/2026-12-11-rome-via-veneto-lego-cortili-esselunga.png
+?? docs/it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
+?? docs/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
+To github.com:terkin/rim-dlia-svoih.git
+   377c574..a1f76bf  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md --cover covers/2026-12-11-rome-via-veneto-lego-cortili-esselunga.png 2>&1 | tail -15
+Пост: 1017 символів · 2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md · обкладинка 2026-12-11-rome-via-veneto-lego-cortili-esselunga.png
+  message_id=53
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0:3][] | "\(.status) \(.commit[0:7]) \(.created_at)"' 2>&1
+building a1f76bf 2026-12-11T08:03:41Z
+built 377c574 2026-12-10T19:26:10Z
+built d79c9c2 2026-12-10T08:06:06Z
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in 1 2 3 4 5 6; do s=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | "\(.status) \(.commit[0:7])"'); echo "$s"; case "$s" in built*) break;; esac; sleep 15; done
+building a1f76bf
+building a1f76bf
+built a1f76bf
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -8
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 101
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+posts=re.findall(r'data-post=\"rim_dlia_svoih/(\d+)\"',x)
+print('last ids:', posts[-5:])
+i=x.rfind('tgme_widget_message_wrap')
+txt=html.unescape(re.sub(r'<[^>]+>',' ',x[i:]))
+txt=re.sub(r'\s+',' ',txt)
+print(txt[:1200])
+"
+last ids: ['49', '50', '51', '52', '53']
+tgme_widget_message_wrap js-widget_message_wrap"> Рим для своїх | Українці в Римі 🎄 Рим 11 грудня: Via Veneto, Lego, двори й Esselunga 🎶 Via Veneto, 11–13.12 — три дні безкоштовних концертів. Пт 18:00 — госпел біля Porta Pinciana. Сб 16:30 і 18:00 — piazza di Spagna. Нд з 16:00 анімація, шоу-кукінг, діджеї до 22:30. Знижки 10–30% у крамницях. Метро A Spagna/Barberini. 🧱 Lego Holiday Lab , 12–13.12, piazzale del Bioparco, 10:00–19:00, безкоштовно. Бронюйте на Eventbrite — без неї не пустять. 🏛 Cortili Aperti , нд 13.12 — двори палаців уперше відкриті. Palazzo Torlonia (via Bocca di Leone 78) 10:00–19:00, вхід вільний; ще Caffarelli, Lante, Villa Giovanelli. Години — adsi.it . 🛒 Esselunga на via Archimede 81 (Parioli): 530 м², паркінг, доставка. Графік — esselunga.it . 🚧 Сб 12.12: хода Repubblica → San Giovanni з 14:30, ~100 тис. осіб. Перекриття до 22:00, об'їзди автобусів, можливі закриття метро A. Центр — не для авто. 🌧 Сьогодні дощ до 15°, сб сухо, нд до 41% дощу. Деталі: https://ucrainiroma.it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html 1 view 08:03 TWeb.init();
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://ucrainiroma.it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html" "https://ucrainiroma.it/it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html" "https://ucrainiroma.it/covers/2026-12-11-rome-via-veneto-lego-cortili-esselunga.png"; do printf '%s ' "$(curl -s -o /dev/null -w '%{http_code}' "$u")"; echo "$u"; done
+200 https://ucrainiroma.it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
+200 https://ucrainiroma.it/it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
+200 https://ucrainiroma.it/covers/2026-12-11-rome-via-veneto-lego-cortili-esselunga.png
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re
+x=sys.stdin.read()
+i=x.rfind('data-post=\"rim_dlia_svoih/53\"')
+seg=x[i:i+3000]
+m=re.search(r'background-image:url\(\'([^\']+)\'',seg)
+print('cover:',m.group(1) if m else 'none')
+"
+cover: none
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re
+x=sys.stdin.read()
+i=x.rfind('data-post=\"rim_dlia_svoih/53\"')
+seg=x[i:i+5000]
+for m in re.finditer(r'(photo_wrap|tgme_widget_message_photo|background-image|video_wrap|document_wrap)',seg):
+    print(seg[max(0,m.start()-120):m.start()+200].replace('\n',' ')[:320]); print('---')
+" | head -20
+_name" href="https://t.me/rim_dlia_svoih"><span dir="auto">Рим для своїх | Українці в Римі</span></a></div>   <a class="tgme_widget_message_photo_wrap 5251324327070736769 1222669223_460005761" href="https://t.me/rim_dlia_svoih/53" style="width:800px;background-image:url('https://cdn4.telesco.pe/file/VJyvZ_YgumMqtNhieQZ
+---
+t_message_photo_wrap 5251324327070736769 1222669223_460005761" href="https://t.me/rim_dlia_svoih/53" style="width:800px;background-image:url('https://cdn4.telesco.pe/file/VJyvZ_YgumMqtNhieQZqk4ETrRzijWq5p47PQ0Zd5oflVaNCSfwB_0ATmLml1AnGN_KZgojW-_LBxYNtQPTI2Ae-g5Vi8PZsHQPGFj3HVTICNRFMOHOLn81QSSt8SRWizWh8LRZWA0MSaxo_Uy3p9
+---
+Y-7vU9AdtxK3BtZ5HTeZ8Asa-1kloww9zoiQuit2FszQW_HtNxAExG-uO23zBtT7nL9l0IhLEHskQyPWPrMlO9OrxL9HBWaIQ.jpg')">   <div class="tgme_widget_message_photo" style="padding-top:75%"></div> </a><div class="tgme_widget_message_text js-message_text" dir="auto"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40
+---
+e="padding-top:75%"></div> </a><div class="tgme_widget_message_text js-message_text" dir="auto"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8E84.png')"><b>🎄</b></i> <b>Рим 11 грудня: Via Veneto, Lego, двори й Esselunga</b><br/><br/><i class="emoji" style="background-image:url('//telegr
+---
+F09F8E84.png')"><b>🎄</b></i> <b>Рим 11 грудня: Via Veneto, Lego, двори й Esselunga</b><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8EB6.png')"><b>🎶</b></i> <b>Via Veneto, 11–13.12</b> — три дні безкоштовних концертів. Пт 18:00 — госпел біля Porta Pinciana. Сб 16:30 і 18:00 — p
+---
+ція, шоу-кукінг, діджеї до 22:30. Знижки 10–30% у крамницях. Метро A Spagna/Barberini.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09FA7B1.png')"><b>🧱</b></i> <b>Lego Holiday Lab</b>, 12–13.12, piazzale del Bioparco, 10:00–19:00, безкоштовно. Бронюйте на Eventbrite — без неї не п
+---
+e del Bioparco, 10:00–19:00, безкоштовно. Бронюйте на Eventbrite — без неї не пустять.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8F9B.png')"><b>🏛</b></i> <b>Cortili Aperti</b>, нд 13.12 — двори палаців уперше відкриті. Palazzo Torlonia (via Bocca di Leone 78) 10:00–19:00, вх
+---
+anelli. Години — <a href="http://adsi.it/" target="_blank" rel="noopener">adsi.it</a>.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9B92.png')"><b>🛒</b></i> <b>Esselunga</b> на via Archimede 81 (Parioli): 530 м², паркінг, доставка. Графік — <a href="http://esselunga.it/" target
+---
+афік — <a href="http://esselunga.it/" target="_blank" rel="noopener">esselunga.it</a>.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9AA7.png')"><b>🚧</b></i> <b>Сб 12.12:</b> хода Repubblica → San Giovanni з 14:30, ~100 тис. осіб. Перекриття до 22:00, об&#39;їзди автобусів, можл
+---
+криття до 22:00, об&#39;їзди автобусів, можливі закриття метро A. Центр — не для авто.<br/><br/><i class="emoji" style="background-image:url('//teleg
+---
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n 'квестyри\|[а-яА-Я][a-zA-Z][а-яА-Я]' content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md content/it/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md | head
+content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md:32:Що це означає практично: удень у суботу краще не планувати поїздок автівкою через Esquilino, Колізей і San Giovanni; автобуси й трамваї на цих відрізках перенаправляють, а станції метро A Repubblica і San Giovanni можуть тимчасово закривати на вимогу квестyри. Якщо вам треба на Termini або до центру — закладайте більше часу й перевіряйте повідомлення ATAC і Roma Servizi per la Mobilità перед виходом. Для прогулянки в суботу обирайте зони поза маршрутом: Trastevere, Prati, Вілла-Боргезе, EUR.
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+Index: content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+===================================================================
+--- content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
++++ content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+@@ -28,9 +28,9 @@
+ 
+ **🚧 Субота 12 грудня: хода від Repubblica до San Giovanni — центр перекриють**
+ У суботу вдень через центр пройде національна демонстрація: збір о 14:00 на piazza della Repubblica, старт о 14:30, фінал — piazza San Giovanni. Маршрут: via Cavour, piazza dell'Esquilino, via degli Annibaldi, piazza del Colosseo, via Labicana, via Merulana. Організатори очікують близько 100 тисяч людей, тож закриття вулиць уздовж маршруту можливі до 22:00.
+ 
+-Що це означає практично: удень у суботу краще не планувати поїздок автівкою через Esquilino, Колізей і San Giovanni; автобуси й трамваї на цих відрізках перенаправляють, а станції метро A Repubblica і San Giovanni можуть тимчасово закривати на вимогу квестyри. Якщо вам треба на Termini або до центру — закладайте більше часу й перевіряйте повідомлення ATAC і Roma Servizi per la Mobilità перед виходом. Для прогулянки в суботу обирайте зони поза маршрутом: Trastevere, Prati, Вілла-Боргезе, EUR.
++Що це означає практично: удень у суботу краще не планувати поїздок автівкою через Esquilino, Колізей і San Giovanni; автобуси й трамваї на цих відрізках перенаправляють, а станції метро A Repubblica і San Giovanni можуть тимчасово закривати на вимогу квестурі. Якщо вам треба на Termini або до центру — закладайте більше часу й перевіряйте повідомлення ATAC і Roma Servizi per la Mobilità перед виходом. Для прогулянки в суботу обирайте зони поза маршрутом: Trastevere, Prati, Вілла-Боргезе, EUR.
+ 
+ **🌧 Погода й транспорт на вихідні**
+ Сьогодні в Римі дощ: до 15 °C, ймовірність опадів 100%, тож парасолька обов'язкова. Субота обіцяє сухо, до 14 °C, але вранці лише близько 2 °C. На неділю прогноз змінився: з'явилася ймовірність дощу до 41%, температура до 13 °C, на світанку 1 °C. Різдвяний план транспорту діє далі: ZTL Centro Storico і Tridente працюють до 20:00 щодня до 26 грудня, безкоштовні шатли Free1 від Termini і Free2 від Ostiense ходять з 9:00 до 21:00, а Christmas Mobility Pass за 10 € дає необмежений проїзд у ці дні.
+ 
+
+> build · deepseek-v4.1-flash-free
