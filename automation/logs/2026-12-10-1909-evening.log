@@ -891,3 +891,85 @@ docs/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html
  h1: ['🎻 Roma, 11–13 dicembre: Vivaldi gratis, il mercato delle streghe e il Monte Testaccio']
  len: 17331
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "post: Рим 11–13 грудня — Вівальді, Movie to Music, маркет відьом, Монте-Тестаччо" && git push -q origin main && git log --oneline -1 && git status --short | head
+377c574 post: Рим 11–13 грудня — Вівальді, Movie to Music, маркет відьом, Монте-Тестаччо
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md --cover covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png
+Пост: 1021 символів · 2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md · обкладинка 2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png
+  message_id=52
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in 1 2 3 4 5 6; do code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://ucrainiroma.it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html"); echo "attempt $i: $code"; [ "$code" = "200" ] && break; sleep 20; done
+attempt 1: 404
+attempt 2: 404
+attempt 3: 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s --max-time 30 "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+titles=re.findall(r'class=\"tgme_widget_message_text[^\"]*\"[^>]*>(.*?)</div>',t,re.S)
+for x in titles[-3:]:
+    s=re.sub(r'<br\s*/?>','\n',x); s=re.sub(r'<[^>]+>','',s); s=html.unescape(s)
+    print('---'); print(s.strip()[:500])
+"
+---
+🎭 Рим 10–13 грудня: різдвяний тиждень без квитка, Одіфредді на сцені й останні дні Рівери
+
+🎄 Roma racconta il Natale ai bambini — 12–20.12, Casa della Resistenza, via dei Giubbonari 38 (біля Кампо де' Фйорі): історичний вертеп, виставка про старий римський Різдво, анімація, листи Бабусі Наталлі. Вхід вільний.
+
+🚶 Прогулянка «Roma! Raccontami il tuo Natale» — 19.12 о 15:20, збір на via degli Staderari (Sant'Eustachio): Навона → Sant'Andrea della Valle → Аракоєлі, жива дзиґа. 6–11 років, до 25 осіб
+---
+🏛 Рим 10 грудня: MIC за 5 €, CIE-вікенд скасовано, дербі й IMU
+
+🎫 MIC Card — 5 € на 12 місяців, тепер не лише музеї, а й театри, концерти, кіно. Для резидентів/domiciliati у Римі й студентів. Безкоштовно: Капітолійські музеї, Ara Pacis, Fontana di Trevi. Купити: miccard.roma.it.
+
+🪪 CIE: open day 12–13.12 скасовано через роботи ANPR. Запис не відкриється — йдіть звичайним записом до свого муніципію.
+
+⚽ Дербі 13.12 о 12:30, Olimpico: перекриття й заборона паркування біля Foro Italico. Трам 2, авто
+---
+🎻 Рим 11–13 грудня: Вівальді, Movie to Music і маркет відьом
+
+🎻 Пт 11.12, 17:00 — Вівальді у San Paolo entro le Mura, via Nazionale 16a. Оркестр і хор King's School (Сідней). Вхід вільний, приходьте за 20 хв. Метро A Repubblica.
+
+🎬 Сб 12.12, 21:00 — Movie to Music у Teatro Palladium, Garbatella: Willie Peyote, Daniele Silvestri. Безкоштовно, бронь: teatropalladium.uniroma3.it. Метро B Garbatella.
+
+🧙 Сб–нд 12–13.12 — Mercatino delle Streghe, Largo Dino Frisullo (Testaccio). Сб 11–20, нд 10–19, вх
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 99
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://ucrainiroma.it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html" "https://ucrainiroma.it/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html" "https://ucrainiroma.it/covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png" "https://ucrainiroma.it/"; do printf "%s -> " "$u"; curl -s -o /dev/null -w "%{http_code} %{size_download}b\n" --max-time 25 "$u"; done
+https://ucrainiroma.it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html -> 200 21210b
+https://ucrainiroma.it/it/posts/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.html -> 200 17549b
+https://ucrainiroma.it/covers/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.png -> 200 191827b
+https://ucrainiroma.it/ -> 200 86716b
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -c "2026-12-10-rome-weekend-vivaldi-streghe-testaccio" docs/index.html docs/it/index.html docs/sitemap.xml docs/rss.xml
+docs/index.html:4
+docs/it/index.html:4
+docs/sitemap.xml:2
+docs/rss.xml:2
+> build · deepseek-v4.1-flash-free
+Готово — вечірній випуск опубліковано.
+
+**Пост:** «Рим, 11–13 грудня: Вівальді без квитка, маркет відьом і Монте-Тестаччо»
+
+Що всередині (усе — Рим і те, що реально впливає на плани):
+- **Пт 11.12, 17:00** — безкоштовний концерт Вівальді/Габріелі (оркестр і хор King's School, Сідней) у San Paolo entro le Mura.
+- **Сб 12.12, 21:00** — Movie to Music у Teatro Palladium: Willie Peyote, Daniele Silvestri, безкоштовно з обов'язковою бронею.
+- **Сб–нд 12–13.12** — Mercatino delle Streghe у Città dell'Altra Economia (Тестаччо), вхід вільний.
+- **Нд 13.12, 09:00** — відкриття Monte Testaccio з Ottavo Colle (25 € першого разу, запис за 48 год, мін. 15 осіб).
+- **Нд 13.12, 11:00** — Domenica Vintage у Monk + Story Slam о 19:00, безкоштовно.
+- **Практика:** ZTL Centro/Tridente до 20:00 щодня до 26.12, безкоштовні Free1/Free2 і лінія 100, підсилення метро A/B/C 12–13.12, Christmas Mobility Pass 10 €, погода (пт дощ, вихідні сухі, вранці 0–3°).
+
+Перевірки:
+- Дублікатів із ранковим постом (MIC, CIE, дербі, IMU) немає — теми інші.
+- Канал: 1021 символ (ліміт 1024), `message_id=52`, пост видно в `t.me/s/rim_dlia_svoih`.
+- Обкладинка 1080×810 згенерована й задеплоєна.
+- Сайт: UA та IT сторінки, sitemap, RSS та обидві головні оновлені.
+- Pages-білд дочекався, IndexNow — HTTP 200 (99 URL).
+- Живі URL: UA 200, IT 200, обкладинка 200, головна 200.
+
+Коміт `377c574` запушено в `main`.
+exit=1

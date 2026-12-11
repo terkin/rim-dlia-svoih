@@ -474,6 +474,15 @@ COVERS = [
         "accent": "#A78BFA",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-11-rome-via-veneto-lego-cortili-esselunga",
+        "kicker": "П'ЯТНИЦЯ · 11 ГРУДНЯ",
+        "title": ["РИМ", "БЕЗ КВИТКА"],
+        "sub": "Via Veneto · Lego · Cortili Aperti · Esselunga",
+        "date": "11 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "pin",
+    },
 ]
 
 
