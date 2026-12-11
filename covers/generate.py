@@ -483,6 +483,15 @@ COVERS = [
         "accent": "#FFD166",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-11-rome-weekend-jungle-tevere-stelle",
+        "kicker": "ВИХІДНІ · 12–13 ГРУДНЯ",
+        "title": ["ДЖУНГЛІ,", "ПАРК, ЗІРКИ"],
+        "sub": "Безкоштовні події та AMA",
+        "date": "12–13 ГРУДНЯ 2026",
+        "accent": "#6EE7B7",
+        "icon": "frame",
+    },
 ]
 
 

@@ -1466,3 +1466,51 @@ Index: content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
  
 
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -4 && git add -A && git commit -m "Виправлення друкарської помилки в пості 11.12" -q && git push origin main 2>&1 | tail -2
+index.html · 53 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 46 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+To github.com:terkin/rim-dlia-svoih.git
+   a1f76bf..0fb3b6c  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in 1 2 3 4 5 6; do s=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | "\(.status) \(.commit[0:7])"'); echo "$s"; case "$s" in built*) break;; esac; sleep 15; done && python3 automation/indexnow.py 2>&1 | tail -3
+building 0fb3b6c
+building 0fb3b6c
+built 0fb3b6c
+  host: ucrainiroma.it
+  URLs: 101
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in "https://ucrainiroma.it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html" "https://ucrainiroma.it/it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html"; do code=$(curl -s -o /dev/null -w '%{http_code}' "$u"); echo "$code $u"; done; curl -s "https://ucrainiroma.it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html" | grep -c 'квестурі'
+200 https://ucrainiroma.it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
+200 https://ucrainiroma.it/it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
+1
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 11 грудня опубліковано (рівно один пост).
+
+**Тема дня: «Рим без квитка»** — 5 римських блоків, без світових новин:
+
+1. **Via Veneto – Natale 2026** (11–13.12): безкоштовні госпел, опера, banda поліції, анімація, show cooking, діджеї; знижки 10–30% у крамницях, готелях, ресторанах і Teatro Sistina; перекриття вулиці в п'ятницю та неділю.
+2. **LEGO Holiday Lab** (12–13.12, piazzale del Bioparco, 10:00–19:00) — безкоштовно, бронювання на Eventbrite.
+3. **Cortili Aperti** (нд 13.12) — перша національна акція ADSI: двори Palazzo Torlonia, Caffarelli, Lante, Villa Giovanelli Fogaccia; вхід вільний, години — на adsi.it.
+4. **Esselunga на via Archimede 81** (Parioli) — шостий магазин мережі в Римі, 530 м², паркінг, доставка.
+5. **Хода 12.12** — практичний транспортний блок: 14:30 від piazza della Repubblica до San Giovanni, ~100 тис. осіб, перекриття до 22:00, об'їзди автобусів, можливі закриття метро A.
++ погода: дощ сьогодні, суха субота, на неділю з'явилася ймовірність дощу до 41%.
+
+**Файли:**
+- `content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md`
+- `content/it/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md`
+- `content/channel/2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md` — **1017 символів** (ліміт 1024)
+- `covers/2026-12-11-rome-via-veneto-lego-cortili-esselunga.png` (1080×810, перевірено візуально)
+
+**Публікація й перевірки:**
+- Telegram: message_id **53**, обкладинка прикріплена, текст на місці — `https://t.me/s/rim_dlia_svoih`
+- Сайт: UA та IT сторінки — HTTP 200
+  - https://ucrainiroma.it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
+  - https://ucrainiroma.it/it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html
+- GitHub Pages: білд `0fb3b6c` — built; IndexNow — HTTP 200 (101 URL).
+- Дублікатів із постами 9–10.12 немає (перевірено по `content/extra/`).
+
+Єдине зауваження: через автоматичне очищення логів у коміт потрапило видалення старого логу `automation/logs/2026-11-25-1913-evening.log` — це штатна ротація, на публікацію не впливає.
+exit=0
