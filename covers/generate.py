@@ -492,6 +492,15 @@ COVERS = [
         "accent": "#6EE7B7",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-12-rome-presepe-esquilino-evo-urbs",
+        "kicker": "СУБОТА · 12 ГРУДНЯ",
+        "title": ["2000", "ВЕРТЕПНИКІВ"],
+        "sub": "Олива · Piazza Navona · EUR",
+        "date": "12 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
 ]
 
 

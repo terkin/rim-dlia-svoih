@@ -1,0 +1,986 @@
+=== 2026-12-12 09:00:13 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the repository structure.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  21 terkin  staff    672 Dec 11 21:48 .
+drwxr-x---+ 167 terkin  staff   5344 Dec 12 08:44 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec 11 21:49 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  14 terkin  staff    448 Dec 10 12:14 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@ 111 terkin  staff   3552 Dec 11 21:48 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec 11 21:48 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -lt /Users/terkin/rim-dlia-svoikh/content/extra | head -20; echo "---CHANNEL---"; ls -lt /Users/terkin/rim-dlia-svoikh/content/channel | head -20; echo "---IT---"; ls -lt /Users/terkin/rim-dlia-svoikh/content/it | head -20
+total 920
+-rw-r--r--@ 1 terkin  staff  10356 Dec 11 21:47 2026-12-11-rome-weekend-jungle-tevere-stelle.md
+-rw-r--r--@ 1 terkin  staff  11483 Dec 11 09:04 2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+-rw-r--r--@ 1 terkin  staff   9486 Dec 10 20:24 2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+-rw-r--r--@ 1 terkin  staff  15596 Dec 10 09:04 2026-12-10-rome-mic-card-cie-derby-imu.md
+-rw-r--r--@ 1 terkin  staff  12035 Dec  9 22:21 2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+-rw-r--r--@ 1 terkin  staff  11946 Dec  9 09:06 2026-12-09-rome-free-theatre-sanroma-museums.md
+-rw-r--r--@ 1 terkin  staff  14959 Dec  8 21:51 2026-12-09-rome-weekend-japan-unique-avantgarde.md
+-rw-r--r--@ 1 terkin  staff  14829 Dec  8 09:05 2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+-rw-r--r--@ 1 terkin  staff  14609 Dec  7 19:30 2026-12-07-rome-ludus-magnus-papa-derby.md
+-rw-r--r--@ 1 terkin  staff  13672 Dec  6 20:23 2026-12-06-rome-giftland-ficus-lego.md
+-rw-r--r--@ 1 terkin  staff  12283 Dec  6 11:16 2026-12-06-rome-adams-belvedere-artigiano.md
+-rw-r--r--@ 1 terkin  staff  12524 Dec  5 19:25 2026-12-05-rome-ponte-immacolata-sette-sale.md
+-rw-r--r--@ 1 terkin  staff  10316 Dec  4 19:37 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+-rw-r--r--@ 1 terkin  staff  14057 Dec  3 20:52 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-rw-r--r--@ 1 terkin  staff  15072 Dec  3 09:04 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@ 1 terkin  staff  10762 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@ 1 terkin  staff  10568 Dec  2 09:12 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@ 1 terkin  staff  11032 Dec  1 22:06 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@ 1 terkin  staff  11563 Dec  1 09:04 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+---CHANNEL---
+total 352
+-rw-r--r--@ 1 terkin  staff  1413 Dec 11 21:48 2026-12-11-rome-weekend-jungle-tevere-stelle-post.md
+-rw-r--r--@ 1 terkin  staff  1390 Dec 11 09:03 2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md
+-rw-r--r--@ 1 terkin  staff  1332 Dec 10 20:25 2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+-rw-r--r--@ 1 terkin  staff  1504 Dec 10 09:05 2026-12-10-rome-mic-card-cie-derby-imu-post.md
+-rw-r--r--@ 1 terkin  staff  1312 Dec  9 22:21 2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md
+-rw-r--r--@ 1 terkin  staff  1309 Dec  9 09:07 2026-12-09-rome-free-theatre-sanroma-museums-post.md
+-rw-r--r--@ 1 terkin  staff  1384 Dec  8 21:52 2026-12-09-rome-weekend-japan-unique-avantgarde-post.md
+-rw-r--r--@ 1 terkin  staff  1508 Dec  8 09:07 2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+-rw-r--r--@ 1 terkin  staff  1432 Dec  7 19:31 2026-12-07-rome-ludus-magnus-papa-derby-post.md
+-rw-r--r--@ 1 terkin  staff  1080 Dec  6 20:21 2026-12-06-rome-giftland-ficus-lego-post.md
+-rw-r--r--@ 1 terkin  staff   931 Dec  6 11:17 2026-12-06-rome-adams-belvedere-artigiano-post.md
+-rw-r--r--@ 1 terkin  staff  1426 Dec  5 19:26 2026-12-05-rome-ponte-immacolata-sette-sale-post.md
+-rw-r--r--@ 1 terkin  staff  1448 Dec  4 19:38 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+-rw-r--r--@ 1 terkin  staff  1558 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+-rw-r--r--@ 1 terkin  staff  1440 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari-post.md
+-rw-r--r--@ 1 terkin  staff  1400 Dec  2 19:54 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe-post.md
+-rw-r--r--@ 1 terkin  staff  1399 Dec  2 09:14 2026-12-02-rome-chanel-eco-natale-castel-post.md
+-rw-r--r--@ 1 terkin  staff  1368 Dec  1 22:39 2026-12-01-rome-weekend-cie-eur-tiziano-post.md
+-rw-r--r--@ 1 terkin  staff  1445 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird-post.md
+---IT---
+total 704
+-rw-r--r--@ 1 terkin  staff   7169 Dec 11 21:48 2026-12-11-rome-weekend-jungle-tevere-stelle.md
+-rw-r--r--@ 1 terkin  staff   8289 Dec 11 09:02 2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+-rw-r--r--@ 1 terkin  staff   6797 Dec 10 20:24 2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+-rw-r--r--@ 1 terkin  staff  10529 Dec 10 09:05 2026-12-10-rome-mic-card-cie-derby-imu.md
+-rw-r--r--@ 1 terkin  staff   8718 Dec  9 22:21 2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+-rw-r--r--@ 1 terkin  staff   8815 Dec  9 09:07 2026-12-09-rome-free-theatre-sanroma-museums.md
+-rw-r--r--@ 1 terkin  staff  10600 Dec  8 21:51 2026-12-09-rome-weekend-japan-unique-avantgarde.md
+-rw-r--r--@ 1 terkin  staff  10313 Dec  8 09:06 2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+-rw-r--r--@ 1 terkin  staff  10738 Dec  7 19:30 2026-12-07-rome-ludus-magnus-papa-derby.md
+-rw-r--r--@ 1 terkin  staff   9418 Dec  6 20:23 2026-12-06-rome-giftland-ficus-lego.md
+-rw-r--r--@ 1 terkin  staff   8582 Dec  6 11:17 2026-12-06-rome-adams-belvedere-artigiano.md
+-rw-r--r--@ 1 terkin  staff   9169 Dec  5 19:25 2026-12-05-rome-ponte-immacolata-sette-sale.md
+-rw-r--r--@ 1 terkin  staff   7750 Dec  4 19:38 2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+-rw-r--r--@ 1 terkin  staff   9554 Dec  3 20:53 2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+-rw-r--r--@ 1 terkin  staff  11241 Dec  3 09:05 2026-12-03-rome-natale-mobilita-scuole-munari.md
+-rw-r--r--@ 1 terkin  staff   7808 Dec  2 19:53 2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+-rw-r--r--@ 1 terkin  staff   7549 Dec  2 09:13 2026-12-02-rome-chanel-eco-natale-castel.md
+-rw-r--r--@ 1 terkin  staff   7973 Dec  1 22:38 2026-12-01-rome-weekend-cie-eur-tiziano.md
+-rw-r--r--@ 1 terkin  staff   8041 Dec  1 09:05 2026-12-01-rome-irpef-villa-lante-parco-bird.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 37 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for f in content/extra/2026-12-11-rome-weekend-jungle-tevere-stelle.md content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md content/extra/2026-12-10-rome-mic-card-cie-derby-imu.md; do echo "=== $f"; head -20 "$f"; done
+=== content/extra/2026-12-11-rome-weekend-jungle-tevere-stelle.md
+🌿 **Рим на вихідні: ботанічний ярмарок, новий парк на Тибрі й безкоштовна виставка**
+
+Субота 12 грудня в Римі насичена: у Prati відкривається ботанічний різдвяний маркет, на півночі міста вперше відкривають новий парк над Тибром, а ввечері стартує безкоштовна виставка в Spazio Mecenate. Неділя спокійніша — залишаємо музику в Auditorium і останній шанс вивезти непотрібні меблі. П'ять тем без повторів із ранковим постом.
+
+**🌿 Jingle & Jungle: ботанічний різдвяний маркет, субота 12 грудня, 11:00–20:00, вхід вільний**
+Roma Tropicale перетворює The Hoxton Rome (Largo Benedetto Marcello 220, біля Porta Pia) на ринок рослин, незалежного дизайну й подарунків «не як у всіх». Це не класичний ярмарок із ялинковими кулями: тут продають рослини, кераміку, текстиль, принти й дрібний декор від незалежних майстрів.
+
+Протягом дня — сніданок, бранч і аперитив під dj-сети, а о 17:00–18:00 — томбола. Окремі майстерні проводить Roma Tropicale: на них потрібна реєстрація заздалегідь, бо місця обмежені; посилання на реєстрацію й повну програму організатори публікують в Instagram Roma Tropicale. Вхід на сам маркет безкоштовний, без квитка.
+
+Як дістатися: метро B до Castro Pretorio або метро A до Repubblica, далі 10–15 хвилин пішки; також автобуси по via Nomentana і via XX Settembre. Для тих, хто шукає подарунки не з масмаркету, це найзручніший пункт суботи — і на нього можна зайти навіть на півгодини.
+
+**🌳 Natale sul Tevere: прем'єра нового парку Prati di Acqua Acetosa, субота 12 грудня, 9:00–13:00, безкоштовно**
+Новий парк на березі Тибра біля Acqua Acetosa (via del Foro Italico 501) відкривають для містян у суботу вранці. Це колишня занедбана територія, яку перетворили на прогулянкову зону з терасами над річкою, дитячим майданчиком, фітнес-зоною й невеликою природною «кавеєю» для подій.
+
+Програма: з 9:30 до 12:00 — спортивна частина. Демонстраційне заняття з легкої атлетики проводить тренер Андреа Орланді (для зареєстрованих учасників), паралельно Life Sport разом із Cicli Castellaccio веде веломаршрут. Далі — музика й спокійна прогулянка без стресу, у форматі «slow».
+
+Як дістатися: електричка Roma Nord до зупинки Monte Antenne, автобус 69 або велосипедом — парк з'єднаний із велодоріжками via della Moschea та Parco dell'Aniene. Автомобілем — в'їзд із via del Foro Italico. Вхід вільний, реєстрація потрібна лише на спортивні активності.
+
+**🏃 UniForoItalico Christmas Day: спорт і безкоштовний чек-ап, субота 12 грудня, 14:00–18:00**
+Друга редакція відкритого дня Університету Foro Italico — безкоштовно для всіх охочих. Подія проходить у Giardino del Cinghiale (piazza Lauro de Bosis 4), головна локація — Монументальний гімнастичний зал (Palestra Monumentale); частина активностей на вулиці, частина всередині.
+=== content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+🎄 **Рим, 11 грудня: Via Veneto без квитка, Lego у Вілла-Боргезе, відкриті двори й новий Esselunga**
+
+Сьогодні в Римі дощ, але місто все одно виходить на вулицю: у п'ятницю стартує триденне свято на Via Veneto, на вихідних у Вілла-Боргезе працює Lego-лабораторія, а в неділю вперше відкривають двори історичних палаців. Плюс дві практичні речі: у Parioli запрацював новий супермаркет, а в суботу центр перекриють через ходу. Нижче — п'ять тем, які варто знати перед виходом з дому.
+
+**🎶 Via Veneto – Natale 2026: три дні безкоштовних концертів, 11–13 грудня**
+Історична вулиця від piazza Barberini до Porta Pinciana на три дні стає сценою просто неба. Це не ярмарок за квитками, а міська програма Roma Capitale: концерти, виступи, анімація для дітей і кухня — вхід на все вільний.
+
+Розклад. П'ятниця, 18:00, largo Federico Fellini біля Porta Pinciana — відкриття з госпел-хором Amazing Grace Gospel Choir під керівництвом Тімоті Мартіна. Субота, 16:30, piazza di Spagna — ансамбль Mondo Opera з програмою «Sotto il cielo di Natale» та дитячим хором; о 18:00 там же грає музична banda міської поліції. Неділя — головний день: з 16:00 на Via Veneto анімація, жонглери й ходулісти; 16:30 — show cooking шефа Андреа Антоніні; 17:00 — танцювальний майстер-клас Мойри Принчипато; з 18:00 — музика від Lighthouse Radio, о 19:30 — діджей і скрипаль Андреа Каста, о 21:00 — Сара Блума, о 22:30 — фінал.
+
+Окремо в неділю, 15:30–17:30, Komen Italia проводить безкоштовну «Caccia al Tesoro Rosa» — неконкурентну прогулянку-квест від Колізею до Via Veneto для жінок, які лікуються або лікувалися від раку грудей, та їхніх супровідників. До 150 пар, маршрут 2–2,5 км; кількість обмежена, тож деталі й реєстрацію уточнюйте на сайті Komen Italia.
+
+Бонус для гаманця: крамниці, готелі та ресторани-учасники дають знижки 10–30%, а Teatro Sistina знижує ціни на частину вистав. Як дістатися: метро A до Spagna або Barberini, далі пішки. У п'ятницю частину вулиці перекриють від largo Fellini в бік via Lombardia і via Sicilia, у неділю з 15:00 до 01:00 — від largo Fellini до via Boncompagni.
+
+**🧱 LEGO Holiday Lab: 12–13 грудня, Вілла-Боргезе, 10:00–19:00, безкоштовно**
+Двоповерховий різдвяний truck Lego завдовжки 17 метрів стає на piazzale del Bioparco — це площа перед зоопарком у центрі Вілла-Боргезе. Унизу — «фабрика Санта-Клауса» з головоломками й іграми для дітей і дорослих, нагорі — майстерня, де кожен складає власну різдвяну прикрасу з кубиків і забирає її додому. Ще одна активність — Build to Give: за кожне складене серце Lego передає набори дітям у складних обставинах через італійські фонди.
+
+Вхід вільний, але бронювання на Eventbrite бажане: без нього пускають лише за наявності місць у обраній годині, а в суботу вдень людей буде багато. Доїхати: метро A до Spagna або Flaminio, далі 15–20 хвилин пішки через парк; також автобуси до зупинки біля Bioparco — маршрут зручніше перевірити в ATAC або Moovit. Для родин це найдешевший спосіб зайняти дитину на дві години у вихідні.
+
+**🏛 Cortili Aperti: неділя 13 грудня, двори історичних палаців — безкоштовно**
+Перша національна акція Associazione Dimore Storiche Italiane (ADSI): зазвичай закриті двори палаців, вілл і замків відкривають для всіх охочих. У Римі серед локацій — Palazzo Torlonia на via Bocca di Leone 78, між via Condotti і piazza di Spagna: двір працює з 10:00 до 19:00, волонтери Touring Club Italiano розповідають історію будівлі, о 15:30–17:00 — літературний «флеш» з журналістками Еленою Пандольфі та Ірене Ґерр'єрі, а потім виступає хор InCanto.
+=== content/extra/2026-12-10-rome-mic-card-cie-derby-imu.md
+🏛 **Рим, 10 грудня: MIC-картка за 5 €, скасований CIE-вікенд, дербі й IMU**
+
+Четвер у Римі — день, коли варто зазирнути в документи й календар: до кінця тижня два дедлайни, один скасований запис і один матч, який на кілька годин перекриє північ міста. Плюс головна новина для гаманця: міська культурна картка MIC за 5 € тепер відкриває не тільки музеї, а й театри, концерти та кіно. Нижче — п'ять речей, які реально впливають на плани на тиждень.
+
+**🎫 MIC Card: 5 € на рік — тепер це не лише музеї, а вся культура міста**
+Римська картка MIC офіційно перестала бути «музейною»: з 10 грудня вона стала загальнокультурною карткою міста. Умови вхідні ті самі — 5 € за 12 місяців для повнолітніх, хто має residenza або domicilio в Римі чи в Città Metropolitana di Roma, а також для студентів державних і приватних університетів на території Риму.
+
+Що вона дає: безкоштовний і необмежений вхід до музеїв Sistema Musei di Roma Capitale — Капітолійські музеї, Ara Pacis, Mercati di Traiano, Museo di Roma, Centrale Montemartini, Villa Torlonia та інші, включно з Fontana di Trevi; частину археологічних і історико-мистецьких об'єктів міста; безкоштовні тимчасові виставки в цих музеях. Тепер до цього додалися знижки на театральні вистави, концерти, кінопокази, екскурсії та освітні активності.
+
+Нові партнери — не маленькі майданчики, а вся культурна верхівка Риму: Azienda Speciale Palaexpo, Фонд Академії Santa Cecilia, Фонд Cinema per Roma, Фонд Musica per Roma, Romaeuropa, Театр опери Рима і Театр Риму. Практично це означає знижені квитки на концерти в Auditorium Parco della Musica і Casa del Jazz, на вистави в Teatro Argentina, Teatro Valle, Teatro Torlonia та Teatro India, на окремі постановки Опери й на Romaeuropa Festival. Перелік нових пільг, які діють до кінця грудня 2026 року, вже опублікований на miccard.roma.it.
+
+Як оформити: онлайн на miccard.roma.it («Acquista ora»), або в касах музеїв системи. Для студентів — той самий сайт, потрібне підтвердження навчання. На місці можуть попросити документ з адресою або codice fiscale, тож не йдіть без посвідки. Порада новачкам: якщо ви живете в Римі й ще не маєте MIC — це найдешевший культурний абонемент у місті, 5 € відбиваються вже на першому вході до Капітолійських музеїв, де повний квиток коштує в рази більше.
+
+**🪪 CIE: open day 12 і 13 грудня скасовано — запис не відкриється**
+Офіційне повідомлення Roma Capitale від 9 грудня: видача carte d'identità elettroniche (CIE) буде призупинена на весь вікенд 12–13 грудня. Скасовані всі додаткові відкриття, які планували в муніципіях і колишніх туристичних інфопунктах (PIT), а також у пункті на via Petroselli 52.
+
+Причина технічна й не римська: у суботу 12 грудня з 8:00 до 17:00 по всій Італії зупиняють систему ANPR/ANSC через планові роботи, пов'язані з реорганізацією Сардинії. Без ANPR неможливо видати CIE. Неділю 13 грудня додали «з обережності», бо вчасно перевірити відновлення сервісу не встигнуть.
+
+Що це змінює для вас: запис на open day мав відкритися в п'ятницю 11 грудня о 9:00 на Agenda CIE Міністерства внутрішніх справ — тепер він не відкриється. Якщо ви планували оформити або поновити картку на вихідних, переходьте на звичайний запис до свого муніципію або до anagrafe на будні. Якщо CIE вже прострочена — це не привід панікувати: для більшості побутових справ у Римі достатньо codice fiscale й tessera sanitaria, а старий документ разом із квитанцією про запис зазвичай приймають як тимчасове підтвердження. Перевіряйте статус на comune.roma.it і в Agenda CIE, а не в чатах.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d))
+print(json.dumps(d, ensure_ascii=False)[:3000])
+"
+<class 'dict'>
+{"generated_at": "2026-12-12T08:00:25.934147+00:00", "count": 37, "items": [{"source": "Il Messaggero Roma", "title": "Roma, Forza Italia presenta l'assessore ombra alle politiche sociali: Francesca Scopelliti", "link": "https://www.ilmessaggero.it/roma/politica/roma_forza_italia_scopelliti_assessore_ombra_elezioni-9945734.html", "published": "ven, 11 dic 2026 22:12:31 +0100", "summary": "«La partita elettorale a Roma è apertissima: ricordate che Gualtieri è stato votato da un elettore su tre, pensiamo che si possa intercettare molto scontento». Parla come..."}, {"source": "Il Messaggero Roma", "title": "Roma, all?Hassler si gioca a backgammon per beneficenza: nasce la Society dedicata all?antico gioco", "link": "https://www.ilmessaggero.it/roma/centro_storico/roma_hassler_backgammon_society_torneo_natale_beneficenza_cabss-9945628.html", "published": "ven, 11 dic 2026 21:44:41 +0100", "summary": "Sedici giocatori, due dadi e un gioco che ha attraversato i secoli, appassionando intere generazioni, dalle corti europee ai salotti contemporanei. Questa volta, però, la posta in gioco va..."}, {"source": "Il Messaggero Roma", "title": "L?Associazione KIM inaugura ?Ali di KIM?: una nuova casa per il diritto alla cura dei bambini e delle bambine malate", "link": "https://www.ilmessaggero.it/roma/aurelio/associazione_kim_ali_di_kim_nuova_casa_bambini_malati-9945481.html", "published": "ven, 11 dic 2026 17:54:02 +0100", "summary": "A pochi mesi dal suo trentesimo compleanno, l?Associazione KIM - per il diritto alla cura dei bambini malati, inaugura in via di Villa Troili 46 una nuova casa per l?accoglienza..."}, {"source": "Il Messaggero Roma", "title": "Roma, lascia l?auto parcheggiata e la ritrova con il lunotto in frantumi: «Era tutto in regola»", "link": "https://www.ilmessaggero.it/roma/centro_storico/esquilino_lascia_auto_parcheggiata_la_ritrova_lunotto_frantumi_tutto_regola-9945365.html", "published": "ven, 11 dic 2026 16:37:32 +0100", "summary": "Un?automobile parcheggiata regolarmente sulle strisce blu e ritrovata, due giorni dopo, con il lunotto posteriore completamente distrutto. È quanto accaduto in via Carlo Botta, nel..."}, {"source": "Il Messaggero Roma", "title": "Le sagre e le feste nei dintorni di Roma sabato 12 e domenica 13 dicembre: dalla pizzetta fritta alla polenta, gli appuntamenti da non perdere", "link": "https://www.ilmessaggero.it/roma/eur/sagre_vicino_roma_weekend_12_e_13_dicembre-9945275.html", "published": "ven, 11 dic 2026 15:07:01 +0100", "summary": "Natale è sempre più vicino. Uno dei momenti magici e vivaci soprattutto per chi ama viaggiare alla scoperta delle tradizioni gastronomiche italiane. Il fine settimana in arrivo..."}, {"source": "Il Fatto Quotidiano", "title": "Lazio e Roma, un derby così mancava da 25 anni: in palio il primato. Emergenza per Gasperini, Gattuso ha le idee chiare: come arrivano", "link": "https://www.ilfattoquotidiano.it/2026/12/12/roma-lazio-derby-primo-posto-in-palio-emergenza-gasperini-gattuso
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+for i,it in enumerate(d['items'],1):
+    print(i, '|', it['source'], '|', it['published'][:16], '|', it['title'][:150])
+"
+1 | Il Messaggero Roma | ven, 11 dic 2026 | Roma, Forza Italia presenta l'assessore ombra alle politiche sociali: Francesca Scopelliti
+2 | Il Messaggero Roma | ven, 11 dic 2026 | Roma, all?Hassler si gioca a backgammon per beneficenza: nasce la Society dedicata all?antico gioco
+3 | Il Messaggero Roma | ven, 11 dic 2026 | L?Associazione KIM inaugura ?Ali di KIM?: una nuova casa per il diritto alla cura dei bambini e delle bambine malate
+4 | Il Messaggero Roma | ven, 11 dic 2026 | Roma, lascia l?auto parcheggiata e la ritrova con il lunotto in frantumi: «Era tutto in regola»
+5 | Il Messaggero Roma | ven, 11 dic 2026 | Le sagre e le feste nei dintorni di Roma sabato 12 e domenica 13 dicembre: dalla pizzetta fritta alla polenta, gli appuntamenti da non perdere
+6 | Il Fatto Quotidiano | 2026-12-12T07:30 | Lazio e Roma, un derby così mancava da 25 anni: in palio il primato. Emergenza per Gasperini, Gattuso ha le idee chiare: come arrivano
+7 | AGI | 2026-12-12T07:11 | Migliaia di immagini pedopornografiche online. Due arresti e 42 perquisizioni in tutta Ita...
+8 | Adnkronos | 2026-12-12T07:06 | Serbia, serie di esplosioni in una fabbrica vicino Belgrado: almeno 300 feriti. Si temono morti
+9 | Il Fatto Quotidiano | 2026-12-12T07:00 | “Comandava con metodi mafiosetti. Anni di terrore, tra minacce e aggressioni”: viaggio nell’ex casa popolare di David Gatti, l’omicida del 16enne di M
+10 | AGI | 2026-12-12T06:51 | Letti a castello e turni h24. Enorme fabbrica di sigarette di contrabbando scoperta a Bene...
+11 | Corriere Roma | 2026-12-12T06:47 | Al via la quinta edizione del Premio di laurea Francesco Valdiserri per le tesi di tema cinematografico. Ecco come candidarsi e tutte le novità
+12 | Il Fatto Quotidiano | 2026-12-12T06:34 | Stanislavskij. Teatro e spiritualità: l’impronta dell’ortodossia russa nel lavoro di un maestro
+13 | Corriere Roma | 2026-12-12T06:27 | Rione Monti, i residenti lanciano l'allarme: basta traffico impazzito, il Campidoglio cambi la viabilità dell’area
+14 | Il Fatto Quotidiano | 2026-12-12T06:26 | Due itinerari tra lo schermo, la Route 66 e l’Europa
+15 | Corriere Roma | 2026-12-12T06:17 | Corteo Roma, dalle 12 studenti in marcia da più quartieri. Massima attenzione lungo il percorso. Divieti di sosta dalle 7
+16 | Corriere Roma | 2026-12-12T06:15 | Oggi il corteo anti-governo, gli organizzatori: «Saremo 100mila». La Questura: «Sì alla protesta, no alle violenze»
+17 | Il Fatto Quotidiano | 2026-12-12T05:42 | “Leggere poesie palestinesi mi è costato il ban da Israele. Così mi hanno fermato e rispedito a Roma”
+18 | Corriere Roma | 2026-12-12T00:19 | Guerra Iran-Usa e Israele, le notizie in diretta | Telefonata Trump-Eisenkot, il nuovo premier israeliano invitato alla Casa Bianca. Raid su Gaza, alm
+19 | Adnkronos | 2026-12-11T21:04 | Sanremo 2027, chi è Centomilacarie: il cantautore indie di Busto Arsizio﻿ in gara con 'Felici con poco'
+20 | AGI | 2026-12-11T20:23 | Parata di stelle per "Impronte di Natale", la prima festa degli amici degli animali
+21 | Il Sole 24 Ore | 2026-12-11T18:25 | Nasce Italian House Davos - casa Italia, il progetto che vuole fare sistema per le imprese
+22 | ANSA Lazio | 2026-12-11T18:20 | Bomba carta nella notte al centro di Roma, danni a grata ufficio
+23 | ANSA Lazio | 2026-12-11T18:20 | Sicurezza: dal corteo Usb al derby, weekend blindato a Roma
+24 | Il Tempo | 2026-12-11T18:07 | Ucraina, Tajani “Centrodestra in grado di fare sintesi, sinistra divisa”
+25 | Il Tempo | 2026-12-11T18:06 | EUR, un francobollo per celebrare i 90 anni: presentazione al Palazzo della Civiltà Italiana
+26 | Il Tempo | 2026-12-11T17:57 | Musumeci “Destra piace a italiani, spero bis al Governo per completare programma”
+27 | Il Tempo | 2026-12-11T17:53 | Sport per tutti, cinque appuntamenti nel Municipio XII per scoprire nuove discipline e giocare insieme
+28 | AGI | 2026-12-11T17:19 | Quindicenne accoltella un compagno di scuola. Ferita anche un'insegnante. Valditara: "Alla...
+29 | Il Tempo | 2026-12-11T17:17 | La Cina traccia una mappa 3D ad alta precisione della polvere della Via Lattea
+30 | ANSA Lazio | 2026-12-11T16:39 | Da Villa Santa Maria a Napoli, la storia de 'L'ultimo cuoco antico'
+31 | ANSA Lazio | 2026-12-11T16:29 | 'Ennio Morricone e Nuova Consonanza', a Roma riflessione su un rapporto
+32 | ANSA Lazio | 2026-12-11T16:05 | Prima Facie, a Roma violenza di genere e giustizia nel monologo di Suzie Miller
+33 | Il Sole 24 Ore | 2026-12-11T15:53 | Legge di bilancio, arriva lo sconto sul superbollo: risparmi fino a 300 euro
+34 | AGI | 2026-12-11T14:56 | Neonato muore per il freddo in provincia di Pavia
+35 | Il Sole 24 Ore | 2026-12-11T10:31 | Matteo Renzi, reddito da 2,25 milioni e una nuova casa a Roma da 1,25 milioni
+36 | Il Sole 24 Ore | 2026-12-11T08:55 | Taekwondo, il Grand Prix di Roma ha generato 12,9 milioni di euro di produzione e 1,75 milioni di entrate fiscali
+37 | Il Sole 24 Ore | 2026-12-11T06:42 | Bonus colonnine domestiche, da oggi riaprono le domande per privati e condomini: come fare
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\n  \"Roma oggi\",\n  \"Roma eventi 12 dicembre 2026\",\n  \"Roma trasporti sciopero\",\n  \"Roma gratis\",\n  \"Roma apertura mostra\",\n  \"Roma corteo 12 dicembre\",\n  \"Roma Natale mercatini\",\n  \"Roma musei gratuiti\"\n];\nconst out = await Promise.all(qs.map(async q => {\n  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`;\n  try {\n    const r = await fetch(url);\n    const t = await r.text();\n    const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,12).map(m => {\n      const b = m[1];\n      const title = (b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,'');\n      const date = (b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[,''])[1];\n      const src = (b.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[,''])[1];\n      return `${date.slice(0,16)} | ${src} | ${title}`;\n    });\n    return `\\n### ${q}\\n` + items.join(\"\\n\");\n  } catch(e) { return `\\n### ${q}\\nERR ${e.message}`; }\n}));\nreturn out.join(\"\\n\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://www.romatoday.it/eventi/weekend-roma-12-13-dicembre-2026.html\",\n  \"https://www.vivereroma.org/cosa-fare-gratis-a-roma-oggi-12-dicembre-tevere-e-concerti/\",\n  \"https://www.romatoday.it/attualita/strade-chiuse-roma-12-13-dicembre-2026.html\"\n];\nfor (const u of urls) {\n  try {\n    const r = await fetch(u);\n    const t = await r.text();\n    console.log(\"\\n==== \", u, r.status, t.length);\n    // strip tags\n    console.log(t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,4000));\n  } catch(e){ console.log(\"ERR\", u, e.message); }\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/eventi/weekend-roma-12-13-dicembre-2026.html\");\nconst t = await r.text();\nconst txt = t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ');\nconsole.log(txt.slice(3500,12000));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n \"https://www.fanpage.it/roma/manifestazione-a-roma-sabato-12-dicembre-2026-gli-orari-e-il-percorso-del-corteo-strade-chiuse-e-bus-deviati/\",\n \"https://www.comune.roma.it/web/it/notizia/mobilita-e-trasporti-weekend-12-e-13-dicembre.page\",\n \"https://www.romatoday.it/eventi/evootrends-2026-circo-massimo.html\"\n];\nfor (const u of urls) {\n  try {\n    const r = await fetch(u);\n    const t = await r.text();\n    const txt = t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\\s+/g,' ');\n    console.log(\"\\n==== \", u, r.status, t.length);\n    console.log(txt.slice(0,3500));\n  } catch(e){ console.log(\"ERR\", u, e.message); }\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://news.google.com/rss/search?q=%22Monte+Testaccio%22+apertura+straordinaria&hl=it&gl=IT&ceid=IT:it\");\nconst t = await r.text();\nconsole.log([...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,8).map(m=>{\n  const b=m[1];\n  return ((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]) + \"\\n  \" + ((b.match(/<link>([\\s\\S]*?)<\\/link>/)||[,''])[1]) + \"\\n  \" + ((b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[,''])[1]);\n}).join(\"\\n---\\n\"));"} 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const res = await Promise.allSettled([\n  fetch(\"https://www.romatoday.it/eventi/apertura-straordinaria-monte-testaccio-13-dicembre-2026.html\"),\n  fetch(\"https://www.romatoday.it/eventi/coro-di-santa-lucia-auditorium-parco-della-musica.html\"),\n  fetch(\"https://www.romatoday.it/eventi/piazza-navona-mercatino-natale-2026.html\")\n]);\nres.forEach((r,i)=>{\n  if(r.status==='fulfilled'){\n    const t=r.value;\n    console.log(i, t.status, t.url);\n  } else console.log(i,'ERR',r.reason.message);\n});"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/eventi/apertura-straordinaria-monte-testaccio-13-dicembre-2026.html\");\nconst t = await r.text();\nconst txt = t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,'\\n').replace(/&nbsp;/g,' ').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/&igrave;/g,'ì').replace(/&ograve;/g,'ò').replace(/&ugrave;/g,'ù').replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').replace(/&amp;/g,'&').replace(/[ \\t]+/g,' ').replace(/\\n\\s*\\n+/g,'\\n');\nconst i = txt.indexOf('Monte Testaccio');\nconsole.log(txt.slice(i-200, i+4000));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://www.romatoday.it/eventi/apertura-straordinaria-monte-testaccio-13-dicembre-2026.html\");\nconst t = await r.text();\nconst txt = t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ');\nconst i = txt.indexOf('Testaccio');\nconsole.log(i, txt.length);\nconsole.log(txt.slice(Math.max(0,i-500), i+6000));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function g(q){\n  const r=await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`);\n  const t=await r.text();\n  return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6).map(m=>{\n    const b=m[1];\n    return ((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,'')+\" | \"+(b.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[,''])[1];\n  }).join(\"\\n\");\n}\nconsole.log(await g(\"Coro di Santa Lucia Auditorium Parco della Musica gratis\"));\nconsole.log(\"\\n===\\n\"+await g(\"piazza Navona mercatino Natale 2026 stand\"));\nconsole.log(\"\\n===\\n\"+await g(\"corteo 12 dicembre Roma percorso orari strade chiuse\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\n \"https://www.romapop.it/?s=Santa+Lucia+Auditorium\",\n \"https://www.romatoday.it/eventi/mercatini-di-natale-roma-2026.html\",\n \"https://www.ilfaroonline.it/2026/12/12/natale-a-roma-torna-la-magia-di-piazza-navona-63-stand-spettacoli-e-tante-novita-fino-alla-befana/\"\n];\nfor(const u of urls){\n  try{\n    const r=await fetch(u);\n    const t=await r.text();\n    const txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ');\n    console.log(\"\\n=== \",u,r.status,t.length);\n    console.log(txt.slice(0,2500));\n  }catch(e){console.log(\"ERR\",u,e.message)}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romapop.it/\");\nconst t=await r.text();\nconst links=[...t.matchAll(/href=\"([^\"]+)\"[^>]*>([^<]{5,120})</g)]\n  .filter(m=>/lucia|eventi-a-roma-del-weekend|presepe|japan/i.test(m[1]+m[2]))\n  .map(m=>m[1]+\" :: \"+m[2].trim());\nconsole.log([...new Set(links)].join(\"\\n\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){\n const r=await fetch(u); const t=await r.text();\n const txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#8217;/g,\"'\").replace(/&#8220;|&#8221;/g,'\"').replace(/&#8211;/g,'-').replace(/&amp;/g,'&').replace(/\\s+/g,' ');\n return {status:r.status, txt};\n}\nconst a=await get(\"https://www.romapop.it/eventi-roma/coro-di-santa-lucia-2026/\");\nconsole.log(a.status);\nconsole.log(a.txt.slice(0,3500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/eventi/weekend-roma-12-13-dicembre-2026.html\");\nconst t=await r.text();\nconst links=[...t.matchAll(/href=\"([^\"]+)\"[^>]*>([^<]{5,150})</g)]\n .filter(m=>/evootrends|testaccio|santa-lucia|navona|corteo|strade-chiuse|japan/i.test(m[1]))\n .map(m=>m[1]);\nconsole.log([...new Set(links)].join(\"\\n\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){\n const r=await fetch(u); const t=await r.text();\n const txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\n return {status:r.status, txt};\n}\nfor (const u of [\"https://www.romatoday.it/eventi/evootrends-2026.html\",\"https://www.romatoday.it/eventi/japan-days-christmas-12-13-dicembre-2026.html\"]){\n  const {status,txt}=await get(u);\n  console.log(\"\\n=== \",u,status);\n  const i=txt.indexOf('Eventi /');\n  console.log(txt.slice(i>0?i:0, (i>0?i:0)+3000));\n}"} 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){\n const c=new AbortController(); const to=setTimeout(()=>c.abort(),15000);\n try{\n  const r=await fetch(u,{signal:c.signal}); const t=await r.text();\n  const txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\n  return {status:r.status, txt};\n } finally { clearTimeout(to); }\n}\nconst {status,txt}=await get(\"https://www.romatoday.it/eventi/evootrends-2026.html\");\nconsole.log(status);\nconst i=txt.indexOf('Dove ');\nconsole.log(txt.slice(Math.max(0,i-1500), i+2500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/eventi/evootrends-2026.html\");\nconst t=await r.text();\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconst i=txt.indexOf('Dove ');\nconsole.log(r.status, txt.length);\nconsole.log(txt.slice(Math.max(0,i-1200), i+2500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/cerca/?q=strade+chiuse+12+dicembre\");\nconst t=await r.text();\nconst links=[...new Set([...t.matchAll(/href=\"([^\"]*strade-chiuse[^\"]*)\"/g)].map(m=>m[1]))];\nconsole.log(links.slice(0,20).join(\"\\n\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/\");\nconst t=await r.text();\nconst links=[...new Set([...t.matchAll(/href=\"([^\"]+)\"[^>]*>([^<]{10,160})</g)]\n .filter(m=>/strade|corteo|derby|mobilita|bus|atac/i.test(m[1]+m[2]))\n .map(m=>m[1]+\" :: \"+m[2].replace(/&#039;/g,\"'\").trim()))];\nconsole.log(links.slice(0,30).join(\"\\n\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/strade-chiuse-roma-sabato-12-domenica-13-dicembre.html\");\nconst t=await r.text();\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/&igrave;/g,'ì').replace(/&ograve;/g,'ò').replace(/\\s+/g,' ');\nconst i=txt.indexOf('strade chiuse');\nconsole.log(r.status, txt.length);\nconst j=txt.indexOf('Divieti');\nconsole.log(txt.slice(1000, 6500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/strade-chiuse-roma-sabato-12-domenica-13-dicembre.html\");\nconst t=await r.text();\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/&igrave;/g,'ì').replace(/&ograve;/g,'ò').replace(/\\s+/g,' ');\nconsole.log(txt.slice(0,1100));\nconsole.log(\"...TAIL...\");\nconsole.log(txt.slice(6400,9000));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/natale-roma-piano-trasporti-2026.html\");\nconsole.log(r.status, r.url);\nconst t=await r.text();\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/\\s+/g,' ');\nconsole.log(txt.slice(0,4000));"} 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mexecute Unknown failed
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/strade-chiuse-roma-sabato-12-domenica-13-dicembre.html\");\nconst t=await r.text();\nconst links=[...new Set([...t.matchAll(/href=\"([^\"]+)\"[^>]*>([^<]{10,200})</g)]\n .filter(m=>/natale-roma|piano-trasporti|navona|presepe-vivente|barracco/i.test(m[1]))\n .map(m=>m[1]+\" :: \"+m[2].replace(/&#039;/g,\"'\").replace(/&quot;/g,'\"').trim()))];\nconsole.log(links.join(\"\\n\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/strade-chiuse-roma-sabato-12-domenica-13-dicembre.html\");\nconst t=await r.text();\nconst idx=t.indexOf('piano trasporti');\nconsole.log(idx, t.length);\nconsole.log(t.slice(idx-400, idx+300).replace(/\\s+/g,' '));"} 
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mexecute Unknown failed
+[91m[1mError: [0mTimed out waiting for response data
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/trasporti-natale-2026-roma-informazioni.html\");\nconst t=await r.text();\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/\\s+/g,' ');\nconsole.log(r.status, txt.length);\nconsole.log(txt.slice(0,5500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/trasporti-natale-2026-roma-informazioni.html\");\nconst t=(await r.text()).slice(0,400000);\nconst i=t.indexOf('Ztl');\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/&egrave;/g,'è').replace(/&agrave;/g,'à').replace(/\\s+/g,' ');\nconst j=txt.indexOf('navette');\nconsole.log(r.status, txt.length, i, j);\nconsole.log(txt.slice(Math.max(0,j-2500), j+2500));"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for f in content/extra/2026-12-11-rome-weekend-jungle-tevere-stelle.md content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md content/extra/2026-12-10-rome-mic-card-cie-derby-imu.md content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md; do echo "=== $f"; grep '^\*\*[^ ]' "$f" | head -8; done
+=== content/extra/2026-12-11-rome-weekend-jungle-tevere-stelle.md
+**🌿 Jingle & Jungle: ботанічний різдвяний маркет, субота 12 грудня, 11:00–20:00, вхід вільний**
+**🌳 Natale sul Tevere: прем'єра нового парку Prati di Acqua Acetosa, субота 12 грудня, 9:00–13:00, безкоштовно**
+**🏃 UniForoItalico Christmas Day: спорт і безкоштовний чек-ап, субота 12 грудня, 14:00–18:00**
+**🖼 Le Stelle di Natale: відкриття виставки, субота 12 грудня, о 17:00, вхід вільний**
+**♻️ AMA il tuo quartiere: безкоштовно здати непотрібне, субота й неділя, 8:00–12:30**
+**🎶 Бонус на неділю, 13 грудня: безкоштовний концерт в Auditorium**
+=== content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+**🎶 Via Veneto – Natale 2026: три дні безкоштовних концертів, 11–13 грудня**
+**🧱 LEGO Holiday Lab: 12–13 грудня, Вілла-Боргезе, 10:00–19:00, безкоштовно**
+**🏛 Cortili Aperti: неділя 13 грудня, двори історичних палаців — безкоштовно**
+**🛒 Esselunga у Parioli: via Archimede 81, шостий магазин мережі в Римі**
+**🚧 Субота 12 грудня: хода від Repubblica до San Giovanni — центр перекриють**
+**🌧 Погода й транспорт на вихідні**
+=== content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+**🎻 Завтра, 11 грудня, 17:00 — безкоштовний Вівальді в San Paolo entro le Mura**
+**🎬 Субота, 12 грудня, 21:00 — Movie to Music у Teatro Palladium, безкоштовно з бронею**
+**🧙 12–13 грудня — Mercatino delle Streghe у Città dell'Altra Economia**
+**🏺 Неділя, 13 грудня, 09:00 — відкриття Monte Testaccio з Ottavo Colle**
+**👗 Неділя, 13 грудня, 11:00 — Domenica Vintage у Monk, безкоштовно**
+**🚇 Транспорт, ZTL і погода**
+=== content/extra/2026-12-10-rome-mic-card-cie-derby-imu.md
+**🎫 MIC Card: 5 € на рік — тепер це не лише музеї, а вся культура міста**
+**🪪 CIE: open day 12 і 13 грудня скасовано — запис не відкриється**
+**⚽ Дербі Lazio–Roma в неділю 13 грудня: перекриття біля Foro Italico і безкоштовна трансляція**
+**💰 IMU: 16 грудня — останній день сплати saldo**
+**🎬 Яesistenze: три дні кіно про права людини в Pigneto — квиток 6 €**
+**Коротко: що ще варто знати**
+=== content/extra/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+**🎄 Roma racconta il Natale ai bambini: 12–20 грудня, via dei Giubbonari 38 — безкоштовно**
+**🎩 Il Mistero dei Numeri: 10–13 грудня, Teatro Vittoria**
+**🖼 Diego Rivera: останні дні, до 13 грудня включно**
+**🚇 Транспорт і ZTL: що діє саме на цих вихідних**
+**🌡 Погода: дощ у п'ятницю, сухі й теплі вихідні**
+**На горизонті:** 15 грудня в Centrale Montemartini на via Ostiense 106 відкривається «Ecce Homo. Renzo Vespignani» — понад сто робіт художника, який усе життя малював римську периферію, Газометр і людей на її тлі; триватиме до 2 травня 2027-го.
+**Коротко:**
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,60p' content/extra/2026-12-11-rome-weekend-jungle-tevere-stelle.md | tail -25
+Програма: з 9:30 до 12:00 — спортивна частина. Демонстраційне заняття з легкої атлетики проводить тренер Андреа Орланді (для зареєстрованих учасників), паралельно Life Sport разом із Cicli Castellaccio веде веломаршрут. Далі — музика й спокійна прогулянка без стресу, у форматі «slow».
+
+Як дістатися: електричка Roma Nord до зупинки Monte Antenne, автобус 69 або велосипедом — парк з'єднаний із велодоріжками via della Moschea та Parco dell'Aniene. Автомобілем — в'їзд із via del Foro Italico. Вхід вільний, реєстрація потрібна лише на спортивні активності.
+
+**🏃 UniForoItalico Christmas Day: спорт і безкоштовний чек-ап, субота 12 грудня, 14:00–18:00**
+Друга редакція відкритого дня Університету Foro Italico — безкоштовно для всіх охочих. Подія проходить у Giardino del Cinghiale (piazza Lauro de Bosis 4), головна локація — Монументальний гімнастичний зал (Palestra Monumentale); частина активностей на вулиці, частина всередині.
+
+Програму ведуть викладачі й техніки університету: рухові активності, вправи на баланс і координацію, дитячі зони, інформація про здоровий спосіб життя. Окремо в університетській поліклініці спортивної медицини можна безкоштовно пройти «Percorso Longevità — Conosci i tuoi numeri»: базові вимірювання й оцінка факторів ризику. Це не повний медогляд і не заміна лікаря, але гарний спосіб побачити свої цифри без черги й оплати.
+
+Реєстрація — через форму на сайті uniroma4.it; без неї пускають на більшість відкритих зон, але на окремі активності місця можуть закінчитися. Логістика зручна: це та сама північ міста, що й Acqua Acetosa, тож обидві події можна поєднати в один день.
+
+**🖼 Le Stelle di Natale: відкриття виставки, субота 12 грудня, о 17:00, вхід вільний**
+XXI виставка Spazio Mecenate (via Mecenate 8/d, біля piazza Vittorio) збирає понад 15 авторів і близько 40 робіт — живопис, скульптура, кераміка й фотографія. Куратор — Гастоне Раньєрі Індоні. Серед учасників — скульптури Вінченцо Гаетанелло, «янголи» Ернесто Ламанья, роботи Майї Кокочинські, Карло Маньольфі та інших.
+
+Відкриття супроводжує бранч і вітальний келих. Далі виставка працює щодня, 10:00–19:00, до 6 січня 2027 року. Це безкоштовний і теплий варіант на вечір суботи: без квитка, без бронювання, поруч із метро A Vittorio Emanuele і Termini. Для новачків це ще й привід побачити район Esquilino без натовпу біля Колізею.
+
+**♻️ AMA il tuo quartiere: безкоштовно здати непотрібне, субота й неділя, 8:00–12:30**
+Тимчасові пункти AMA знову працюють у муніципалітетах. Приймають великогабаритні меблі, матраци, дерево, метал, побутову техніку й електроніку (RAEE), а також текстиль, одяг і взуття — останнє треба скласти в пакет. Гілки й рослинні відходи приймають лише на суботніх точках.
+
+Адреси щоразу різні й прив'язані до муніципалітетів: наприклад, у Municipio VI у суботу пункт працює на Via Elce della Vecchia (парковий майданчик). Список усіх локацій на 12–13 грудня публікують Roma Capitale й AMA, а також сторінки муніципалітетів. Головне правило: не залишати речі біля смітників — за це штрафують, а пункт приймає їх безкоштовно й за призначенням.
+
+**🎶 Бонус на неділю, 13 грудня: безкоштовний концерт в Auditorium**
+О 17:00 у Cavea Auditorium Parco della Musica (viale Pietro de Coubertin 30) співає Coro di Santa Lucia — частина циклу «Natale sotto l'Albero». Вхід вільний, без бронювання, доки є місця; захід просто неба, тож варто вдягнутися тепліше. Дістатися можна трамваєм 2 до Apollodoro або автобусами до viale Pietro de Coubertin.
+
+Джерела: Informagiovani Roma (10.12.2026 — Jingle & Jungle, 12.12, 11:00–20:00, The Hoxton, вхід вільний, майстерні Roma Tropicale за реєстрацією); RomaToday і Roma Racconta (10–11.12.2026 — програма Jingle & Jungle, сніданок, бранч, аперитив, dj-сети, томбола); Zona Roma Nord (10.12.2026 — Natale sul Tevere, 12.12, 9:00–13:00, Parco dei Prati di Acqua Acetosa, via del Foro Italico 501, спортивна частина 9:30–12:00, тренер Андреа Орланді, Life Sport і Cicli Castellaccio, вхід вільний, Roma Nord до Monte Antenne, автобус 69); Università di Roma Foro Italico (5.12.2026 — UniForoItalico Christmas Day, 12.12, 14:00–18:00, piazza Lauro de Bosis 4, безкоштовно, реєстрація, Percorso Longevità у поліклініці спортивної медицини); Spazio Mecenate і Funweek (9–10.12.2026 — Le Stelle di Natale, відкриття 12.12 о 17:00, via Mecenate 8/d, до 6.01.2027, щодня 10:00–19:00, понад 15 авторів, близько 40 робіт, куратор Гастоне Раньєрі Індоні, вхід вільний); Roma Capitale і Roma Racconta (11.12.2026 — AMA il tuo quartiere, 12–13.12, 8:00–12:30, прийом ingombranti, RAEE, дерева, металу, текстилю, гілок лише в суботу; Municipio VI — Via Elce della Vecchia); Roma Capitale і Fondazione Musica per Roma (10.12.2026 — «Natale sotto l'Albero», 13.12, 17:00, Coro di Santa Lucia, Cavea, вхід вільний без бронювання).
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function g(q){\n  const r=await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`);\n  const t=await r.text();\n  return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,5).map(m=>{\n    const b=m[1];\n    return ((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,'')+\" | \"+(b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[,''])[1];\n  }).join(\"\\n\");\n}\nconsole.log(\"PIU LIBRI\\n\"+await g(\"Più Libri più Liberi 2026 date La Nuvola\"));\nconsole.log(\"\\nPRESEPE\\n\"+await g(\"presepe vivente Roma 2026 data luogo\"));\nconsole.log(\"\\nFIUMICINO\\n\"+await g(\"viadotto Franco della Scala limitazioni Roma Fiumicino\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romapop.it/eventi-roma/presepe-vivente-di-roma-2026/\");\nconst t=(await r.text()).replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#8217;/g,\"'\").replace(/&#8211;/g,'-').replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconst i=t.indexOf('Presepe Vivente');\nconsole.log(r.status, t.length);\nconsole.log(t.slice(Math.max(0,i-200), i+3000));"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "navona" content/extra content/it | tail -5; echo "---"; grep -ril "presepe vivente" content/extra | tail -5; echo "---"; grep -ril "evootrends\|оливк" content/extra | tail -5; echo "---"; grep -ril "fiumicino\|Ф'юмічіно\|аеропорт" content/extra | tail -5
+content/it/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+content/it/2026-11-29-rome-strike-free-museums-navona.md
+content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md
+content/it/2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+content/it/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+---
+content/extra/2026-12-02-rome-weekend-terra-chiamo-goethe-presepe.md
+---
+content/extra/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+---
+content/extra/2026-11-29-rome-strike-free-museums-navona.md
+content/extra/2026-12-06-rome-giftland-ficus-lego.md
+content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+content/extra/2026-12-01-rome-weekend-cie-eur-tiziano.md
+content/extra/2026-11-25-rome-fl1-airport-borromini-ice-rink.md
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function g(q){\n  const r=await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`);\n  const t=await r.text();\n  return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6).map(m=>{\n    const b=m[1];\n    return ((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,'')+\" | \"+(b.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[,''])[1]+\" | \"+(b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[,''])[1];\n  }).join(\"\\n\");\n}\nconsole.log(\"PRESEPE\\n\"+await g(\"Presepe Vivente piazza Santa Maria Maggiore 12 dicembre Guinness\"));\nconsole.log(\"\\nTRASPORTI\\n\"+await g(\"piano mobilità Natale Roma navette gratuite Ztl 2026\"));\nconsole.log(\"\\nURBS\\n\"+await g(\"Roma Urbs Mundi 10 km 13 dicembre percorso\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){\n const r=await fetch(u); const t=await r.text();\n const txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\n return {status:r.status,txt};\n}\nlet {status,txt}=await get(\"https://romamobilita.it/it/media/notizie/festivita-2026-il-piano-della-mobilita-fino-al-6-gennaio\");\nconsole.log(status, txt.length);\nconsole.log(txt.slice(0,300));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://romamobilita.it/it/media/notizie\");\nconst t=await r.text();\nconst links=[...new Set([...t.matchAll(/href=\"([^\"]+)\"[^>]*>([^<]{10,200})/g)]\n .filter(m=>/festiv|natale|mobilit/i.test(m[1]+m[2]))\n .map(m=>m[1]+\" :: \"+m[2].trim()))];\nconsole.log(r.status);\nconsole.log(links.slice(0,25).join(\"\\n\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){\n const r=await fetch(u); const t=await r.text();\n const txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\n return {status:r.status,txt};\n}\nfor(const u of [\n \"https://www.confcommercioroma.it/piano-mobilita-natale-2026-roma-orari-ztl-navette/\",\n \"https://www.radioglobo.it/viabilita-12-e-13-dicembre-2026-a-roma-tra-cortei-derby-ed-eventi/\"\n]){\n try{const {status,txt}=await get(u);console.log(\"\\n===\",u,status,txt.length);console.log(txt.slice(0,2500));}catch(e){console.log(\"ERR\",u,e.message)}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.radioglobo.it/viabilita-12-e-13-dicembre-2026-a-roma-tra-cortei-derby-ed-eventi/\");\nconst t=await r.text();\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconst i=txt.indexOf('Sarà un fine settimana');\nconsole.log(txt.slice(i, i+4500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.romatoday.it/attualita/viadotto-franco-della-scala-limitazioni-traffico-roma-fiumicino.html\");\nconsole.log(r.status);\nconst t=(await r.text()).slice(0,300000);\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/&egrave;/g,'è').replace(/\\s+/g,' ');\nconsole.log(txt.length);\nconst i=txt.indexOf('Franco della Scala');\nconsole.log(txt.slice(Math.max(0,i-500), i+2500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.fiumicino-online.it/viadotto-franco-della-scala-scattano-le-limitazioni-al-traffico-sulla-roma-fiumicino-stop-ai-mezzi-oltre-35-tonnellate/\");\nconsole.log(r.status);\nconst t=(await r.text()).slice(0,300000);\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconst i=txt.indexOf('Franco della Scala');\nconsole.log(txt.length, i);\nconsole.log(txt.slice(Math.max(0,i-800), i+2200));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(\"viadotto Franco della Scala Roma Fiumicino\")+\"&hl=it&gl=IT&ceid=IT:it\");\nconst t=await r.text();\nconst items=[...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6);\nfor(const m of items){\n const b=m[1];\n const title=(b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1];\n const desc=(b.match(/<description>([\\s\\S]*?)<\\/description>/)||[,''])[1].replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\\s+/g,' ');\n console.log(\"--\",title.replace(/<!\\[CDATA\\[|\\]\\]>/g,''));\n console.log(desc.slice(0,600));\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.evootrends.it/\");\nconsole.log(r.status, r.url);\nconst t=(await r.text()).slice(0,200000);\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconsole.log(txt.slice(0,2000));"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "kandinsky\|barracco\|macro" content/extra | tail -8
+content/extra/2026-11-18-rome-newcomer-events.md
+content/extra/2026-11-24-rome-parking-free-museums-chocolate-ensemble.md
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function g(q){\n  const r=await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`);\n  const t=await r.text();\n  return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,5).map(m=>{\n    const b=m[1]; return ((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,'')+\" | \"+(b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[,''])[1];\n  }).join(\"\\n\");\n}\nconsole.log(await g(\"Museo Barracco sacre fanciulle del rito mostra\"));\nconsole.log(\"\\n---\\n\"+await g(\"Japan Days for Christmas Roma Atlantico 2026\"));\nconsole.log(\"\\n---\\n\"+await g(\"mostre a Roma dicembre 2026 aperture MACRO Museo di Zoologia\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.arte.it/calendario-arte/roma/mostra-le-sacre-fanciulle-del-rito-104001\");\nconsole.log(r.status, r.url);\nconst t=(await r.text()).slice(0,250000);\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconst i=txt.indexOf('sacre fanciulle');\nconsole.log(txt.length,i);\nconsole.log(txt.slice(Math.max(0,i-300),i+2500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.fanpage.it/roma/roma-il-piano-trasporti-per-le-festivita-natalizie-2026-le-misure-per-metro-bus-ztl-e-navette-gratuite/\",{headers:{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36\"}});\nconsole.log(r.status);\nconst t=(await r.text());\nconsole.log(t.length);\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/&egrave;/g,'è').replace(/\\s+/g,' ');\nconst i=txt.indexOf('Ztl');\nconsole.log(i);\nconsole.log(txt.slice(Math.max(0,i-1500),i+3000));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"for (const u of [\"https://www.romatoday.it/tag/viadotto-franco-della-scala/\",\"https://www.romatoday.it/tag/a91/\"]){\n try{\n  const r=await fetch(u); const t=(await r.text()).slice(0,300000);\n  const links=[...new Set([...t.matchAll(/href=\"([^\"]+)\"[^>]*>([^<]{15,200})/g)].filter(m=>/franco-della-scala|fiumicino|a91/i.test(m[1])).map(m=>m[1]))];\n  console.log(u, r.status, links.slice(0,10).join(\"\\n\"));\n }catch(e){console.log(\"ERR\",u,e.message)}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md 
+[0m→ [0mRead content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(\"Museo Barracco sacre fanciulle\")+\"&hl=it&gl=IT&ceid=IT:it\");\nconst t=await r.text();\nfor(const m of [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6)){\n const b=m[1];\n console.log(\"--\",((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,''));\n console.log(((b.match(/<description>([\\s\\S]*?)<\\/description>/)||[,''])[1]).replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,500));\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"try{\nconst r=await fetch(\"https://www.culture.roma.it/ricerca?q=sacre+fanciulle\");\nconsole.log(r.status, r.url);\nconst t=(await r.text()).slice(0,200000);\nconst links=[...new Set([...t.matchAll(/href=\"([^\"]+)\"[^>]*>([^<]{10,160})/g)].filter(m=>/sacre|fanciulle/i.test(m[1]+m[2])).map(m=>m[1]+\" :: \"+m[2].trim()))];\nconsole.log(links.slice(0,10).join(\"\\n\"));\n}catch(e){console.log(\"ERR\",e.message)}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"for(const u of [\"https://www.museobarracco.it/\",\"https://www.museobarracco.it/mostre/\"]){\n try{\n  const r=await fetch(u); const t=(await r.text()).slice(0,250000);\n  const links=[...new Set([...t.matchAll(/href=\"([^\"]+)\"[^>]*>([^<]{5,160})/g)].filter(m=>/sacre|fanciulle|mostra/i.test(m[1]+m[2])).map(m=>m[1]+\" :: \"+m[2].trim()))];\n  console.log(\"==\",u,r.status,r.url);\n  console.log(links.slice(0,12).join(\"\\n\"));\n }catch(e){console.log(\"ERR\",u,e.message)}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.museobarracco.it/\");\nconst t=(await r.text()).slice(0,250000);\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconsole.log(txt.slice(0,2500));\nconsole.log(\"HREFS:\");\nconsole.log([...new Set([...t.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]).filter(h=>!/\\.(css|js|png|jpg|svg|ico)/.test(h)))].slice(0,40).join(\"\\n\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.museobarracco.it/it/mostre\");\nconst t=(await r.text()).slice(0,250000);\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconsole.log(r.status);\nconst i=txt.indexOf('sacre');\nconsole.log(i);\nconsole.log(txt.slice(Math.max(0,i-1200),i+1800));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function g(q){\n  const r=await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`);\n  const t=await r.text();\n  return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,5).map(m=>{\n    const b=m[1]; return ((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,'')+\" | \"+(b.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[,''])[1];\n  }).join(\"\\n\");\n}\nconsole.log(await g(\"Sport per tutti Municipio XII Roma dicembre 2026\"));\nconsole.log(\"\\n---\\n\"+await g(\"Natale all'Auditorium 2026 concerti gratis programma\"));\nconsole.log(\"\\n---\\n\"+await g(\"piazza Navona 63 stand screening medici Natale 2026\"));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"for(const u of [\"https://www.urlo web.it/\", \"https://www.urlo web.it/\"] ){}\nasync function get(u){\n const r=await fetch(u); const t=(await r.text()).slice(0,250000);\n const txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\n return {status:r.status,txt};\n}\ntry{\n const {status,txt}=await get(\"https://www.urloweb.it/municipio-xii-cinque-giornate-di-sport-gratuito-per-bambini-e-ragazzi/\");\n console.log(status); const i=txt.indexOf('Municipio XII'); console.log(txt.slice(Math.max(0,i-300),i+2200));\n}catch(e){console.log(\"ERR\",e.message)}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(\"Municipio XII in Festa Sport per tutti 12 20 dicembre\")+\"&hl=it&gl=IT&ceid=IT:it\");\nconst t=await r.text();\nfor(const m of [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6)){\n const b=m[1];\n console.log(\"--\",((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,''));\n const d=((b.match(/<description>([\\s\\S]*?)<\\/description>/)||[,''])[1]).replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ');\n console.log(d.slice(0,400));\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const cands=[\n\"https://www.radiorm.it/municipio-xii-in-festa-sport-per-tutti-dal-12-al-20-dicembre/\",\n\"https://www.radiorm.it/il-municipio-xii-in-festa-sport-per-tutti-dal-12-al-20-dicembre/\"\n];\nfor(const u of cands){\n try{const r=await fetch(u);const t=(await r.text()).slice(0,200000);\n const txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\n const i=txt.indexOf('Municipio XII'); console.log(\"\\n==\",u,r.status,txt.length,i); if(i>0)console.log(txt.slice(i-300,i+2200));\n }catch(e){console.log(\"ERR\",u,e.message)}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(\"Gualtieri piazza Navona 63 stand artigianato screening medici\")+\"&hl=it&gl=IT&ceid=IT:it\");\nconst t=await r.text();\nfor(const m of [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,4)){\n const b=m[1];\n console.log(\"--\",((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,''));\n console.log(((b.match(/<description>([\\s\\S]*?)<\\/description>/)||[,''])[1]).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\\s+/g,' ').slice(0,700));\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -80 covers/generate.py && echo "=== HEAD" && sed -n '1,60p' covers/generate.py
+f'<path d="M{cx-64} {cy-40} L{cx} {cy+8} L{cx+64} {cy-40}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<path d="M{cx-64} {cy+40} L{cx-18} {cy-2} M{cx+64} {cy+40} L{cx+18} {cy-2}" stroke="{accent}" stroke-width="3" stroke-opacity="0.6"/>'
+        )
+    # metro
+    return base + (
+        f'<rect x="{cx-64}" y="{cy-52}" width="128" height="104" rx="18" fill="none" stroke="{accent}" stroke-width="4"/>'
+        f'<path d="M{cx-38} {cy+30} L{cx-38} {cy-24} L{cx} {cy+10} L{cx+38} {cy-24} L{cx+38} {cy+30}" fill="none" stroke="{accent}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<line x1="{cx-92}" y1="{cy+78}" x2="{cx+92}" y2="{cy+78}" stroke="{accent}" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>'
+    )
+
+
+def colosseum(accent: str) -> str:
+    # декоративні арки праворуч знизу
+    parts = [f'<g opacity="0.10" fill="none" stroke="{accent}" stroke-width="4">']
+    for i in range(6):
+        x = 690 + i * 64
+        parts.append(f'<path d="M{x} 790 L{x} 742 Q{x+22} 716 {x+44} 742 L{x+44} 790"/>')
+    parts.append('</g>')
+    return "".join(parts)
+
+
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+=== HEAD
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n '"file": "2026-12-1' covers/generate.py | tail -10; echo ---; grep -n 'def icon' -A 5 covers/generate.py | head -20; echo ---; grep -n 'icon ==' covers/generate.py
+460:        "file": "2026-12-10-rome-mic-card-cie-derby-imu",
+469:        "file": "2026-12-10-rome-weekend-vivaldi-streghe-testaccio",
+478:        "file": "2026-12-11-rome-via-veneto-lego-cortili-esselunga",
+487:        "file": "2026-12-11-rome-weekend-jungle-tevere-stelle",
+---
+498:def icon(kind: str, accent: str) -> str:
+499-    cx, cy, r = 862, 545, 112
+500-    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+501-    if kind == "wheel":
+502-        spokes = []
+503-        for angle in range(0, 360, 45):
+---
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '440,500p' covers/generate.py; echo "--- icons ---"; sed -n '498,600p' covers/generate.py | grep -n 'kind =='
+},
+    {
+        "file": "2026-12-09-rome-free-theatre-sanroma-museums",
+        "kicker": "РИМ",
+        "title": ["БЕЗ КВИТКА", "ПОЗА ЦЕНТРОМ"],
+        "sub": "Incontr'Arti · SanROMA · Musica&Musei",
+        "date": "9 ГРУДНЯ",
+        "accent": "#A78BFA",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-09-rome-natale-giubbonari-odifreddi-rivera",
+        "kicker": "ВИХІДНІ",
+        "title": ["РІЗДВО", "БЕЗ КВИТКА"],
+        "sub": "Вертеп · Одіфредді · останні дні Рівери",
+        "date": "10–13 ГРУДНЯ",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
+    {
+        "file": "2026-12-10-rome-mic-card-cie-derby-imu",
+        "kicker": "РИМ СЬОГОДНІ",
+        "title": ["MIC ЗА 5 €", "ДЕРБІ 13.12"],
+        "sub": "CIE · IMU · кіно про права",
+        "date": "10 ГРУДНЯ",
+        "accent": "#5FD3C4",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-12-10-rome-weekend-vivaldi-streghe-testaccio",
+        "kicker": "ВИХІДНІ В РИМІ",
+        "title": ["ВІВАЛЬДІ", "І ВІДЬМИ"],
+        "sub": "Безкоштовні події 11–13 грудня",
+        "date": "11–13 ГРУДНЯ 2026",
+        "accent": "#A78BFA",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-11-rome-via-veneto-lego-cortili-esselunga",
+        "kicker": "П'ЯТНИЦЯ · 11 ГРУДНЯ",
+        "title": ["РИМ", "БЕЗ КВИТКА"],
+        "sub": "Via Veneto · Lego · Cortili Aperti · Esselunga",
+        "date": "11 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-12-11-rome-weekend-jungle-tevere-stelle",
+        "kicker": "ВИХІДНІ · 12–13 ГРУДНЯ",
+        "title": ["ДЖУНГЛІ,", "ПАРК, ЗІРКИ"],
+        "sub": "Безкоштовні події та AMA",
+        "date": "12–13 ГРУДНЯ 2026",
+        "accent": "#6EE7B7",
+        "icon": "frame",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+--- icons ---
+4:    if kind == "wheel":
+14:    if kind == "frame":
+20:    if kind == "pin":
+25:    if kind == "home":
+31:    if kind == "wallet":
+38:    if kind == "doc":
+46:    if kind == "shield":
+51:    if kind == "mail":
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '596,660p' covers/generate.py
+<rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,120p' automation/site.py
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+
+STEPS = {
+    "uk": [
+        ("1", "Відкрийте канал", "Натисніть кнопку «Відкрити в Telegram» — канал публічний, читати можна без акаунта у вебверсії."),
+        ("2", "Підпишіться", "Один дайджест на тиждень. Нічого зайвого: лише те, що стосується життя в Римі."),
+        ("3", "Повертайтеся", "Якщо загубили пост — усі матеріали зібрані на цьому сайті."),
+    ],
+    "it": [
+        ("1", "Apri il canale", "Premi «Apri in Telegram»: il canale è pubblico, si legge anche senza account nella versione web."),
+        ("2", "Iscriviti", "Un digest a settimana. Niente di superfluo: solo ciò che riguarda la vita a Roma."),
+        ("3", "Torna quando vuoi", "Se hai perso un post, tutti i materiali sono raccolti su questo sito."),
+    ],
+}
+
+FAQ = {
+    "uk": [
+        ("Це офіційний канал?", "Ні. Це незалежний дайджест для українців, які нещодавно переїхали до Риму. Ми не установа й не посередник."),
+        ("Скільки коштує підписка?", "Нічого. Канал безкоштовний, без реклами й без платних підписок."),
+        ("Звідки беруться новини?", "З відкритих джерел: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano та офіційних сайтів."),
+        ("Чи можна писати вам?", "Так, у коментарях під постами. Питання й пропозиції допомагають робити дайджест кориснішим."),
+    ],
+    "it": [
+        ("È un canale ufficiale?", "No. È un digest indipendente per gli ucraini arrivati da poco a Roma. Non siamo un ente né un intermediario."),
+        ("Quanto costa l'iscrizione?", "Niente. Il canale è gratuito, senza pubblicità e senza abbonamenti."),
+        ("Da dove arrivano le notizie?", "Da fonti aperte: ANSA, Corriere Roma, Il Messaggero, Il Tempo, AGI, Adnkronos, Il Sole 24 Ore, Il Fatto Quotidiano e siti istituzionali."),
+        ("Si può scrivervi?", "Sì, nei commenti sotto i post. Domande e proposte aiutano a rendere il digest più utile."),
+    ],
+}
+
+TEXT = {
+    "uk": {
+        "badge": "🇺🇦🇮🇹 Телеграм-канал для українців у Римі",
+        "h1": "Рим для своїх — щотижневий дайджест для українців у Римі",
+        "lead": "Події, транспорт, житло, робота, здоров'я й безпека. Коротко, з джерелами, без паніки. Для тих, хто нещодавно переїхав до Риму або вже живе тут.",
+        "cta": "Відкрити в Telegram →",
+        "cta2": "Останні пости",
+        "meta": ["📅 Один дайджест на тиждень", "🔗 Джерела в кожному пості", "🆓 Безкоштовно"],
+        "topics_h2": "Що всередині",
+        "topics_sub": "Шість рубрик, які закривають перші місяці життя в Римі.",
+        "posts_h2": "Останні пости",
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/it/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md [90m[limit=40][0m
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"for(const u of [\"https://www.romatoday.it/eventi/presepe-vivente-esquilino-2026.html\",\"https://www.romatoday.it/eventi/presepe-vivente-roma-12-dicembre-2026.html\"]){\n try{const r=await fetch(u);console.log(u,r.status,r.url);}catch(e){console.log(\"ERR\",e.message)}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function g(q){\n const r=await fetch(\"https://news.google.com/rss/search?q=\"+encodeURIComponent(q)+\"&hl=it&gl=IT&ceid=IT:it\");\n const t=await r.text();\n for(const m of [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6)){\n  const b=m[1];\n  const title=((b.match(/<title>([\\s\\S]*?)<\\/title>/)||[,''])[1]).replace(/<!\\[CDATA\\[|\\]\\]>/g,'');\n  const pub=((b.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[,''])[1]);\n  const src=((b.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[,''])[1]);\n  console.log(pub.slice(0,16),\"|\",src,\"|\",title);\n }\n}\nawait g(\"presepe vivente Esquilino 12 dicembre figuranti Sant'Alfonso Santa Maria Maggiore\");"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://api.open-meteo.com/v1/forecast?latitude=41.8933&longitude=12.4829&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Europe%2FRome&start_date=2026-12-12&end_date=2026-12-14\");\nconst d=await r.json();\nconsole.log(JSON.stringify(d.daily,null,1));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://www.vivereroma.org/mostre-a-roma-11-13-dicembre-macro-zoologia-e-callas/\");\nconsole.log(r.status, r.url);\nconst t=(await r.text()).slice(0,250000);\nconst txt=t.replace(/<script[\\s\\S]*?<\\/script>/g,'').replace(/<style[\\s\\S]*?<\\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#039;/g,\"'\").replace(/&amp;/g,'&').replace(/\\s+/g,' ');\nconst i=txt.indexOf('MACRO');\nconsole.log(txt.length,i);\nconsole.log(txt.slice(Math.max(0,i-500),i+2500));"} 
+> build · deepseek-v4.1-flash-free
+Now I have solid material. Let me write the Ukrainian post.
+[0m← [0mWrite content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+Created file successfully: content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+Index: content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+===================================================================
+--- content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md
++++ content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+@@ -2,9 +2,9 @@
+ 
+ Субота в Римі тепла й суха, до 14 °C, але місто перекрите одразу з кількох боків: з полудня центром іде велика хода, на Есквіліні збирають дві тисячі вертепників, а в неділю в EUR біжать 10 кілометрів. Нижче — п'ять речей, які варто знати перед виходом з дому, і одна практична новина для тих, хто летить додому через Ф'юмічіно.
+ 
+ **🎭 Presepe Vivente dell'Esquilino: 2000 вертепників, сьогодні 11:00–20:00, безкоштовно**
+-П'ята редакція живого вертепу розгортається на piazza di Santa Maria Maggiore та в улицях навколо базиліки. О 11:00 кардинал Rolandas Makrickas служить месу, після неї організатори рахують учасників — це спроба встановити рекорд Guinness для живого вертепу. З 12:00 колони у традиційних костюмах ідуть від largo di Sant'Alfonso до базиліки, о 14:00 починаються виступи духових оркестрів і фольклорних груп, о 15:00 звучить вітання Папи Лева XIV, а далі просто неба розігрують саму різдвяну історію — до вечора.
++П'ята редакція живого вертепу розгортається на piazza di Santa Maria Maggiore та у вулицях навколо базиліки. О 11:00 кардинал Rolandas Makrickas служить месу, після неї організатори рахують учасників — це спроба встановити рекорд Guinness для живого вертепу. З 12:00 колони у традиційних костюмах ідуть від largo di Sant'Alfonso до базиліки, о 14:00 починаються виступи духових оркестрів і фольклорних груп, о 15:00 звучить вітання Папи Лева XIV, а далі просто неба розігрують саму різдвяну історію — до вечора.
+ 
+ Практика: вхід вільний, квиток не потрібен, реєстрація — лише для тих, хто хоче бути учасником. Найзручніше доїхати метро A до Vittorio Emanuele або до Termini (A і B), далі 5–10 хвилин пішки. Важливо: у другій половині дня via Merulana і вулиці навколо базиліки перекривають — там проходять і вертеп, і міська хода. Якщо хочете спокійно подивитися й сфотографувати, приходьте до 13:00. Для родин із дітьми це найкраща безкоштовна подія суботи.
+ 
+ **🫒 EVOOTRENDS: безкоштовна дегустація оливи біля Circo Massimo, до неділі**
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+Created file successfully: content/it/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'PY'
+s = """🎄 **Рим 12.12: живий вертеп, олива й недільні перекриття**
+
+🎭 **Presepe Vivente**, Есквілін, сьогодні 11–20, безкоштовно. 2000 вертепників, спроба рекорду Guinness. Меса 11:00, хода з 12:00 від largo di Sant'Alfonso, Папа о 15:00. Метро A Vittorio Emanuele або Termini. Via Merulana перекриють після обіду — приходьте до 13:00.
+
+🫒 **EVOOTRENDS** біля Circo Massimo, вхід вільний, до неділі. 32 виробники оливи з Лаціо, дегустації, нагорода ETERNO. Метро B Circo Massimo. 40–60 хв достатньо.
+
+🎄 **Piazza Navona**: 63 стенди, ремесло, ігри, безкоштовні медичні перевірки — до 6 січня. Метро A Spagna; з дітьми краще вранці.
+
+🏃 **Нд 13.12, Roma Urbs Mundi**: 10 км в EUR з 8:30, 3200+ учасників. Автобуси 30, 31, 73, 170, 708, 712, 714, 762, 767, 779F, 780, 788, 791, C7 об'їжджають з 7:30. Метро B працює.
+
+✈️ **З 14.12** на A91 до Ф'юмічіно звуження й заборона для авто понад 3,5 т. Додайте 20–30 хв або їдьте Leonardo Express / FL1.
+
+🚇 Сьогодні 14:30 хода Repubblica → San Giovanni, до 22:00. Нд 12:30 дербі, після 15:00 закритий Via Veneto.
+
+Деталі: https://ucrainiroma.it/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html"""
+print(len(s))
+PY
+1127
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'PY'
+s = """🎄 **Рим 12.12: живий вертеп, олива й недільні перекриття**
+
+🎭 **Presepe Vivente**, Есквілін, сьогодні 11–20, безкоштовно. 2000 вертепників, спроба рекорду Guinness. Меса 11:00, хода з 12:00 від largo di Sant'Alfonso, Папа о 15:00. Метро A Vittorio Emanuele або Termini. Via Merulana перекриють після обіду — приходьте до 13:00.
+
+🫒 **EVOOTRENDS** біля Circo Massimo, вхід вільний, до неділі. 32 виробники оливи з Лаціо, дегустації. Метро B Circo Massimo.
+
+🎄 **Piazza Navona**: 63 стенди, ремесло, ігри, безкоштовні медичні перевірки — до 6 січня. Метро A Spagna; з дітьми краще вранці.
+
+🏃 **Нд 13.12, Roma Urbs Mundi**: 10 км в EUR з 8:30. Автобуси в EUR об'їжджають з 7:30, метро B працює.
+
+✈️ **З 14.12** на A91 до Ф'юмічіно звуження й заборона для авто понад 3,5 т. Додайте 20–30 хв або їдьте Leonardo Express / FL1.
+
+🚇 Сьогодні 14:30 хода Repubblica → San Giovanni. Нд 12:30 дербі, після 15:00 закритий Via Veneto.
+
+Деталі: https://ucrainiroma.it/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html"""
+print(len(s))
+PY
+1003
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-12-rome-presepe-esquilino-evo-urbs-post.md
+Created file successfully: content/channel/2026-12-12-rome-presepe-esquilino-evo-urbs-post.md
+> build · deepseek-v4.1-flash-free
+Now add the cover entry.
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -491,8 +491,17 @@
+         "date": "12–13 ГРУДНЯ 2026",
+         "accent": "#6EE7B7",
+         "icon": "frame",
+     },
++    {
++        "file": "2026-12-12-rome-presepe-esquilino-evo-urbs",
++        "kicker": "СУБОТА · 12 ГРУДНЯ",
++        "title": ["ЖИВИЙ", "ВЕРТЕП"],
++        "sub": "2000 вертепників · олива · EUR",
++        "date": "12 ГРУДНЯ 2026",
++        "accent": "#FFD166",
++        "icon": "frame",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py | tail -3 && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-12-12-rome-presepe-esquilino-evo-urbs.svg -o covers/2026-12-12-rome-presepe-esquilino-evo-urbs.png && ls -l covers/2026-12-12-rome-presepe-esquilino-evo-urbs.png
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-11-rome-via-veneto-lego-cortili-esselunga.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-11-rome-weekend-jungle-tevere-stelle.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-12-rome-presepe-esquilino-evo-urbs.svg
+-rw-r--r--@ 1 terkin  staff  180955 Dec 12 10:44 covers/2026-12-12-rome-presepe-esquilino-evo-urbs.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-12-rome-presepe-esquilino-evo-urbs.png 
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -494,10 +494,10 @@
+     },
+     {
+         "file": "2026-12-12-rome-presepe-esquilino-evo-urbs",
+         "kicker": "СУБОТА · 12 ГРУДНЯ",
+-        "title": ["ЖИВИЙ", "ВЕРТЕП"],
+-        "sub": "2000 вертепників · олива · EUR",
++        "title": ["2000", "ВЕРТЕПНИКІВ"],
++        "sub": "Олива · Piazza Navona · EUR",
+         "date": "12 ГРУДНЯ 2026",
+         "accent": "#FFD166",
+         "icon": "frame",
+     },
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py >/dev/null && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-12-12-rome-presepe-esquilino-evo-urbs.svg -o covers/2026-12-12-rome-presepe-esquilino-evo-urbs.png && echo ok
+ok
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-12-rome-presepe-esquilino-evo-urbs.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 55 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 48 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls docs/posts/2026-12-12* docs/it/posts/2026-12-12* 2>&1; grep -o '<title>[^<]*' docs/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html | head -2; grep -c 'hreflang' docs/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html
+docs/it/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html
+docs/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html
+<title>🎄 Рим, 12 грудня: живий вертеп на Есквіліні, безкоштовний ярмарок оливи й недільні перекриття в EUR — Рим для своїх
+4
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short | head -40
+M automation/candidates.json
+ D automation/logs/2026-11-26-1944-evening.log
+ M automation/logs/2026-12-11-1929-evening.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html
+ M docs/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-12-0900-morning.log
+?? content/channel/2026-12-12-rome-presepe-esquilino-evo-urbs-post.md
+?? content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+?? content/it/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+?? covers/2026-12-12-rome-presepe-esquilino-evo-urbs.png
+?? covers/2026-12-12-rome-presepe-esquilino-evo-urbs.svg
+?? docs/covers/2026-12-12-rome-presepe-esquilino-evo-urbs.png
+?? docs/it/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html
+?? docs/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+s=open('content/channel/2026-12-12-rome-presepe-esquilino-evo-urbs-post.md',encoding='utf-8').read().strip()
+print('len =',len(s))
+print('ok' if len(s)<=1024 else 'TOO LONG')
+"
+len = 1003
+ok
+> build · deepseek-v4.1-flash-free

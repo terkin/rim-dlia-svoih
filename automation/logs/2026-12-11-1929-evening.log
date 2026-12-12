@@ -1078,3 +1078,67 @@ M automation/candidates.json
 docs/it/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html
 docs/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "post: Рим 12–13 грудня — ботанічний маркет, парк на Тибрі, виставка, AMA" && git push -q origin main && git log --oneline -1
+20791f5 post: Рим 12–13 грудня — ботанічний маркет, парк на Тибрі, виставка, AMA
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-11-rome-weekend-jungle-tevere-stelle-post.md --cover covers/2026-12-11-rome-weekend-jungle-tevere-stelle.png 2>&1 | tail -8
+Пост: 1023 символів · 2026-12-11-rome-weekend-jungle-tevere-stelle-post.md · обкладинка 2026-12-11-rome-weekend-jungle-tevere-stelle.png
+  message_id=54
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 20); do code=$(curl -s -o /dev/null -w "%{http_code}" "https://ucrainiroma.it/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html"); code_it=$(curl -s -o /dev/null -w "%{http_code}" "https://ucrainiroma.it/it/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html"); echo "$i uk=$code it=$code_it"; [ "$code" = "200" ] && [ "$code_it" = "200" ] && break; sleep 15; done
+1 uk=404 it=404
+2 uk=404 it=404
+3 uk=200 it=200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -5
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 103
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+i=t.find('ДЖУНГЛІ')
+print('found' if i>0 else 'NOT FOUND')
+print(re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t[i-200:i+400]))) if i>0 else '')
+"
+NOT FOUND
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+txt=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t)))
+print(txt[-1400:])
+"
+нг, доставка. Графік — esselunga.it . 🚧 Сб 12.12: хода Repubblica → San Giovanni з 14:30, ~100 тис. осіб. Перекриття до 22:00, об'їзди автобусів, можливі закриття метро A. Центр — не для авто. 🌧 Сьогодні дощ до 15°, сб сухо, нд до 41% дощу. Деталі: https://ucrainiroma.it/posts/2026-12-11-rome-via-veneto-lego-cortili-esselunga.html 2 views 08:03 Рим для своїх | Українці в Римі 🌿 Рим на вихідні: джунглі, парк і безкоштовна виставка 🌿 Jingle & Jungle — сб 12.12, 11:00–20:00, The Hoxton (Largo Benedetto Marcello 220), вхід вільний. Рослини, дизайн, майстерні Roma Tropicale (за реєстрацією), dj-сети, томбола 17:00–18:00. 🌳 Natale sul Tevere — сб 9:00–13:00, новий парк Prati di Acqua Acetosa (via del Foro Italico 501), безкоштовно. З 9:30 — демо з легкої атлетики й веломаршрут. Roma Nord до Monte Antenne або автобус 69. 🏃 UniForoItalico Christmas Day — сб 14:00–18:00, piazza Lauro de Bosis 4, безкоштовно. Спорт, здоров'я, інклюзія, чек-ап «Conosci i tuoi numeri». Реєстрація на uniroma4.it . 🖼 Le Stelle di Natale — відкриття сб 17:00, Via Mecenate 8/d, вхід вільний. 40 робіт 15+ художників, до 6.01, щодня 10:00–19:00. ♻️ AMA il tuo quartiere — сб і нд, 8:00–12:30. Безкоштовно: меблі, техніка, RAEE, дерево, метал, одяг; гілки — лише в суботу. Адреси — на сайті Roma Capitale Деталі: https://ucrainiroma.it/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html 1 view 20:49 TWeb.init();
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s "https://ucrainiroma.it/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html" | grep -o -m2 "<title>.*</title>\|og:image[^>]*" ; curl -s -o /dev/null -w "cover=%{http_code}\n" "https://ucrainiroma.it/covers/2026-12-11-rome-weekend-jungle-tevere-stelle.png"; curl -s "https://ucrainiroma.it/sitemap.xml" | grep -c "jungle-tevere-stelle"
+<title>🌿 Рим на вихідні: ботанічний ярмарок, новий парк на Тибрі й безкоштовна виставка — Рим для своїх</title>
+og:image" content="https://ucrainiroma.it/covers/2026-12-11-rome-weekend-jungle-tevere-stelle.png"
+cover=200
+2
+> build · deepseek-v4.1-flash-free
+Опубліковано вечірній випуск на 12–13 грудня — без повторів із ранковим постом (Via Veneto, Lego, Cortili Aperti, хода, погода не дублюються).
+
+**Що в пості:**
+1. **Jingle & Jungle** — ботанічний різдвяний маркет, сб 12.12, 11:00–20:00, The Hoxton, вхід вільний
+2. **Natale sul Tevere** — прем'єра нового парку Prati di Acqua Acetosa, сб 9:00–13:00, безкоштовно
+3. **UniForoItalico Christmas Day** — спорт і безкоштовний чек-ап, сб 14:00–18:00
+4. **Le Stelle di Natale** — безкоштовна виставка, відкриття сб 17:00, до 6.01
+5. **AMA il tuo quartiere** — безкоштовний вивіз меблів/RAEE/текстилю, сб і нд 8:00–12:30
+6. Бонус у повній версії: концерт Coro di Santa Lucia в Auditorium, нд 17:00 (у канал не вліз через ліміт 1024)
+
+**Файли:**
+- `content/extra/2026-12-11-rome-weekend-jungle-tevere-stelle.md`
+- `content/it/2026-12-11-rome-weekend-jungle-tevere-stelle.md`
+- `content/channel/2026-12-11-rome-weekend-jungle-tevere-stelle-post.md` — 1023 символи
+- Обкладинка `covers/2026-12-11-rome-weekend-jungle-tevere-stelle.png` (1080×810)
+
+**Публікація:**
+- Telegram: message_id=54, з'явився в `t.me/s/rim_dlia_svoih` о 20:49
+- Сайт: https://ucrainiroma.it/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html (200)
+- Італійська: https://ucrainiroma.it/it/posts/2026-12-11-rome-weekend-jungle-tevere-stelle.html (200)
+- IndexNow: HTTP 200, 103 URL
+- Коміт `20791f5` запушено в `origin main`
+exit=1
