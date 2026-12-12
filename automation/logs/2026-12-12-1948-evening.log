@@ -1,0 +1,466 @@
+=== 2026-12-12 19:48:33 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the repository process.
+[0m→ [0mRead README.md 
+[0m$ [0mls /Users/terkin/rim-dlia-svoikh
+README.md
+ai-promotion.md
+analysis
+automation
+brand
+catalog-submission.md
+content
+covers
+docs
+preview.html
+promotion-catalogs.md
+promotion.md
+publish.py
+reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls content/extra/ | tail -15 && echo "--- today:" && date +%Y-%m-%d
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-06-rome-giftland-ficus-lego.md
+2026-12-07-rome-ludus-magnus-papa-derby.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+2026-12-10-rome-mic-card-cie-derby-imu.md
+2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+2026-12-11-rome-weekend-jungle-tevere-stelle.md
+2026-12-12-rome-presepe-esquilino-evo-urbs.md
+--- today:
+2026-12-12
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -30
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 37 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+items=d if isinstance(d,list) else d.get('items',d.get('candidates',[]))
+print(len(items))
+for i in items[:37]:
+    print('-',i.get('title','')[:110],'|',i.get('source',''),'|',i.get('date',i.get('published','')))
+"
+37
+- Roma, Forza Italia presenta l'assessore ombra alle politiche sociali: Francesca Scopelliti | Il Messaggero Roma | ven, 11 dic 2026 22:12:31 +0100
+- Roma, all?Hassler si gioca a backgammon per beneficenza: nasce la Society dedicata all?antico gioco | Il Messaggero Roma | ven, 11 dic 2026 21:44:41 +0100
+- Massimo Bochicchio, la casa a Cortina (da oltre 2,6 milioni) sequestrata agli eredi: fu acquistata con i prove | Il Messaggero Roma | ven, 11 dic 2026 10:14:43 +0100
+- Accademia Vivarium Novum, le testimonianze: «Ragazzi obbligati a fare la lotta e riti purificatori per le donn | Il Messaggero Roma | ven, 11 dic 2026 00:28:36 +0100
+- Roma, 44 bombe esplose da inizio anno. Gualtieri: «Pronti a istituire Osservatorio legalità» | Il Messaggero Roma | sab, 12 dic 2026 16:21:37 +0100
+- Roma, scontri con la polizia al corteo contro il carovita: due fermi, 22 identificati e 8 ... | AGI | 2026-12-12T18:37:34+00:00
+- Roma, Ferrai (Lega Giovani): “Aggrediti tra cori e insulti mentre raccoglievamo firme contro moschee abusive” | Il Tempo | 2026-12-12T18:30:41+00:00
+- Dodicenne bullizzata e picchiata da due compagne dopo la scuola finisce in ospedale | Il Fatto Quotidiano | 2026-12-12T18:29:08+00:00
+- «Sbarchi e rimpatri Italia guida in Europa» | Il Tempo | 2026-12-12T18:27:32+00:00
+- Apre Dunk a Talenti: a Roma lo smashburger incontra la carne Marango | Corriere Roma | 2026-12-12T18:16:20+00:00
+- “Importante essere in piazza contro il revisionismo, anche di Tajani”, il sindaco Sala al corteo per l’anniver | Il Fatto Quotidiano | 2026-12-12T18:12:53+00:00
+- Conte ad Atreju: “Corro per vincere le Primarie, mai pensato di andare da soli. Programma pronto al 95%” | Il Fatto Quotidiano | 2026-12-12T18:00:03+00:00
+- Roma, i funerali di Ice One: l'ultimo saluto con la storica canzone "Quelli che benpensano" | Corriere Roma | 2026-12-12T17:21:53+00:00
+- Corteo di studenti e Usb a Roma contro carovita e guerra: scontri con le forze dell’ordine. Due fermati, 8 pol | Il Fatto Quotidiano | 2026-12-12T16:41:37+00:00
+- “Ho provato a fare una seduta spiritica a casa di Paul McCartney, ma non si è presentato nessuno. Aveva la cuc | Il Fatto Quotidiano | 2026-12-12T16:39:23+00:00
+- Roma, l'ultimo saluto a Ice One, dj e produttore: «Un visionario che metteva l'arte a disposizione della colle | Corriere Roma | 2026-12-12T16:33:36+00:00
+- Scontri al corteo Usb a Roma: lancio di petardi in via Labicana, la polizia risponde con idranti e cariche | Corriere Roma | 2026-12-12T16:31:40+00:00
+- Dal controllo del traffico aereo alle reti finanziarie, la minaccia dei detriti nelle orbite terrestri | Il Sole 24 Ore | 2026-12-12T16:14:00+00:00
+- Roma, al corteo va in scena la solita violenza rossa contro polizia e governo | Il Tempo | 2026-12-12T16:10:51+00:00
+- Cacciamani, "Il cinema regge grazie al sistema Paese e al sostegno del Governo" | ANSA Lazio | 2026-12-12T16:04:08+00:00
+- Natale a Roma 2026: i festeggiamenti (fino a Capodanno) a Palazzo Talìa | Corriere Roma | 2026-12-12T15:55:57+00:00
+- "È una colpa chiamarsi Mussolini?", Gattuso difende Floriani prima del derby Lazio-Roma | Adnkronos | 2026-12-12T15:53:00+00:00
+- Tensione al corteo Usb a Roma, bombe carta e bottiglie contro la polizia | Adnkronos | 2026-12-12T15:30:00+00:00
+- Corteo a Roma: tensione tra manifestanti e agenti. Prima gli idranti, poi torna la calma | Il Sole 24 Ore | 2026-12-12T15:18:00+00:00
+- Momenti di tensione tra agenti e manifestanti a Roma | ANSA Lazio | 2026-12-12T15:01:26+00:00
+- Clooney, "la difesa dei diritti umani richiede pazienza coraggio e intelligenza" | ANSA Lazio | 2026-12-12T14:53:39+00:00
+- Amref: "Per gli italiani l’Africa è curata dalle Ong, solo il 12% pensa ai medici locali" | Il Tempo | 2026-12-12T14:00:12+00:00
+- Fisco, dall’Imu alla Tari ecco le richieste di aiuto ai garanti dei contribuenti | Il Sole 24 Ore | 2026-12-12T13:36:49+00:00
+- Piombino, fumetto sui migranti a scuola e scoppia il caso: ispezione ministeriale e bufera | Il Tempo | 2026-12-12T13:24:35+00:00
+- Letteratura, Premio Teramo: Wanda Marasco e Francesca Scotti vincono la 47esima edizione | AGI | 2026-12-12T12:45:07+00:00
+- George e Amal Clooney premiati in Campidoglio: "Difendiamo i diritti universali" [VIDEO] | AGI | 2026-12-12T12:23:13+00:00
+- Condono, polizza obbligatoria per gli immobili in zona sismica | Il Sole 24 Ore | 2026-12-12T11:34:00+00:00
+- Dall'India a Roma, il conto delle buche arriva al governo: nasce Dear Gormint | AGI | 2026-12-12T11:30:08+00:00
+- È accusato di duplice tentato omicidio il 15enne che ieri ha accoltellato un compagno di classe | AGI | 2026-12-12T10:46:15+00:00
+- Altari e delfini, a Bolsena riemerge un gigantesco santuario etrusco e romano | ANSA Lazio | 2026-12-12T10:40:33+00:00
+- Ucciso a colpi di forbici a Roma, estradato dalla Svizzera presunto autore | ANSA Lazio | 2026-12-12T08:55:45+00:00
+- Orsini: «Costi energia in Ue fuori scala, sospendere Ets» | Il Sole 24 Ore | 2026-12-12T08:26:40+00:00
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\"Roma eventi domani\", \"Roma weekend 13 dicembre\", \"Roma sciopero trasporti\", \"Roma domenica 13 dicembre 2026\", \"Roma mostre gratis dicembre\"];\nconst out = {};\nfor (const q of qs) {\n  try {\n    const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`);\n    const t = await r.text();\n    out[q] = t;\n  } catch(e) { out[q] = \"ERR \" + e; }\n}\nfor (const [q,t] of Object.entries(out)) {\n  console.log(\"=== \" + q + \" len=\" + t.length);\n  const items = [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,12);\n  for (const m of items) {\n    const title = (m[1].match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1]||\"\";\n    const date = (m[1].match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1]||\"\";\n    const src = (m[1].match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[])[1]||\"\";\n    console.log(\"- \" + title.replace(/<!\\[CDATA\\[|\\]\\]>/g,\"\").trim() + \" | \" + src + \" | \" + date);\n  }\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function rss(q){\n  const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`);\n  const t = await r.text();\n  return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].map(m=>({\n    title:(m[1].match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1]||\"\",\n    link:(m[1].match(/<link>([\\s\\S]*?)<\\/link>/)||[])[1]||\"\",\n    date:(m[1].match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1]||\"\",\n    src:(m[1].match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[])[1]||\"\"\n  }));\n}\nconst sets = await Promise.all([\"Cortili Aperti Lazio 13 dicembre\",\"Concerto di Natale San Giovanni 13 dicembre\",\"Ama il tuo quartiere 13 dicembre Roma\",\"Roma Pop 10 cose domenica 13 dicembre\",\"sciopero 14 dicembre 16 dicembre treni aerei\",\"Weekend a Roma 22 eventi 12 13 dicembre\"].map(rss));\nfor (const s of sets){ console.log(\"=== \"+ (s[0]?.title||\"\"));\n  for (const i of s.slice(0,5)) console.log(i.title.slice(0,120)+\" | \"+i.src+\" | \"+i.date+\"\\n   \"+i.link);\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://news.google.com/rss/articles/CBMihAFBVV95cUxQWnhpRl9zUHAwLThRaVNMZzA4NUdZRmVEMmtxbDRpRmNjSk1KRlRWbmFobGdhU3pzbWpXRGNFTHNNT0VSTUp4MGhRVHlKaXE4UExFZm5MeFd1UmJhMnJ6WDBTcUhuZDZ2eU0yYTJaMTN1cHBlU1dXTnpzYVJ3di1nRldzbkg?oc=5 
+[0m% [0mWebFetch https://news.google.com/rss/articles/CBMidEFVX3lxTE5pcG1ZbURGMk0yakdhdnY2cFdnMHdvNnlxZ0Q4WExtSkVkYkM5LVpiTUVJM3FtNUtPM2pGbDZxVlVyME1Vak9SekR6YTV3ZzdxNWMtYVRPR09xWjd6TGJZLXNZeDJVOEtUZ0FTT0piVThpTTdW?oc=5 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){\n  const r = await fetch(u, {redirect:\"follow\", headers:{\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36\"}});\n  const t = await r.text();\n  return {status:r.status, url:r.url, len:t.length, text:t};\n}\nconst urls = [\n [\"cortili\",\"https://news.google.com/rss/articles/CBMihAFBVV95cUxQWnhpRl9zUHAwLThRaVNMZzA4NUdZRmVEMmtxbDRpRmNjSk1KRlRWbmFobGdhU3pzbWpXRGNFTHNNT0VSTUp4MGhRVHlKaXE4UExFZm5MeFd1UmJhMnJ6WDBTcUhuZDZ2eU0yYTJaMTN1cHBlU1dXTnpzYVJ3di1nRldzbkg?oc=5\"],\n [\"concerto\",\"https://news.google.com/rss/articles/CBMidEFVX3lxTE5pcG1ZbURGMk0yakdhdnY2cFdnMHdvNnlxZ0Q4WExtSkVkYkM5LVpiTUVJM3FtNUtPM2pGbDZxVlVyME1Vak9SekR6YTV3ZzdxNWMtYVRPR09xWjd6TGJZLXNZeDJVOEtUZ0FTT0piVThpTTdW?oc=5\"],\n [\"ama\",\"https://news.google.com/rss/articles/CBMijAFBVV95cUxNVTFrdlltVGR3dVdTWXF3QlpXTXRieFJVdjFDQ0lGdWpiN3JkRUlfLW1Jek12TlNIV3FlT1QwRklid3lwZzJ6RmJEQ05xOTAxYXA3WUNvMHdpNkdaU0E3bkFSalBaUlpCWGt4TFZ6Q0QtZV9uTUhQSmNzRGZoRWFfWXhxdWJhUVBGOEowcw?oc=5\"]\n];\nfor (const [k,u] of urls){\n  try { const r = await get(u); console.log(\"==\",k,r.status,r.url,r.len); console.log(r.text.slice(0,600)); }\n  catch(e){ console.log(\"==\",k,\"ERR\",e.message); }\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){\n  try{\n    const r = await fetch(u, {redirect:\"follow\", headers:{\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/122 Safari/537.36\"}});\n    return {status:r.status, url:r.url, text:await r.text()};\n  }catch(e){ return {status:0,url:u,text:\"ERR \"+e.message}; }\n}\nconst cands = [\n \"https://www.romatoday.it/eventi/cortili-aperti-lazio-13-dicembre-2026.html\",\n \"https://www.romapop.it/\",\n \"https://www.diocesidiroma.it/\",\n \"https://www.romatoday.it/\"\n];\nconst rs = await Promise.all(cands.map(get));\nrs.forEach((r,i)=>console.log(\"==\",cands[i],r.status,r.url,r.text.length,\"\\n\",r.text.slice(0,300).replace(/\\s+/g,\" \")));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r = await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nconst [rt, rp, dd] = await Promise.all([\n  get(\"https://www.romatoday.it/\"),\n  get(\"https://www.romapop.it/\"),\n  get(\"https://www.diocesidiroma.it/\")\n]);\nfunction links(html, re){\n  const out=new Set();\n  for(const m of html.matchAll(/href=\"([^\"]+)\"/g)){ if(re.test(m[1])) out.add(m[1]); }\n  return [...out];\n}\nconsole.log(\"RT cortili:\", links(rt,/cortili/i).join(\"\\n\"));\nconsole.log(\"RT weekend:\", links(rt,/weekend|eventi/i).slice(0,15).join(\"\\n\"));\nconsole.log(\"RP:\", links(rp,/13-dicembre|domenica|santa-lucia|cortili/i).slice(0,20).join(\"\\n\"));\nconsole.log(\"DD natale:\", links(dd,/concerto|natale/i).slice(0,15).join(\"\\n\"));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r = await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){\n  return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \")\n   .replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"')\n   .replace(/\\s+/g,\" \").trim();\n}\nconst urls=[\n \"https://www.romapop.it/10-cose-da-fare-a-roma-e-dintorni-domenica-13-dicembre-2026-anche-gratis/\",\n \"https://www.diocesidiroma.it/news/concerto-natale-cattedrale-2026/\",\n \"https://www.romapop.it/eventi-roma/coro-di-santa-lucia-2026/\",\n \"https://www.romatoday.it/eventi/weekend/12-13-dicembre-2026-roma-cosa-fare.html\"\n];\nconst rs = await Promise.all(urls.map(get));\nrs.forEach((h,i)=>{ const t=text(h); console.log(\"\\n=== \"+urls[i]+\" len=\"+t.length); console.log(t.slice(0,4500)); });\n"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "Santa Lucia\|Cortili Aperti\|Laterano\|Ama il tuo quartiere\|ingombranti" content/extra content/channel 2>/dev/null | head -20; echo "---"; grep -l "sciopero" content/extra/*.md | tail -5
+content/extra/2026-11-21-rome-weekend-parade-fl1.md
+content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md
+content/extra/2026-12-12-rome-presepe-esquilino-evo-urbs.md
+content/extra/2026-12-11-rome-weekend-jungle-tevere-stelle.md
+content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+content/channel/2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md
+content/channel/2026-12-07-rome-ludus-magnus-papa-derby-post.md
+content/channel/2026-12-11-rome-weekend-jungle-tevere-stelle-post.md
+---
+[0m⚙ [0mexecute {"code":"async function get(u){ try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text();}catch(e){return \"ERR \"+e.message;} }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/\\s+/g,\" \").trim();}\nconst urls=[\n \"https://www.romatoday.it/eventi/cortili-aperti-2026-roma-lazio.html\",\n \"https://www.romatoday.it/attualita/ama-il-tuo-quartiere-12-13-dicembre-2026.html\",\n \"https://www.comune.roma.it/web/it/notizia.page?contentId=NWS1909186\"\n];\nfor(const u of urls){ const t=text(await get(u)); console.log(\"\\n==\",u,t.length); console.log(t.slice(0,1200)); }\n"} 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-11-rome-weekend-jungle-tevere-stelle.md 
+[0m→ [0mRead content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for k in "100 Presepi" "Giftlandino" "Japan Days" "Laterano" "sciopero" "Palazzo Talìa" "Dunk"; do echo "-- $k"; grep -ril "$k" content/extra content/channel 2>/dev/null | tail -4; done
+-- 100 Presepi
+content/extra/2026-12-05-rome-ponte-immacolata-sette-sale.md
+content/extra/2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+content/channel/2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+content/channel/2026-12-05-rome-ponte-immacolata-sette-sale-post.md
+-- Giftlandino
+content/extra/2026-12-06-rome-giftland-ficus-lego.md
+content/channel/2026-12-06-rome-giftland-ficus-lego-post.md
+-- Japan Days
+content/extra/2026-12-09-rome-weekend-japan-unique-avantgarde.md
+content/extra/2026-11-13-weekend-14-15.md
+content/channel/2026-11-13-weekend-14-15-post.md
+content/channel/2026-12-09-rome-weekend-japan-unique-avantgarde-post.md
+-- Laterano
+content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md
+-- sciopero
+-- Palazzo Talìa
+-- Dunk
+[0m⚙ [0mexecute {"code":"async function get(u){ try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return {u:r.url,t:await r.text()};}catch(e){return {u, t:\"ERR \"+e.message};} }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/\\s+/g,\" \").trim();}\nconst a = await get(\"https://www.diocesidiroma.it/news/concerto-natale-cattedrale-2026/\");\nconst ta = text(a.t); const i = ta.indexOf(\"42ª edizione\");\nconsole.log(\"DIOCESI:\\n\"+ta.slice(i-500, i+2600));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return {u:r.url,st:r.status,t:await r.text()};}catch(e){return {u,st:0,t:\"ERR \"+e.message};} }\nconst r = await get(\"https://www.ilmessaggero.it/\");\nconsole.log(r.st, r.u, r.t.length);\nconst links=[...new Set([...r.t.matchAll(/href=\"([^\"]*scioper[^\"]*)\"/g)].map(m=>m[1]))];\nconsole.log(links.slice(0,10).join(\"\\n\"));\n"} 
+[0m⚙ [0mexecute {"code":"async function get(u){ try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return {u:r.url,st:r.status,t:await r.text()};}catch(e){return {u,st:0,t:\"ERR \"+e.message};} }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/\\s+/g,\" \").trim();}\n// roma mobilità site\nconst r = await get(\"https://romamobilita.it/it/media/comunicati-stampa\");\nconsole.log(r.st, r.u, r.t.length);\nconst t = text(r.t);\nconsole.log(t.slice(0,2500));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return {u:r.url,st:r.status,t:await r.text()};}catch(e){return {u,st:0,t:\"ERR \"+e.message};} }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/\\s+/g,\" \").trim();}\nconst r = await get(\"https://www.ilmessaggero.it/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-9946582.html\");\nconst t=text(r.t); const i=t.indexOf(\"sciopero\");\nconsole.log(r.st, t.length);\nconsole.log(t.slice(Math.max(0,i-200), i+3000));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/\\s+/g,\" \").trim();}\nconst t=text(await get(\"https://www.ilmessaggero.it/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-9946582.html\"));\nconst i=t.indexOf(\"Lunedì 14 dicembre 2026 si fermerà\");\nconsole.log(t.slice(i, i+2600));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&igrave;/g,\"i\").replace(/\\s+/g,\" \").trim();}\nconst t=text(await get(\"https://www.ilmessaggero.it/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-9946582.html\"));\nconst i=t.indexOf(\"14 dicembre 2026 si fermer\");\nconsole.log(\"idx\",i);\nconsole.log(t.slice(i-300, i+3000));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for k in "Art is Light" "Bambinelli" "Irama" "Luna P" "погода"; do echo "-- $k"; grep -ril "$k" content/extra content/channel 2>/dev/null | tail -3; done
+-- Art is Light
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+content/channel/2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+content/channel/2026-12-05-rome-ponte-immacolata-sette-sale-post.md
+-- Bambinelli
+-- Irama
+content/extra/2026-12-07-rome-ludus-magnus-papa-derby.md
+content/channel/2026-12-07-rome-ludus-magnus-papa-derby-post.md
+-- Luna P
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+content/channel/2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+-- погода
+content/extra/2026-11-27-rome-weekend-harry-potter-eur-carme.md
+content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+content/extra/2026-11-27-rome-bus-lanes-free-weekend-terzini.md
+[0m⚙ [0mexecute {"code":"async function get(u){ try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return {st:r.status,u:r.url,t:await r.text()};}catch(e){return{st:0,u,t:\"ERR \"+e.message};} }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/\\s+/g,\" \").trim();}\nconst u=\"https://www.diocesidiroma.it/news/benedizione-dei-bambinelli-2026/\";\nconst r=await get(u);\nconsole.log(r.st,r.u,r.t.length);\nconst t=text(r.t); const i=t.indexOf(\"Bambinelli\");\nconsole.log(t.slice(Math.max(0,i-100), i+1600));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/\\s+/g,\" \").trim();}\nconst h = await get(\"https://www.diocesidiroma.it/\");\nconst ls=[...new Set([...h.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]).filter(x=>/bambinell/i.test(x)))];\nconsole.log(ls.join(\"\\n\"));\nfor(const l of ls){ const t=text(await get(l)); const i=t.indexOf(\"Bambinelli\"); console.log(\"\\n==\",l); console.log(t.slice(Math.max(0,i-200), i+1400)); }\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/&#8211;/g,\"-\").replace(/\\s+/g,\" \").trim();}\nconst t=text(await get(\"https://www.diocesidiroma.it/news/benedizione-bambinelli-13-dicembre-piazza-san-pietro/\"));\nconst i=t.indexOf(\"In evidenza\");\nconsole.log(t.slice(i, i+2200));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/\\s+/g,\" \").trim();}\nconst h=await get(\"https://www.ilmessaggero.it/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-9946582.html\");\nconst ls=[...new Set([...h.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]).filter(x=>/sciopero.*(aerei|treni)|sciopero_aerei|sciopero_treni/i.test(x)))];\nconsole.log(ls.slice(0,12).join(\"\\n\"));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(\"https://www.ilmessaggero.it\"+u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/&rsquo;/g,\"'\").replace(/\\s+/g,\" \").trim();}\nconst pages=[\"/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-sciopero_aerei_14_dicembre-2-9946582.html\",\n\"/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-sciopero_aerei_quali_voli_sono_garantiti-3-9946582.html\",\n\"/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-sciopero_treni_16_dicembre-4-9946582.html\"];\nfor(const p of pages){ const t=text(await get(p)); const i=t.indexOf(\"Minuto di Lettura\"); console.log(\"\\n=== \"+p); console.log(t.slice(i+20, i+1600)); }\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(\"https://www.ilmessaggero.it\"+u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/&rsquo;/g,\"'\").replace(/\\s+/g,\" \").trim();}\nconst pages=[\"/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-sciopero_aerei_14_dicembre-2-9946582.html\",\n\"/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-sciopero_aerei_quali_voli_sono_garantiti-3-9946582.html\",\n\"/economia/schede/sciopero_aerei_treni_quando_dove_chi_si_ferma-sciopero_treni_16_dicembre-4-9946582.html\"];\nfor(const p of pages){ const t=text(await get(p)); \n  console.log(\"\\n=== \"+p+\" len=\"+t.length);\n  for(const kw of [\"Fiumicino\",\"garantiti\",\"Italo\",\"24 ore\",\"00:00\"]){\n    let i=t.indexOf(kw); if(i>0) console.log(\"[\"+kw+\"] \"+t.slice(Math.max(0,i-300), i+700)+\"\\n\");\n  }\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunrise,sunset&timezone=Europe%2FRome&forecast_days=4\");\nconst j = await r.json();\nconsole.log(JSON.stringify(j.daily, null, 1));\n"} 
+[0m⚙ [0mexecute {"code":"async function rss(q){\n  const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`);\n  const t = await r.text();\n  return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].map(m=>({\n    title:(m[1].match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1]||\"\",\n    date:(m[1].match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1]||\"\",\n    src:(m[1].match(/<source[^>]*>([\\s\\S]*?)<\\/source>/)||[])[1]||\"\"\n  }));\n}\nfor (const q of [\"metro A chiusa dicembre 2026 Roma lavori\",\"Atac domenica 13 dicembre metro bus\",\"Roma domenica 13 dicembre eventi gratis musei\"]) {\n  const r = await rss(q);\n  console.log(\"=== \"+q);\n  for (const i of r.slice(0,6)) console.log(\"- \"+i.title.slice(0,120)+\" | \"+i.src+\" | \"+i.date);\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return {st:r.status,u:r.url,t:await r.text()};}catch(e){return{st:0,u,t:\"ERR\"};} }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/\\s+/g,\" \").trim();}\nfor (const u of [\"https://www.romatoday.it/eventi/domani/\",\"https://www.romatoday.it/eventi/gratis/\"]) {\n  const r=await get(u); console.log(\"==\",u,r.st,r.u,r.t.length);\n  const t=text(r.t); const i=t.indexOf(\"Domani\");\n  console.log(t.slice(i, i+2500));\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/&ldquo;|&rdquo;/g,'\"').replace(/&rsquo;/g,\"'\").replace(/\\s+/g,\" \").trim();}\nconst t=text(await get(\"https://www.romatoday.it/eventi/cultura/riapre-teatro-flaiano-roma.html\"));\nconst i=t.indexOf(\"Flaiano\");\nconsole.log(t.slice(i-200, i+2200));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/generate.py 
+[0m→ [0mRead content/channel/2026-12-12-rome-presepe-esquilino-evo-urbs-post.md 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,80p' automation/site.py && echo "..." && grep -n "extra\|channel\|content/" automation/site.py | head -40
+#!/usr/bin/env python3
+"""
+Генератор статичного SEO-сайту для каналу «Рим для своїх».
+
+Створює в docs/:
+  index.html          — головна сторінка
+  posts/<slug>.html   — окрема сторінка кожного поста
+  covers/*.png        — копії обкладинок
+  sitemap.xml
+  robots.txt
+  rss.xml
+  404.html
+  <indexnow-key>.txt  — файл підтвердження IndexNow
+
+Запуск:
+  python3 automation/site.py
+  SITE_URL=https://example.com python3 automation/site.py
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+COVERS = ROOT / "covers"
+CONTENT = ROOT / "content/01-first-week.md"
+EXTRA = ROOT / "content/extra"
+KEY_FILE = ROOT / "automation/indexnow.key"
+
+SITE_URL = os.environ.get("SITE_URL", "https://ucrainiroma.it").rstrip("/")
+CHANNEL_URL = "https://t.me/rim_dlia_svoih"
+CHANNEL_HANDLE = "@rim_dlia_svoih"
+CHANNEL_TITLE = "Рим для своїх | Українці в Римі"
+CHANNEL_DESC = (
+    "Щотижневий дайджест для українців у Римі: події, транспорт, житло, "
+    "робота, здоров'я, безпека. Без паніки, з джерелами. 🇺🇦🇮🇹"
+)
+CHANNEL_DESC_IT = (
+    "Digest settimanale per gli ucraini a Roma: eventi, trasporti, casa, "
+    "lavoro, salute, sicurezza. Senza allarmismi, con le fonti. 🇺🇦🇮🇹"
+)
+
+# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+IT_CONTENT = ROOT / "content/it"
+
+LANGS = ("uk", "it")
+
+BRAND = {"uk": "Рим для своїх", "it": "Rim per i nostri"}
+SITE_NAME = {"uk": CHANNEL_TITLE, "it": "Rim per i nostri | Ucraini a Roma"}
+LOCALE = {"uk": "uk_UA", "it": "it_IT"}
+FOOTER = {
+    "uk": "© 2026 «Рим для своїх». Незалежний дайджест для українців у Римі.",
+    "it": "© 2026 «Rim per i nostri». Digest indipendente per gli ucraini a Roma.",
+}
+
+TOPICS = {
+    "uk": [
+        ("🗓", "Події та виставки", "Куди піти цього тижня: безкоштовні події, виставки, що закриваються, ярмарки."),
+        ("🚇", "Транспорт", "Страйки, ремонти, закриття станцій, зміни маршрутів Roma-Lido, метро й автобусів."),
+        ("🏠", "Житло й робота", "Оренда без посередників, вакансії, курси італійської, легальне працевлаштування."),
+        ("🏥", "Здоров'я", "Лікарі, аналізи, SSN, невідкладна допомога, де шукати україномовного лікаря."),
+        ("⚠️", "Безпека", "Шахрайство, фішинг, райони, що робити в складній ситуації."),
+        ("🇺🇦", "Україна і світ", "Коротко про головне — без паніки й без клікбейту."),
+    ],
+    "it": [
+        ("🗓", "Eventi e mostre", "Dove andare questa settimana: eventi gratuiti, mostre in chiusura, mercatini."),
+        ("🚇", "Trasporti", "Scioperi, cantieri, stazioni chiuse, cambi di percorso su Roma-Lido, metro e bus."),
+        ("🏠", "Casa e lavoro", "Affitti senza intermediari, offerte di lavoro, corsi di italiano, lavoro regolare."),
+        ("🏥", "Salute", "Medici, analisi, SSN, pronto soccorso e dove trovare un medico che parli ucraino."),
+        ("⚠️", "Sicurezza", "Truffe, phishing, zone da conoscere e cosa fare in una situazione difficile."),
+        ("🇺🇦", "Ucraina e mondo", "L'essenziale in breve: senza allarmismi e senza clickbait."),
+    ],
+}
+...
+33:CONTENT = ROOT / "content/01-first-week.md"
+34:EXTRA = ROOT / "content/extra"
+50:# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+51:IT_CONTENT = ROOT / "content/it"
+185:def extra_stems() -> set[str]:
+190:    planned = extra_stems()
+237:    Підтримує **жирний** усередині рядка (markdown-файли з content/extra).
+257:    """Переклади постів: content/it/<slug>.md → текст."""
+278:    posts.extend(extra_posts(translations))
+306:def extra_posts(translations: dict[str, str] | None = None) -> list[dict]:
+307:    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+313:            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+405:    extra_head: str = "",
+446:{extra_head}
+648:    extra = (
+660:        extra,
+784:  <channel>
+791:  </channel>
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/&ldquo;|&rdquo;/g,'\"').replace(/&rsquo;/g,\"'\").replace(/\\s+/g,\" \").trim();}\nconst h=await get(\"https://www.romatoday.it/eventi/\");\nconst ls=[...new Set([...h.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]).filter(x=>/volley|natale-sotto-rete/i.test(x)))];\nconsole.log(ls.join(\"\\n\"));\nfor(const l of ls.slice(0,2)){ const t=text(await get(\"https://www.romatoday.it\"+l)); const i=t.indexOf(\"Minuto\"); console.log(\"\\n==\",l,\"\\n\",t.slice(i, i+1200)); }\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/&ldquo;|&rdquo;/g,'\"').replace(/&rsquo;/g,\"'\").replace(/\\s+/g,\" \").trim();}\nconst t=text(await get(\"https://www.romatoday.it/eventi/natale-sotto-rete-volley-s3-premio-milita.html\"));\nconst i=t.indexOf(\"Natale sotto rete\");\nconsole.log(t.length); console.log(t.slice(i, i+1800));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"async function get(u){ const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0 Chrome/122\"}}); return await r.text(); }\nfunction text(html){return html.replace(/<script[\\s\\S]*?<\\/script>/gi,\" \").replace(/<style[\\s\\S]*?<\\/style>/gi,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&amp;/g,\"&\").replace(/&#8217;/g,\"'\").replace(/&quot;/g,'\"').replace(/&agrave;/g,\"a\").replace(/&egrave;/g,\"e\").replace(/&igrave;/g,\"i\").replace(/&ograve;/g,\"o\").replace(/&ugrave;/g,\"u\").replace(/&laquo;|&raquo;/g,'\"').replace(/&ldquo;|&rdquo;/g,'\"').replace(/&rsquo;/g,\"'\").replace(/\\s+/g,\" \").trim();}\nconst h=await get(\"https://www.romatoday.it/eventi/\");\nconst ls=[...new Set([...h.matchAll(/href=\"([^\"]+)\"/g)].map(m=>m[1]).filter(x=>/herbie|il-volo/i.test(x)))];\nconsole.log(ls.join(\"\\n\"));\nfor(const l of ls){ const t=text(await get(\"https://www.romatoday.it\"+l)); const i=t.indexOf(\"Dove\"); console.log(\"\\n==\",l,\"\\n\",t.slice(i-500, i+900)); }\n"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls content/it | tail -8 && echo "---" && head -12 content/it/2026-12-12-rome-presepe-esquilino-evo-urbs.md && echo "---" && sed -n '250,330p' automation/site.py
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+2026-12-10-rome-mic-card-cie-derby-imu.md
+2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+2026-12-11-rome-weekend-jungle-tevere-stelle.md
+2026-12-12-rome-presepe-esquilino-evo-urbs.md
+---
+🎄 **Roma, 12 dicembre: il presepe vivente all'Esquilino, la fiera gratuita dell'olio e le chiusure di domenica all'EUR**
+
+Sabato a Roma è mite e asciutto, fino a 14 °C, ma la città è chiusa da più lati: dal primo pomeriggio il centro è attraversato da un corteo, all'Esquilino si radunano duemila figuranti e domenica all'EUR si corrono 10 chilometri. Ecco cinque cose da sapere prima di uscire di casa, più una notizia pratica per chi parte da Fiumicino.
+
+**🎭 Presepe Vivente dell'Esquilino: 2000 figuranti, oggi 11–20, gratis**
+La quinta edizione del presepe vivente si svolge in piazza di Santa Maria Maggiore e nelle strade intorno alla basilica. Alle 11 il cardinale Rolandas Makrickas celebra la messa, poi gli organizzatori contano i partecipanti: è un tentativo di record Guinness per un presepe vivente. Dalle 12 i gruppi in costume tradizionale sfilano da largo di Sant'Alfonso verso la basilica, alle 14 iniziano le bande musicali e i gruppi folkloristici, alle 15 arriva il saluto di Papa Leone XIV e poi, all'aperto, va in scena la rappresentazione natalizia fino a sera.
+
+In pratica: ingresso libero, senza biglietto; la registrazione serve solo a chi vuole partecipare come figurante. Il modo più comodo è la metro A fino a Vittorio Emanuele oppure fino a Termini (A e B), poi 5–10 minuti a piedi. Attenzione: nel pomeriggio via Merulana e le strade intorno alla basilica vengono chiuse, perché passano sia il presepe sia il corteo cittadino. Se volete guardare e fotografare con calma, arrivate entro le 13. Per le famiglie con bambini è l'evento gratuito migliore del sabato.
+
+**🫒 EVOOTRENDS: degustazione gratuita di olio al Circo Massimo, fino a domenica**
+La settima edizione della fiera dell'olio extravergine si tiene al Mercato di Campagna Amica, in via di San Teodoro 74, a pochi passi dal Circo Massimo. Ci sono 32 piccole e medie imprese del Lazio: si può assaggiare l'olio, parlare con i produttori, capire cosa distingue l'Olio di Roma IGP e comprare una bottiglia per la tavola delle feste. Ingresso libero, si parte alle 9.30; sabato c'è la premiazione ETERNO per il miglior olio Roma IGP e un incontro sulla longevità con il ricercatore Giovanni Scapagnini, domenica è l'ultimo giorno.
+
+---
+        else:
+            out.append(safe)
+        first_done = True
+    return "\n".join(out)
+
+
+def italian_texts() -> dict[str, str]:
+    """Переклади постів: content/it/<slug>.md → текст."""
+    if not IT_CONTENT.exists():
+        return {}
+    return {
+        path.stem: path.read_text(encoding="utf-8").strip()
+        for path in sorted(IT_CONTENT.glob("*.md"))
+        if path.read_text(encoding="utf-8").strip()
+    }
+
+
+def load_posts() -> list[dict]:
+    texts = code_blocks(CONTENT)
+    covers = cover_files()
+    if len(texts) != len(covers):
+        raise SystemExit(
+            f"Постів {len(texts)}, обкладинок {len(covers)} — кількість має збігатися."
+        )
+    translations = italian_texts()
+    posts = []
+    for text, cover in zip(texts, covers):
+        posts.append(make_post(text, cover, translations.get(cover.stem)))
+    posts.extend(extra_posts(translations))
+    posts.sort(key=lambda post: (post["date"], post["slug"]))
+    unknown = set(translations) - {post["slug"] for post in posts}
+    if unknown:
+        raise SystemExit(
+            "Переклад без відповідного поста: " + ", ".join(sorted(unknown))
+        )
+    return posts
+
+
+def make_post(text: str, cover: Path, text_it: str | None = None) -> dict:
+    slug = slug_from_cover(cover)
+    post = {
+        "text": text,
+        "cover": cover,
+        "slug": slug,
+        "date": post_date(cover),
+        "title": first_line(text),
+        "excerpt": body_excerpt(text),
+        "url": f"{SITE_URL}/posts/{slug}.html",
+        "text_it": text_it or "",
+        "title_it": first_line(text_it) if text_it else "",
+        "excerpt_it": body_excerpt(text_it) if text_it else "",
+        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+    }
+    return post
+
+
+def extra_posts(translations: dict[str, str] | None = None) -> list[dict]:
+    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+    translations = translations or {}
+    posts = []
+    for path in sorted(EXTRA.glob("*.md")):
+        cover = COVERS / f"{path.stem}.png"
+        if not cover.exists():
+            raise SystemExit(f"Немає обкладинки {cover.name} для content/extra/{path.name}")
+        text = path.read_text(encoding="utf-8").strip()
+        if not text:
+            continue
+        posts.append(make_post(text, cover, translations.get(path.stem)))
+    return posts
+
+
+CSS = """
+:root{
+  --bg:#faf7f2;--paper:#fff;--ink:#1c1917;--ink2:#57534e;--line:#e7e1d8;
+  --accent:#b45309;--accent2:#0f766e;--ua:#0057b7;--ua2:#ffd700;
+  --radius:14px;--shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/extra/2026-12-12-rome-laterano-bambinelli-scioperi.md
+Created file successfully: content/extra/2026-12-12-rome-laterano-bambinelli-scioperi.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-12-rome-laterano-bambinelli-scioperi.md
+Created file successfully: content/it/2026-12-12-rome-laterano-bambinelli-scioperi.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-12-rome-laterano-bambinelli-scioperi-post.md
+Created file successfully: content/channel/2026-12-12-rome-laterano-bambinelli-scioperi-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-12-rome-laterano-bambinelli-scioperi-post.md'
+t=open(p,encoding='utf-8').read().strip()
+print(len(t))
+"
+969
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -500,8 +500,17 @@
+         "date": "12 ГРУДНЯ 2026",
+         "accent": "#FFD166",
+         "icon": "frame",
+     },
++    {
++        "file": "2026-12-12-rome-laterano-bambinelli-scioperi",
++        "kicker": "НЕДІЛЯ · 13 ГРУДНЯ",
++        "title": ["КОНЦЕРТ", "У ЛАТЕРАНІ"],
++        "sub": "Bambinelli · страйки 14 і 16.12",
++        "date": "13 ГРУДНЯ 2026",
++        "accent": "#FFD166",
++        "icon": "pin",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py >/dev/null && rsvg-convert -w 1080 -h 810 covers/2026-12-12-rome-laterano-bambinelli-scioperi.svg -o covers/2026-12-12-rome-laterano-bambinelli-scioperi.png && ls -la covers/2026-12-12-rome-laterano-bambinelli-scioperi.*
+-rw-r--r--@ 1 terkin  staff  183650 Dec 12 20:15 covers/2026-12-12-rome-laterano-bambinelli-scioperi.png
+-rw-r--r--@ 1 terkin  staff    2762 Dec 12 20:15 covers/2026-12-12-rome-laterano-bambinelli-scioperi.svg
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-12-rome-laterano-bambinelli-scioperi.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -15
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 56 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 49 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+> build · deepseek-v4.1-flash-free

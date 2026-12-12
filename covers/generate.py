@@ -501,6 +501,15 @@ COVERS = [
         "accent": "#FFD166",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-12-rome-laterano-bambinelli-scioperi",
+        "kicker": "НЕДІЛЯ · 13 ГРУДНЯ",
+        "title": ["КОНЦЕРТ", "У ЛАТЕРАНІ"],
+        "sub": "Bambinelli · страйки 14 і 16.12",
+        "date": "13 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "pin",
+    },
 ]
 
 
