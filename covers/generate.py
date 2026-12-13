@@ -519,6 +519,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "metro",
     },
+    {
+        "file": "2026-12-13-rome-cinema-young-cinecitta-borgata",
+        "kicker": "РИМ 14–20 ГРУДНЯ",
+        "title": ["КІНО ЗА 10 €", "І CINECITTÀ"],
+        "sub": "Santa Lucia · діти · цирк у богазі",
+        "date": "14–20 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
 ]
 
 

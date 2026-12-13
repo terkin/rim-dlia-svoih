@@ -1407,3 +1407,97 @@ docs/it/posts/2026-12-13-rome-clicbus-navette-haring.html:<title>🚌 Roma, 13 d
  docs/posts/2026-12-12-rome-presepe-esquilino-evo-urbs.html | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "post: Рим 13.12 — ClicBus, святкові шатли, Haring, Christmas for You" && git push origin main 2>&1 | tail -5
+To github.com:terkin/rim-dlia-svoih.git
+   9210394..51ea60d  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-13-rome-clicbus-navette-haring-post.md --cover covers/2026-12-13-rome-clicbus-navette-haring.png 2>&1 | tail -20
+Пост: 1021 символів · 2026-12-13-rome-clicbus-navette-haring-post.md · обкладинка 2026-12-13-rome-clicbus-navette-haring.png
+  message_id=57
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.builds[0] | {status, commit, created_at, updated_at, url}'
+expected an object but got: array ([{"commit":"51ea60ddf36a7 ...])
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | {status, commit: .commit[0:7], created_at, updated_at}'
+{"commit":"51ea60d","created_at":"2026-12-13T09:20:02Z","status":"building","updated_at":"2026-12-13T09:20:02Z"}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 30); do s=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0].status'); echo "$i $s"; if [ "$s" != "building" ]; then break; fi; sleep 6; done
+1 building
+2 building
+3 building
+4 built
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 109
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls=[\"https://t.me/s/rim_dlia_svoih\",\"https://ucrainiroma.it/posts/2026-12-13-rome-clicbus-navette-haring.html\",\"https://ucrainiroma.it/it/posts/2026-12-13-rome-clicbus-navette-haring.html\",\"https://ucrainiroma.it/covers/2026-12-13-rome-clicbus-navette-haring.png\"];\nfor(const u of urls){\n  const r=await fetch(u,{headers:{\"User-Agent\":\"Mozilla/5.0\"}});\n  const t=await r.text();\n  console.log(u, r.status, t.length);\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -l covers/2026-12-13-rome-clicbus-navette-haring.png docs/covers/2026-12-13-rome-clicbus-navette-haring.png && md5 covers/2026-12-13-rome-clicbus-navette-haring.png docs/covers/2026-12-13-rome-clicbus-navette-haring.png
+-rw-r--r--@ 1 terkin  staff  186441 Dec 13 10:19 covers/2026-12-13-rome-clicbus-navette-haring.png
+-rw-r--r--@ 1 terkin  staff  186441 Dec 13 10:19 docs/covers/2026-12-13-rome-clicbus-navette-haring.png
+zsh:1: command not found: md5
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\",{headers:{\"User-Agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\n// crude: find message blocks\nconst idx=t.lastIndexOf('ClicBus');\nconsole.log(\"last ClicBus idx\",idx);\nconsole.log(t.slice(idx-1500,idx+1200).replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,1800));"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -12 content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md
+🎄 **Рим, 3 грудня: різдвяний план транспорту, рейтинг шкіл і Мунарі у Villa Borghese**
+
+З 5 грудня Рим переходить на різдвяний режим: безкоштовні шатли до центру, ZTL до 20:00 і проїзний за 10 євро. Того ж дня у Villa Borghese відкривається виставка-гра про Бруно Мунарі, а Eduscopio опублікував рейтинг шкіл. Ось що варто знати до довгих вихідних.
+
+**🚇 З 5 грудня — різдвяний план транспорту: три безкоштовні автобуси, ZTL до 20:00, проїзний за 10 €**
+Місто офіційно запускає Piano Natale 2026, який діятиме до 6 січня. Головне для тих, хто їздить центром або приймає гостей.
+
+Три безкоштовні лінії:
+• **Free1** — від piazza dei Cinquecento (Termini, MA/MB/FS) через via Nazionale, via del Traforo і via del Tritone до largo Chigi. Кожні 10 хвилин, з 9:00 до 21:00.
+• **Free2** — від piazzale dei Partigiani (FS Ostiense) через Piramide (MB/Metromare), Circo Massimo (MB), Bocca della Verità, piazza Venezia і via del Corso до largo Chigi. Кожні 13 хвилин, з 9:00 до 21:00.
+• **Лінія 100** — Porta Pinciana – piazza Cavour – Villa Borghese, щодня з 9:00 до 20:00, включно зі святами.
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -c "2026-12-13-rome-clicbus-navette-haring" docs/index.html docs/it/index.html docs/sitemap.xml docs/rss.xml && grep -o 'hreflang="[a-z-]*"' docs/it/posts/2026-12-13-rome-clicbus-navette-haring.html | sort -u
+docs/index.html:4
+docs/it/index.html:4
+docs/sitemap.xml:2
+docs/rss.xml:2
+hreflang="it"
+hreflang="uk"
+hreflang="x-default"
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\",{headers:{\"User-Agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nconst i=t.lastIndexOf('data-post=\"rim_dlia_svoih/57\"');\nconsole.log(\"post block idx\",i);\nconst seg=t.slice(i-3000,i+600);\nconsole.log(seg.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(-1200));\nconsole.log(\"has image:\", /tgme_widget_message_photo_wrap/.test(seg));\nconsole.log(\"has link:\", seg.includes('ucrainiroma.it/posts/2026-12-13-rome-clicbus-navette-haring.html'));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r=await fetch(\"https://t.me/s/rim_dlia_svoih\",{headers:{\"User-Agent\":\"Mozilla/5.0\"}});\nconst t=await r.text();\nconst k=t.indexOf('ucrainiroma.it/posts/2026-12-13-rome-clicbus-navette-haring.html');\nconsole.log(\"link idx\",k);\nconst seg=t.slice(k-2500,k+500);\nconsole.log(seg.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(-700));\nconsole.log(\"image in block:\", /tgme_widget_message_photo_wrap/.test(seg));\nconsole.log(\"post id nearby:\", (seg.match(/data-post=\"rim_dlia_svoih\\/(\\d+)\"/)||[])[1]);"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 - <<'EOF'
+import re
+for p in ["docs/posts/2026-12-13-rome-clicbus-navette-haring.html","docs/it/posts/2026-12-13-rome-clicbus-navette-haring.html"]:
+    t=open(p,encoding='utf-8').read()
+    body=t.split('<div class="post-text">')[1]
+    print(p, "raw ** :", body.count("**"), "| strong tags:", body.count("<strong>"))
+EOF
+docs/posts/2026-12-13-rome-clicbus-navette-haring.html raw ** : 0 | strong tags: 6
+docs/it/posts/2026-12-13-rome-clicbus-navette-haring.html raw ** : 0 | strong tags: 6
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 13 грудня опубліковано.
+
+**Що в пості (5 римських тем):**
+1. 🚌 **ClicBus із 14.12** — 7 периферійних зон, 4 лінії замінені (048, 052, 340, 795), 5 змінені (027, 042, 344, 555, 721); бронювання через застосунок/веб Atac/телефон, квитки Metrebus діють.
+2. 🎄 **Транспорт на свята** — графік 24, 25 і 31 грудня, безкоштовні Free 1/Free 2 і лінія 100, Christmas Mobility Pass 10 €, ZTL до 20:00 до 26.12.
+3. 🖼 **Keith Haring у Palazzo Braschi** — святкові години (24 і 31.12 до 14:00, закрито 25.12), ціни 17/15 € і що MIC дає лише пільгу.
+4. 🎅 **Christmas for You 2026** — 23.12 «село Санта-Клауса» в Casa Vittoria, як потрапити через servizi sociali.
+5. 🌤 Погода: морозні ранки, ожеледь, темніє о 16:39.
+
+**Файли:**
+- `content/extra/2026-12-13-rome-clicbus-navette-haring.md`
+- `content/it/2026-12-13-rome-clicbus-navette-haring.md`
+- `content/channel/2026-12-13-rome-clicbus-navette-haring-post.md` — 1021 символ
+- `covers/2026-12-13-rome-clicbus-navette-haring.png` (1080×810)
+
+**Публікація та перевірка:**
+- Telegram: message_id **57**, з обкладинкою й посиланням на повну версію.
+- Сайт: UA та IT сторінки віддають 200, hreflang на місці, обкладинка доступна.
+- GitHub Pages: білд `51ea60d` — **built**.
+- IndexNow: HTTP 200, 109 URL.
+- `t.me/s/rim_dlia_svoih` показує пост із фото.
+
+Теми за останні 2 дні не повторювалися; світових новин у випуску немає.
+exit=1
