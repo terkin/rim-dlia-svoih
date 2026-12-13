@@ -510,6 +510,15 @@ COVERS = [
         "accent": "#FFD166",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-13-rome-clicbus-navette-haring",
+        "kicker": "ТРАНСПОРТ І СВЯТА",
+        "title": ["CLICBUS", "З 14 ГРУДНЯ"],
+        "sub": "ClicBus · шатли · Haring · свята",
+        "date": "13 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
 ]
 
 
