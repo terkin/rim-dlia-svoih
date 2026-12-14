@@ -1369,3 +1369,87 @@ __pycache__/
 ?? docs/it/posts/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.html
 ?? docs/posts/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -m "Ранковий випуск 14.12: об'їзди via Cornelia і A24, Garbatella, Hancock, Pontormo (uk+it)" && git push origin main
+[main 5f9b271] Ранковий випуск 14.12: об'їзди via Cornelia і A24, Garbatella, Hancock, Pontormo (uk+it)
+ 19 files changed, 2153 insertions(+), 170 deletions(-)
+ delete mode 100644 automation/logs/2026-11-28-1938-evening.log
+ create mode 100644 automation/logs/2026-12-14-0900-morning.log
+ create mode 100644 content/channel/2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md
+ create mode 100644 content/extra/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+ create mode 100644 content/it/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+ create mode 100644 covers/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.png
+ create mode 100644 covers/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.svg
+ create mode 100644 docs/covers/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.png
+ create mode 100644 docs/it/posts/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.html
+ create mode 100644 docs/posts/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.html
+To github.com:terkin/rim-dlia-svoih.git
+   4f4040e..5f9b271  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md --cover covers/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.png 2>&1 | tail -30
+Пост: 1005 символів · 2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md · обкладинка 2026-12-14-rome-cornelia-garbatella-hancock-pontormo.png
+  message_id=59
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0:3][] | {status,created_at,updated_at,commit}'
+{"commit":"5f9b2718434b9e0cfbd1c50c4891a66c69795e03","created_at":"2026-12-14T08:07:35Z","status":"building","updated_at":"2026-12-14T08:07:35Z"}
+{"commit":"4f4040e2bc045e22b3b5c1c712152d644066315b","created_at":"2026-12-13T21:29:48Z","status":"built","updated_at":"2026-12-13T21:30:11Z"}
+{"commit":"51ea60ddf36a74cb424b815463a6b413218bd2e0","created_at":"2026-12-13T09:20:02Z","status":"built","updated_at":"2026-12-13T09:20:29Z"}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 18); do s=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0].status'); c=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0].commit[0:7]'); echo "$i $s $c"; if [ "$s" = "built" ] || [ "$s" = "errored" ]; then break; fi; sleep 10; done
+1 built 5f9b271
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -20
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 113
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n  \"https://ucrainiroma.it/posts/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.html\",\n  \"https://ucrainiroma.it/it/posts/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.html\",\n  \"https://ucrainiroma.it/covers/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.png\",\n];\nfor (const u of urls) {\n  const r = await fetch(u, { method: \"GET\" });\n  const t = await r.text();\n  console.log(u, r.status, \"len\", t.length);\n  if (u.endsWith(\".html\")) {\n    console.log(\"  h1:\", (t.match(/<h1>(.*?)<\\/h1>/s)||[])[1]?.replace(/&[^;]+;/g,\" \").slice(0,120));\n  }\n}\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconsole.log(\"status\", r.status, \"len\", t.length);\nconst idx = t.indexOf(\"message_id=\\\"59\\\"\") >= 0 ? t.indexOf(\"message_id=\\\"59\\\"\") : t.lastIndexOf(\"tgme_widget_message\");\nconst chunk = t.slice(Math.max(0, idx-500), idx+2500);\nconsole.log(chunk.replace(/<[^>]+>/g, \" \").replace(/\\s+/g,\" \").slice(0,1800));\nconsole.log(\"has cover:\", t.includes(\"2026-12-14-rome-cornelia-garbatella-hancock-pontormo\"));\nconsole.log(\"has photo wrap:\", /tgme_widget_message_photo_wrap/.test(chunk));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconst start = t.indexOf('data-post=\"rim_dlia_svoih/59\"');\nconst end = t.indexOf('data-post=\"rim_dlia_svoih/59\"', start+10);\nconsole.log(\"start\", start, \"end\", end);\nlet chunk = t.slice(Math.max(0,start-3000), start+4000);\n// print media markers and text\nconsole.log(\"photo:\", chunk.includes(\"tgme_widget_message_photo_wrap\"), \"video:\", chunk.includes(\"video\"));\nconsole.log(chunk.replace(/<style[\\s\\S]*?<\\/style>/g,\"\").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(-2500));\n"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconst start = t.indexOf(\"Рим 14.12: об\");\nlet chunk = t.slice(start, start+4000);\nconst endText = chunk.indexOf(\"Деталі:\");\nconsole.log(chunk.replace(/<style[\\s\\S]*?<\\/style>/g,\"\").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(0,1600));\nconst m = await fetch(\"https://t.me/rim_dlia_svoih/59\");\nconsole.log(\"msg page:\", m.status);\n"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short && git log --oneline -1 && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | {status,commit}'
+M automation/logs/2026-12-14-0900-morning.log
+5f9b271 Ранковий випуск 14.12: об'їзди via Cornelia і A24, Garbatella, Hancock, Pontormo (uk+it)
+{"commit":"5f9b2718434b9e0cfbd1c50c4891a66c69795e03","status":"built"}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -8 automation/logs/2026-12-14-0900-morning.log
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconst start = t.indexOf(\"Рим 14.12: об\");\nlet chunk = t.slice(start, start+4000);\nconst endText = chunk.indexOf(\"Деталі:\");\nconsole.log(chunk.replace(/<style[\\s\\S]*?<\\/style>/g,\"\").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(0,1600));\nconst m = await fetch(\"https://t.me/rim_dlia_svoih/59\");\nconsole.log(\"msg page:\", m.status);\n"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short && git log --oneline -1 && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | {status,commit}'
+M automation/logs/2026-12-14-0900-morning.log
+5f9b271 Ранковий випуск 14.12: об'їзди via Cornelia і A24, Garbatella, Hancock, Pontormo (uk+it)
+{"commit":"5f9b2718434b9e0cfbd1c50c4891a66c69795e03","status":"built"}
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 14 грудня опубліковано.
+
+**Що в пості (5 римських тем):**
+1. **Via Cornelia** — із 7:00 закрито смугу для автобусів між via di Vallelunga і №50; лінії 980, 981, 983, 985 об'їжджають через via Nazareth і Acquafredda, частину зупинок скасовано.
+2. **A24** — нічні перекриття 14–18 грудня між Portonaccio і Tangenziale Est, зі схемами об'їзду.
+3. **Cara Garbatella 30 років** — безкоштовний вечір сьогодні 17:30–20:30 у Teatro Palladium: музика, розмова про локальну журналістику, святковий номер.
+4. **Herbie Hancock** — сьогодні 20:00, Sala Santa Cecilia Auditorium, квитки від 60,35 €.
+5. **Pontormo і Kandinsky** — графік і ціни на свята + **Rottamazione-quinquies** до 15 грудня для старих боргів Риму.
+
+**Файли:**
+- `content/extra/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md`
+- `content/it/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md`
+- `content/channel/2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md` — **1005 символів** (ліміт 1024)
+- обкладинка `covers/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.png` (1080×810)
+
+**Публікація й перевірка:**
+- Telegram: `message_id=59`, пост із фото видно в `https://t.me/s/rim_dlia_svoih` — текст не обрізаний.
+- Сайт: 
+  - https://ucrainiroma.it/posts/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.html — 200
+  - https://ucrainiroma.it/it/posts/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.html — 200
+  - обкладинка на сайті — 200
+- GitHub Pages: білд `5f9b271` — `built`.
+- IndexNow: HTTP 200, надіслано 113 URL.
+- Коміт: `5f9b271` запушено в `origin/main`.
+
+Світових новин у випуску немає — лише Рим і практичні речі для життя в місті.
+exit=0

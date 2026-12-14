@@ -537,6 +537,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "metro",
     },
+    {
+        "file": "2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz",
+        "kicker": "ВІВТОРОК І ВИХІДНІ",
+        "title": ["ЯЛИНКА", "І ВИХІДНІ"],
+        "sub": "Капітолій · Тибр · Roma–Juve · дощі",
+        "date": "15 ТА 19–20 ГРУДНЯ",
+        "accent": "#FFD166",
+        "icon": "pin",
+    },
 ]
 
 
