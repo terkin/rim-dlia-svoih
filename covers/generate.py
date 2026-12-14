@@ -528,6 +528,15 @@ COVERS = [
         "accent": "#FFD166",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-14-rome-cornelia-garbatella-hancock-pontormo",
+        "kicker": "ПОНЕДІЛОК",
+        "title": ["РИМ 14.12:", "ПЛАН ДНЯ"],
+        "sub": "Via Cornelia · A24 · Garbatella · Hancock",
+        "date": "14 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
 ]
 
 

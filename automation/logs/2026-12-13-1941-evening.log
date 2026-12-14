@@ -449,3 +449,59 @@ Index: covers/generate.py
   IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
   SITE_URL: https://ucrainiroma.it
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -m "Вечірній випуск 13.12: кіно за 10 €, Cinecittà і свято світла 14–20 грудня" -q && git push origin main 2>&1 | tail -5
+To github.com:terkin/rim-dlia-svoih.git
+   51ea60d..4f4040e  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-13-rome-cinema-young-cinecitta-borgata-post.md --cover covers/2026-12-13-rome-cinema-young-cinecitta-borgata.png 2>&1 | tail -5
+Пост: 1019 символів · 2026-12-13-rome-cinema-young-cinecitta-borgata-post.md · обкладинка 2026-12-13-rome-cinema-young-cinecitta-borgata.png
+  message_id=58
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in $(seq 1 12); do code=$(curl -s -o /dev/null -w "%{http_code}" "https://ucrainiroma.it/posts/2026-12-13-rome-cinema-young-cinecitta-borgata.html"); codeit=$(curl -s -o /dev/null -w "%{http_code}" "https://ucrainiroma.it/it/posts/2026-12-13-rome-cinema-young-cinecitta-borgata.html"); echo "try $i uk=$code it=$codeit"; if [ "$code" = "200" ] && [ "$codeit" = "200" ]; then break; fi; sleep 15; done
+try 1 uk=404 it=404
+try 2 uk=404 it=404
+try 3 uk=200 it=200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -8
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 111
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await fetch(\"https://t.me/s/rim_dlia_svoih\");\nconst t = await r.text();\nconst idx = t.indexOf(\"Кіно за 10\");\nconst tail = t.slice(-4000);\nconst hasPost = t.includes(\"Vivi Cinema Young\") || t.includes(\"Cinecittà Aperta\");\nconst dates = [...t.matchAll(/<time[^>]*>([^<]+)<\\/time>/g)].slice(-3).map(m=>m[1]);\nreturn {status:r.status, hasPost, dates, len:t.length};\n"} 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && curl -s https://ucrainiroma.it/posts/2026-12-13-rome-cinema-young-cinecitta-borgata.html | grep -o "<title>[^<]*</title>\|hreflang=\"[a-z-]*\"" | head -5; echo ---; curl -s https://ucrainiroma.it/it/posts/2026-12-13-rome-cinema-young-cinecitta-borgata.html | grep -o "<title>[^<]*</title>" | head -2; echo ---; curl -s https://ucrainiroma.it/ | grep -c "2026-12-13-rome-cinema-young-cinecitta-borgata"
+<title>🎬 Рим на завтра й вихідні: кіно за 10 €, безкоштовна Cinecittà і свято світла — Рим для своїх</title>
+hreflang="uk"
+hreflang="it"
+hreflang="x-default"
+hreflang="it"
+---
+<title>🎬 Roma domani e nel weekend: cinema a 10 €, Cinecittà gratis e la festa della luce — Rim per i nostri</title>
+---
+4
+> build · deepseek-v4.1-flash-free
+Вечірній випуск опубліковано.
+
+**Що зроблено**
+
+1. `automation/collect.py` — 40 кандидатів (переважно дербі, кримінал, світові новини — відсіяно) + свіжі Google News RSS за запитами «Roma eventi domani», «Roma weekend», «Roma sciopero trasporti».
+2. Перевірено `content/extra/` за 13.12 (ранковий пост про ClicBus, шатли й Haring) і за 12.12 — там уже були страйки аеропортів та Italo, тому їх не повторював.
+3. Обрано 5 римських тем на 14–20 грудня, перевірених у 2+ джерелах:
+   - **Vivi Cinema Young** — «клік-день» у понеділок 14.12 о 15:00, карнет 3 входи за 10 € для 18–35 (Roma Capitale)
+   - **Santa Lucia** — 14.12 о 17:00 у Базиліці Св. Петра, 15.12 о 18:30 на Piazza di Pietra (Funweek)
+   - **Roma racconta il Natale ai bambini** — 14–19.12, Biblioteca Renato Nicolini + прогулянка центром 19.12 (Oggi Roma)
+   - **Cinecittà Aperta** — 18–20.12, 18:00–21:00, безкоштовно (RomaToday)
+   - **Roma Borgata Festival** — 18–20.12 у VII муніципалітеті (RomaToday + сайт фестивалю)
+   - плюс прогноз Open-Meteo: сухо до четверга, мокрі вихідні (сб 67%, нд 82%)
+4. Файли: `content/extra/2026-12-13-rome-cinema-young-cinecitta-borgata.md`, `content/it/…` (італійська версія), `content/channel/…-post.md` — **1019 символів** (ліміт 1024).
+5. Обкладинка: запис у `covers/generate.py` → `python3 covers/generate.py` → `rsvg-convert -w 1080 -h 810` (перевірив візуально).
+6. `automation/site.py` → 58 постів, 51 італійський → commit + push у `main`.
+7. `publish.py file … --cover …` → **message_id=58**.
+8. Білд Pages дочекався (404 → 200), `indexnow.py` → 111 URL, HTTP 200; `t.me/s/rim_dlia_svoih` показує пост о 19:18; живі сторінки:
+   - https://ucrainiroma.it/posts/2026-12-13-rome-cinema-young-cinecitta-borgata.html
+   - https://ucrainiroma.it/it/posts/2026-12-13-rome-cinema-young-cinecitta-borgata.html
+   (обидві з `hreflang` uk/it/x-default, на головній пост присутній)
+
+Зауваження: страйк 14.12 у Fiumicino/Ciampino вже був у пості 12.12, тому в цьому випуску його свідомо немає — інакше був би повтор.
+exit=1
