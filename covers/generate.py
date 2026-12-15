@@ -546,6 +546,15 @@ COVERS = [
         "accent": "#FFD166",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-15-rome-pedoni-olio-flo-schiaccianoci",
+        "kicker": "ВІВТОРОК",
+        "title": ["ПІШОХОДИ,", "ОЛІЯ Й БАЛЕТ"],
+        "sub": "Помічники · олія · Flo · Лускунчик",
+        "date": "15 ГРУДНЯ 2026",
+        "accent": "#6EC1FF",
+        "icon": "pin",
+    },
 ]
 
 

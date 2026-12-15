@@ -1,0 +1,1211 @@
+=== 2026-12-15 09:00:02 slot=morning ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the established process.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  21 terkin  staff    672 Dec 14 20:01 .
+drwxr-x---+ 167 terkin  staff   5344 Dec 15 08:49 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec 14 20:03 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  14 terkin  staff    448 Dec 10 12:14 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@ 123 terkin  staff   3936 Dec 14 20:01 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec 14 20:01 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -t /Users/terkin/rim-dlia-svoikh/content/extra/ | head -20; echo "---CHANNEL---"; ls -t /Users/terkin/rim-dlia-svoikh/content/channel/ | head -20; echo "---IT---"; ls -t /Users/terkin/rim-dlia-svoikh/content/it/ | head -10
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+2026-12-13-rome-cinema-young-cinecitta-borgata.md
+2026-12-13-rome-clicbus-navette-haring.md
+2026-12-12-rome-laterano-bambinelli-scioperi.md
+2026-12-12-rome-presepe-esquilino-evo-urbs.md
+2026-12-11-rome-weekend-jungle-tevere-stelle.md
+2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+2026-12-10-rome-mic-card-cie-derby-imu.md
+2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+2026-12-07-rome-ludus-magnus-papa-derby.md
+2026-12-06-rome-giftland-ficus-lego.md
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+---CHANNEL---
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz-post.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md
+2026-12-13-rome-cinema-young-cinecitta-borgata-post.md
+2026-12-13-rome-clicbus-navette-haring-post.md
+2026-12-12-rome-laterano-bambinelli-scioperi-post.md
+2026-12-12-rome-presepe-esquilino-evo-urbs-post.md
+2026-12-11-rome-weekend-jungle-tevere-stelle-post.md
+2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md
+2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+2026-12-10-rome-mic-card-cie-derby-imu-post.md
+2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md
+2026-12-09-rome-free-theatre-sanroma-museums-post.md
+2026-12-09-rome-weekend-japan-unique-avantgarde-post.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+2026-12-07-rome-ludus-magnus-papa-derby-post.md
+2026-12-06-rome-giftland-ficus-lego-post.md
+2026-12-06-rome-adams-belvedere-artigiano-post.md
+2026-12-05-rome-ponte-immacolata-sette-sale-post.md
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday-post.md
+2026-12-03-rome-weekend-strike-lunapart-gazometro-post.md
+---IT---
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+2026-12-13-rome-cinema-young-cinecitta-borgata.md
+2026-12-13-rome-clicbus-navette-haring.md
+2026-12-12-rome-laterano-bambinelli-scioperi.md
+2026-12-12-rome-presepe-esquilino-evo-urbs.md
+2026-12-11-rome-weekend-jungle-tevere-stelle.md
+2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+2026-12-10-rome-mic-card-cie-derby-imu.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d), len(d))
+for i,c in enumerate(d):
+    print(i, '|', c.get('source'), '|', c.get('title')[:120])
+"
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    print(i, '|', c.get('source'), '|', c.get('title')[:120])
+                  ^^^^^
+AttributeError: 'str' object has no attribute 'get'
+<class 'dict'> 3
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(d.keys())
+for k,v in d.items():
+    print(k, type(v), len(v) if hasattr(v,'__len__') else '')
+"
+dict_keys(['generated_at', 'count', 'items'])
+generated_at <class 'str'> 32
+count <class 'int'> 
+items <class 'list'> 40
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+for i,c in enumerate(d['items']):
+    print(i, '|', c.get('source'), '|', c.get('title','')[:130])
+    print('    ', c.get('summary','')[:200].replace(chr(10),' '))
+"
+0 | Il Messaggero Roma | Bud Spencer, Roma gli dedica un?area verde: il ricordo a dieci anni dalla sua scomparsa
+     Chi non ricorda le loro pellicole a suon di scazzottate? In fondo, Bud Spencer e Terence Hill erano il duo perfetto: la coppia di giganti buoni, pronti a difendere i più deboli e a...
+1 | Il Messaggero Roma | Ecco il ?metodo? Carminati: minacciato con una pistola davanti alla scuola del figlio
+     Era seduto accanto a lui la mattina del 20 gennaio scorso. Nella sua Porsche a pochi metri di distanza dall?Istituto Massimo dove aveva appena accompagnato il figlio. Si è aperto il...
+2 | Il Messaggero Roma | Da casa sparava piombini sui passanti, il cecchino di Prati verso il processo per lesioni: «Cercò di colpirne 15»
+     Le lesioni più gravi sono quelle causate alla scrittrice Cristina Stillitano, colpita da un proiettile di una carabina ad aria compressa al braccio mentre passeggiava su via della Giuliana,...
+3 | Il Messaggero Roma | Roma, San Vittorino: arriva il nuovo centro anziani. Il Comune ha deciso di comprare la nuova sede
+     Trovata la nuova sede del centro anziani di San Vittorino, il borghetto sito nel Municipio VI. La vuole comprare il Campidoglio. I nonni non perdono il loro punto di riferimento perché la...
+4 | Il Messaggero Roma | Claudio David premiato a Roma per l?inno ufficiale di Risorgimento Nazionale
+     Un riconoscimento al talento artistico e alla creatività musicale di Claudio David, presentatore, showman e produttore musicale, protagonista del convegno pubblico promosso da Risorgimento...
+5 | Corriere Roma | Renzo Vespignani, una mostra con cento opere alla Centrale Montemartini racconta il bardo delle periferie
+     Gli esordi nella Roma del 1945, i disegni dei partigiani torturati e uccisi, fino al ciclo dedicato a New York: sessanta anni di storia artistica personale e italiana
+6 | Il Fatto Quotidiano | “Cercasi direttore altamente qualificato per 3mila euro l’anno”: il bando del Comune salentino per il Museo della ceramica
+     A Cutrofiano, “città della ceramica” come si legge nel portale del Comune del Salento, l’amministrazione è alla ricerca di un direttore per il Museo della ceramica, il fiore all’occhiello per il paese
+7 | Il Fatto Quotidiano | Verona, 200 senza fissa dimora in strada al freddo ogni giorno: “Il Comune trovi soluzioni”. Letti liberi nei Centri di assistenza
+     Nelle strade, sotto i ponti e in qualche luogo di rifugio precario, ogni notte circa 200 persone cercano riparo dal freddo a Verona. Per loro non c’è posto nei dormitori comunali già pieni, ma non ven
+8 | Il Fatto Quotidiano | Una pillola contro la contaminazione radioattiva: supera il primo test sull’uomo il farmaco che elimina uranio e plutonio
+     Una semplicissima pillola da mandare giù potrebbe eliminare uranio e plutonio dal corpo umano in caso di incidente nucleare o contaminazione radioattiva. Quello che per decenni è stato il grande limit
+9 | Il Fatto Quotidiano | “Elon Musk vuole portare Starlink in Sudafrica e ha fatto pressioni per aggirare le leggi a favore della comunità nera”
+     Il Sudafrica sta indagando sui lobbisti di Elon Musk per pressioni indebite sul governo. Le leggi a favore della comunità nera intralciavano gli affari dell’uomo più ricco del mondo, che ha tentato di
+10 | Il Fatto Quotidiano | Il vero banco di prova del governo Meloni è l’automotive. Ma all’Europarlamento la maggioranza rischia di restare isolata
+     Dopo aver rivendicato il ruolo dell’Italia nello stop al compromesso sulla revisione del sistema Ets, il mercato europeo delle quote di Co2, avvenuto al Consiglio Ambiente dell’Ue, Palazzo Chigi prova
+11 | Corriere Roma | Impegno sul clima, a Roma il punteggio più alto del Carbon Disclosure Project, Gualtieri: «Capitale delle politiche ambientali»
+     Valutazione A per la qualità delle strategie messe in campo, i risultati e la riduzione delle emissioni
+12 | Corriere Roma | Detenuti e indagati per reati legati alla sicurezza stradale diventano assistenti pedonali: il protocollo promosso dall’Associazio
+     Persone indagate, imputate o condannate per guida in stato di ebbrezza e sotto effetto di droghe potranno commutare la pena, o parte di essa, svolgendo un servizio utile alla città
+13 | Corriere Roma | Infernetto, raffica di incidenti davanti alla scuola Mozart: per gennaio promessi gli attraversamenti pedonali
+     Al via i lavori sull'incrocio tra viale Castelporziano e via Torcegno, dove a marzo vennero investiti un alunno e un professore
+14 | Corriere Roma | Lavoro, nel Lazio sempre più disoccupati (soprattutto donne) e malati: boom di «disturbi psichici» fra i dipendenti
+     L'analisi della Cgil Roma e Lazio sui dati Istat: «In un anno è l'1,8% dei lavoratori a perdere l'occupazione. I dati più allarmanti sul divario di genere
+15 | Adnkronos | Radon, il gas a cui in Italia sono associati ogni anno oltre 3mila casi di cancro: come capire se in casa ci sono quantità pericol
+     (Adnkronos) - L'esposizione al radon rappresenta una delle principali cause di tumore ai polmoni, dopo il fumo. Il focus degli esperti dell'Istituto superiore di sanità
+16 | Il Sole 24 Ore | Lotteria scontrini, giovedì il maxipremio da 5 milioni. Dal 2027 anche le nuove vincite istantanee
+     Appuntamento con l’estrazione annuale per le spese 2025: anche l’esercente che ha emesso lo scontrino fortunato vincerà 1 milione di euro. La manovra sblocca il sistema per scoprire la vincita immedia
+17 | Il Sole 24 Ore | Inchiesta Carminati, nelle intercettazioni Vannacci e gli affari ad Amatrice
+     Le accuse di estorsione con metodo mafioso negli affari del Superbonus 110%, il ruolo di Bryan Carelli, esponente di Futuro Nazionale, i rapporti con l’ex Nar e gli aiuti economici a Gianni Alemanno c
+18 | Adnkronos | Centrosinistra, Schlein e Conte si riavvicinano: 4 ore di incontro e "lavoro comune prosegue"
+     (Adnkronos) - Dopo la rottura al tavolo del programma, i due leader sono tornati al lavoro sul futuro della coalizione
+19 | Adnkronos | Granchio, filetto e spigola: la cena di gala di Trump a Mar-a-Lago tra menù di lusso e Andrea Bocelli ospite
+     (Adnkronos) - Il menù fatto circolare dalla Casa Bianca — intestato con il sigillo presidenziale e la dicitura 'Dinner on the occasion of the G20 Leaders' Summit'
+20 | Il Tempo | Colpo Monza allo Stadium, Juventus sconfitta 2-1
+     TORINO (ITALPRESS) – Il Monza firma il colpaccio all’Allianz Stadium e supera per 2-1 la Juventus. Sono Tourè e un’autorete di Gatti a punire nella ripresa i padroni di casa, passati inizialmente in v
+21 | Il Tempo | Marocco, nominata per la prima volta un’ambasciatrice in Israele. “Voltare pagina”
+     Mohammed VI ha inoltre inviato congratulazioni al nuovo premier israeliano Gadi Eisenkot
+22 | Adnkronos | Superenalotto estrazione 14 dicembre 2026, numeri e combinazione vincente﻿
+     (Adnkronos) - Né '6' ne '5+1', jackpot sale a 67,6 milioni di euro
+23 | Il Tempo | L’Atalanta torna a vincere in casa, Genoa battuto 3-0
+     BERGAMO (ITALPRESS) – Sesta vittoria in campionato e nono posto in classifica. L’Atalanta vince 3-0 contro il Genoa grazie alle reti di Elmas, Krstovic e Scamacca: i nerazzurri sono tornati a conquist
+24 | Il Tempo | Ue, Metsola sanziona Rima Hassan dopo lo sfregio alla bandiera di Israele
+     L’eurodeputata contesta la decisione e accusa il Parlamento europeo di complicità con Israele
+25 | Il Tempo | Manovra, il governo prepara nuovi emendamenti: più fondi alla sanità e stop ai tagli nella scuola
+     Sanità, banche, scuola e condono edilizio al centro delle modifiche. Resta in bilico la stretta sulle pensioni, mentre si accende lo scontro politico sulla sanatoria
+26 | Adnkronos | Bce, Lagarde lascia il segno con euro digitale e nuove banconote: ora i tassi
+     (Adnkronos) - Quando verranno messe in circolazione le nuove banconote (2030-2031, dice la presidente) l'euro digitale sarà già stato lanciato. Le tappe fondamentali per entrambi i risultati sono arri
+27 | ANSA Lazio | Pallanuoto paralimpica: la Waterpolo Napoli Lions conquista la Supercoppa Aubay 2026
+     Nella piscina Zero9 di Roma, la formazione partenopea supera per 11-9 la S.S. Lazio Nuoto
+28 | Il Sole 24 Ore | Incontro Schlein-Conte alla Camera: «Volontà di andare avanti insieme». Ma l’intesa sull’Ucraina non c’è
+     «Il lavoro costruttivo prosegue, ci aggiorniamo presto. Il clima è costruttivo» e «la volontà è di andare avanti insieme». Dopo quattro ore di faccia a faccia...
+29 | ANSA Lazio | Spari a Roma, ferito ad una gamba un 30enne
+     A Tor Bella Monaca. Indagine dei carabinieri, l'uomo non è in pericolo di vita
+30 | ANSA Lazio | Memoria del futuro, Michele dall'Ongaro racconta gli scenari della musica
+     Sei incontri dal 10 gennaio al 30 maggio, progetto prodotto da Musica per Roma
+31 | ANSA Lazio | Neri Marcorè, 'gli scacchi linguaggio universale senza confini'
+     L'attore ospite della giornata conclusiva del Festival internazionale 'Roma Città Aperta'
+32 | ANSA Lazio | The Exàifnes Party, l'improvvisazione al Festival di Nuova Consonanza
+     Il 15 dicembre a Roma ultima settimana di appuntamenti della rassegna
+33 | AGI | La rete di Carminati sulla Capitale, otto arresti per estorsione. C'è anche il n.2 di Vann...
+     AGI – Massimo Carminati e altri sette uomini sono stati raggiunti da misure di custodia cautelare dalle prime ore di questa mattina, nelle province di Roma, Verona e Bolzano , in un'operazione della P
+34 | AGI | Sicurezza stradale a Roma, in arrivo 60 "assistenti pedonali" con pene alternative
+     AGI - Arrivano a Roma gli 'assistenti pedonali', e cioè quelle "persone che, volendo rimediare ai loro sbagli, attraverso pene alternative, con lavori socialmente utili" assicureranno la loro presenza
+35 | Il Sole 24 Ore | Mafia e appalti, interdette 745 imprese: una su cinque nelle costruzioni
+     La relazione del Viminale al Parlamento sulla sicurezza pubblica: 232 provvedimenti riconducibili alla ’ndrangheta, 221 alla camorra e 160 a Cosa nostra. Aumentano del 27% gli accessi della Dia nei ca
+36 | Il Sole 24 Ore | In Sardegna parte la sfida del turismo di Capodanno
+     Quasi quattro milioni di euro per la sfida del turismo di Capodanno. È la somma messa a disposizione dalla Regione Sardegna che ha finanziato 19 appuntamenti...
+37 | AGI | Tutti pazzi per i mattoncini magici, centinaia di bimbi al Lego Holiday Lab di Roma
+     AGI - Dopo Milano, Torino, Genova e Firenze, il viaggio del Lego Holiday Lab , il più grande progetto itinerante mai realizzato da LEGO Italia , è arrivato nella Capitale. Nel weekend il truck-laborat
+38 | AGI | Frontale tra auto e camper nel Pisano, morti bimbo di 10 anni e la madre
+     AGI - Tragico incidente sulla strada SP11 nel Comune di Peccioli è avvenuto nel pomeriggio di oggi: uno scontro frontale tra un' auto e un camper sulla strada SP11 nel Pisano ha causato la morte di un
+39 | AGI | Altari, monete e iscrizioni. Scoperto a Bolsena un gigantesco santuario etrusco
+     AGI - A Bolsena, nella Tuscia, una campagna di scavi archeologici ha riportato alla luce le imponenti strutture di un gigantesco santuario etrusco utilizzato anche in epoca romana . La scoperta in loc
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for q in "Roma+oggi" "Roma+eventi+15+dicembre" "Roma+trasporti+sciopero" "Roma+gratis" "Roma+apertura+mostra"; do echo "=== $q ==="; curl -s --max-time 25 "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',x,re.S)
+for it in items[:12]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S)
+    d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print('-',html.unescape(t.group(1))[:140] if t else '', '|', d.group(1)[:16] if d else '')
+"; done
+=== Roma+oggi ===
+- Agguato in pieno giorno a Tor Bella Monaca: spari contro un uomo in strada - RomaToday | Mon, 14 Dec 2026
+- Lazio-Roma 2-1: il derby è biancoceleste, decisivo il rigore di Zaccagni! Rileggi la diretta testuale - DAZN | Sun, 13 Dec 2026
+- È il giorno del derby, tutto su Lazio-Roma: formazioni, dove vederla, misure di sicurezza e le strade chiuse - RomaToday | Sun, 13 Dec 2026
+- Serie A, oggi Lazio-Roma - Diretta - Adnkronos | Sun, 13 Dec 2026
+- Manifestazione a Roma contro carovita, riarmo e governo: cariche e scontri, feriti e 22 identificati - la Repubblica | Sat, 12 Dec 2026
+- Roma, tensione al corteo un arrestato e un denunciato. A Cosenza 12mila in piazza con la Cgil - RaiNews | Sat, 12 Dec 2026
+- Manifestazione a Roma oggi in diretta contro il carovita e il governo Meloni: lancio di oggetti e spazzatura contro le forze dell'ordine, ca | Sat, 12 Dec 2026
+- Estorsioni a Roma nel nome di Carminati, 8 arresti: tra loro il 'Cecato' e il numero due romano di Futuro Nazionale - RomaToday | Mon, 14 Dec 2026
+- Tentati omicidi e sequestro di persona, 4 arresti. Tra loro anche il boss albanese Elvis Demce - RomaToday | Mon, 14 Dec 2026
+- Roma nella "Serie A" mondiale contro il caldo e l'inquinamento: perché la Capitale ha superato tutte le altre città italiane - RomaToday | Mon, 14 Dec 2026
+- Sciopero agli aeroporti di Fiumicino e Ciampino: oggi voli a rischio - RomaToday | Mon, 14 Dec 2026
+- L'ondata infinita delle occupazioni a Roma: dal Kennedy al Montale, nuove scuole in mano agli studenti - RomaToday | Mon, 14 Dec 2026
+=== Roma+eventi+15+dicembre ===
+- Sito Istituzionale | Il Campidoglio accenderà il suo Albero di Natale il 15 dicembre - Roma Capitale | Tue, 15 Dec 2026
+- Eventi di Natale. Dai laboratori alla tombola - Il Resto del Carlino | Tue, 15 Dec 2026
+- Equus - Zero.eu | Tue, 15 Dec 2026
+- Eventi e scadenze del 15 dicembre 2026 - ANSA | Tue, 15 Dec 2026
+- Natale a Roma e Milano, gli eventi da non perdere - Italia Informa | Mon, 14 Dec 2026
+- Flo, Corsara a Officina Pasolini il 15 dicembre, gratis - Vivere Roma | Tue, 15 Dec 2026
+- Cosa fare a Roma questa settimana? Gli eventi dal 14 al 20 dicembre 2026 - Roma Pop | Mon, 14 Dec 2026
+- Santa Lucia svedese a Roma: tre appuntamenti gratuiti per celebrare la festa della luce - Funweek | Sun, 13 Dec 2026
+- Tony - Oggi Roma | Mon, 14 Dec 2026
+- Natale a Roma, oltre 25 spettacoli gratuiti. Onorato: "Musica e comicità in tutti i municipi" - RomaToday | Tue, 01 Dec 2026
+- Nino Migliori Museo Nazionale Romano Palazzo Altemps ROMA - NonSoloEventiParma | Fri, 11 Dec 2026
+- Christmas Gala 2026 - Teatro dell'Opera di Roma | Wed, 25 Nov 2026
+=== Roma+trasporti+sciopero ===
+- Calendario scioperi 14 - 20 dicembre 2026: vertenze, mobilitazioni e iniziative Cgil - CGIL | Sun, 13 Dec 2026
+- Sito Istituzionale | Sciopero venerdì 4 dicembre, TPL a rischio - Roma Capitale | Sun, 29 Nov 2026
+- Sciopero aeroporti Roma Fiumicino e Ciampino, lunedì possibili disagi - Sky TG24 | Sun, 13 Dec 2026
+- Sciopero mezzi a Roma oggi 4 dicembre: bus, metro, Cotral e treni a rischio. I dettagli - RomaToday | Fri, 04 Dec 2026
+- Scioperi, disagi per chi viaggia: aerei fermi a Roma il 14 dicembre, Italo si ferma il 16 - La Stampa | Mon, 14 Dec 2026
+- Sciopero 4 dicembre dei trasporti pubblici, fermi Atac e Cotral - la Repubblica | Mon, 30 Nov 2026
+- Sciopero generale 4 dicembre 2026: metro Roma a rischio - Metropolitana di Roma | Fri, 04 Dec 2026
+- Trasporti, a Roma oggi servizio regolare su intera rete - Roma Servizi per la Mobilità | Fri, 30 Oct 2026
+- Sciopero a Roma del 4 dicembre, disagi per i trasporti: chiusa la metro A, rallentata la linea B. Guasto alla Metromare: indagini - Corriere | Fri, 04 Dec 2026
+- Domani sciopero 24 ore dei trasporti USB. Contro il carovita e la guerra, per ripristinare il diritto di sciopero: verso il 12 dicembre Mani | Thu, 03 Dec 2026
+- Sciopero agli aeroporti di Fiumicino e Ciampino: oggi voli a rischio - RomaToday | Mon, 14 Dec 2026
+- Sito Istituzionale | Mobilità e trasporti, weekend 28 e 29 novembre - Roma Capitale | Sun, 29 Nov 2026
+=== Roma+gratis ===
+- Lazio-Roma gratis in tv: dove vedere il derby della Capitale - Corriere dello Sport | Sun, 13 Dec 2026
+- Lazio-Roma 2-1: il derby è biancoceleste, decisivo il rigore di Zaccagni! Rileggi la diretta testuale - DAZN | Sun, 13 Dec 2026
+- Serie A, oggi Lazio-Roma: orario, probabili formazioni e dove vederla gratis in chiaro - Adnkronos | Sun, 13 Dec 2026
+- Lazio-Roma: dove vederla (gratis in tv), orario e formazioni ufficiali del derby della Capitale. Classifica Serie A - Il Messaggero | Sat, 12 Dec 2026
+- Serie A, come vedere Lazio Roma in chiaro e gratis su DAZN: tutte le info - Calcio e Finanza | Sun, 13 Dec 2026
+- Lazio-Roma, dove vederla gratis: DAZN, orario e telecronisti - SPORTinMEDIA | Fri, 11 Dec 2026
+- Cosa fare a Roma(anche gratis) venerdì 11, sabato 12 e domenica 13 dicembre: Ficus al Massimo, Musica per la Cura e la rassegna corale... -  | Fri, 11 Dec 2026
+- Lazio-Roma e Milan-Como in diretta gratis su DAZN: come vedere i derby - Corriere dello Sport | Wed, 09 Dec 2026
+- Lazio-Roma e Milan-Como in streaming gratis: su DAZN due big match di Serie A in chiaro | DAZN News Italia - DAZN | Sat, 12 Dec 2026
+- Cosa fare a Roma nel weekend 11-13 dicembre, eventi e gratis - Vivere Roma | Sat, 12 Dec 2026
+- Cosa fare a Roma prima di Natale: dieci mostre ed eventi, cinque gratis - UniversiNet Magazine | Sat, 12 Dec 2026
+- Lazio-Roma in chiaro su DAZN ma non per tutti, come vederla gratis in diretta TV e streaming - Fanpage | Sat, 12 Dec 2026
+=== Roma+apertura+mostra ===
+- Roma: Renzo Vespignani. Ecce Homo - Mostra d'arte contemporanea nel Lazio - Itinerari nell'Arte | Mon, 14 Dec 2026
+- Mostre in Italia: gli appuntamenti dal 15 dicembre 2026 - inITALY | Tue, 15 Dec 2026
+- La mostra "Semplice e Complesso" apre al pubblico nella sede centrale del CNR di Roma - Consiglio Nazionale delle Ricerche (CNR) | Wed, 25 Nov 2026
+- Mostre a Roma 11-13 dicembre, MACRO, Zoologia e Callas - Vivere Roma | Sat, 12 Dec 2026
+- Mostra a Roma sul quartiere monumentale dell’Eur, capolavoro dell’architettura razionalista - Korazym.org | Tue, 15 Dec 2026
+- Mostra Ecce Homo. Renzo Vespignani - Roma - Cose di Casa | Mon, 14 Dec 2026
+- Playtime - Oggi Roma | Sun, 13 Dec 2026
+- Un artista rilegge Dante come specchio della società contemporanea. Succede in una mostra a Roma - Artribune | Fri, 11 Dec 2026
+- Fatena Mohanna. Se questa è una donna - Mostra - Roma - Casa Internazionale delle Donne - Arte.it | Thu, 26 Nov 2026
+- Arte e cultura: cosa vedere a Roma, Rimini e Bergamo - Radio Capital | Fri, 11 Dec 2026
+- Le sacre fanciulle del rito, al Museo Barracco la testa ritrovata in Sabina - UniversiNet Magazine | Sat, 12 Dec 2026
+- Natale a Roma tra arte, mostre e laboratori: cosa vedere durante le feste - RomaToday | Wed, 09 Dec 2026
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.vivereroma.org/cosa-fare-a-roma-oggi/ failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.vivereroma.org/cosa-fare-a-roma-oggi/)
+[0m$ [0mcd /tmp && for q in "Roma+16+dicembre" "Roma+Natale+eventi+gratis+dicembre" "Roma+comune+ordinanza+ZTL+Natale" "Roma+ER+mostra+EUR"; do echo "=== $q ==="; curl -s --max-time 25 "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',x,re.S)
+for it in items[:10]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S)
+    d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print('-',html.unescape(t.group(1))[:140] if t else '', '|', d.group(1)[:16] if d else '')
+"; done
+=== Roma+16+dicembre ===
+- Calendario scioperi 14 - 20 dicembre 2026: vertenze, mobilitazioni e iniziative Cgil - CGIL | Sun, 13 Dec 2026
+- Assemblea invernale di Confagricoltura il 16 dicembre a Roma - Confederazione Generale dell'Agricoltura Italiana | Mon, 14 Dec 2026
+- Sciopero Italo 16 dicembre, treni a rischio a Milano: ecco quelli garantiti e gli orari - BusinessMobility.travel | Tue, 15 Dec 2026
+- Le sacre fanciulle del rito. Una straordinaria ri-scoperta archeologica dalla Sabina - Arte.it | Tue, 15 Dec 2026
+- Il 16 dicembre presidio unitario a Roma a sostegno del diritto costituzionale alla buona Formazione Professionale - CISL Scuola | Thu, 10 Dec 2026
+- Il 16 dicembre a Roma la presentazione del Rapporto ASviS sui Territori 2026 - Forum Nazionale del Terzo Settore | Thu, 10 Dec 2026
+- Scioperi, disagi per chi viaggia: aerei fermi a Roma il 14 dicembre, Italo si ferma il 16 - La Stampa | Mon, 14 Dec 2026
+- Diritto alla casa a Roma: il 16 dicembre il ricordo di Aldo Tozzetti - Abitare A Roma | Mon, 14 Dec 2026
+- Festa dell’Architetto 2026: il 16 dicembre a Roma premi e menzioni – OAR - Ordine degli Architetti di Roma | Thu, 10 Dec 2026
+- L'Erasmus Orchestra in concerto a Roma il 16 dicembre: 50 giovani musicisti da oltre 20 Paesi per un Natale europeo - Tecnica della Scuola | Mon, 14 Dec 2026
+=== Roma+Natale+eventi+gratis+dicembre ===
+- "In...canti di Natale", concerti gratuiti nelle parrocchie - Roma Capitale | Thu, 10 Dec 2026
+- Cosa fare a Roma prima di Natale: dieci mostre ed eventi, cinque gratis - UniversiNet Magazine | Sat, 12 Dec 2026
+- Weekend a Roma: 22 eventi da non perdere sabato 12 e domenica 13 dicembre - RomaToday | Sat, 12 Dec 2026
+- Eventi di Natale a Roma e nel Lazio, cosa fare il 25 dicembre 2026 - Fanpage | Mon, 14 Dec 2026
+- Cosa fare a Roma nel weekend 11-13 dicembre, eventi e gratis - Vivere Roma | Sat, 12 Dec 2026
+- Cosa fare a Roma(anche gratis) venerdì 11, sabato 12 e domenica 13 dicembre: Ficus al Massimo, Musica per la Cura e la rassegna corale... -  | Fri, 11 Dec 2026
+- Natale 2026, cosa fare a Roma: gli eventi in programma da non perdere - Sky TG24 | Thu, 03 Dec 2026
+- Roma racconta il Natale ai bambini con eventi gratuiti - inITALY | Sun, 13 Dec 2026
+- Cosa fare a Natale a Roma, mercatini, concerti e novità per il 2026 - Idealista | Fri, 04 Dec 2026
+- Onorato, 'per Natale oltre 25 spettacoli gratuiti in tutta Roma' - ANSA | Tue, 01 Dec 2026
+=== Roma+comune+ordinanza+ZTL+Natale ===
+- Sito Istituzionale | Festività natalizie, presentato il piano mobilità - Roma Capitale | Wed, 02 Dec 2026
+- Palermo, ZTL sospesa per Natale: motivazioni discutibili e mobilità sostenibile ancora una volta sacrificata - Mobilita Palermo | Sat, 12 Dec 2026
+- Domani blocco del traffico a Roma, ecco chi può e chi non può circolare domenica 6 dicembre - RomaToday | Sun, 06 Dec 2026
+- Stop allo scarico merci in centro: il Tar blocca l’ordinanza comunale - la Repubblica | Thu, 03 Sep 2026
+- Blocco del traffico a Roma, domenica 6 dicembre niente auto nella fascia verde - RomaToday | Tue, 01 Dec 2026
+- ZTL. Ordinanza sospensione festività natalizie - Comune di Palermo | Fri, 19 Dec 2025
+- Ampliamento della fascia oraria di accesso alla ZTL nel periodo natalizio per alcune categorie di veicoli - Comune di Modena | Tue, 09 Dec 2025
+- ZTL del Centro Antico - Comune di Napoli | Wed, 07 Jan 2026
+- Sito Istituzionale | Il 7 dicembre seconda domenica ecologica - Roma Capitale | Thu, 04 Dec 2025
+- Il regalo di Natale del Comune agli automobilisti palermitani: Ztl diurna sospesa fino al primo gennaio - PalermoToday | Fri, 19 Dec 2025
+=== Roma+ER+mostra+EUR ===
+- Mostra a Roma sul quartiere monumentale dell’Eur, capolavoro dell’architettura razionalista - Korazym.org | Tue, 15 Dec 2026
+- EUR – UNA STORIA LUNGA 90 ANNI - Turismo Roma | Wed, 21 Oct 2026
+- Il leggendario quartiere EUR compie 90 anni e festeggia con una mostra a Roma - Artribune | Tue, 03 Nov 2026
+- A Roma una mostra per celebrare i 90 anni dell'Eur - Il Sole 24 ORE | Tue, 06 Oct 2026
+- Roma celebra i 90 anni dell'Eur, a novembre un grande percorso espositivo a Palazzo Uffici - RomaToday | Tue, 06 Oct 2026
+- Roma: EUR - Una storia lunga 90 anni - Mostra Architettura nel Lazio - Palazzo Uffici EUR - Salone dei Disegnatori - Itinerari nell'Arte | Wed, 07 Oct 2026
+- L’EUR compie 90 anni e celebra la sua storia con una mostra - insideart | Tue, 06 Oct 2026
+- L’Eur compie 90 anni e apre per la prima volta la sala dove fu progettato - Domus Web | Wed, 07 Oct 2026
+- EUR – Una storia lunga 90 anni - Oggi Roma | Thu, 05 Nov 2026
+- Una grande mostra e un museo aziendale per i 90 anni, l'Eur guarda al futuro - ANSA | Tue, 06 Oct 2026
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for q in "Bud+Spencer+area+verde+Roma" "assistenti+pedonali+Roma" "Officina+Pasolini+Flo+Corsara" "In+canti+di+Natale+parrocchie+Roma" "Italo+sciopero+16+dicembre"; do echo "=== $q ==="; curl -s --max-time 25 "https://news.google.com/rss/search?q=$q&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',x,re.S)
+for it in items[:8]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S)
+    d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    l=re.search(r'<link>(.*?)</link>',it,re.S)
+    print('-',html.unescape(t.group(1))[:150] if t else '', '|', d.group(1)[:16] if d else '')
+    print('   ', (l.group(1)[:120] if l else ''))
+"; done
+=== Bud+Spencer+area+verde+Roma ===
+- Bud Spencer, Roma gli dedica un’area verde: il ricordo a dieci anni dalla sua scomparsa - Il Messaggero | Tue, 15 Dec 2026
+    https://news.google.com/rss/articles/CBMimAFBVV95cUxNcFRjYWlaZ1pwZFVOTHBic21VOF95THVZd2tvRE1Ya3E4ZzJFTWtqY3JheUlRYU01d05
+- Roma, un’area verde di Cinquina sarà intitolata a Bud Spencer: via libera del Municipio III - Abitare A Roma | Thu, 10 Dec 2026
+    https://news.google.com/rss/articles/CBMiswFBVV95cUxPbGhmcGpxVi10RGhEekJDUGxDU04zcDVjMU5WdGRHZjZsaUhhalA5SXlEWWNPbTdoYnV
+- Bud Spencer, un parco a suo nome a Montesacro: "Doveroso omaggio a dieci anni dalla morte" - RomaToday | Thu, 10 Dec 2026
+    https://news.google.com/rss/articles/CBMiekFVX3lxTE85UmtBOWFDYUFQeGd1ejRtQWxGMWFuOFVORVdHd1kwZ05zWVBERFowWERIWk5XYTl4d1R
+- Bud Spencer, Roma vuole dedicargli un parco: perché Piedone è un supereroe della cultura nerd - CorriereNerd.it | Fri, 11 Dec 2026
+    https://news.google.com/rss/articles/CBMiWkFVX3lxTE9maTFJUjlaSTVCYUZtN0dQV3FER0lHQXZ5SHhnb3JVNDA4Mm5QclgwVXQ5bUk5NjBPRWd
+- Lazio e Roma come Bud Spencer e Terence Hill al ristorante - Il Bar Sport di Fabrizio Bocca | Sun, 22 Nov 2026
+    https://news.google.com/rss/articles/CBMiekFVX3lxTE5uSWVQSWRDRGc3ZTFsYWVBUmFhb0J1ZEMwR2hNYWxvUXN4cEEzTUZvemswWmxOSUFPb1J
+- Municipio X, Gianluca Cavino nuovo assessore ai Lavori pubblici e alla Sicurezza - Abitare A Roma | Thu, 10 Dec 2026
+    https://news.google.com/rss/articles/CBMipwFBVV95cUxNVDdRc19PYTY4VUJvakc3dzNzV2dKa01qUVVobjc2aDBseEhGWE9CRUJZS0tjZU9aVnl
+- Cinecittà World, al via la nuova stagione: tributo a Bud Spencer e ritorno delle grandi attrazioni - la Repubblica | Sat, 28 Mar 2026
+    https://news.google.com/rss/articles/CBMiwwFBVV95cUxOaVZPVVJKaDBUVHdoM3gzd1RnVl96MF9XaWVNbVZhWmM1RV9DVlBTb25NYUV5VFVjeDk
+- Bud Spencer tribute - dieci anni senza Bud, a Roma l'omaggio al gigante buono dello spettacolo italiano - Il Mattino | Wed, 10 Jun 2026
+    https://news.google.com/rss/articles/CBMipwFBVV95cUxPY3QtaXd4TzdORFQ2TFE4R2hPcjRHakRLVHNVLTJSOWoxSzUxOU12dE9qejVMUTUyZGN
+=== assistenti+pedonali+Roma ===
+- Roma istituisce la figura degli assistenti pedonali - Radio Roma Capitale | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMimgFBVV95cUxNampPYmNGcEpUT2F1UmxDcUdpaWFqdTlaYl9PS3hKUllIUzNoUjdIZXFMMk1OTC1NLTR
+- Sicurezza stradale a Roma, in arrivo 60 "assistenti pedonali" con pene alternative - AGI | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMingFBVV95cUxQVndiZkFXZE0zRFZQVmJJOVNZdWNmRU5qNWFpTzZWRXpxRDRsR0JMVTNtZVVDTHRjcHY
+- Detenuti e indagati per reati legati alla sicurezza stradale diventano assistenti pedonali: il protocollo promosso dall'Associazione familiari vittime | Tue, 15 Dec 2026
+    https://news.google.com/rss/articles/CBMivgJBVV95cUxNalB1MU5QS2xrelh2OHJ2cm84WWFlTDNxdEdXNXo4QzE0SWdGd1NXcE1SckxNWDEwSWg
+- Sessanta assistenti pedonali per rafforzare la sicurezza negli attraversamenti piu' a rischio - RaiNews | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMijgJBVV95cUxNYUdBUlQyWEEzbnlRakpjV2xqbWtwbE9CQW1CMGNZUWVNRmx3eVpQMFNCUzU3ZGNuUEY
+- Roma, arrivano 60 assistenti pedonali: in strada persone impegnate in lavori di pubblica utilità - Abitare A Roma | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSHMzNzR2WUl5VjJVcGNNb09wOTEyWWdra0c3NWZkQVBGS3VXT0hSeDZMRFZGeWF6cVh
+- A Roma accordo sulla sicurezza stradale: 60 assistenti pedonali, impiegati anche detenuti - Agenzia Nova | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMivgFBVV95cUxORWxVeG1YNXhDQXh5czBGbWI5RHl2V3RkdjRxdjM3OGNCMU1DeHpuOC1HM185dlAwUFV
+- A Roma detenuti impiegati come assistenti pedonali, Gualtieri: "Occasione di riscatto per persone che hanno sbagliato" - Video - Adnkronos | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbktRVGZSYnVjdzFGcldsUTdBSlI1dWNteEFlOFVWeFJhaWR1d2tuWEI1VVdjbllrcko
+- L’allarme del prefetto Giannini: “A Roma il primo problema è lo spaccio” - Howl.Link | Tue, 15 Dec 2026
+    https://news.google.com/rss/articles/CBMiO0FVX3lxTE5zX1dUN1FLMWE4ZVhCQ28td3NJU1B2Wk54a2dGbU8xZFhueEIxM3J6dmduWW9KYk9pSk5
+=== Officina+Pasolini+Flo+Corsara ===
+- Flo, Corsara a Officina Pasolini il 15 dicembre, gratis - Vivere Roma | Tue, 15 Dec 2026
+    https://news.google.com/rss/articles/CBMioAFBVV95cUxQTlRWXzlkeTUyV3laT3ZkN3ktbDNjZkdNenFwcWw2cERTY0J3TTloZmI5S2NYR0VrRV9
+- Flo porta Napoli a Roma, tra sonorità mediterranee e scrittura d'autore - AGI | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMikAFBVV95cUxQeDFIZ1BvU1JJU3ZtWGoyZVp5LXpHdWpZY2xKYkFKM3lxd1lxajlaVTMyYkRwcjRvbTM
+- Le sonorità mediterranee di Flo sbarcano all’Officina Pasolini: il 15 dicembre il live “Corsara” - Abitare A Roma | Thu, 10 Dec 2026
+    https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbWlrbk5SRDNNbHFtMEZjX0dSQ215N3dlUTY1TUlzVzkxc1ZPbDF3Z2t5azJvOXFKam5
+- Flo porta a Roma “Corsara”: dieci storie napoletane tra memoria, libertà e ricerca musicale - FarodiRoma | Fri, 11 Dec 2026
+    https://news.google.com/rss/articles/CBMitAFBVV95cUxNQThfWlUxTGNicVV6T3d6RDBxZ0tqWWJPY2hiaDVNX1VNUGptR1hUbF9UNmIwWWlyYjZ
+=== In+canti+di+Natale+parrocchie+Roma ===
+- "In...canti di Natale", concerti gratuiti nelle parrocchie - Roma Capitale | Thu, 10 Dec 2026
+    https://news.google.com/rss/articles/CBMikgFBVV95cUxQcVphLWhPN1dxTU1jbGtYb0pGVm1ybnh1ZVp4cFZ1T3U3N2c5VlNjRkRwb0lhQ0FEQ2h
+- Benedizione dei Bambinelli, domenica 13 dicembre in piazza San Pietro - Diocesi di Roma | Fri, 11 Dec 2026
+    https://news.google.com/rss/articles/CBMikAFBVV95cUxOd3R5WFAxM0ZXSllwWVlXQi11ZUU2bnZsY21EZWw0UnVqVUdtNHRIYTR5NTQxQWlPRFd
+- Municipio Roma XI – “In…canti di Natale” - Notizie in Controluce | Wed, 09 Dec 2026
+    https://news.google.com/rss/articles/CBMib0FVX3lxTFBDUzVDN09RWnBMbldJMl95QnUxWnpKZGszWV8zNUFYaWtramZtRk1kc3c2YnRHZUstdzB
+- CHRISTMAS GALA 2026 - Teatro dell'Opera di Roma | Tue, 01 Dec 2026
+    https://news.google.com/rss/articles/CBMiakFVX3lxTE1NRV9LWFJZY2ZqMkItd0E1YklYRVZMUEpmVE4yNW1IbXU0TVo3clhCWUpGLWFJTEpaZFp
+- Concerto di canti natalizi tradizionali romeni «Le tradizioni attraverso gli occhi dei bambini» - Abitare A Roma | Thu, 10 Dec 2026
+    https://news.google.com/rss/articles/CBMiugFBVV95cUxORDRYLWtBa1RZdl9Fc3d6R1IyRjNmVGdnQjBsQ3NLSUJDT3RfSnY0ZDB3YVpnMVUxWXR
+- Notizie dal Comune e dai Municipi di Roma, 11-17 dicembre - Vivere Roma | Fri, 11 Dec 2026
+    https://news.google.com/rss/articles/CBMipAFBVV95cUxPNnFyX29GdWtOQkJjSlRabWZDVEMxMy1TM2lSdzRLaXdHMnlsaG5GNlJ6ZUtWTERhRUF
+- A Santa Maria Maggiore il presepe vivente diventa internazionale - Diocesi di Roma | Fri, 11 Dec 2026
+    https://news.google.com/rss/articles/CBMisAFBVV95cUxOOGNHNm5POElXWks4UlFSYmswdHdWVVJPdGZGZzFxLTRodzluTThmZlF2aF9DMlUyMy1
+- Christmas Gospel 2026: sei concerti gratuiti a Roma dal 6 al 19 dicembre - www.insidemusic.it | Tue, 01 Dec 2026
+    https://news.google.com/rss/articles/CBMioAFBVV95cUxNUkZ6UTBUTFRPTnBtR2VkT09DUHppVzRHcXBQVUtIRXc5c2pIMEFaU2VDNExpSDhrMzF
+=== Italo+sciopero+16+dicembre ===
+- Sciopero Italo, treni garantiti il 16 dicembre 2026 - Trasporti-Italia.com | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1RsazZENzR4ZDBjMzRqRE10bFNXNGhKNHpFNk5IVG5oQ1piWm9EdmVmUEM2YWdOQWl
+- Sciopero Italo 16 dicembre, treni a rischio a Milano: ecco quelli garantiti e gli orari - BusinessMobility.travel | Tue, 15 Dec 2026
+    https://news.google.com/rss/articles/CBMingFBVV95cUxOemZ6ZXFjMkhLZkFlcmQ1TzNRNHV5UkZvRmlIRnhzYzZ6MWtYaEQzYWU5S1FTcUtVZzc
+- Sciopero treni Italo 16 dicembre 2026: orari, treni garantiti e info utili - missionline | Fri, 11 Dec 2026
+    https://news.google.com/rss/articles/CBMilgFBVV95cUxOYWhKUEpXMnotQVhZTDdyZlZDZENqaDlaZUt2SlprUDRFZ05UcUdtTXBvb3VodDk5SEx
+- Sciopero treni del 16 dicembre: stop di 23 ore, garanzie e rimborsi - Scuolainforma | Wed, 09 Dec 2026
+    https://news.google.com/rss/articles/CBMingFBVV95cUxPRWMzdE1NdzEwWEU3X0Y3ZkwtSGtrVXdZMUdUbkxPbTVJY2ppUndwRTljSU5IVUZHaFN
+- Sciopero Italo del 16 e 17 dicembre 2026: orari e treni garantiti, pubblicato il PDF - Qualitytravel.it | Fri, 11 Dec 2026
+    https://news.google.com/rss/articles/CBMiugFBVV95cUxQT0d6UmNUckFlSDN6WXFlb3JyVVZrMjdNT1k0RHdPS3ZwQzczU3BucEIxM29KeXU4VTB
+- Calendario scioperi 14 - 20 dicembre 2026: vertenze, mobilitazioni e iniziative Cgil - CGIL | Sun, 13 Dec 2026
+    https://news.google.com/rss/articles/CBMi1gFBVV95cUxNd0swOXNtNWNqQWZhYXpxSG43NFNzZVZlY0xEMVNDX1B0OEM1TUdZYkloOS0wYVRWMnB
+- Sciopero Italo Torino 16 dicembre: treni garantiti e orari - Torino Top News | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMikgFBVV95cUxPdDNvQnVOS0R4QjVaNzFXd1IxbUdYNHRkVjg5bWZidmp2MFhMZXY5UUlZYTBNZ1JPYUp
+- Sciopero Italo, treni in tilt il 16 dicembre - L'Agenzia di Viaggi Magazine | Mon, 14 Dec 2026
+    https://news.google.com/rss/articles/CBMihgFBVV95cUxNTzZNLThTSW1HZ3VSTWthaHAycTZzX0hSUTlJX3M0cVp1cUE3cko0c21BTnJHcGIzU2Q
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel "Roma 60 assistenti pedonali protocollo sicurezza stradale Gualtieri dicembre 2026" 
+[0m◈ [0mWeb Search via Parallel "Bud Spencer area verde Cinquina Montesacro Municipio III intitolazione parco Roma" 
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel "Flo "Corsara" Officina Pasolini 15 dicembre 2026 gratis orario via" 
+[0m✗ [0mWebFetch https://romamobilita.it/it/media/notizie failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://romamobilita.it/it/media/notizie)
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.comune.roma.it/web/it/notizia.page?contentId=NWS1577184 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.comune.roma.it/web/it/notizia.page?contentId=NWS1577184)
+[0m✗ [0mWeb Search via Parallel "Roma Capitale "piano mobilità" Natale 2026 ZTL centro bus navette parcheggi dicembre" failed
+[91m[1mError: [0mUnable to search the web for Roma Capitale "piano mobilità" Natale 2026 ZTL centro bus navette parcheggi dicembre
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWeb Search via Parallel ""EUR – Una storia lunga 90 anni" mostra Palazzo Uffici orari ingresso gratuito fino al" failed
+[91m[1mError: [0mUnable to search the web for "EUR – Una storia lunga 90 anni" mostra Palazzo Uffici orari ingresso gratuito fino al
+[0m✗ [0mWeb Search via Parallel "sciopero Italo 16 dicembre 2026 orari treni garantiti rimborso" failed
+[91m[1mError: [0mUnable to search the web for sciopero Italo 16 dicembre 2026 orari treni garantiti rimborso
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWebFetch https://www.artribune.com/arte/2026/11/mostra-eur-90-anni-roma-palazzo-uffici/ failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.artribune.com/arte/2026/11/mostra-eur-90-anni-roma-palazzo-uffici/)
+[0m✗ [0mWebFetch https://www.trasporti-italia.com/sciopero/sciopero-italo-treni-garantiti-16-dicembre-2026 failed
+[91m[1mError: [0mStatusCode: non 2xx status code (404 GET https://www.trasporti-italia.com/sciopero/sciopero-italo-treni-garantiti-16-dicembre-2026)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s --max-time 25 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36" "https://html.duckduckgo.com/html/?q=EUR+una+storia+lunga+90+anni+mostra+Palazzo+Uffici+orari" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+for m in re.findall(r'<a rel=\"nofollow\" class=\"result__a\" href=\"(.*?)\">(.*?)</a>',x,re.S)[:10]:
+    print(html.unescape(re.sub('<.*?>','',m[1]))[:100],'->',html.unescape(m[0])[:160])
+"
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s --max-time 25 -A "Mozilla/5.0" "https://lite.duckduckgo.com/lite/?q=mostra%20EUR%2090%20anni%20Palazzo%20Uffici%20orari" | head -c 3000
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=1;">
+  <meta name="referrer" content="origin">
+  <meta name="HandheldFriendly" content="true" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>mostra EUR 90 anni Palazzo Uffici orari at DuckDuckGo</title>
+  <link title="DuckDuckGo (Lite)" type="application/opensearchdescription+xml" rel="search" href="//duckduckgo.com/opensearch_lite_v2.xml">
+  <link href="//duckduckgo.com/favicon.ico" rel="shortcut icon" />
+  <link rel="icon" href="//duckduckgo.com/favicon.ico" type="image/x-icon" />
+  <link id="icon60" rel="apple-touch-icon" href="//duckduckgo.com/assets/icons/meta/DDG-iOS-icon_60x60.png?v=2"/>
+  <link id="icon76" rel="apple-touch-icon" sizes="76x76" href="//duckduckgo.com/assets/icons/meta/DDG-iOS-icon_76x76.png?v=2"/>
+  <link id="icon120" rel="apple-touch-icon" sizes="120x120" href="//duckduckgo.com/assets/icons/meta/DDG-iOS-icon_120x120.png?v=2"/>
+  <link id="icon152" rel="apple-touch-icon" sizes="152x152" href="//duckduckgo.com/assets/icons/meta/DDG-iOS-icon_152x152.png?v=2"/>
+  <link rel="image_src" href="//duckduckgo.com/assets/icons/meta/DDG-icon_256x256.png">
+  <link rel="stylesheet" media="handheld, all" href="//duckduckgo.com/dist/lr.54c8db90cecb71c0a540.css" type="text/css"/>
+</head>
+
+<body>
+  <p class='extra'>&nbsp;</p>
+  <div class="header">
+    DuckDuckGo
+  </div>
+  <p class='extra'>&nbsp;</p>
+
+  <form action="/lite/" method="post">
+      <input class='query' type="text" size="40" name="q" value="mostra EUR 90 anni Palazzo Uffici orari">
+      <input class='submit' type="submit" value="Search">
+      
+      
+      
+      
+
+      <div class="filters">
+        <select class="submit" name="kl">
+          
+            <option value="" >All Regions</option>
+          
+            <option value="ar-es" >Argentina</option>
+          
+            <option value="au-en" >Australia</option>
+          
+            <option value="at-de" >Austria</option>
+          
+            <option value="be-fr" >Belgium (fr)</option>
+          
+            <option value="be-nl" >Belgium (nl)</option>
+          
+            <option value="br-pt" >Brazil</option>
+          
+            <option value="bg-bg" >Bulgaria</option>
+          
+            <option value="ca-en" >Canada (en)</option>
+          
+            <option value="ca-fr" >Canada (fr)</option>
+          
+            <option value="ct-ca" >Catalonia</option>
+          
+            <option value="cl-es" >Chile</option>
+          
+            <option value="cn-zh" >China</option>
+          
+            <option value="co-es" >Colombia</option>
+          
+            <option value="hr-hr" >Croatia</option>
+          
+            <option value="cz-cs" >Czech Republic</option>
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s --max-time 30 -A "Mozilla/5.0" "https://www.bing.com/search?q=Roma+Citt%C3%A0+Aperta+festival+Neri+Marcor%C3%A8+15+dicembre+2026" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+for m in re.findall(r'<h2><a href=\"(http.*?)\".*?>(.*?)</a>',x,re.S)[:10]:
+    print(html.unescape(re.sub('<.*?>','',m[1]))[:110],'->',m[0][:150])
+"
+(no output)
+[0m$ [0mcd /tmp && curl -s --max-time 30 -A "Mozilla/5.0" "https://www.bing.com/search?q=%22In...canti+di+Natale%22+Roma+parrocchie+programma+dicembre+2026" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+for m in re.findall(r'<h2><a href=\"(http.*?)\".*?>(.*?)</a>',x,re.S)[:10]:
+    print(html.unescape(re.sub('<.*?>','',m[1]))[:110],'->',m[0][:150])
+"
+(no output)
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.vivereroma.org/ 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.vivereroma.org/2026/12/15/olio-esausto-a-roma-dove-buttarlo-900-contenitori-ama/230586/ 
+[0m% [0mWebFetch https://www.vivereroma.org/2026/12/15/schiaccianoci-al-teatro-olimpico-17-20-dicembre-biglietti/230630/ 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/ 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.romatoday.it/zone/garbatella/san-paolo/nuovo-parcheggio-san-paolo-via-galba-aperto.html 
+[0m✗ [0mWebFetch https://www.ama.roma.it/ failed
+[91m[1mError: [0mTransport error (GET https://www.ama.roma.it/)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -ril "olio esausto\|via galba\|assistenti pedonali\|Schiaccianoci\|Corsara" content/ | head -20
+content/it/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md
+[0m$ [0mcd /tmp && for u in "https://www.amaroma.it/" "https://www.italotreno.com/it/news/sciopero" "https://www.italotreno.it/it/news-e-offerte/scioperi"; do echo "== $u"; curl -s -o /dev/null -w "%{http_code}\n" --max-time 20 -A "Mozilla/5.0" "$u"; done
+== https://www.amaroma.it/
+403
+== https://www.italotreno.com/it/news/sciopero
+404
+== https://www.italotreno.it/it/news-e-offerte/scioperi
+301
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -in "olio esausto\|via galba\|assistenti pedonali\|Schiaccianoci\|Corsara" content/it/2026-12-03-rome-weekend-strike-lunapart-gazometro.md content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md | head
+content/it/2026-12-03-rome-weekend-strike-lunapart-gazometro.md:55:**In breve:** venerdì 4.12 sciopero generale; Atac, privati e Cotral viaggiano fino alle 8:30 e dalle 17:00 alle 20:00; alcune stazioni metro possono chiudere; regionali garantiti 6:00–9:00 e 18:00–21:00; nidi e scuole 0–6 non garantiscono attività, refezione e trasporto; visite programmate in Asl a rischio. Dal 5.12 Luna P'Art al Museo del Genio (Lungotevere della Vittoria 31, mar–ven 10–19, sab–dom 10–20, lun chiuso, biglietti su Fever). Dal 4.12 Art is Light al Gazometro (via del Commercio 9/11, dalle 17:00 al 9.01, biglietti Boxol). 5–6.12 Bamboom! al Fusolab, ingresso libero, laboratori su prenotazione. 5–6.12 Fiera del Panettone, Hotel Cristoforo Colombo, 10–20, ingresso libero. A pagamento, per chi vuole teatro e concerti: Lo Schiaccianoci al Brancaccio (4–5.12 alle 20:30, 6.12 alle 16:00, da 32 €) e Patti Smith all'Auditorium il 6.12. I meteorologi annunciano una nuova ondata di freddo fino all'Immacolata: possibile anche la neve a Roma, tenete d'occhio le previsioni.
+content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md:3:Il ponte lungo del 5–8 dicembre a Roma significa un villaggio di Natale gratuito sul lago dell'EUR, due giorni di appuntamenti per la carta d'identità elettronica, l'ultima settimana di Tiziano alla Galleria Borghese e un mercato gratuito all'Aurelia. Domani c'è «Lo Schiaccianoci» al Teatro Nazionale. Aggiungiamo i trasporti: sciopero venerdì e viaggi gratis per i 16–25 dall'8 dicembre.
+content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md:5:**🩰 Mercoledì 2 dicembre, 19:00 — «Lo Schiaccianoci» al Teatro Nazionale**
+content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md:53:**In breve:** 2 e 3 dicembre alle 19:00 — «Lo Schiaccianoci» al Teatro Nazionale. 5–6 dicembre — open day CIE, prenotazioni dalle 9:00 di venerdì 4.12 su prenotazionicie.interno.gov.it. Natale all'EUR — ingresso libero tutti i giorni 10:00–23:00, ruota 12 €. Fino all'8 dicembre — Tiziano alla Galleria Borghese, prenotazione obbligatoria. 5–6 dicembre — Caro Mercato gratuito all'Aurelia. 4 dicembre — sciopero dei trasporti, fasce garantite fino alle 8:30 e 17:00–20:00. Dall'8 dicembre — viaggi gratis per i 16–25 con «Bella X Noi». Notti fino a −2 °C.
+content/it/2026-12-01-rome-weekend-cie-eur-tiziano.md:55:Fonti: Il Messaggero (1.12 — open day CIE 5–6.12, indirizzi, orari, prenotazioni dalle 9:00 del 4.12, documento cartaceo non valido dal 31.01.2027), Teatro dell'Opera di Roma (calendario «Schiaccianoci» 24.11–3.12, 2 e 3.12 alle 19:00, Teatro Nazionale, via del Viminale 51), Estateromana (2.12, 19:00, biglietti su operaroma.it), ANSA Lazio (1.12 — Natale in tour 2026, 8.12–6.01, 16–25 anni, Carta Giovani «Bella X Noi», Cotral, Trenitalia, Roma–Lido, Roma–Civita Castellana–Viterbo, esclusioni), Romeing e ViaggiaPiccoli (Natale all'EUR, 27.11–10.01, 10:00–23:00, ingresso libero, ruota 50 m, 12 €, viale America e viale Oceania, metro B), Arte.it e Galleria Borghese (Tiziano, 20.10–8.12, mar–dom 9:00–19:00, biglietti 16 € + 2 €, ridotto 2 € per 18–25), Romaracconta e Il Messaggero (Caro Mercato, 5–6, 12–13, 19–20.12, 10:00–20:00, ingresso libero, via della Stazione Aurelia 185), Open-Meteo (previsioni 1–9.12).
+> build · deepseek-v4.1-flash-free
+[0m✗ [0mWeb Search via Parallel "Nino Migliori mostra Palazzo Altemps Roma date orari biglietti" failed
+[91m[1mError: [0mUnable to search the web for Nino Migliori mostra Palazzo Altemps Roma date orari biglietti
+[0m✗ [0mWeb Search via Parallel "Cinecittà Aperta 18 19 20 dicembre 2026 Studi gratis prenotazione" failed
+[91m[1mError: [0mUnable to search the web for Cinecittà Aperta 18 19 20 dicembre 2026 Studi gratis prenotazione
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.trasporti-italia.com/ 
+[0m% [0mWebFetch https://romamobilita.it/ 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -il "ZTL\|linee gratuite\|Clicbus\|ClicBus" content/extra/2026-12-1*.md content/extra/2026-12-0*.md | head; echo ---; grep -in "ZTL" content/extra/2026-12-1*.md | head -10
+content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+content/extra/2026-12-13-rome-clicbus-navette-haring.md
+content/extra/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+content/extra/2026-12-02-rome-chanel-eco-natale-castel.md
+content/extra/2026-12-03-rome-natale-mobilita-scuole-munari.md
+content/extra/2026-12-03-rome-weekend-strike-lunapart-gazometro.md
+content/extra/2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+content/extra/2026-12-05-rome-ponte-immacolata-sette-sale.md
+content/extra/2026-12-06-rome-giftland-ficus-lego.md
+---
+content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md:30:**🚇 Транспорт, ZTL і погода**
+content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md:31:Цими вихідними діє різдвяний план міста. ZTL Centro Storico і Tridente працюють до 20:00 щодня, включно з суботою й неділею, до 26 грудня (25 грудня — вільно). Безкоштовні шатли Free1 від Termini і Free2 від piazzale dei Partigiani біля Ostiense ходять з 9:00 до 21:00, лінія 100 між Villa Borghese і piazza Cavour — з 9:00 до 20:00.
+content/extra/2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md:37:Джерела: RomaToday (10.12.2026 — King's School у San Paolo entro le Mura 11.12 о 17:00, вхід вільний; Mercatino delle Streghe 12–13.12, Largo Dino Frisullo, сб 11–20, нд 10–19, вхід вільний; Domenica Vintage у Monk 13.12 з 11:00, вхід вільний; Story Slam 13.12 о 19:00); Teatro Palladium і teatropalladium.uniroma3.it (12.12.2026 о 21:00, Movie to Music, шоста edizione, безкоштовно з обов'язковою бронею, piazza Bartolomeo Romano 8, гості Willie Peyote, Daniele Silvestri, Donatella Finocchiaro, Franco Piersanti); Ottavo Colle і ottavocolle.com (13.12.2026 о 09:00, Monte Testaccio, 20 € + 5 € картка, запис за 48 год, мінімум 15 осіб); Roma Capitale (2.12.2026 — різдвяний план мобільності: Free1/Free2 9–21, лінія 100 9–20, ZTL Centro і Tridente до 20:00 до 26.12, підсилення метро A/B/B1/C 12–13.12, автобуси 53–990, Christmas Mobility Pass 10 €); Open-Meteo (прогноз для Рима 11–13.12.2026).
+content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md:35:Сьогодні в Римі дощ: до 15 °C, ймовірність опадів 100%, тож парасолька обов'язкова. Субота обіцяє сухо, до 14 °C, але вранці лише близько 2 °C. На неділю прогноз змінився: з'явилася ймовірність дощу до 41%, температура до 13 °C, на світанку 1 °C. Різдвяний план транспорту діє далі: ZTL Centro Storico і Tridente працюють до 20:00 щодня до 26 грудня, безкоштовні шатли Free1 від Termini і Free2 від Ostiense ходять з 9:00 до 21:00, а Christmas Mobility Pass за 10 € дає необмежений проїзд у ці дні.
+content/extra/2026-12-11-rome-via-veneto-lego-cortili-esselunga.md:37:Джерела: Roma Capitale (10.12.2026 — «Verso la Nuova Via Veneto – Natale 2026», програма 11–13.12, вхід вільний; 2.12.2026 — різдвяний план мобільності, ZTL до 20:00 до 26.12, Free1/Free2 9–21, Christmas Mobility Pass 10 €); Funweek (10.12.2026 — знижки 10–30% у крамницях, готелях, ресторанах і Teatro Sistina, перекриття Via Veneto у п'ятницю та неділю); RomaToday (4.12.2026 — LEGO Holiday Lab, piazzale del Bioparco, 12–13.12, 10:00–19:00, безкоштовно, бронювання на Eventbrite; 10.12.2026 — огляд вихідних); Associazione Dimore Storiche Italiane та Eventbrite/Touring Club Italiano (13.12.2026 — Cortili Aperti, Palazzo Torlonia via Bocca di Leone 78, 10:00–19:00, вхід вільний; інші локації за програмою adsi.it); Askanews і Foodweb (10.12.2026 — Esselunga via Archimede 81, шостий магазин у Римі, 530 м², близько 5 500 позицій, паркінг на 18 місць, доставка); Roma Servizi per la Mobilità та Hot-News (11.12.2026 — хода 12.12 о 14:30 від piazza della Repubblica до San Giovanni, маршрут via Cavour–Annibaldi–Labicana–Merulana, закриття до 22:00, близько 100 тис. учасників); Open-Meteo (прогноз для Рима 11–13.12.2026).
+content/extra/2026-12-13-rome-clicbus-navette-haring.md:16:**🎄 Транспорт на свята: безкоштовні шатли, квиток за 10 € і нові години ZTL**
+content/extra/2026-12-13-rome-clicbus-navette-haring.md:23:ZTL: з 7 до 26 грудня зони Centro Storico і Tridente діють до 20:00, у тому числі у святкові дні. Виняток — 25 грудня, коли в'їзд вільний. ZTL Trastevere не змінюється (6:30–10:00 з понеділка по суботу). Практика: якщо ви за кермом і плануєте вечір у центрі, дешевше залишити авто на перехоплювальній стоянці й доїхати шатлом або метро, ніж шукати місце всередині ZTL і ризикувати штрафом.
+content/extra/2026-12-13-rome-clicbus-navette-haring.md:44:Джерела: Roma Capitale (11.12.2026 — «ClicBus entra a regime, dal 14 dicembre modifiche su nove linee»: сім зон, заміна 048, 052, 340, 795, зміни 027, 042, 344, 555, 721; 2.12.2026 — «Piano interventi mobilità festività natalizie 2026–2027»: графік 24, 25 і 31 грудня, ZTL до 20:00 з 7 по 26 грудня, Christmas Mobility Pass 10 €); Vivere Roma (12.12.2026 — деталі ClicBus: бронювання через застосунок, вебзастосунок Atac і телефон 06 46954444, 8 місць і місце для візка, квитки Metrebus, нові номери 050 і 404, шкільні рейси); IlFaroOnline (13.12.2026 — перелік семи зон і змін на лініях); RomaToday (2.12.2026 — різдвяний план: Free 1, Free 2, лінія 100, графік свят, ZTL, пільги на паркінги); La Capitale (2.12.2026 — безкоштовні шатли 9:00–21:00, лінія 100 9:00–20:00); imuseidiroma.it і museiincomuneroma.vivaticket.it (графік і квитки Keith Haring: до 11.04.2027, 10:00–19:00, 24 і 31 грудня 10:00–14:00, закрито щопонеділка і 25 грудня, 17/15 €, кумулятивний 25 €); AgenziaCult (10.12.2026 — проєкт освітлення виставки студії Murano й роботи з ультрафіолетом); Roma Capitale й Abitare a Roma (12.12.2026 — «Christmas for You 2026», понад 3000 учасників, Casa Vittoria, via Portuense 220, 23 грудня, партнери Farmacap, Bioparco, Zètema); Open-Meteo (прогноз для Рима 13–17.12.2026: мін. −0,5 °C, макс. 14,7 °C, ймовірність опадів 43% сьогодні, захід сонця 16:39).
+content/extra/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md:10:Практика для новачка: площа Капітолію невелика, і до 18:00 там буде тісно. Приходьте за 30–40 хвилин або станьте на сходах Santa Maria in Aracoeli — звідти видно всю площу. Найпростіше дістатися метро B до Colosseo і 10 хвилин пішки через via dei Fori Imperiali, або автобусом до Piazza Venezia і вгору сходами. На машині не їдьте: центр — у різдвяній ZTL, а паркування навколо Венеції однаково немає.
+[0m% [0mWebFetch https://romamobilita.it/primo-piano/festivita-2026-il-piano-della-mobilita-dal-5-dicembre/ 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s --max-time 25 "https://news.google.com/rss/search?q=Ama+contenitori+olio+esausto+Roma&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+for it in re.findall(r'<item>(.*?)</item>',x,re.S)[:8]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S); d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print('-',html.unescape(t.group(1))[:140] if t else '','|',d.group(1)[:16] if d else '')
+"; echo "=== METEO ==="; curl -s --max-time 25 "https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunset&timezone=Europe/Rome&forecast_days=6" | python3 -m json.tool
+- A Roma arrivano 900 nuovi contenitori per raccogliere gli oli vegetali esausti - RomaToday | Thu, 10 Dec 2026
+- Roma, 900 contenitori per raccolta oli vegetali esausti - Eco dalle Città | Fri, 11 Dec 2026
+- Sito Istituzionale | Oli esausti: protocollo d'intesa tra Roma Capitale, Ama e Conoe - Roma Capitale | Wed, 12 Nov 2025
+- Roma, nuovi punti per la raccolta degli oli esausti con Ama e Conoe - RaiNews | Wed, 12 Nov 2025
+- Dove buttare gli oli esausti a Roma: tutti i punti di raccolta - RomaToday | Thu, 25 Mar 2021
+- RACCOLTA OLI ESAUSTI, ECCO DOVE NEL MUNICIPIO XV - VignaClaraBlog.it | Mon, 22 Mar 2021
+- Notizie dal Comune e dai Municipi di Roma, 11-17 dicembre - Vivere Roma | Fri, 11 Dec 2026
+- Sito Istituzionale | In VI Municipio nuovo centro raccolta ingombranti, sistema digitale per gli scarti - Roma Capitale | Tue, 19 Dec 2023
+=== METEO ===
+{
+    "latitude": 41.895107,
+    "longitude": 12.526347,
+    "generationtime_ms": 0.28514862060546875,
+    "utc_offset_seconds": 3600,
+    "timezone": "Europe/Rome",
+    "timezone_abbreviation": "GMT+1",
+    "elevation": 58.0,
+    "daily_units": {
+        "time": "iso8601",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "precipitation_sum": "mm",
+        "precipitation_probability_max": "%",
+        "sunset": "iso8601"
+    },
+    "daily": {
+        "time": [
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-20"
+        ],
+        "temperature_2m_max": [
+            13.2,
+            13.8,
+            15.1,
+            15.9,
+            15.4,
+            16.7
+        ],
+        "temperature_2m_min": [
+            1.5,
+            1.4,
+            6.8,
+            11.9,
+            12.4,
+            11.9
+        ],
+        "precipitation_sum": [
+            0.0,
+            0.0,
+            0.5,
+            15.5,
+            17.45,
+            12.95
+        ],
+        "precipitation_probability_max": [
+            0,
+            0,
+            31,
+            83,
+            89,
+            99
+        ],
+        "sunset": [
+            "2026-12-15T16:39",
+            "2026-12-16T16:39",
+            "2026-12-17T16:40",
+            "2026-12-18T16:40",
+            "2026-12-19T16:40",
+            "2026-12-20T16:41"
+        ]
+    }
+}
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls content/extra | tail -8 && echo "---" && ls content/channel | tail -5 && echo "---" && ls content/it | tail -5
+2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+2026-12-11-rome-weekend-jungle-tevere-stelle.md
+2026-12-12-rome-laterano-bambinelli-scioperi.md
+2026-12-12-rome-presepe-esquilino-evo-urbs.md
+2026-12-13-rome-cinema-young-cinecitta-borgata.md
+2026-12-13-rome-clicbus-navette-haring.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+---
+2026-12-12-rome-presepe-esquilino-evo-urbs-post.md
+2026-12-13-rome-cinema-young-cinecitta-borgata-post.md
+2026-12-13-rome-clicbus-navette-haring-post.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz-post.md
+---
+2026-12-12-rome-presepe-esquilino-evo-urbs.md
+2026-12-13-rome-cinema-young-cinecitta-borgata.md
+2026-12-13-rome-clicbus-navette-haring.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -60 covers/generate.py
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 1,80p covers/generate.py
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+        "icon": "shield",
+    },
+    {
+        "file": "2026-11-21-rome-weekend-parade-fl1",
+        "kicker": "ВИХІДНІ",
+        "title": ["ПАРАД І", "МАРКЕТИ"],
+        "sub": "Christmas Parade · Ficus · Vegan Village · FL1",
+        "date": "21–22 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-20-rome-weekend-cie-museums",
+        "kicker": "РИМ",
+        "title": ["ВИХІДНІ", "21–22 ЛИСТОПАДА"],
+        "sub": "Страйк · CIE · Ніч музеїв",
+        "date": "20 ЛИСТОПАДА",
+        "accent": "#F0A868",
+        "icon": "metro",
+    },
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n '"file"' covers/generate.py | tail -8 && echo --- && python3 - <<'EOF'
+import re
+s=open('covers/generate.py').read()
+i=s.rindex('{',0,s.index(']\n\n\ndef cover'))
+print(s[i-400:i+500])
+EOF
+487:        "file": "2026-12-11-rome-weekend-jungle-tevere-stelle",
+496:        "file": "2026-12-12-rome-presepe-esquilino-evo-urbs",
+505:        "file": "2026-12-12-rome-laterano-bambinelli-scioperi",
+514:        "file": "2026-12-13-rome-clicbus-navette-haring",
+523:        "file": "2026-12-13-rome-cinema-young-cinecitta-borgata",
+532:        "file": "2026-12-14-rome-cornelia-garbatella-hancock-pontormo",
+541:        "file": "2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz",
+678:        path = OUT / f'{c["file"]}.svg'
+---
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+ValueError: substring not found
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 525,560p covers/generate.py
+"title": ["КІНО ЗА 10 €", "І CINECITTÀ"],
+        "sub": "Santa Lucia · діти · цирк у богазі",
+        "date": "14–20 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
+    {
+        "file": "2026-12-14-rome-cornelia-garbatella-hancock-pontormo",
+        "kicker": "ПОНЕДІЛОК",
+        "title": ["РИМ 14.12:", "ПЛАН ДНЯ"],
+        "sub": "Via Cornelia · A24 · Garbatella · Hancock",
+        "date": "14 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz",
+        "kicker": "ВІВТОРОК І ВИХІДНІ",
+        "title": ["ЯЛИНКА", "І ВИХІДНІ"],
+        "sub": "Капітолій · Тибр · Roma–Juve · дощі",
+        "date": "15 ТА 19–20 ГРУДНЯ",
+        "accent": "#FFD166",
+        "icon": "pin",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+    if kind == "wheel":
+        spokes = []
+        for angle in range(0, 360, 45):
+            import math
+            a = math.radians(angle)
+            x = cx + 74 * math.cos(a)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && cat content/it/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+🚌 **Roma, 14 dicembre: deviazioni in via Cornelia, serata gratuita alla Garbatella e Hancock**
+
+Il lunedì a Roma comincia con due cambiamenti nei trasporti da conoscere prima di uscire di casa e finisce con una serata che offre sia un'opzione gratuita sia un biglietto da 60 €. In mezzo, due mostre aperte durante le feste e una scadenza fiscale facile da perdere. Cinque cose per oggi.
+
+**🚌 Via Cornelia: dalle 7:00 chiusa la corsia dei bus, quattro linee deviate**
+Da questa mattina, 14 dicembre, in via Cornelia è chiusa la corsia riservata al trasporto pubblico — solo nel tratto e nella direzione compresi tra via di Vallelunga e il civico 50. Il motivo è la sostituzione di alcuni chiusini fognari. Non è una chiusura totale della strada per le auto, ma gli autobus non passano più da lì.
+
+La deviazione riguarda quattro linee: 980, 981, 983 e 985. I bus percorrono via Nazareth e via di Acquafredda, poi tornano sui loro percorsi. Sono temporaneamente sospese le fermate in via Cornelia, in piazza Cornelia e, per la 985, anche in via Boccea. Secondo l'avviso ufficiale di Roma Servizi per la Mobilità, la limitazione resta valida almeno fino alle 19:00 del 20 dicembre; Atac parla di “fino a cessate esigenze”, quindi potrebbe essere prorogata.
+
+Consiglio per chi è appena arrivato: se abitate in zona Aurelio o Montespaccato, o andate verso Boccea, non contate sulla solita fermata vicino a piazza Cornelia — controllate sull'app di Atac o su romamobilita.it dove si ferma oggi la vostra linea. Mettete in conto 10–15 minuti in più: la deviazione è più lunga e al mattino c'è anche il flusso scolastico.
+
+**🚗 A24: quattro notti di chiusure tra Portonaccio e Tangenziale Est**
+Il secondo cambiamento riguarda chi viaggia verso est di sera o di notte. Sull'autostrada A24 Roma-L'Aquila, nel tratto urbano tra lo svincolo di Portonaccio e la Tangenziale Est, dal 14 al 18 dicembre si lavora ogni notte dalle 22:00 alle 6:00.
+
+Nelle notti tra il 14 e il 15 e tra il 15 e il 16 dicembre è chiusa la direzione verso la Tangenziale Est e il centro. Chi arriva da A24, A25 o GRA deve uscire a Portonaccio e proseguire su via di Galla Placidia; è chiuso anche l'accesso da via Torelli verso la Tangenziale Est. Nelle notti tra il 16 e il 17 e tra il 17 e il 18 dicembre la situazione si inverte: è chiuso l'ingresso in A24 dalla Tangenziale Est verso GRA, A24 e A25. In quel caso si entra da Portonaccio.
+
+Consiglio: se lavorate di notte o tornate dall'aeroporto dopo le 22:00, calcolate un margine e non fidatevi ciecamente del navigatore, che può portarvi su uno svincolo chiuso. Controllate lo schema di Strada dei Parchi o la pagina A24 su romamobilita.it prima di partire. Di giorno non ci sono limitazioni.
+
+**🎭 Cara Garbatella compie 30 anni: serata gratuita al Teatro Palladium**
+Oggi alle 17:30 al Teatro Palladium (piazza Bartolomeo Romano 8, Garbatella) comincia la festa per i 30 anni del giornale di quartiere “Cara Garbatella”. Ingresso libero e senza biglietti, fino alle 20:30.
+
+Cosa succede: presentazione del numero speciale in formato rivista, distribuito gratuitamente; la tavola rotonda “Racconti dal territorio” sul giornalismo locale con giornalisti, docenti e figure pubbliche; video d'archivio dell'associazione; musica dal vivo — Stefania Placidi e Lucio Villani portano canzoni della tradizione romana e brasiliana, mentre la RusticaXBand diretta da Pasquale Innarella aggiunge un suono popolare. Sono previsti anche i saluti istituzionali di rappresentanti di Roma Tre, dell'assessorato alla Cultura e dell'VIII Municipio.
+
+È una buona opzione se volete passare una serata gratuita non nel centro turistico, ma in un quartiere vivo. Garbatella è sulla metro B, stazione omonima, poi 5–7 minuti a piedi. Arrivate 15–20 minuti prima: la sala del Palladium non è grande e l'evento è aperto a tutta la comunità.
+
+**🎹 Herbie Hancock all'Auditorium: oggi alle 20:00**
+Per chi è disposto a spendere per la serata: alle 20:00 nella Sala Santa Cecilia dell'Auditorium Parco della Musica (viale Pietro de Coubertin 30) suona Herbie Hancock, pianista, compositore e 14 volte vincitore del Grammy. Arriva con la band al completo: Terence Blanchard, Lionel Loueke, James Genus e Jaylen Petinaud.
+
+Biglietti da 60,35 €, in vendita su TicketOne e alla biglietteria dell'Auditorium. Come arrivare: metro A fino a Flaminio, poi tram 2 fino alla fermata vicino all'Auditorium; oppure autobus verso Parioli. Il concerto è in sala, quindi il meteo non è un problema. Consiglio: se il budget è limitato, oggi c'è l'alternativa gratuita alla Garbatella, che comincia prima, alle 17:30.
+
+**🖼 Pontormo e Kandinsky: come funzionano le mostre durante le feste**
+Due grandi mostre da vedere prima della fine delle feste, entrambe in centro e entrambe con biglietto da 18 €.
+
+**Pontormo** alle Scuderie del Quirinale (via XXIV Maggio 16) è la prima grande mostra monografica dedicata al manierista fiorentino, fino al 7 febbraio 2027. Tutti i giorni 10:00–20:00, ultimo ingresso alle 19:00. Intero 18 €, ridotto 16 €. Durante le feste: 24 e 31 dicembre solo 10:00–15:00 (ultimo ingresso 14:00), 25 dicembre 16:00–20:00, 26 dicembre 10:00–20:00, 1 gennaio 16:00–20:00, 6 gennaio 10:00–20:00. Metro A Barberini, poi 5 minuti a piedi.
+
+**Kandinsky** a Palazzo Bonaparte (piazza Venezia 5) presenta oltre 70 opere, in gran parte dal Centre Pompidou, fino al 14 febbraio 2027. Dal lunedì al giovedì 9:00–19:30, dal venerdì alla domenica 9:00–21:00; la biglietteria chiude un'ora prima. Intero 18 €, ridotto da 7 a 17 €. Durante le feste: 24 dicembre 9:00–18:00, 25 dicembre 12:00–21:00, 26 dicembre 9:00–21:00, 31 dicembre 9:00–18:00, 1 gennaio 12:00–21:00, 2–6 gennaio 9:00–21:00.
+
+Consiglio: nei giorni festivi conviene comprare il biglietto online e arrivare all'apertura o dopo le 16:00. Le mattine feriali sono il momento più tranquillo. Le due mostre si possono abbinare a una passeggiata in centro, ma non provate a metterle nello stesso giorno: ognuna richiede più di due ore di visita.
+
+**💰 Rottamazione-quinquies: entro martedì 15 dicembre**
+Roma ha aderito alla procedura statale “Rottamazione-quinquies” per i vecchi debiti affidati ad Agenzia delle Entrate-Riscossione. La domanda si presenta entro il 15 dicembre 2026 e riguarda le cartelle relative a debiti del periodo 2000–2023, tra cui TARI, IMU, multe stradali e altri tributi locali.
+
+Cosa offre: si paga la quota capitale del debito più le spese di procedura, mentre sanzioni, interessi e aggio di riscossione vengono cancellati. Non è automatico: bisogna inviare la dichiarazione sul sito di Agenzia delle Entrate-Riscossione, nell'area riservata con SPID, CIE o CNS, oppure nell'area pubblica con documento e numeri delle cartelle. Si può scegliere il pagamento unico o fino a 54 rate bimestrali (minimo 100 € a rata). Gli importi saranno comunicati entro il 28 febbraio 2027, la prima rata entro il 31 marzo 2027.
+
+Attenzione: la procedura riguarda solo i debiti già affidati alla riscossione. Se la lettera arriva da Æqua Roma o direttamente dal Comune, è un'altra storia — lì valgono termini diversi e non serve presentare domanda all'AdER. Non confondetela con l'IMU: il saldo IMU 2026 va pagato separatamente entro il 16 dicembre e non riguarda gli inquilini. Se non siete sicuri della categoria del vostro debito, guardate il “prospetto informativo” nell'area AdER o rivolgetevi a un CAF: costa meno che perdere la scadenza.
+
+**🌤 Meteo: sole, ma freddo**
+Oggi a Roma 4–15 °C, cielo soleggiato, precipitazioni quasi assenti (0,1 mm), tramonto alle 16:39. Di notte e al mattino può esserci umidità o nebbia nelle zone basse, quindi marciapiedi e ponti saranno scivolosi. Domani mattina farà più freddo — circa 3 °C — con massime intorno ai 15 °C e senza pioggia. Consiglio: oggi l'ombrello non serve, ma una giacca calda e scarpe con suola scolpita sì.
+
+Fonti: Roma Servizi per la Mobilità (10.12.2026, aggiornato il 14.12 — chiusura della corsia in via Cornelia dalle 7:00 del 14.12, deviazione 980, 981, 983, 985 via Nazareth e via di Acquafredda, fermate sospese, validità fino al 20.12; 13.12.2026 — chiusure notturne A24 tra Portonaccio e Tangenziale Est dal 14 al 18.12, 22:00–6:00, percorsi alternativi); Atac (14.12.2026 — modifiche di percorso 980, 981, 983, fermate sospese); ANSA (12.12.2026 — “Cara Garbatella compie trent'anni”: 14.12, Teatro Palladium, ingresso libero, numero speciale, musica, ospiti); Teatro Palladium ed EZ Rome (programma 17:30–20:30, piazza Bartolomeo Romano 8, partecipanti); Auditorium Parco della Musica e TicketOne (14.12.2026, 20:00, Sala Santa Cecilia, Herbie Hancock, formazione, biglietti da 60,35 €); Scuderie del Quirinale (Pontormo fino al 7.02.2027, orari e prezzi, aperture festive); Palazzo Bonaparte e Turismo Roma (Kandinsky fino al 14.02.2027, orari, prezzi, aperture festive); Æqua Roma (3.08.2026 — Roma Capitale ha aderito alla Rottamazione-quinquies, domande 16.10–15.12.2026); Agenzia delle Entrate-Riscossione e La Capitale (10.12.2026 — condizioni, pagamento, fino a 54 rate, scadenze 28.02 e 31.03.2027); Open-Meteo (previsioni per Roma 14–15.12.2026: 4–15 °C, 0,1 mm, tramonto 16:39).
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -rn "assistenti\|pedonali" automation/candidates.json | head -5
+automation/candidates.json:91:      "title": "Detenuti e indagati per reati legati alla sicurezza stradale diventano assistenti pedonali: il protocollo promosso dall’Associazione familiari vittime della strada",
+automation/candidates.json:92:      "link": "https://roma.corriere.it/notizie/cronaca/26_dicembre_15/detenuti-e-indagati-per-reati-legati-alla-sicurezza-stradale-diventano-assistenti-pedonali-il-protocollo-promosso-dall-9dffd3bf-f172-419f-9afb-a89df6737xlk.shtml",
+automation/candidates.json:98:      "title": "Infernetto, raffica di incidenti davanti alla scuola Mozart: per gennaio promessi gli attraversamenti pedonali",
+automation/candidates.json:99:      "link": "https://roma.corriere.it/notizie/cronaca/26_dicembre_15/infernetto-raffica-di-incidenti-davanti-alla-scuola-mozart-per-gennaio-promessi-gli-attraversamenti-pedonali-06b44c5e-be34-4d5e-b86a-c01d3d985xlk.shtml",
+automation/candidates.json:245:      "title": "Sicurezza stradale a Roma, in arrivo 60 \"assistenti pedonali\" con pene alternative",
+[0m$ [0mcd /tmp && curl -s --max-time 25 "https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunset&timezone=Europe/Rome&forecast_days=4" | python3 -m json.tool
+{
+    "latitude": 41.895107,
+    "longitude": 12.526347,
+    "generationtime_ms": 0.0940561294555664,
+    "utc_offset_seconds": 3600,
+    "timezone": "Europe/Rome",
+    "timezone_abbreviation": "GMT+1",
+    "elevation": 58.0,
+    "daily_units": {
+        "time": "iso8601",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "precipitation_sum": "mm",
+        "precipitation_probability_max": "%",
+        "sunset": "iso8601"
+    },
+    "daily": {
+        "time": [
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18"
+        ],
+        "temperature_2m_max": [
+            13.2,
+            13.8,
+            15.1,
+            15.9
+        ],
+        "temperature_2m_min": [
+            1.5,
+            1.4,
+            6.8,
+            11.9
+        ],
+        "precipitation_sum": [
+            0.0,
+            0.0,
+            0.5,
+            15.5
+        ],
+        "precipitation_probability_max": [
+            0,
+            0,
+            31,
+            83
+        ],
+        "sunset": [
+            "2026-12-15T16:39",
+            "2026-12-16T16:39",
+            "2026-12-17T16:40",
+            "2026-12-18T16:40"
+        ]
+    }
+}
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://roma.corriere.it/notizie/cronaca/26_dicembre_15/detenuti-e-indagati-per-reati-legati-alla-sicurezza-stradale-diventano-assistenti-pedonali-il-protocollo-promosso-dall-9dffd3bf-f172-419f-9afb-a89df6737xlk.shtml 
+[0m$ [0mcd /tmp && curl -s --max-time 25 "https://news.google.com/rss/search?q=assistenti+pedonali+Roma+protocollo&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+for it in re.findall(r'<item>(.*?)</item>',x,re.S)[:10]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S); l=re.search(r'<link>(.*?)</link>',it,re.S); d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print('-',html.unescape(t.group(1))[:120] if t else '','|',d.group(1)[:16] if d else '')
+"
+- Detenuti e indagati per reati legati alla sicurezza stradale diventano assistenti pedonali: il protocollo promosso dall' | Tue, 15 Dec 2026
+- Roma istituisce la figura degli assistenti pedonali - Radio Roma Capitale | Mon, 14 Dec 2026
+- Sicurezza stradale a Roma, in arrivo 60 "assistenti pedonali" con pene alternative - AGI | Mon, 14 Dec 2026
+- L’allarme del prefetto Giannini: “A Roma il primo problema è lo spaccio” - Howl.Link | Tue, 15 Dec 2026
+- Sessanta assistenti pedonali per rafforzare la sicurezza negli attraversamenti piu' a rischio - RaiNews | Mon, 14 Dec 2026
+- Sessanta assistenti pedonali per rafforzare la sicurezza negli attraversamenti piu' a rischio - - Quotidiano La Voce | Tue, 15 Dec 2026
+- A Roma detenuti impiegati come assistenti pedonali, Gualtieri: "Occasione di riscatto per persone che hanno sbagliato" - | Mon, 14 Dec 2026
+- A Roma accordo sulla sicurezza stradale: 60 assistenti pedonali, impiegati anche detenuti - Agenzia Nova | Mon, 14 Dec 2026
+- Roma, arrivano 60 assistenti pedonali: in strada persone impegnate in lavori di pubblica utilità - Abitare A Roma | Mon, 14 Dec 2026
+- Sicurezza stradale, a Roma chi ha commesso reati alla guida lavorerà per tutelare i pedoni - Corriere Roma | Mon, 14 Dec 2026
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s --max-time 25 "https://news.google.com/rss/search?q=Flo+Corsara+Officina+Pasolini+concerto+gratis&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+for it in re.findall(r'<item>(.*?)</item>',x,re.S)[:8]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S); l=re.search(r'<link>(.*?)</link>',it,re.S); d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print('-',html.unescape(t.group(1))[:130] if t else '','|',d.group(1)[:16] if d else ''); print('  ',html.unescape(l.group(1))[:150] if l else '')
+"
+- Flo, Corsara a Officina Pasolini il 15 dicembre, gratis - Vivere Roma | Tue, 15 Dec 2026
+   https://news.google.com/rss/articles/CBMioAFBVV95cUxQTlRWXzlkeTUyV3laT3ZkN3ktbDNjZkdNenFwcWw2cERTY0J3TTloZmI5S2NYR0VrRV9xdmY4NnBrY1JsbTdzZWFuUHhpTmMwR
+- Flo porta Napoli a Roma, tra sonorità mediterranee e scrittura d'autore - AGI | Mon, 14 Dec 2026
+   https://news.google.com/rss/articles/CBMikAFBVV95cUxQeDFIZ1BvU1JJU3ZtWGoyZVp5LXpHdWpZY2xKYkFKM3lxd1lxajlaVTMyYkRwcjRvbTMzZktkNXNzUTZUaHBuOFdZQ1RJa0pyQ
+- Flo porta a Roma “Corsara”: dieci storie napoletane tra memoria, libertà e ricerca musicale - FarodiRoma | Fri, 11 Dec 2026
+   https://news.google.com/rss/articles/CBMitAFBVV95cUxNQThfWlUxTGNicVV6T3d6RDBxZ0tqWWJPY2hiaDVNX1VNUGptR1hUbF9UNmIwWWlyYjZSTTdLNi1HNmNXMHZBTm5iZzVjZW10Z
+- Le sonorità mediterranee di Flo sbarcano all’Officina Pasolini: il 15 dicembre il live “Corsara” - Abitare A Roma | Thu, 10 Dec 2026
+   https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbWlrbk5SRDNNbHFtMEZjX0dSQ215N3dlUTY1TUlzVzkxc1ZPbDF3Z2t5azJvOXFKam5EZWxPVVNlSlZkbDI2SUExTjVTMG1xZ
+[0m$ [0mcd /tmp && curl -s --max-time 25 "https://news.google.com/rss/search?q=Schiaccianoci+Balletto+di+Roma+Teatro+Olimpico+dicembre+2026&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+for it in re.findall(r'<item>(.*?)</item>',x,re.S)[:8]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S); l=re.search(r'<link>(.*?)</link>',it,re.S); d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print('-',html.unescape(t.group(1))[:130] if t else '','|',d.group(1)[:16] if d else ''); print('  ',html.unescape(l.group(1))[:150] if l else '')
+"
+- Schiaccianoci al Teatro Olimpico 17-20 dicembre, biglietti - Vivere Roma | Tue, 15 Dec 2026
+   https://news.google.com/rss/articles/CBMipgFBVV95cUxOeGdLTGR4ZzI3TDBlZDF6UlJOSGEwdkhoeHRGOXBUZlpnc0JrWC1PX3FMODNKWm5mZUY1T2NGbjY3YVJ5Y2tEOG9vdUZ5MHA0S
+- Lo Schiaccianoci del Balletto di Roma - DanzaSì | Mon, 14 Dec 2026
+   https://news.google.com/rss/articles/CBMiigFBVV95cUxQLUlNNS1GaWRrYjFkRVhteXRNNmZ4TTIwb0l1M3J6MmotaU92ZElseDZWSUYtVG9CYzV3Zjh0eVlxN0NKdlJqVGY0MVBvdXJVW
+- Lo Schiaccianoci del Balletto di Roma torna al Teatro Olimpico - Il Sole 24 ORE | Sat, 12 Dec 2026
+   https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNFY3dHNDbENOaEt1VVB1c3hsb3puMkpHTkpCZF8zMjhTM2F4blpFdXZFOUVjSWd3Q0FiNGN4UXFEc3lBWjl1eDRjZ1V0ZVFOW
+- “Lo Schiaccianoci” del Balletto di Roma: il classico natalizio fra adolescenza, intelligenza artificiale e nuove tecnologie. - Dan | Fri, 11 Dec 2026
+   https://news.google.com/rss/articles/CBMi4wFBVV95cUxQSTk1NHJTUm5uQ19Kc0F2eWs3X2JpR1F4RHRjMl9ucmxSbWE4WEo4ekh4NkdnS1pUem5FZVhWTkZHNXUzUVNpWk5ad084dW1JR
+- Lo Schiaccianoci al Teatro Olimpico, Tommaso Stanzani nel balletto di Mario Piazza - Spettacolo.eu | Wed, 09 Dec 2026
+   https://news.google.com/rss/articles/CBMiggFBVV95cUxQUTVjWkF6RWQwVzJ3U3l4Snl0U3BBNUhwWWxUa2JCY3lqMENRWjhzcFlTa0p3S1lSVGtCVTBZYWRSOW56UnAwT3JZSWowQXUza
+- Dal 17 al 20 dicembre al Teatro Olimpico di Roma “Lo Schiaccianoci” del Balletto di Roma con Tommaso Stanzani - SMS News Quotidian | Fri, 20 Nov 2026
+   https://news.google.com/rss/articles/CBMi6AFBVV95cUxOWHM2UFdaWG0yeFZSZEVpWmNRa0ZRN1IwbEUydE1XU1JzazM1eFlOOHQtb1A4N2ZGb1E0T3RJYWUtQ3pXdDNHMnB6MmhGYkJsT
+- Elezioni Figc, Abodi “Non parteggio per nessuno, la partita è aperta” - Il Tempo | Fri, 11 Dec 2026
+   https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZ2VweWFjdGFWVnZmTGRCbWljVXlSeVpVWjFGQjk2T28yUlN1a3p4VmdQOHZwYTBiTVNSUXZPdVJWNjMwQWR1X0lGNWhldmI3Q
+- Alla Chiesa di San Fedele a Milano il sacro Canto della Sibilla - L'Unione Sarda | Sat, 12 Dec 2026
+   https://news.google.com/rss/articles/CBMirwFBVV95cUxNRFF0d2g4QXYwR2luYWxpczh1R1pkWkZMZ05FWDg5ZHVVYjZjTzh4Y3hadGxjZVlhUG5DNTlvd1YtTXpTWlprZy1uYWVJNXFYT
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/extra/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+Created file successfully: content/extra/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+Created file successfully: content/it/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
+Created file successfully: content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "s=open('content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md').read(); print(len(s))"
+824
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
+Index: content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
+===================================================================
+--- content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
++++ content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
+@@ -3,9 +3,9 @@
+ 🚸 **60 assistenti pedonali** — протокол підписали 14.12. З початку 2027 на переходах біля шкіл, судів і клубів. Не поліція: штрафувати не можуть, лише допомагають перейти.
+ 
+ ♻️ **Олія** — ~900 нових контейнерів, перші 190 у Municipio VII. Пляшку кидати цілою й закритою, не виливати.
+ 
+-🎶 **Flo «Corsara»** — сьогодні 21:00, Officina Pasolini (viale A. di San Giuliano 782). Безкоштовно, але обов'язкова бронь на Eventbrite.
++🎶 **Flo «Corsara»** — сьогодні 21:00, Officina Pasolini (viale A. di San Giuliano 782). Безкоштовно, але обов'язкова бронь на Eventbrite — зала мала, бронюйте зранку.
+ 
+ 🩰 **«Лускунчик»** — Teatro Olimpico, 17–20.12: чт/пт 20:30, сб 16:30 і 20:30, нд 17:30. Квитки 32,20–49,50 €.
+ 
+ 🏞 **Parco Bud Spencer** — Municipio III схвалив назву 9–10.12; останнє слово за Roma Capitale.
+
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n 'kind ==' covers/generate.py
+555:    if kind == "wheel":
+565:    if kind == "frame":
+571:    if kind == "pin":
+576:    if kind == "home":
+582:    if kind == "wallet":
+589:    if kind == "doc":
+597:    if kind == "shield":
+602:    if kind == "mail":
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -545,8 +545,17 @@
+         "date": "15 ТА 19–20 ГРУДНЯ",
+         "accent": "#FFD166",
+         "icon": "pin",
+     },
++    {
++        "file": "2026-12-15-rome-pedoni-olio-flo-schiaccianoci",
++        "kicker": "ВІВТОРОК",
++        "title": ["ПІШОХОДИ,", "ОЛІЯ Й БАЛЕТ"],
++        "sub": "Помічники · олія · Flo · Лускунчик",
++        "date": "15 ГРУДНЯ 2026",
++        "accent": "#6EC1FF",
++        "icon": "pin",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py | tail -3 && /opt/homebrew/bin/rsvg-convert -w 1080 -h 810 covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.svg -o covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.png && ls -la covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.png && python3 -c "print(len(open('content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md').read()))"
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-14-rome-cornelia-garbatella-hancock-pontormo.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.svg
+-rw-r--r--@ 1 terkin  staff  181063 Dec 15 09:03 covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.png
+853
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.png 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -5 && git status --short | head -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 61 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 54 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+ M automation/candidates.json
+ D automation/logs/2026-11-29-1915-evening.log
+ M automation/logs/2026-12-14-1900-evening.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.html
+ M docs/posts/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-15-0900-morning.log
+?? content/channel/2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
+?? content/extra/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+?? content/it/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+?? covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.png
+?? covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.svg
+?? docs/covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.png
+?? docs/it/posts/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.html
+?? docs/posts/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls automation/logs | head -5 && ls automation/logs | wc -l && git log --oneline -3
+2026-11-30-0900-morning.log
+2026-11-30-1912-evening.log
+2026-12-01-0900-morning.log
+2026-12-01-1904-evening.log
+2026-12-02-0900-morning.log
+      35
+a84205a Вечірній випуск 14.12: Рим 15.12 і вихідні — ялинка на Капітолії, Тибр, Roma–Juve (uk+it)
+5f9b271 Ранковий випуск 14.12: об'їзди via Cornelia і A24, Garbatella, Hancock, Pontormo (uk+it)
+4f4040e Вечірній випуск 13.12: кіно за 10 €, Cinecittà і свято світла 14–20 грудня
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -rn "unlink\|rmtree\|LOGS" automation/*.py | head -10
+automation/site.py:832:        shutil.rmtree(DOCS)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git checkout -- automation/logs/2026-11-29-1915-evening.log && git status --short | head -8
+M automation/candidates.json
+ M automation/logs/2026-12-14-1900-evening.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.html
+ M docs/posts/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.html
+ M docs/rss.xml
+> build · deepseek-v4.1-flash-free
