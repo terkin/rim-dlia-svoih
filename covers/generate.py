@@ -555,6 +555,15 @@ COVERS = [
         "accent": "#6EC1FF",
         "icon": "pin",
     },
+    {
+        "file": "2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni",
+        "kicker": "ВИХІДНІ 19–20.12",
+        "title": ["СТРАЙК, ЛІД", "І КОЛЯДКИ"],
+        "sub": "Italo · ковзанка · хори · Лебедине озеро",
+        "date": "16–20 ГРУДНЯ 2026",
+        "accent": "#8FD8FF",
+        "icon": "frame",
+    },
 ]
 
 

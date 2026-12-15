@@ -1,0 +1,558 @@
+=== 2026-12-15 19:12:06 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the workflow.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh
+total 288
+drwxr-xr-x@  21 terkin  staff    672 Dec 15 09:03 .
+drwxr-x---+ 168 terkin  staff   5376 Dec 15 19:12 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec 15 09:06 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  14 terkin  staff    448 Dec 10 12:14 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@ 125 terkin  staff   4000 Dec 15 09:03 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec 15 09:03 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls -1 content/extra | tail -20 && echo "---" && ls -1 content/it | tail -10 && echo "--- channel" && ls -1 content/channel | tail -10
+2026-12-04-rome-weekend-free-museums-elisa-eco-sunday.md
+2026-12-05-rome-ponte-immacolata-sette-sale.md
+2026-12-06-rome-adams-belvedere-artigiano.md
+2026-12-06-rome-giftland-ficus-lego.md
+2026-12-07-rome-ludus-magnus-papa-derby.md
+2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+2026-12-09-rome-free-theatre-sanroma-museums.md
+2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+2026-12-09-rome-weekend-japan-unique-avantgarde.md
+2026-12-10-rome-mic-card-cie-derby-imu.md
+2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+2026-12-11-rome-weekend-jungle-tevere-stelle.md
+2026-12-12-rome-laterano-bambinelli-scioperi.md
+2026-12-12-rome-presepe-esquilino-evo-urbs.md
+2026-12-13-rome-cinema-young-cinecitta-borgata.md
+2026-12-13-rome-clicbus-navette-haring.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+---
+2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+2026-12-11-rome-weekend-jungle-tevere-stelle.md
+2026-12-12-rome-laterano-bambinelli-scioperi.md
+2026-12-12-rome-presepe-esquilino-evo-urbs.md
+2026-12-13-rome-cinema-young-cinecitta-borgata.md
+2026-12-13-rome-clicbus-navette-haring.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+--- channel
+2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md
+2026-12-11-rome-weekend-jungle-tevere-stelle-post.md
+2026-12-12-rome-laterano-bambinelli-scioperi-post.md
+2026-12-12-rome-presepe-esquilino-evo-urbs-post.md
+2026-12-13-rome-cinema-young-cinecitta-borgata-post.md
+2026-12-13-rome-clicbus-navette-haring-post.md
+2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md
+2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz-post.md
+2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -30
+→ ANSA Lazio
+→ Corriere Roma
+→ Il Messaggero Roma
+→ Il Tempo
+→ AGI
+→ Adnkronos
+→ Il Sole 24 Ore
+→ Il Fatto Quotidiano
+
+Збережено 40 кандидатів → /Users/terkin/rim-dlia-svoikh/automation/candidates.json
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/extra/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md 
+[0m→ [0mRead content/extra/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/channel/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz-post.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+print(type(d))
+items = d if isinstance(d,list) else d.get('items',d)
+print(len(items))
+for it in items:
+    print('---')
+    print(it.get('source'), '|', it.get('title'))
+    print(it.get('link'))
+    print((it.get('summary') or '')[:300])
+"
+<class 'dict'>
+40
+---
+Il Messaggero Roma | Natale È: la quarta edizione dell?evento a Roma tra sport, spettacolo e solidarietà
+https://www.ilmessaggero.it/roma/eventi/natale_e_roma_evento_sport_spettacolo_solidarieta-9953199.html
+Sport, musica, arte e inclusione, sono questi i temi della quarta edizione di Natale È, l'evento ideato dall'imprenditore Gino Foglia, che si è svolto...
+---
+Il Messaggero Roma | Nesli torna con Il Club Tour: due concerti per ripercorrere le tappe della sua evoluzione musicale
+https://www.ilmessaggero.it/roma/eventi/nesli_concerto_tour_quando_dove_biglietti_roma-9953211.html
+Nesli, pseudonimo di Francesco Tarducci, torna sul palco con Il Club Tour 2027, farà tappa a Roma il 24 marzo al Largo Venue e a Milano il 25 marzo alla Santeria Toscana 31. Due...
+---
+Il Messaggero Roma | Due coppette di gelato al costo di 30 euro, turisti sotto shock per lo scontrino a Fontana di Trevi. «Un'esperienza umiliante»
+https://www.ilmessaggero.it/roma/centro_storico/due_gelati_30_euro_scontrino_fontana_di_trevi_turisti-9953216.html
+Due gelati alla modica cifra di 30 euro, è il prezzo pagato da due turisti in una gelateria a Fontana di Trevi. La coppia, in luna di miele, non ha protestato sul momento. Ma a posteriori -...
+---
+Il Messaggero Roma | Massimo Di Fazio, quando la passione diventa arte: il presepe che incanta Roma
+https://www.ilmessaggero.it/roma/eur/massimo_di_fazio_quando_la_passione_diventa_arte_presepe_incanta_roma-9951290.html
+C'è un angolo, all'ingresso del cortile di un condominio, nella zona Marconi, che ogni anno, con l'avvicinarsi del Natale, si trasforma in un piccolo mondo capace di suscitare...
+---
+Il Messaggero Roma | «Hanno rubato nella mia auto due volte in un mese. Gli oggetti erano nascosti nel bagagliaio e le telecamere erano spente». A Roma la disavventura di una giovane attrice
+https://www.ilmessaggero.it/roma/tiburtino/furto_auto_due_volte_in_un_mese_roma_attrice-9952866.html
+«Mi hanno aperto la macchina due volte nel giro di 31 giorni. Non so cosa stia accadendo». Comincia così il racconto che Francesca, giovane attrice, cantante e doppiatrice,...
+---
+Adnkronos | Natale: a Milano 24mila panettoncini da regalare, apre “La casa dei 24.000 panettoncini e pandorini Tre Marie”
+https://www.adnkronos.com/economia/natale-a-milano-24mila-panettoncini-da-regalare-apre-la-casa-dei-24000-panettoncini-e-pandorini-tre-marie_3F4hF37M0iTdxbGMOz3LXF
+(Adnkronos) - Dal 15 al 21 dicembre 2026 un'abitazione sui Navigli diventa uno spazio di condivisione: panettoncini e pandorini per i visitatori, con l'impegno di regalarli a qualcun altro.
+---
+Il Fatto Quotidiano | “Mafia-appalti concausa del strage di via D’Amelio. Pista nera del tutto inconsistente”: le tesi nella bozza di relazione dell’Antimafia di Colosimo
+https://www.ilfattoquotidiano.it/2026/12/15/strage-via-damelio-bozza-colosimo-mafia-appalti-notizie/8603706/
+Come da attese, la presidente della Commissione Antimafia, Chiara Colosimo, ha presentato la bozza di relazione sulla strage di via D’Amelio in ufficio di presidenza e ha trasmesso il testo ai commissari. L’esponente di Fratelli d’Italia vuole subito chiudere la questione e, come da previsioni, la b
+---
+Adnkronos | Trenta euro per due coppette di gelato a Fontana di Trevi, la denuncia di due coreani in luna di miele a Roma: "Siamo indignati"
+https://www.adnkronos.com/cronaca/30-euro-coppette-gelato-fontana-di-treni-denuncia_5x3kddG93WtmFLCuyXmSgf
+(Adnkronos) - Il Codacons interviene e presenta esposto a Gdf e Polizia locale
+---
+Il Fatto Quotidiano | Auto, il Parlamento europeo allenta i vincoli sulla CO₂ e apre al termico oltre il 2035
+https://www.ilfattoquotidiano.it/2026/12/15/auto-il-parlamento-europeo-allenta-i-vincoli-sulla-co%e2%82%82-e-apre-al-termico-oltre-il-2035/8603702/
+Il motore a combustione potrebbe sopravvivere al 2035. Il condizionale è d’obbligo, perché manca ancora il confronto con gli Stati membri per giungere a un accordo sul testo definitivo, anche se la strada sembra segnata. Con 363 voti favorevoli, 189 contrari e 102 astensioni, il Parlamento europeo h
+---
+Adnkronos | Pensioni e Quota 64, Cgil: "Assegno sarà ridotto del 9-10%: si perdono almeno 1000 euro l'anno"
+https://www.adnkronos.com/economia/pensioni-quota-64-assegno-2027_1oBMnmMDutrGQx0Rt4aqp1
+(Adnkronos) - "Per una retribuzione annua lorda di 20.000 euro, la perdita mensile sarebbe di 96 euro per gli uomini e 84 per le donne, rispettivamente 1248 e 1092 euro all’anno"
+---
+Il Sole 24 Ore | Regione Lazio stanzia 20 milioni per potenziare il Fondo di Garanzia a favore delle PMI locali
+https://www.ilsole24ore.com/art/regione-lazio-stanzia-20-milioni-potenziare-fondo-garanzia-favore-pmi-locali-AJaEB8mC
+«La Regione ha stanziato 20 milioni di euro per sostenere la Sezione speciale Lazio del Fondo di Garanzia per le piccole e medie imprese , istituita con accordo tra Ministero...
+---
+Il Tempo | Commissione Antimafia, la relazione di Colosimo: “Mafia-Appalti concausa delle stragi”
+https://www.iltempo.it/news/attualita/commissione-antimafia-la-relazione-di-colosimo-mafia-appalti-concausa-delle-stragi/
+
+---
+ANSA Lazio | Da Kostner a Lollobrigida, i campioni del ghiaccio protagonisti a Roma
+https://www.ansa.it/lazio/notizie/2026/12/15/da-kostner-a-lollobrigida-i-campioni-del-ghiaccio-protagonisti-a-roma_94eae65c-d562-43eb-a127-9cc5c2f2724d.html
+Inaugurate a Colle Oppio le piste di pattinaggio e curling con le leggende olimpiche
+---
+Il Fatto Quotidiano | Primarie per decidere il programma? Avs respinge la proposta M5s: “Siamo contrari alla capocrazia”. Taruffi (Pd) insiste: “Prima l’accordo, poi i gazebo”
+https://www.ilfattoquotidiano.it/2026/12/15/campo-largo-primarie-stallo-programma-ucraina-notizie/8603611/
+Da Alleanza Verdi–Sinistra a +Europa. Gli alleati del campo progressista fanno cerchio attorno alla segretaria del Pd Elly Schlein. La linea è una: no ai gazebo senza un programma condiviso chiuso. E respingono anche la proposta di questa mattina del senatore e vicepresidente del Movimento 5 stelle,
+---
+Il Fatto Quotidiano | “Io non so nemmeno la causa di decesso di mio figlio”: la disperazione del padre di Finlay Tarling, ciclista morto a 19 anni
+https://www.ilfattoquotidiano.it/2026/12/15/ciclista-morto-agosto-finlay-tarling-disperazione-padre/8603655/
+Sono trascorsi quattro mesi dalla morte di Finlay Tarling, il giovane ciclista britannico di appena 19 anni rimasto vittima di un incidente durante il Giro del Portogallo. Un’attesa che, secondo la famiglia, non ha ancora prodotto risposte né chiarimenti sulle circostanze della tragedia. A denunciar
+---
+Corriere Roma | Fontana di Trevi, per due coppette gelato da due gusti 30 euro. La denuncia di due sposi: «Ricordo amaro di Roma»
+https://roma.corriere.it/notizie/cronaca/26_dicembre_15/fontana-di-trevi-per-due-coppette-gelato-da-due-gusti-30-euro-la-denuncia-di-due-sposi-ricordo-amaro-della-citta-c7915f62-3c31-4135-9354-2f084a2bexlk.shtml
+Il racconto-denuncia di due turisti coreani in viaggio di nozze al Codacons: «All'ingresso ci hanno solo chiesto cono o coppetta, poi hanno deciso tutto loro»
+---
+ANSA Lazio | Roma: lesione per Molina, rientrerà nel 2027
+https://www.ansa.it/lazio/notizie/2026/12/15/roma-lesione-per-molina-rientrera-nel-2027_dc3aa69a-5ffd-47b0-87ca-df8001be031a.html
+L'argentino salterà la gara con la Juventus
+---
+Il Fatto Quotidiano | Stop ai motori termici: l’Europarlamento propone l’annacquamento sulle emissioni e apre ai biocarburanti (ma scontenta Meloni)
+https://www.ilfattoquotidiano.it/2026/12/15/stop-motori-termici-2035-biocarburanti-notizie/8603507/
+L’Europarlamento approva la revisione dello stop ai motori termici dal 2035, frutto di un compromesso politico raggiunto tra Partito popolare europeo, Socialisti e Liberali. L’Aula di Strasburgo ha votato due regolamenti che rappresentano i pilastri del Pacchetto automotive, quello sugli standard di
+---
+Adnkronos | Il ghiaccio incanta Roma, inaugurate le piste a Colle Oppio con Lollobrigida e Kostner
+https://www.adnkronos.com/sport/inaugurate-le-piste-di-pattinaggio-e-curling-a-colle-oppio_3l9OEsNwDUTUkzg3rqMgOH
+(Adnkronos) - Mezzaroma e Nepi Molineris: “Lo sport può cambiare il volto delle città e la vita delle persone”. Pattinaggio e curling gratuiti fino al 28 febbraio, in 72 ore oltre 6000 prenotazioni
+---
+Corriere Roma | Roma, il teatro Quirino sospende la programmazione: «Chiesti adeguamenti degli impianti». Gli attori: «Per noi uno choc»
+https://roma.corriere.it/notizie/cronaca/26_dicembre_15/roma-il-teatro-quirino-sospende-la-programmazione-chiesti-adeguamenti-degli-impianti-1ac1ad30-0f8d-4d1a-805d-27a71ab65xlk.shtml
+I rilievi della Commissione di vigilanza sui locali di pubblico spettacolo. Rinviato «Strappo alla Regola», gli attori: «Uno choc, per noi grave danno»
+---
+ANSA Lazio | 'Mi pare ieri', in scena 40 anni di carriera di Michele La Ginestra
+https://www.ansa.it/lazio/notizie/2026/12/15/mi-pare-ieri-in-scena-40-anni-di-carriera-di-michele-la-ginestra_ef6ef100-89c2-478b-b4f3-8ac7f212f7f1.html
+Fino al 10 gennaio 2027 al Teatro 7 di Roma
+---
+Adnkronos | Mara Venier, lo scatto con Ultimo e Jacqueline Luna Di Giacomo che fa sognare i fan (e allontana le voci di crisi)
+https://www.adnkronos.com/spettacoli/ultimo-mara-venier-jacqueline-luna-di-giacomo-selfie_5tHu9XfYARLHnuSkqklcHl
+(Adnkronos) - La conduttrice ha condiviso il selfie sui social insieme al cantante romano e alla sua compagna
+---
+ANSA Lazio | Il teatro Quirino di Roma sospende la programmazione, rinviato 'Strappo alla regola'
+https://www.ansa.it/lazio/notizie/2026/12/15/il-teatro-quirino-di-roma-sospende-la-programmazione-rinviato-strappo-alla-regola_284932eb-c96d-47f2-83d1-a859f7699af8.html
+Spettacolo con Maria Amelia Monti previsto fino al 20. Vanno regolarizzate certificazioni
+---
+Corriere Roma | Antimafia, ecco la bozza della relazione di Colosimo su via D'Amelio: in 625 pagine confermata la pista mafia-appalti
+https://roma.corriere.it/notizie/politica/26_dicembre_15/commissione-antimafia-ecco-la-bozza-della-relazione-su-via-d-amelio-in-625-pagine-confermata-la-pista-mafia-appalti-5c419988-1add-4ef8-b186-faf6dd844xlk.shtml
+E sul caso De Gennaro: «Nel pieno rispetto della sua memoria, della presunzione d’innocenza e della fase del procedimento penale nisseno, conferma il permanere di rilevanti zone d’ombra»
+---
+Il Tempo | Service housing: al via fondo 'AbitaPIU', nuova piattaforma a supporto della mobilità lavorativa
+https://www.iltempo.it/news/adnkronos/service-housing-al-via-fondo-abitapiu-nuova-piattaforma-a-supporto-della-mobilita-lavorativa/
+La piattaforma, presentata oggi a Roma, ha una dotazione di circa 100 milioni di euro e punta a realizzare abitazioni da offrire in locazione a canone calmierato ai lavoratori in mobilità dei servizi essenziali dello Stato, a partire da quelli del settore sanitario, riqualificando edifici pubblici d
+---
+Il Tempo | Sogesid S.p.A., produzione prevista a 108,3 milioni di euro a fine 2026: crescita del 42,6% rispetto al 2025
+https://www.iltempo.it/news/general/sogesid-spa-produzione-prevista-a-1083-milioni-di-euro-a-fine-2026-crescita-del-426-rispetto-al-2025/
+
+---
+ANSA Lazio | Enel inaugura a Roma la Recharge Lounge
+https://www.ansa.it/lazio/notizie/2026/12/15/enel-inaugura-a-roma-la-recharge-lounge_fe0dab99-630f-4525-b83f-a6be05a53519.html
+Dieci punti di ricarica fino a 300 kW e uno spazio gratuito per i clienti
+---
+Il Tempo | Comunicato Stampa: CAFFITALY PUBBLICA IL PRIMO BILANCIO DI SOSTENIBILITÀ
+https://www.iltempo.it/news/press-release/comunicato-stampa-caffitaly-pubblica-il-primo-bilancio-di-sostenibilita/
+Caffitaly presenta il suo primo Bilancio di Sostenibilità, riferito all’anno 2025 e redatto su base volontaria secondo il modello VSME (Voluntary Standard for Small and Medium Enterprises) elaborato dall’European Financial Reporting Advisory Group (“EFRAG”).
+---
+Il Tempo | Milano, coppia di imprenditori rapinata e sequestrata in casa. Fuggiti i ladri
+https://www.iltempo.it/news/attualita/milano-coppia-di-imprenditori-rapinata-e-sequestrata-in-casa-fuggiti-i-ladri/
+
+---
+AGI | Milano, coppia sequestrata e rapinata in casa: banda in fuga. Colpo milionario
+https://www.agi.it/cronaca/news/2026-12-15/milano-coppia-rapinata-bottino-milionario-40432554/
+AGI - Un imprenditore di 61 anni Andrea Ruscica e la compagna di 38 anni, Maria Sole Barbieri nota influencer nel mondo del fitness, sono stati sequestrati la scorsa notte nella loro abitazione in zona San Siro a Milano da un commando di cinque rapinatori e che sono poi fuggiti con un bottino di 100
+---
+Corriere Roma | Antica Pizzeria Frontoni compie 10 anni: festa a Roma
+https://roma.corriere.it/notizie/tempo-libero/26_dicembre_15/antica-pizzeria-frontoni-compie-10-anni-festa-a-roma-8d478f9f-6601-47e3-9542-1a24e8a0cxlk.shtml
+L’Antica Pizzeria Frontoni di via Assisi a Roma festeggia 10 anni il 16 dicembre. Evento gratuito con pizza romana, birra e il nuovo podcast di Daniele Frontoni
+---
+Il Sole 24 Ore | Manovra, meno fondi alla carta sanitaria per gli anziani. Per il bonus giovani arriva lo sconto al 30%
+https://www.ilsole24ore.com/art/manovra-meno-fondi-carta-sanitaria-gli-anziani-il-bonus-giovani-arriva-sconto-30percento-AJszuwmC
+La carta anziani sarà rimodulata per destinare più fondi alla sanità. Mentre per i giovani si fa verso una riformulazione della flat tax dell’1% per sostituirla con una detassazione del...
+---
+Corriere Roma | Roma campionessa di solidarietà, oltre 72mila donatori online nel 2026: è prima in Italia
+https://roma.corriere.it/notizie/cronaca/26_dicembre_15/roma-campionessa-di-solidarieta-oltre-72-mila-donatori-online-nel-2026-e-prima-in-italia-530af597-d124-4ba1-bc10-84ee51854xlk.shtml
+Il report «Year in Help 2026» incorona la Capitale per numero di donatori: 9.800 sono tornati a contribuire almeno una seconda volta. Tra le campagne più partecipate quelle per la riapertura dell'Angelo Mai e per il progetto di ricerca sul cancro di Michele Ronco
+---
+AGI | Figc: cimici nell'ufficio di Malagò, la Procura indaga per intercettazioni illecite
+https://www.agi.it/cronaca/news/2026-12-15/figc-cimici-intercettazione-illecita-40430468/
+AGI - In relazione alle cimici e alle microspie trovate nel settembre scorso nell'ufficio dell'ex commissario Figc, Giovanni Malagò, la Procura di Roma ha aperto un fascicolo di indagine per il reato intercettazione illecita. Il procedimento è al momento contro ignoti e i pm coordinati dall'aggiunto
+---
+Il Sole 24 Ore | “Il nostro fuoco è l’unica luce”, l’audiolibro di Matteo Caccia per gli ascoltatori di Radio 24
+https://www.ilsole24ore.com/art/il-nostro-fuoco-e-l-unica-luce-l-audiolibro-matteo-caccia-gli-ascoltatori-radio-24-AJVkIlmC
+Un regalo speciale per Natale, firmato Radio 24. Da oggi tutti gli ascoltatori possono scoprire gratuitamente “IL NOSTRO FUOCO È L’UNICA LUCE” , l’audiolibro del romanzo di Matteo Caccia , narrato e...
+---
+Il Sole 24 Ore | Treni, Italo in sciopero il 16 dicembre: cosa c’è da sapere
+https://www.ilsole24ore.com/art/treni-italo-sciopero-16-dicembre-cosa-c-e-sapere-AJk2PkmC
+Prosegue l’ondata di scioperi che a dicembre ha visto protagonisti lavoratori di numerosi ambiti, dalla scuola agli aeroporti, passando per treni e taxi: questa volta a incrociare le...
+---
+Il Sole 24 Ore | Mafia e riciclaggio, in un anno operazioni sospette per 37,5 miliardi di euro
+https://www.ilsole24ore.com/art/mafia-e-riciclaggio-un-anno-operazioni-sospette-375-miliardi-euro-AJsDHdmC
+La relazione del ministero dell’Interno al Parlamento. Dal 2021 aumentate del 44% le operazioni finanziarie di interesse investigativo per la Dia. Campania e Lombardia in testa. L’allarme sull’integrazione delle mafie nell’economia legale. Colpiti gli interessi imprenditoriali delle mafie: 394 le az
+---
+AGI | La rete di Carminati sulla Capitale, otto arresti per estorsione. C'è anche il n.2 di Vann...
+https://www.agi.it/cronaca/news/2026-12-14/carminati-estorsione-carelli-vannacci-40419238/
+AGI – Massimo Carminati e altri sette uomini sono stati raggiunti da misure di custodia cautelare dalle prime ore di questa mattina, nelle province di Roma, Verona e Bolzano , in un'operazione della Polizia di Stato in esecuzione di un’ordinanza emessa dal Gip di Roma su richiesta della Direzione Di
+---
+AGI | Sicurezza stradale a Roma, in arrivo 60 "assistenti pedonali" con pene alternative
+https://www.agi.it/cronaca/news/2026-12-14/roma-sicurezza-stradale-assistenti-pedonali--40417699/
+AGI - Arrivano a Roma gli 'assistenti pedonali', e cioè quelle "persone che, volendo rimediare ai loro sbagli, attraverso pene alternative, con lavori socialmente utili" assicureranno la loro presenza negli incroci più pericolosi della Capitale e della Città metropolitana, in coordinamento con la Po
+---
+AGI | Tutti pazzi per i mattoncini magici, centinaia di bimbi al Lego Holiday Lab di Roma
+https://www.agi.it/cronaca/news/2026-12-13/lego-holiday-lab-roma-40411120/
+AGI - Dopo Milano, Torino, Genova e Firenze, il viaggio del Lego Holiday Lab , il più grande progetto itinerante mai realizzato da LEGO Italia , è arrivato nella Capitale. Nel weekend il truck-laboratorio delle feste su ruote ha stazionato nel piazzale del Bioparco di Roma , nel cuore di Villa Borgh
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\"Roma eventi domani\", \"Roma weekend\", \"Roma sciopero trasporti\", \"Roma gratis dicembre\", \"Roma mercatino Natale\"];\nconst out = await Promise.all(qs.map(q => fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`).then(r=>r.text()).catch(e=>\"ERR \"+e)));\nfor (let i=0;i<qs.length;i++){\n  console.log(\"### \"+qs[i]);\n  const items = [...out[i].matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,14);\n  for (const it of items){\n    const t = (it[1].match(/<title>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/title>/)||[])[1]||\"\";\n    const d = (it[1].match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/)||[])[1]||\"\";\n    console.log(\"- \"+t.trim()+\" | \"+d);\n  }\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const urls = [\n \"https://www.roma.com/weekend-18-19-20-dicembre-cosa-fare-a-roma-e-dintorni-tra-roma-juventus-anna-e-il-presepe-vivente-al-tuscolo/\",\n \"https://www.ilmessaggero.it/roma/eventi/roma_eventi_weekend_elisa_piazza_del_popolo_christmas_world_villa_borghese_luna_p_art_genio-9953199.html\",\n \"https://www.funweek.it/eventi/natale-a-roma-arriva-il-mercatino-degli-ambulanti-di-forte-dei-marmi-tre-appuntamenti-dal-18-al-20-dicembre/\"\n];\nfor (const u of urls){\n  try{\n    const r = await fetch(u, {headers:{\"user-agent\":\"Mozilla/5.0\"}});\n    const t = await r.text();\n    console.log(\"### \"+u+\" status \"+r.status+\" len \"+t.length);\n    console.log(t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/\\s+/g,\" \").slice(0,3000));\n  }catch(e){console.log(\"ERR \"+u+\" \"+e);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\"}[m])).replace(/\\s+/g,\" \");}\nconst jobs = [\n [\"roma.com weekend\", \"https://www.roma.com/weekend-18-19-20-dicembre-cosa-fare-a-roma-e-dintorni-tra-roma-juventus-anna-e-il-presepe-vivente-al-tuscolo/\", 6],\n [\"ilsole italo\", \"https://www.ilsole24ore.com/art/treni-italo-sciopero-16-dicembre-cosa-c-e-sapere-AJk2PkmC\", 4],\n [\"vivere gratis\", \"https://vivere.roma.it/cosa-fare-gratis-a-roma-14-20-dicembre-concerti-e-tevere/\", 3],\n];\nfor (const [name,u,slice] of jobs){\n  try{\n    const r = await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n    const t = clean(await r.text());\n    console.log(\"\\n#### \"+name+\" status \"+r.status+\" len \"+t.length);\n    const i = t.indexOf(\"Weekend 18-19-20\")>=0 ? t.lastIndexOf(\"Il programma del weekend\") : 0;\n    console.log(t.slice(Math.max(0,i), Math.max(0,i)+slice*1000));\n  }catch(e){console.log(\"ERR \"+name+\" \"+e);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#x27;|&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;/g,m=>({\"&#x27;\":\"'\",\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nconst jobs = [\n [\"ansa ghiaccio\",\"https://www.ansa.it/lazio/notizie/2026/12/15/da-kostner-a-lollobrigida-i-campioni-del-ghiaccio-protagonisti-a-roma_94eae65c-d562-43eb-a127-9cc5c2f2724d.html\"],\n [\"adn ghiaccio\",\"https://www.adnkronos.com/sport/inaugurate-le-piste-di-pattinaggio-e-curling-a-colle-oppio_3l9OEsNwDUTUkzg3rqMgOH\"],\n [\"ansa quirino\",\"https://www.ansa.it/lazio/notizie/2026/12/15/il-teatro-quirino-di-roma-sospende-la-programmazione-rinviato-strappo-alla-regola_284932eb-c96d-47f2-83d1-a859f7699af8.html\"],\n [\"corr frontoni\",\"https://roma.corriere.it/notizie/tempo-libero/26_dicembre_15/antica-pizzeria-frontoni-compie-10-anni-festa-a-roma-8d478f9f-6601-47e3-9542-1a24e8a0cxlk.shtml\"],\n [\"meteo\",\"https://api.open-meteo.com/v1/forecast?latitude=41.8933&longitude=12.4829&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunset&timezone=Europe/Rome&start_date=2026-12-16&end_date=2026-12-21\"]\n];\nfor (const [name,u] of jobs){\n  try{\n    const r = await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n    const raw = await r.text();\n    let t = u.includes(\"open-meteo\") ? raw : clean(raw);\n    if(u.includes(\"open-meteo\")) { console.log(\"\\n#### meteo\\n\"+t); continue; }\n    console.log(\"\\n#### \"+name+\" len \"+t.length);\n    console.log(t.slice(0,2600));\n  }catch(e){console.log(\"ERR \"+name+\" \"+e);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#x27;|&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;|&apos;|&#xe0;|&#xe8;|&#xec;|&#xf2;|&#xf9;|&#x201c;|&#x201d;/g,m=>({\"&#x27;\":\"'\",\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"',\"&apos;\":\"'\",\"&#xe0;\":\"à\",\"&#xe8;\":\"è\",\"&#xec;\":\"ì\",\"&#xf2;\":\"ò\",\"&#xf9;\":\"ù\",\"&#x201c;\":'\"',\"&#x201d;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nconst jobs = [\n [\"adn ghiaccio\",\"https://www.adnkronos.com/sport/inaugurate-le-piste-di-pattinaggio-e-curling-a-colle-oppio_3l9OEsNwDUTUkzg3rqMgOH\",\"Il nostro obiettivo\",3000],\n [\"ansa quirino\",\"https://www.ansa.it/lazio/notizie/2026/12/15/il-teatro-quirino-di-roma-sospende-la-programmazione-rinviato-strappo-alla-regola_284932eb-c96d-47f2-83d1-a859f7699af8.html\",\"Quirino\",3000],\n [\"corr frontoni\",\"https://roma.corriere.it/notizie/tempo-libero/26_dicembre_15/antica-pizzeria-frontoni-compie-10-anni-festa-a-roma-8d478f9f-6601-47e3-9542-1a24e8a0cxlk.shtml\",\"Frontoni\",2500],\n];\nfor (const [name,u,needle,len] of jobs){\n  try{\n    const r = await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n    const t = clean(await r.text());\n    const i = t.indexOf(needle);\n    console.log(\"\\n#### \"+name+\" idx \"+i);\n    console.log(t.slice(i>=0?i:0, (i>=0?i:0)+len));\n  }catch(e){console.log(\"ERR \"+name+\" \"+e);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const qs = [\"Colle Oppio pista ghiaccio gratis orari prenotazione\",\"Teatro Quirino sospende programmazione rimborso\",\"Frontoni 10 anni pizza gratis 16 dicembre\",\"Ambulanti Forte dei Marmi Roma dicembre 2026\"];\nfor (const q of qs){\n  const t = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`).then(r=>r.text()).catch(()=> \"\");\n  console.log(\"### \"+q);\n  for (const it of [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,6)){\n    const ti=(it[1].match(/<title>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?<\\/title>/)||[])[1]||\"\";\n    const li=(it[1].match(/<link>([\\s\\S]*?)<\\/link>/)||[])[1]||\"\";\n    console.log(\"- \"+ti.trim()+\"\\n  \"+li);\n  }\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#x27;|&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;|&apos;|&eacute;|&ograve;/g,m=>({\"&#x27;\":\"'\",\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"',\"&apos;\":\"'\",\"&eacute;\":\"é\"}[m])).replace(/\\s+/g,\" \");}\nasync function gnews(q,n=3){const t=await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`).then(r=>r.text());return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,n).map(m=>({title:(m[1].match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1],link:(m[1].match(/<link>([\\s\\S]*?)<\\/link>/)||[])[1]}));}\n// resolve google news links\nasync function resolve(u){try{const r=await fetch(u,{redirect:\"follow\",headers:{\"user-agent\":\"Mozilla/5.0\"}});return r.url;}catch(e){return \"ERR\";}}\nconst r1 = await gnews(\"Pista di pattinaggio Colle Oppio ingresso gratuito date orari\",2);\nconst r2 = await gnews(\"Gli Ambulanti di Forte dei Marmi tre appuntamenti Roma\",2);\nconsole.log(JSON.stringify(r1,null,1));\nconsole.log(JSON.stringify(r2,null,1));\nconsole.log(\"resolve1\", await resolve(r1[0].link));\nconsole.log(\"resolve2\", await resolve(r2[0].link));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/\\s+/g,\" \");}\nfor (const u of [\"https://www.funweek.it/?s=Colle+Oppio+pista\",\"https://www.romatoday.it/cerca.html?q=Colle%20Oppio%20pista\"]){\n  try{\n    const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});\n    const t=await r.text();\n    const links=[...t.matchAll(/href=\"(https:\\/\\/(?:www\\.)?(?:funweek|romatoday)\\.it\\/[^\"]*(?:colle-oppio|pattinaggio|ambulanti)[^\"]*)\"/gi)].map(m=>m[1]);\n    console.log(\"### \"+u+\" \"+r.status);\n    console.log([...new Set(links)].slice(0,15).join(\"\\n\"));\n  }catch(e){console.log(\"ERR \"+u+\" \"+e);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nconst r=await fetch(\"https://www.funweek.it/roma-news-curiosita-eventi/pista-di-pattinaggio-natale-roma-colle-oppio/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=clean(await r.text());\nconst i=t.indexOf(\"Colle Oppio\", 500);\nconsole.log(t.slice(i, i+4500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nconst tries=[\n [\"sportesalute\",\"https://www.sportesalute.eu/sport-e-salute-a-colle-oppio-il-natale-e-sul-ghiaccio/\"],\n [\"romatoday quirino\",\"https://www.romatoday.it/cronaca/teatro-quirino-sospende-programmazione-dicembre-2026.html\"],\n [\"rsm\",\"https://romamobilita.it/it/media/notizie\"]\n];\nfor(const [n,u] of tries){\n try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});const t=clean(await r.text());\n  console.log(\"\\n#### \"+n+\" \"+r.status+\" len \"+t.length);\n  console.log(t.slice(0,1500));}catch(e){console.log(\"ERR \"+n+\" \"+e);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nconst tries=[\n [\"messaggero quirino\",\"https://www.ilmessaggero.it/roma/news/teatro_quirino_roma_sospende_programmazione_strappo_alla_regola-9953500.html\"],\n [\"romatoday frontoni\",\"https://www.romatoday.it/eventi/antica-pizzeria-frontoni-10-anni-festa.html\"],\n [\"cgil\",\"https://www.cgil.it/calendario-scioperi-14-20-dicembre-2026/\"]\n];\nfor(const [n,u] of tries){\n try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});const t=clean(await r.text());\n  console.log(\"\\n#### \"+n+\" \"+r.status+\" len \"+t.length);\n  const k=t.indexOf(\"Quirino\")>0?t.indexOf(\"Quirino\"):0;\n  console.log(t.slice(k, k+1200));}catch(e){console.log(\"ERR \"+n+\" \"+e);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nfor(const u of [\"https://www.romatoday.it/eventi/domani.html\",\"https://www.romatoday.it/eventi/weekend.html\"]){\n try{const r=await fetch(u,{headers:{\"user-agent\":\"Mozilla/5.0\"}});const t=clean(await r.text());\n  console.log(\"\\n#### \"+u+\" \"+r.status+\" len \"+t.length);\n  console.log(t.slice(0,3000));}catch(e){console.log(\"ERR \"+u+\" \"+e);}\n}"} 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mConnection lost while reading the response: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;|&ldquo;|&rdquo;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"',\"&ldquo;\":'\"',\"&rdquo;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nasync function gnews(q,n=4){const t=await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=it&gl=IT&ceid=IT:it`).then(r=>r.text());return [...t.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].slice(0,n).map(m=>(m[1].match(/<title>([\\s\\S]*?)<\\/title>/)||[])[1]);}\nfor(const q of [\"Natale Teatro Palladium 17 dicembre ingresso gratuito\",\"prenotazione pista pattinaggio Colle Oppio Sport e Salute\",\"Concerto di Natale Auditorium Seraphicum 16 dicembre\",\"Mercatino Natale San Lorenzo 20 dicembre Palazzo San Lorenzo\"]){\n  console.log(\"### \"+q);\n  console.log((await gnews(q)).join(\"\\n\"));\n}"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;|&ldquo;|&rdquo;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"',\"&ldquo;\":'\"',\"&rdquo;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nconst s=await fetch(\"https://www.funweek.it/?s=Palladium\",{headers:{\"user-agent\":\"Mozilla/5.0\"}}).then(r=>r.text());\nconsole.log([...new Set([...s.matchAll(/href=\"(https:\\/\\/www\\.funweek\\.it\\/[^\"]*palladium[^\"]*)\"/gi)].map(m=>m[1]))].join(\"\\n\"));\nconst r=await fetch(\"https://www.funweek.it/roma-news-curiosita-eventi/roma-natale-pattinare-ghiaccio-mappa-piste-pattinaggio/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=clean(await r.text());\nconst i=t.indexOf(\"Colle Oppio\",600);\nconsole.log(\"\\n### mappa piste\\n\"+t.slice(i-200,i+1800));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;|&ldquo;|&rdquo;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"',\"&ldquo;\":'\"',\"&rdquo;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nconst r=await fetch(\"https://www.funweek.it/roma-news-curiosita-eventi/teatro-palladium-concerto-gratuito/\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=clean(await r.text());\nconst i=t.indexOf(\"Palladium\",800);\nconsole.log(t.slice(i-300,i+2500));"} 
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"function clean(t){return t.replace(/<script[\\s\\S]*?<\\/script>/g,\" \").replace(/<style[\\s\\S]*?<\\/style>/g,\" \").replace(/<[^>]+>/g,\" \").replace(/&nbsp;/g,\" \").replace(/&#8217;|&#039;|&rsquo;|&laquo;|&raquo;|&egrave;|&agrave;|&igrave;|&ograve;|&ugrave;|&amp;|&quot;/g,m=>({\"&#8217;\":\"'\",\"&#039;\":\"'\",\"&rsquo;\":\"'\",\"&laquo;\":\"«\",\"&raquo;\":\"»\",\"&egrave;\":\"è\",\"&agrave;\":\"à\",\"&igrave;\":\"ì\",\"&ograve;\":\"ò\",\"&ugrave;\":\"ù\",\"&amp;\":\"&\",\"&quot;\":'\"'}[m])).replace(/\\s+/g,\" \");}\nconst r=await fetch(\"https://www.ilsole24ore.com/art/treni-italo-sciopero-16-dicembre-cosa-c-e-sapere-AJk2PkmC\",{headers:{\"user-agent\":\"Mozilla/5.0\"}});\nconst t=clean(await r.text());\nconst i=t.indexOf(\"Per quanto riguarda Milano\");\nconsole.log(t.slice(i,i+2500));"} 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead content/it/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md 
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -60 covers/generate.py && echo "=== head" && head -40 covers/generate.py
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+=== head
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "2026-12-1" covers/generate.py | tail -20 && echo "=== last entries" && python3 - <<'EOF'
+import re
+s=open('covers/generate.py').read()
+i=s.rfind('"file": "2026-12-15')
+print(s[i-40:i+600])
+EOF
+echo "=== icons" && grep -n 'if name ==\|elif name ==\|def icon' covers/generate.py | head -30
+460:        "file": "2026-12-10-rome-mic-card-cie-derby-imu",
+469:        "file": "2026-12-10-rome-weekend-vivaldi-streghe-testaccio",
+478:        "file": "2026-12-11-rome-via-veneto-lego-cortili-esselunga",
+487:        "file": "2026-12-11-rome-weekend-jungle-tevere-stelle",
+496:        "file": "2026-12-12-rome-presepe-esquilino-evo-urbs",
+505:        "file": "2026-12-12-rome-laterano-bambinelli-scioperi",
+514:        "file": "2026-12-13-rome-clicbus-navette-haring",
+523:        "file": "2026-12-13-rome-cinema-young-cinecitta-borgata",
+532:        "file": "2026-12-14-rome-cornelia-garbatella-hancock-pontormo",
+541:        "file": "2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz",
+550:        "file": "2026-12-15-rome-pedoni-olio-flo-schiaccianoci",
+=== last entries
+    "icon": "pin",
+    },
+    {
+        "file": "2026-12-15-rome-pedoni-olio-flo-schiaccianoci",
+        "kicker": "ВІВТОРОК",
+        "title": ["ПІШОХОДИ,", "ОЛІЯ Й БАЛЕТ"],
+        "sub": "Помічники · олія · Flo · Лускунчик",
+        "date": "15 ГРУДНЯ 2026",
+        "accent": "#6EC1FF",
+        "icon": "pin",
+    },
+]
+
+
+def icon(kind: str, accent: str) -> str:
+    cx, cy, r = 862, 545, 112
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+    if kind == "wheel":
+        spokes = []
+        for angle in range(0, 360, 45):
+            import math
+            a =
+=== icons
+561:def icon(kind: str, accent: str) -> str:
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n 561,640p covers/generate.py | grep -n 'kind ==' 
+4:    if kind == "wheel":
+14:    if kind == "frame":
+20:    if kind == "pin":
+25:    if kind == "home":
+31:    if kind == "wallet":
+38:    if kind == "doc":
+46:    if kind == "shield":
+51:    if kind == "mail":
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+Now I'll write the post. Facts gathered: Italo strike tomorrow, free ice rink at Colle Oppio, free choir concert at Palladium (with Ukrainian songs), Swan Lake, free church concerts, and the Forte dei Marmi markets.
+[0m← [0mWrite content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+Created file successfully: content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+Index: content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+===================================================================
+--- content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
++++ content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+@@ -49,7 +49,7 @@
+ 
+ **🌧 Погода: морозний старт і дуже мокрі вихідні**
+ Середа 16 грудня: 2–13 °C, вранці туман і іній, без опадів, захід сонця о 16:39. Четвер 17-го: 7–15 °C, дощ імовірний (близько 60%, 2–3 мм). П'ятниця 18-го: 12–16 °C, дощ (65%, близько 6 мм). Субота 19-го: 11–14 °C і 93% опадів, до 23 мм. Неділя 20-го: 12–16 °C, 100% опадів, до 32 мм, можливі грози.
+ 
+-Практика: у середу вранці на мостах і тротуарах слизько — не поспішайте на велосипеді. На вихідних обирайте закриті локації: балет, церковні концерти, музеї, ковзанку (вона просто неба, але лід не боїться дощу — щоправда, парасольку доведеться тримати над собою, а не над ковзанами). Ярмарки й прогулянки переносьте на суботу-неділю лише з парасолькою; у неділю з грозами краще взагалі не планувати довгих піших маршрутів.
++Практика: у середу вранці на мостах і тротуарах слизько — не поспішайте на велосипеді. На вихідних обирайте закриті локації: балет, церковні концерти, музеї. Ковзанка в Colle Oppio — просто неба, тож у суботу й неділю там буде мокро; краще вибратися туди в середу чи четвер. Ярмарки й прогулянки плануйте з парасолькою, а в неділю з грозами взагалі не варто закладати довгі піші маршрути.
+ 
+ Джерела: Il Sole 24 Ore (15.12.2026 — страйк Italo 16.12 з 03:00 до 02:00 17.12 від Uilt-Uil, друга акція 09:01–16:59 від Filt-Cgil, Fit-Cisl, Ugl Ferrovieri і Fast-Confsal, гарантовані рейси з Риму до Мілана, Венеції й Больцано, список «corse garantite» на italotreno.it, страйки 18.12 вантажівок і шкіл, 19.12 пожежників); Funweek (23.11 і 15.12.2026 — безкоштовна ковзанка й керлінг у парку Colle Oppio, простір Illumina, 4.12.2026–28.02.2027, розміри ковзанки й майданчика для керлінгу, прокат ковзанів, щоденна робота); Adnkronos (15.12.2026 — відкриття після урочистостей, понад 6000 бронювань за 72 години, проєкт Sport Illumina від Sport e Salute); Funweek і RomaToday (14–15.12.2026 — безкоштовний концерт п'яти хорів у Teatro Palladium 17.12 о 18:30, склад хорів, репертуар «Le vie dei canti» з Україною, Францією, Румунією й Грузією, куратори Лука Аверсано, Фульвія Карузо, Серена Фаччі, вхід вільний); Roma.Com (15.12.2026 — «Il lago dei cigni» у Teatro Costanzi, хореографія Бенжамена Пеша, диригент Ідо Арад, розклад 18–20.12, запрошені солісти, вистави до 31.12, квитки на operaroma.it і TicketOne; Christmas Gala у парафіях Colle Salario, Appio Latino і Portuense 18–20.12 о 20:00, твори Россіні й Бріттена, безкоштовний концерт у Santi XII Apostoli 18.12); Funweek і RomaToday (14–15.12.2026 — Gli Ambulanti di Forte dei Marmi 18.12 piazza San Giovanni Bosco, 19.12 piazza della Stazione Vecchia в Ostia, 20.12 piazza degli Euganei, асортимент); ANSA і Corriere Roma (15.12.2026 — Teatro Quirino призупинив програму, виставу «Strappo alla regola» перенесено, вимога комісії впорядкувати сертифікати); Open-Meteo (прогноз для Рима 16–20.12.2026 — температури, опади, ймовірність, захід сонця).
+
+> build · deepseek-v4.1-flash-free
+Now the Italian version:
+[0m← [0mWrite content/it/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+Created file successfully: content/it/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+> build · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const t = `❄️ **Рим 16–20.12: страйк Italo, ковзанка й колядки**\n\n🚄 **Italo, ср 16.12** — страйк з 03:00 до 02:00 чт (плюс 09:01–16:59). Гарантовані рейси з Риму: Мілан, Венеція, Больцано. Перевіряйте на italotreno.it. ATAC не страйкує.\n\n⛸ **Ковзанка в Colle Oppio** — біля Колізею, вхід безкоштовний щодня до 28.02, ковзани в прокат, є керлінг. Метро B Colosseo.\n\n🎶 **чт 17.12, 18:30** — безкоштовний концерт п'яти хорів у Teatro Palladium (Ostiense). Серед них «Le vie dei canti» — пісні України, Франції, Румунії, Грузії.\n\n🩰 **«Лебедине озеро»** — Teatro dell'Opera: пт 20:00, сб 15:00 і 20:30, нд 16:30. Квитки operaroma.it.\n\n⛪ **Колядки 18–20.12, 20:00** — безкоштовно: Россіні в Colle Salario і Appio Latino, Бріттен у Portuense.\n\n🛍 **Ринки 18–20.12** — Forte dei Marmi: пт Don Bosco, сб Ostia, нд Monte Sacro.\n\n🌧 Вихідні мокрі: сб 93%, нд 100% і грози. Краще закриті локації.\n\nДеталі: https://ucrainiroma.it/posts/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html`;\nconsole.log(\"chars:\", [...t].length, \"utf16:\", t.length);"} 
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni-post.md
+Created file successfully: content/channel/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+p='content/channel/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni-post.md'
+s=open(p,encoding='utf-8').read()
+print('len:', len(s.strip()), 'utf16:', len(s.strip().encode('utf-16-le'))//2)
+"
+len: 969 utf16: 974
+> build · deepseek-v4.1-flash-free
+Now the cover:
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -554,8 +554,17 @@
+         "date": "15 ГРУДНЯ 2026",
+         "accent": "#6EC1FF",
+         "icon": "pin",
+     },
++    {
++        "file": "2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni",
++        "kicker": "ВИХІДНІ 19–20.12",
++        "title": ["СТРАЙК, ЛІД", "І КОЛЯДКИ"],
++        "sub": "Italo · ковзанка · хори · Лебедине озеро",
++        "date": "16–20 ГРУДНЯ 2026",
++        "accent": "#8FD8FF",
++        "icon": "frame",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py | tail -3 && rsvg-convert -w 1080 -h 810 covers/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.svg -o covers/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.png && ls -la covers/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.png
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-15-rome-pedoni-olio-flo-schiaccianoci.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.svg
+-rw-r--r--@ 1 terkin  staff  189627 Dec 15 20:13 covers/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.png
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.png 
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20 && ls docs/posts/ | grep 2026-12-15
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 62 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 55 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+2026-12-15-rome-pedoni-olio-flo-schiaccianoci.html
+2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && ls docs/it/posts/ | grep 2026-12-15 && python3 - <<'EOF'
+import re
+h=open('docs/posts/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html',encoding='utf-8').read()
+print(len(h))
+print(re.findall(r'<title>.*?</title>',h))
+print(re.findall(r'hreflang="[^"]+" href="[^"]+"',h))
+print('cover' in h, h.count('<h2'))
+EOF
+2026-12-15-rome-pedoni-olio-flo-schiaccianoci.html
+2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html
+19895
+['<title>❄️ Рим 16–20.12: страйк Italo, безкоштовна ковзанка біля Колізею й колядки в церквах — Рим для своїх</title>']
+['hreflang="uk" href="https://ucrainiroma.it/posts/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html"', 'hreflang="it" href="https://ucrainiroma.it/it/posts/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html"', 'hreflang="x-default" href="https://ucrainiroma.it/posts/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html"']
+True 0
+> build · deepseek-v4.1-flash-free
