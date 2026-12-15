@@ -556,3 +556,17 @@ EOF
 ['hreflang="uk" href="https://ucrainiroma.it/posts/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html"', 'hreflang="it" href="https://ucrainiroma.it/it/posts/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html"', 'hreflang="x-default" href="https://ucrainiroma.it/posts/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.html"']
 True 0
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git status --short | head -20 && git commit -q -m "Вечірній випуск 15.12: Рим 16–20.12 — страйк Italo, ковзанка, колядки" && git push origin main 2>&1 | tail -3
+Command moved to the background (shell ID: sh_27b2e04bf0014n50JZ51ewX9CO).
+PID: 70028
+Output is streaming to: /Users/terkin/.local/share/opencode/shell/aa8e047669bdad0a803f2911ad0ce4d18bcf7981/sh_27b2e04bf0014n50JZ51ewX9CO.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+> build · deepseek-v4.1-flash-free
+Пост готовий і закомічений; чекаю на завершення push, далі публікація в канал.
+
+- Сайт: `content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md`
+- IT: `content/it/...` (повний переклад)
+- Канал: `content/channel/...-post.md` — 969 символів (ліміт 1024)
+- Обкладинка: `covers/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.png` (1080×810)
+exit=1
