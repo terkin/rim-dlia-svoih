@@ -1,0 +1,820 @@
+=== 2026-12-16 19:03:51 slot=evening ===
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the README and understanding the repository process.
+[0m→ [0mRead README.md 
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh && date
+total 288
+drwxr-xr-x@  21 terkin  staff    672 Dec 16 09:04 .
+drwxr-x---+ 168 terkin  staff   5376 Dec 16 19:03 ..
+-rw-r--r--@   1 terkin  staff   6148 Nov  9 11:01 .DS_Store
+-rw-------@   1 terkin  staff     99 Nov  9 11:21 .env
+-rw-r--r--@   1 terkin  staff    300 Nov  9 11:48 .env.example
+drwxr-xr-x@  14 terkin  staff    448 Dec 16 09:05 .git
+-rw-r--r--@   1 terkin  staff     45 Nov  9 11:06 .gitignore
+-rw-r--r--@   1 terkin  staff  21371 Nov 20 09:49 README.md
+-rw-r--r--@   1 terkin  staff  16781 Nov  9 11:56 ai-promotion.md
+drwxr-xr-x@   3 terkin  staff     96 Nov  9 14:03 analysis
+drwxr-xr-x@  14 terkin  staff    448 Dec 10 12:14 automation
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 10:45 brand
+-rw-r--r--@   1 terkin  staff   6323 Nov  9 13:55 catalog-submission.md
+drwxr-xr-x@  11 terkin  staff    352 Nov 10 10:19 content
+drwxr-xr-x@ 129 terkin  staff   4128 Dec 16 09:04 covers
+drwxr-xr-x@  14 terkin  staff    448 Dec 16 09:04 docs
+-rw-r--r--@   1 terkin  staff  17729 Nov  9 11:48 preview.html
+-rw-r--r--@   1 terkin  staff  14675 Nov 11 09:36 promotion-catalogs.md
+-rw-r--r--@   1 terkin  staff  18236 Nov  9 12:10 promotion.md
+-rw-r--r--@   1 terkin  staff  13540 Nov 10 08:57 publish.py
+drwxr-xr-x@   4 terkin  staff    128 Nov  9 14:03 reports
+Wed Dec 16 19:03:55 CET 2026
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la /Users/terkin/rim-dlia-svoikh/content/extra/ | tail -20; echo "---CHANNEL---"; ls -la /Users/terkin/rim-dlia-svoikh/content/channel/ | tail -20; echo "---IT---"; ls -la /Users/terkin/rim-dlia-svoikh/content/it/ | tail -10
+-rw-r--r--@  1 terkin  staff  12283 Dec  6 11:16 2026-12-06-rome-adams-belvedere-artigiano.md
+-rw-r--r--@  1 terkin  staff  13672 Dec  6 20:23 2026-12-06-rome-giftland-ficus-lego.md
+-rw-r--r--@  1 terkin  staff  14609 Dec  7 19:30 2026-12-07-rome-ludus-magnus-papa-derby.md
+-rw-r--r--@  1 terkin  staff  14829 Dec  8 09:05 2026-12-08-rome-presepi-vaticano-popolo-freddo.md
+-rw-r--r--@  1 terkin  staff  11946 Dec  9 09:06 2026-12-09-rome-free-theatre-sanroma-museums.md
+-rw-r--r--@  1 terkin  staff  12035 Dec  9 22:21 2026-12-09-rome-natale-giubbonari-odifreddi-rivera.md
+-rw-r--r--@  1 terkin  staff  14959 Dec  8 21:51 2026-12-09-rome-weekend-japan-unique-avantgarde.md
+-rw-r--r--@  1 terkin  staff  15596 Dec 10 09:04 2026-12-10-rome-mic-card-cie-derby-imu.md
+-rw-r--r--@  1 terkin  staff   9486 Dec 10 20:24 2026-12-10-rome-weekend-vivaldi-streghe-testaccio.md
+-rw-r--r--@  1 terkin  staff  11483 Dec 11 09:04 2026-12-11-rome-via-veneto-lego-cortili-esselunga.md
+-rw-r--r--@  1 terkin  staff  10356 Dec 11 21:47 2026-12-11-rome-weekend-jungle-tevere-stelle.md
+-rw-r--r--@  1 terkin  staff   8907 Dec 12 20:15 2026-12-12-rome-laterano-bambinelli-scioperi.md
+-rw-r--r--@  1 terkin  staff  10855 Dec 12 10:43 2026-12-12-rome-presepe-esquilino-evo-urbs.md
+-rw-r--r--@  1 terkin  staff  12633 Dec 13 22:28 2026-12-13-rome-cinema-young-cinecitta-borgata.md
+-rw-r--r--@  1 terkin  staff  15170 Dec 13 10:18 2026-12-13-rome-clicbus-navette-haring.md
+-rw-r--r--@  1 terkin  staff  12947 Dec 14 09:05 2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+-rw-r--r--@  1 terkin  staff  11520 Dec 14 20:00 2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+-rw-r--r--@  1 terkin  staff  12632 Dec 15 09:03 2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+-rw-r--r--@  1 terkin  staff  14816 Dec 15 20:13 2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+-rw-r--r--@  1 terkin  staff  17336 Dec 16 09:03 2026-12-16-rome-ciclabile-quirino-erasmus-musei.md
+---CHANNEL---
+-rw-r--r--@  1 terkin  staff   931 Dec  6 11:17 2026-12-06-rome-adams-belvedere-artigiano-post.md
+-rw-r--r--@  1 terkin  staff  1080 Dec  6 20:21 2026-12-06-rome-giftland-ficus-lego-post.md
+-rw-r--r--@  1 terkin  staff  1432 Dec  7 19:31 2026-12-07-rome-ludus-magnus-papa-derby-post.md
+-rw-r--r--@  1 terkin  staff  1508 Dec  8 09:07 2026-12-08-rome-presepi-vaticano-popolo-freddo-post.md
+-rw-r--r--@  1 terkin  staff  1309 Dec  9 09:07 2026-12-09-rome-free-theatre-sanroma-museums-post.md
+-rw-r--r--@  1 terkin  staff  1312 Dec  9 22:21 2026-12-09-rome-natale-giubbonari-odifreddi-rivera-post.md
+-rw-r--r--@  1 terkin  staff  1384 Dec  8 21:52 2026-12-09-rome-weekend-japan-unique-avantgarde-post.md
+-rw-r--r--@  1 terkin  staff  1504 Dec 10 09:05 2026-12-10-rome-mic-card-cie-derby-imu-post.md
+-rw-r--r--@  1 terkin  staff  1332 Dec 10 20:25 2026-12-10-rome-weekend-vivaldi-streghe-testaccio-post.md
+-rw-r--r--@  1 terkin  staff  1390 Dec 11 09:03 2026-12-11-rome-via-veneto-lego-cortili-esselunga-post.md
+-rw-r--r--@  1 terkin  staff  1413 Dec 11 21:48 2026-12-11-rome-weekend-jungle-tevere-stelle-post.md
+-rw-r--r--@  1 terkin  staff  1458 Dec 12 20:15 2026-12-12-rome-laterano-bambinelli-scioperi-post.md
+-rw-r--r--@  1 terkin  staff  1448 Dec 12 10:44 2026-12-12-rome-presepe-esquilino-evo-urbs-post.md
+-rw-r--r--@  1 terkin  staff  1380 Dec 13 22:29 2026-12-13-rome-cinema-young-cinecitta-borgata-post.md
+-rw-r--r--@  1 terkin  staff  1404 Dec 13 10:19 2026-12-13-rome-clicbus-navette-haring-post.md
+-rw-r--r--@  1 terkin  staff  1333 Dec 14 09:06 2026-12-14-rome-cornelia-garbatella-hancock-pontormo-post.md
+-rw-r--r--@  1 terkin  staff  1470 Dec 14 20:01 2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz-post.md
+-rw-r--r--@  1 terkin  staff  1243 Dec 15 09:03 2026-12-15-rome-pedoni-olio-flo-schiaccianoci-post.md
+-rw-r--r--@  1 terkin  staff  1385 Dec 15 20:13 2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni-post.md
+-rw-r--r--@  1 terkin  staff  1510 Dec 16 09:03 2026-12-16-rome-ciclabile-quirino-erasmus-musei-post.md
+---IT---
+-rw-r--r--@  1 terkin  staff   7169 Dec 11 21:48 2026-12-11-rome-weekend-jungle-tevere-stelle.md
+-rw-r--r--@  1 terkin  staff   6086 Dec 12 20:15 2026-12-12-rome-laterano-bambinelli-scioperi.md
+-rw-r--r--@  1 terkin  staff   7719 Dec 12 10:44 2026-12-12-rome-presepe-esquilino-evo-urbs.md
+-rw-r--r--@  1 terkin  staff   9042 Dec 13 22:29 2026-12-13-rome-cinema-young-cinecitta-borgata.md
+-rw-r--r--@  1 terkin  staff  10856 Dec 13 10:18 2026-12-13-rome-clicbus-navette-haring.md
+-rw-r--r--@  1 terkin  staff   9311 Dec 14 09:05 2026-12-14-rome-cornelia-garbatella-hancock-pontormo.md
+-rw-r--r--@  1 terkin  staff   8231 Dec 14 20:00 2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz.md
+-rw-r--r--@  1 terkin  staff   8832 Dec 15 09:03 2026-12-15-rome-pedoni-olio-flo-schiaccianoci.md
+-rw-r--r--@  1 terkin  staff  10384 Dec 15 20:13 2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md
+-rw-r--r--@  1 terkin  staff  11711 Dec 16 09:03 2026-12-16-rome-ciclabile-quirino-erasmus-musei.md
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/collect.py 2>&1 | tail -20
+Command moved to the background (shell ID: sh_2800674290011hBvyuTRqEr7s4).
+PID: 28250
+Output is streaming to: /Users/terkin/.local/share/opencode/shell/aa8e047669bdad0a803f2911ad0ce4d18bcf7981/sh_2800674290011hBvyuTRqEr7s4.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+While the collector runs, let me check today's morning post to avoid duplicates and review the format.
+[0m→ [0mRead content/channel/2026-12-16-rome-ciclabile-quirino-erasmus-musei-post.md 
+[0m→ [0mRead content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md 
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+import json
+d=json.load(open('automation/candidates.json'))
+items = d if isinstance(d,list) else d.get('items',d.get('candidates',[]))
+print(type(d), len(items))
+for i,c in enumerate(items):
+    print(i, '|', c.get('source',''), '|', c.get('title','')[:130])
+"
+<class 'dict'> 40
+0 | Il Messaggero Roma | Pesca sportiva, arriva l?app che sostituisce il tesserino segnacatture cartaceo
+1 | Il Messaggero Roma | Tiziana Nauaui pubblica Fate?s Sailors, un viaggio tra musica e simbolismo
+2 | Il Messaggero Roma | Daniela Leuci presenta il nuovo libro "Lascia il segno", tra identità, emozioni e comunicazione
+3 | Il Messaggero Roma | Ostia, incendio in un appartamento: morta una donna di 89 anni
+4 | Il Messaggero Roma | Incidente sulla Salaria, scontro tra un autocarro e una moto: morto un 27enne
+5 | Adnkronos | Malattia renale cronica, screening al lavoro 'marcatori per il 6,5% dei testati'
+6 | Il Fatto Quotidiano | Meno giudici e un terzo dei pm, ma oltre il doppio di processi e di avvocati: il paradosso della giustizia italiana nel confronto 
+7 | Adnkronos | Salute, Coggiola (Siml): "Ambiente di lavoro privilegiato per prevenzione malattia renale cronica"
+8 | Il Tempo | Roma, incendio in appartamento ai Parioli: gravissima una donna
+9 | Adnkronos | Malattia renale, Tenerini (Fi): "Screening medicina lavoro sia esteso a piccole imprese"
+10 | Il Tempo | Vimercati (UniBa): "Biomarcatori renali alterati in circa 6,5% popolazione testata"
+11 | Corriere Roma | Papa Leone al presidente di Israele: «Preoccupati per Gaza e la violenze in Cisgiordania, si riprenda il dialogo diplomatico»
+12 | Adnkronos | Vimercati (UniBa): "Biomarcatori renali alterati in circa 6,5% popolazione testata"
+13 | Il Tempo | Roma Music Festival 2026: vent’anni di musica emergente, la finale al Teatro Golden
+14 | Il Fatto Quotidiano | Garlasco – I pm non interrogano Luciano Garofano perché “non c’è ancora un’imputazione provvisoria” sul caso Rsi. L’ex generale: “
+15 | Il Tempo | Taekwondo, Europei Under 21: Molin conquista il bronzo, terza medaglia continentale in tre anni
+16 | Il Fatto Quotidiano | India-Unione Europea, via libera al mega-accordo di libero scambio. Ma resta aperta la questione dei diritti civili del governo Mo
+17 | Il Fatto Quotidiano | Agrigento, il duello dell’auto “ad personam” tra il presidente del consiglio comunale e il capo della municipale
+18 | Il Fatto Quotidiano | Nuova Ferrari, Vigna traccia l’identikit del dopo Vasseur: serve una figura “politica”. E avverte: “Dobbiamo avere più rigore e di
+19 | Adnkronos | Innovazione, Salvini: "AdS all’avanguardia per sistemi controllo su rete autostradale"
+20 | AGI | Omicidio in una Rsa nel Potentino, 87enne accoltellato da un altro ospite della casa di riposo
+21 | Il Tempo | fitPsy APS inaugura il Telefono del Vento a Celleno, nel Lazio: un luogo per parlare a chi non c’è più
+22 | ANSA Lazio | Made in Mim, a Fiumicino i prodotti e le eccellenze enogastroniche delle scuole
+23 | Corriere Roma | Ostia, donna di 89 anni muore nell'incendio del suo appartamento. Un'altra gravissima ai Parioli
+24 | ANSA Lazio | Dal taglio dell'Irpef al nuovo Umberto I, Rocca 'il Lazio cresce'
+25 | Corriere Roma | Mirella Gregori, giallo separato da quello di Emanuela Orlandi. I dubbi sulla famosa telefonata al bar, con la «lista dei vestiti»
+26 | ANSA Lazio | Rocca, 'presto gara per nuovo policlinico Umberto I, prima pietra nel 2028'
+27 | AGI | Rocca: “La Lazio è prima nonostante Lotito. Per lo stadio della Roma siamo a un punto di n...
+28 | Corriere Roma | Roma, musica e solidarietà per omaggiare Ice One, «leggenda» dell'hip hop
+29 | Il Sole 24 Ore | Energia: bolletta a 68,3 miliardi (+31%) ma l’Italia tiene grazie a diversificazione e raffinerie
+30 | Corriere Roma | Incidenti stradali, ragazzo di 27 anni si schianta in scooter contro un furgone e muore in via Salaria
+31 | Il Sole 24 Ore | Banche e assicurazioni, salta la stretta su Ires e su deducibilità Irap
+32 | AGI | Bologna, doglie improvvise fuori dall'asilo: bimba viene al mondo aiutata dalla bidella
+33 | AGI | Strage di Erba, torna in aula il caso di Olindo e Rosa sulla scia di Garlasco
+34 | ANSA Lazio | 'Gloria il musical', lo spettacolo che celebra Umberto Tozzi è a Roma
+35 | AGI | Pantelleria Capitale del Mare 2027: turismo, cultura e sviluppo sostenibile
+36 | Il Sole 24 Ore | Inflazione, Istat rivede al ribasso la stima di novembre: 5,4%
+37 | Il Sole 24 Ore | Genova, smantellata un’associazione che rubava carburante: sequestrati 79mila litri di gasolio
+38 | Il Sole 24 Ore | Stragi del 1992, mafia e appalti tra i moventi. «Ex pm hanno ostacolato la verità»
+39 | ANSA Lazio | Da Kostner a Lollobrigida, i campioni del ghiaccio protagonisti a Roma
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && for q in "Roma+eventi+domani" "Roma+weekend" "Roma+sciopero+trasporti" "Roma+Natale+eventi"; do echo "### $q"; curl -s "https://news.google.com/rss/search?q=${q}&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',x,re.S)
+for it in items[:14]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S)
+    d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print((d.group(1)[:22] if d else ''), '|', html.unescape(t.group(1))[:150] if t else '')
+"; done
+### Roma+eventi+domani
+Sat, 05 Dec 2026 08:00 | Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday
+Sat, 12 Dec 2026 08:00 | Cosa fare gratis a Roma oggi 12 dicembre, Tevere e concerti - Vivere Roma
+Sun, 13 Dec 2026 18:30 | Cosa fare a Roma questo weekend con i bambini 19-20 dicembre - Viaggiapiccoli
+Wed, 09 Dec 2026 08:00 | Via Roma: inizia una nuova storia - Comune di Torino
+Sat, 28 Nov 2026 08:00 | Weekend a Roma: 25 eventi da non perdere sabato 28 e domenica 29 novembre - RomaToday
+Sat, 05 Dec 2026 08:00 | Cosa fare a Roma l’8 dicembre 2026: gli eventi per la Festa dell’Immacolata - Fanpage
+Thu, 08 Oct 2026 14:56 | Roma d'autunno - Manifestazioni in programma dal 9 al 22 ottobre - Oggi Roma
+Sun, 04 Oct 2026 07:00 | Weekend a Roma con i bambini: 19 eventi sabato 3 e domenica 4 ottobre 2026 - Roma 03
+Thu, 29 Oct 2026 16:46 | 30 ottobre: corteo USB ed eventi istituzionali protagonisti della scena dell’ordine pubblico. Tavolo tecnico in Questura per illustrare il piano di si
+Tue, 22 Sep 2026 06:45 | Weekend 25-26-27 settembre: cosa fare a Roma tra storia, cultura e tanti eventi - Roma.Com
+Sat, 10 Oct 2026 07:00 | Weekend a Roma: 18 eventi da non perdere sabato 10 e domenica 11 ottobre - RomaToday
+Tue, 20 Oct 2026 16:01 | Red Carpet Night a Porta di Roma - Oggi Roma
+Fri, 09 Oct 2026 09:09 | Giornate FAI d'Autunno: Roma apre le porte a ville, palazzi e segreti del cinema - Oggi Roma
+Sat, 03 Oct 2026 07:00 | Weekend a Roma: 18 eventi da non perdere sabato 3 e domenica 4 ottobre - RomaToday
+### Roma+weekend
+Mon, 14 Dec 2026 18:57 | Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio - Il Messaggero
+Wed, 16 Dec 2026 17:31 | BM FOCUS / Il weekend nero delle romane: la BC Roma dilapida il +14 contro Napoli, la Maxima Roma affonda sotto le 21 triple di Varese - di Giovanni O
+Sat, 05 Dec 2026 08:00 | Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday
+Fri, 11 Dec 2026 08:00 | Cosa fare a Roma nel weekend 11-13 dicembre, eventi e gratis - Vivere Roma
+Sun, 29 Nov 2026 08:00 | Sito Istituzionale | Mobilità e trasporti, weekend 28 e 29 novembre - Roma Capitale
+Mon, 07 Dec 2026 07:03 | Weekend 11-12-13 dicembre: cosa fare a Roma e dintorni tra il derby, Irama e il Natale all’Auditorium - Roma.Com
+Wed, 16 Dec 2026 13:10 | Mostre a Roma dicembre 2026, via al nuovo weekend - The Parallel Vision
+Fri, 11 Dec 2026 18:12 | Roma, weekend tra cortei, eventi, derby e visite del Papa: tutte le strade chiuse e i bus deviati - Abitare A Roma
+Wed, 16 Dec 2026 12:26 | Charity Café: i concerti del weekend dal 18 al 20 dicembre a Roma - Lazio Eventi
+Fri, 11 Dec 2026 12:39 | Sicurezza: dal corteo Usb al derby, weekend blindato a Roma - ANSA
+Sat, 12 Dec 2026 17:38 | Roma, weekend blindato tra derby, Atreju, corteo e Angelus: oltre 1.000 operatori in campo - La Milano
+Fri, 11 Dec 2026 05:06 | Meteo Roma weekend 12-13 dicembre: sabato bel tempo, domenica occhio alle nuvole - Moveo by Telepass
+Wed, 16 Dec 2026 17:46 | BM FOCUS | Il weekend nero delle romane: la Virtus Roma cade anche a Siena, terzo ko esterno consecutivo e un ambiente da ricompattare – Di Flavio Tar
+Sat, 28 Nov 2026 08:00 | Weekend a Roma: 25 eventi da non perdere sabato 28 e domenica 29 novembre - RomaToday
+### Roma+sciopero+trasporti
+Sun, 13 Dec 2026 09:47 | Calendario scioperi 14 - 20 dicembre 2026: vertenze, mobilitazioni e iniziative Cgil - CGIL
+Sun, 29 Nov 2026 18:25 | Sito Istituzionale | Sciopero venerdì 4 dicembre, TPL a rischio - Roma Capitale
+Tue, 15 Dec 2026 17:04 | Sciopero agli aeroporti di Fiumicino e Ciampino: oggi voli a rischio - RomaToday
+Fri, 30 Oct 2026 06:12 | Trasporti, a Roma oggi servizio regolare su intera rete - Roma Servizi per la Mobilità
+Wed, 16 Dec 2026 07:27 | Scioperi, oggi e domani si fermano i treni di Italo. A singhiozzo anche il trasporto pubblico locale - La Stampa
+Sun, 13 Dec 2026 05:47 | Sciopero aeroporti Roma Fiumicino e Ciampino, lunedì possibili disagi - Sky TG24
+Wed, 16 Dec 2026 17:27 | Dallo stop nazionale degli aerei a disagi nei trasporti pubblici: il calendario completo degli scioperi di gennaio 2027 - Moveo by Telepass
+Fri, 04 Dec 2026 08:00 | Sciopero generale 4 dicembre 2026: metro Roma a rischio - Metropolitana di Roma
+Fri, 04 Dec 2026 08:00 | Sciopero a Roma del 4 dicembre, disagi per i trasporti: chiusa la metro A, rallentata la linea B. Guasto alla Metromare: indagini - Corriere Roma
+Sun, 29 Nov 2026 08:00 | Roma, sciopero dei mezzi: venerdì 4 dicembre metro e bus a rischio. Orari e fasce di garanzia - RomaToday
+Wed, 28 Oct 2026 07:00 | Sito Istituzionale | Rinviato sciopero 30 ottobre, servizio regolare su intera rete - Roma Capitale
+Mon, 14 Dec 2026 08:39 | Scioperi, disagi per chi viaggia: aerei fermi a Roma il 14 dicembre, Italo si ferma il 16 - La Stampa
+Fri, 20 Nov 2026 08:00 | Sciopero generale 20 novembre 2026: metro Roma a rischio - Metropolitana di Roma
+Fri, 04 Dec 2026 08:00 | Sciopero mezzi a Roma oggi 4 dicembre: bus, metro, Cotral e treni a rischio. I dettagli - RomaToday
+### Roma+Natale+eventi
+Tue, 15 Dec 2026 12:14 | Sito Istituzionale | Natale nel Municipio XI, eventi del 19 e 20 dicembre - Roma Capitale
+Mon, 14 Dec 2026 06:00 | Eventi di Natale a Roma e nel Lazio, cosa fare il 25 dicembre 2026 - Fanpage
+Sat, 05 Dec 2026 08:00 | Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday
+Wed, 16 Dec 2026 12:00 | Natale al Mercato Centrale Roma: eventi di dicembre - Foodmakers.it
+Thu, 03 Dec 2026 08:00 | Natale 2026, cosa fare a Roma: gli eventi in programma da non perdere - Sky TG24
+Mon, 14 Dec 2026 11:16 | Roma racconta il Natale ai bambini, gli eventi - Teatrionline
+Mon, 14 Dec 2026 14:30 | Natale a Roma e Milano, gli eventi da non perdere - Italia Informa
+Tue, 15 Dec 2026 15:00 | Da Più Libri più Liberi al concerto de Il Volo, tutti gli eventi di dicembre da non perdere a Roma - Moveo by Telepass
+Fri, 04 Dec 2026 16:52 | Mercatini, Villaggi e Fiere di Natale 2026 - Turismo Roma
+Tue, 15 Dec 2026 11:38 | Bracciano - Natale d'Autore - Città metropolitana di Roma Capitale
+Fri, 04 Dec 2026 08:00 | Cosa fare a Natale a Roma, mercatini, concerti e novità per il 2026 - Idealista
+Sat, 12 Dec 2026 23:24 | Cosa fare a Roma prima di Natale: dieci mostre ed eventi, cinque gratis - UniversiNet Magazine
+Mon, 07 Dec 2026 15:16 | Sito Istituzionale | Concerti di Natale, musica e spettacolo a Don Bosco e Ostia - Roma Capitale
+Thu, 26 Nov 2026 08:00 | Villaggi di Natale 2026: i più belli da scoprire a Roma e dintorni - RomaToday
+> build · deepseek-v4.1-flash-free
+Good leads. Let me pull the full articles for the most relevant ones.
+[0m$ [0mcd /tmp && for q in "Roma+weekend" "Roma+Natale+eventi" "Roma+sciopero+trasporti"; do curl -s "https://news.google.com/rss/search?q=${q}&hl=it&gl=IT&ceid=IT:it" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+items=re.findall(r'<item>(.*?)</item>',x,re.S)
+for it in items[:16]:
+    t=re.search(r'<title>(.*?)</title>',it,re.S); l=re.search(r'<link>(.*?)</link>',it,re.S)
+    d=re.search(r'<pubDate>(.*?)</pubDate>',it,re.S)
+    print((d.group(1)[:16] if d else ''), '|', html.unescape(t.group(1))[:110], '|', (l.group(1) if l else ''))
+"; done 2>&1 | head -60
+Mon, 14 Dec 2026 | Roma eventi weekend. Elisa a piazza del Popolo, Christmas World a Villa Borghese, Luna P'Art al Genio - Il Mes | https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLXBTQV92UlljMEtJRmxoRzJzcC0wSGFmbXVQZGZ2bHRGTUt6c2lCOWYxSTVlTFRMVTBrX0FOQ3otdkg4RVdFd1owcUx0VWlRQWpuM3g0MjZtY0J5dFZJOHRwaWxjQmw2bVFkUUNQUzA1b3c5TnBycENlaWJEQ0FfT3JfVnpZOVVnTG9iWUxTRXNKTDJTRmpNdkVpMXI2ekkwLU9RM0lQLWRVWFNOaWc4bEc5S3Y3dXJPRGVSREdjSmJsd2_SAbcBQVVfeXFMT0tHMmpXWmh4Mm9Uakxaa2cxdHZiZzV2bVNMTndNYzJFVUR1dzVPSllYajhoNHROcVQzcy1PZjJFR2FMVUJaYXVocTlxWGNWX0FrdFY2bS04eGswb3dwREtlTE9TZ1A3UFZva2pwOFA1Zk14ZkhBTkdjZHVFaGZlQ2hjYzlCYllYd3FudW9BeGNhb0ZZX01GNFVDcTBWWTBWelhiZnRrZF9tb3paM0dKdUtzMzFia2Nn?oc=5
+Wed, 16 Dec 2026 | BM FOCUS / Il weekend nero delle romane: la BC Roma dilapida il +14 contro Napoli, la Maxima Roma affonda sott | https://news.google.com/rss/articles/CBMihwJBVV95cUxOeW5BdDdvUmJYQlR4RjZtdGM4MmJUVnQxV2JfVkV0eUJuQ01hWDFxa2JPMW1qNkUyN3F0NldHS01EWGxPSnNfX2RBMlNpNzVjbFJkN3pGa25qcV84SDRRSjBseHI2cGZ5cWwyVzZhalM2N25za3ZqTEtESFF2dGpERHk1bXAzekVIcXg4SjNLa0plYm9TVjQtZ2NOY2Z2OF96VDFmN00xM2U4dzhkQkVKZ2VzbEIzTWczUkhWaE4wVTI0NlJET0NNM2tTLWV0Zzg5dmxMVUY5SHlBcHBGVTBueUFNMURVcGlhd2lmekhqRUluVlJES3NnWVVJVG5zZG9kQ2tUb21vWQ?oc=5
+Sat, 05 Dec 2026 | Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday | https://news.google.com/rss/articles/CBMigwFBVV95cUxOSHZGM0FPc0Y5dVhqWW5qcFA2djFlX1BZQy1tanVROUtTU2hkMXRYVzZZRGZ1RTA4Nzg5U3ZDbzN6Zno1eXp5OFF6ZDVrek5LYWVoU09abmhLM01JSF9oSmltYUlxb1ljaHU1X0lFUlF1bG9SdTJDYzlGYTNwV21rQW9vcw?oc=5
+Fri, 11 Dec 2026 | Cosa fare a Roma nel weekend 11-13 dicembre, eventi e gratis - Vivere Roma | https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbXhCU2FtQVh2ek1Kc3VsYkpvWW1CU3RXSE1HT2Jkb21CbGpQUks5amhmb2JOeFliZjd1UjcxLXZod3NJeWdfUUdKMl9xQThEMzhRc1Z6VVBnTTNCc1J4bUdiNndfdDRkYm5Qd1ZpcnI0SThlaUxlbnAwckxMdUt3MEJ4Vks2ZDhpYVA5SHlEblFwYnRYT3VOSElOREJfZ2gyWk5TaklBXzA?oc=5
+Sun, 29 Nov 2026 | Sito Istituzionale | Mobilità e trasporti, weekend 28 e 29 novembre - Roma Capitale | https://news.google.com/rss/articles/CBMimAFBVV95cUxNOU5sbmxOTVJBR3JuaG5wWDhnVE1va3RXaU9rZUNZaWNjU2VESHpiMl91dGl3TGJwU2kyYjlFd0xieS1ZWUJXZVJ2WExaMnJFanRfRjdWcE1GTnpPX2EtQ2hXRlBLcnpJMVBOb0pESllERWFaOWhvVXNqUFYtcllBVHhES3ZfT3dlRGN4bmoyOU40MHNGQy1mXw?oc=5
+Mon, 07 Dec 2026 | Weekend 11-12-13 dicembre: cosa fare a Roma e dintorni tra il derby, Irama e il Natale all’Auditorium - Roma.C | https://news.google.com/rss/articles/CBMigAFBVV95cUxPYldwNFRRTWEtVVlRendVSDNQU0MxZTZKZzJibmVidGlGWV81bWV6OHUtb0d1N0FWelZOYW1CSmlxQWl2Z3MwWUJ5XzZDRkpBSUZDRFZwUFNoN2Z4RFZNa3E4NTFYb0laNTZrQ3FGMEw3UV9iQm5Xb1lZRjdUczJXMw?oc=5
+Wed, 16 Dec 2026 | Mostre a Roma dicembre 2026, via al nuovo weekend - The Parallel Vision | https://news.google.com/rss/articles/CBMieEFVX3lxTFA4eWpyb2hwS1pKR2pSbVBJWWc1WE91dGhwc1d0bThDS2FVYUYwLTI1ZGZpT0tHdlFqOFZqQjlIcDJKbjBTRmRiOXpweG1OSlR6b3RUVldNaEhUa1VOTnNmQjJGSjliZHRYUDBWVldVNzgtN3psTlN1Nw?oc=5
+Fri, 11 Dec 2026 | Roma, weekend tra cortei, eventi, derby e visite del Papa: tutte le strade chiuse e i bus deviati - Abitare A  | https://news.google.com/rss/articles/CBMiugFBVV95cUxPSXFROFJTOWN4aTlSaVp1ZjQwSlZkN3BfT0Zsd2wyM0d4ZUt5NlNITmpPUFFEWVMxNzR5U3o0MWpLSzJLQ1BzT2JZcUVKUXFJdUxiVFAtWnJaV2p0OWJ3RGhoQXZ3ck11anlSRFFfSlJ4THFMSHVPSGxDcVVLZm9LYmptSGVlb0JMR2JLYlhxQ1BldXRlbjZNUVhmUFNWX1pVT3RueHg2cHVEVVk4TnlVM0txTDQ3ZGZlX0E?oc=5
+Wed, 16 Dec 2026 | Charity Café: i concerti del weekend dal 18 al 20 dicembre a Roma - Lazio Eventi | https://news.google.com/rss/articles/CBMikgFBVV95cUxNTnV4STU4VGFZaUxwaWIwM1h4eFc1WWlHVXp6X1VrMTA4dHgtRm1YSGtUQzlCNml0cjF4WU1oVmtfNDkzYnNoUGdZSkpCeEdOQzEtTHVUNWdaeUExRUpXdEIwMUJzNU9xLUQyUTlaRFBjLTNQbHNHTmZZN2RjMUJvNlZnNjAtekY1X2hSMjl2WkMzZw?oc=5
+Fri, 11 Dec 2026 | Sicurezza: dal corteo Usb al derby, weekend blindato a Roma - ANSA | https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVGJMSC02WGRKVlQyMmdRQXczRUFzOTRBV25kY2UtMzk4YlpxQTFHOG4tR1EzbHMtdDZ4eFdJb240VFUtR2xkMGpMVS1vQk1Ubm05Z2R5Y09IQXI4LXExOTZDWWdIVURSWmJlMGxRYVdBWWI4TTkyazhiN3pjTGxyOFRLVlpMNmY2SFl3RkFYT1FjS1FCRlFnSF9FLWFOLVphbjdpcHZUcDN4U3V4QVVpTWFfUF8wSXo4bFVGVVNPY1BWdGtfOEUwVGNiOU12Z0xGWVlmMGVBT3EyR3NC0gHiAUFVX3lxTFBkYTl1aFZBdnpyR2hEYS13TEMtdUpIdmNIRXJ6Mm9hbnpqVFVFSmk0VzlodWRzdW4zeVB3c1VPOGdkTndMTnJCbzBkR20xVDZqb1I0SjcwVHdsV21MVG9Gd2ZXUFIxcEZZd29mVE5hVktKWTc0TGppWnRqd3ZPSFRmUjhQeDYzSW9ELWJiYjlONElKQ0g4dWMzTnlDWWdyazJJM0FJZ2N2TXRGazQ1RUo5VldNSnlTZEdiQlFITTdYOERWSE5zYzhobV9ZQlVvX0NuXzc5cWJNYkNWSnJWc2gyeXc?oc=5
+Sat, 12 Dec 2026 | Roma, weekend blindato tra derby, Atreju, corteo e Angelus: oltre 1.000 operatori in campo - La Milano | https://news.google.com/rss/articles/CBMisgFBVV95cUxPQV9CaWVFSUJqcmgzOXl1TDJMWjhkVl8zNkcwZUI1a2c1dVIwS08yYzZucm1XNHVWQXVJNFlsTnloR2Z6X1hKRzlJdHRjOVlRNmVrMnk4ZWUtR1NsalE1cVVNRTBCYXpEOWF1amFzQ3h2NEpzODk1MmRYb0Z2NUV2b0swejd4a3BVa1dHczJWX3lpXzZvSTRDbmw0MnlKX3VEN2hTcDdzUTBGZUJhMHBOZnVB?oc=5
+Fri, 11 Dec 2026 | Meteo Roma weekend 12-13 dicembre: sabato bel tempo, domenica occhio alle nuvole - Moveo by Telepass | https://news.google.com/rss/articles/CBMifEFVX3lxTFBSQmVMaThaQWxlZThXVXZPcjVBZE5HN05ON2h6VVBpRXdEaXBVczZReE9ST3ZvdHJlM2c4MHlGTWlHXzdiR2UtTnVaRFdLQ1N6Vkozd2VHbnhmOEwyWVMxcEtES1cxRHg1VHhpWkd5TVFJaTJJZlhwNThEbE8?oc=5
+Wed, 16 Dec 2026 | BM FOCUS | Il weekend nero delle romane: la Virtus Roma cade anche a Siena, terzo ko esterno consecutivo e un  | https://news.google.com/rss/articles/CBMiggFBVV95cUxNWUJ2cEtVNGs4R2ZUMUluanVZeF80bVhEcERjblVfNDZ2S1B4LS12bVdyYnRDMVFpdW01Wnh5c0dtdjRzWW5JV1lJd1YwVXRkcmZYZFZ0MTg3eHFxLW9LZXhoXzNEdWhNMzliNUExRHhXb0ZNUnliZUZ0R3BmbS1XeUhn?oc=5
+Sat, 28 Nov 2026 | Weekend a Roma: 25 eventi da non perdere sabato 28 e domenica 29 novembre - RomaToday | https://news.google.com/rss/articles/CBMihgFBVV95cUxQWnVKMVRlV29mSHZ0ZUEzcjYxb1Z0X3pmbVcyZG5Vay1uV3ZsNm8tMEYwb3dsWS1LS0hiZjBWUW82djRvWG1JdzZ4REJrR0Y0UVVRQVhfUnJVc09GQUJQX29FdV9zSVZzQm5iVEZoLUFXNHl4UW9OeTBDZXE3Qk9ZeHZ6OVJuZw?oc=5
+Tue, 15 Dec 2026 | Weekend 18-19-20 dicembre: cosa fare a Roma e dintorni tra Roma-Juventus, Anna e il presepe vivente al Tuscolo | https://news.google.com/rss/articles/CBMiygFBVV95cUxNUU8xTE9sQk5nSXhxb2JYVDN5MUpGTlhBQnVzMnJfOUtId1RlUU1VazlxS2NPM1RZMEJKdms3RUZJejh1YjJ1NFZGUGNwRjV5TndmUndlRHVvTmhpTDBCR2RGTmZKQVBLXzRSZ0dCUjlzYVZZMGZCVHU1Vm5BWkVsMk1DYVZ3Y0JtX25LWmEwbEpfNDJuZVI3Mm9BY0cydXd4OGRwbDBwSV9ENTVIVk1sLUJjSEs3NGk1aUJSTzM0dF81TWZlNXpaT1Fn?oc=5
+Mon, 14 Dec 2026 | Roma eventi weekend. Acqua superstar al Civico di Zoologia, Clooney dal Papa, Irama live - Il Messaggero | https://news.google.com/rss/articles/CBMiswFBVV95cUxQR1FoTHd1akdhek00cTBEbmRIZUtRdlFLMjZsUDZnSFRWZWRxZHBRclRlQ2c4THNVQm1IN2U3cFA2TXUyeGtXbFBqY3RkdHNhSzVHdGFSRHR1ZFlkY0J5NUFPZmNUNjBUdy1DamhzUy0tYjlNUVQydmtCd19BSElQV1lpSk5mdUZtcEc3TTFtcHBoLVJKNkJzYy1KSGh2UjRCUG5wa2thTmwtaTdvVzN3WlBtc9IBpwFBVV95cUxNRTI4LWxNS0RPUGlnR3lMQ1N2dU9ZUENoTlB5eVdMZUhqWThfV1IyQk9FWEl0NmhmWXN3RVJPb3h0VUktX2ppYjZ5X251SS1JN05acXJsR2FkVlZTdjJYMkxjSWJoWlgybWRESjNTSGthUHN3bzJ2bEZlWFFyaDM4bUxtNHo0UDItQ2JmWkJ5WDc5VDlySGtiTkFMZUNsZUdtSDFQN1dMbw?oc=5
+Tue, 15 Dec 2026 | Sito Istituzionale | Natale nel Municipio XI, eventi del 19 e 20 dicembre - Roma Capitale | https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ0lKVkhSVUZUWFFGVVNuUHFPbXdLT2VyVHRoaTAzSjVKbkJNUzFZMUFuQWp6bXFTeVQ4cUVLcnJIZ1d1djRIOUFpbF9JZjJDOUhTZVdnOG8wYVpRY0dkZkhVQXk4eS0wYkpab2tCeG1QZmd0Sk5SUUIyZ3hFTDZTZzk5ekpHWlRUMHNfcU9jcWRFVGg5?oc=5
+Mon, 14 Dec 2026 | Eventi di Natale a Roma e nel Lazio, cosa fare il 25 dicembre 2026 - Fanpage | https://news.google.com/rss/articles/CBMimgFBVV95cUxQdUVFWFE0R1BkUEdxQzdmUnBDMlNiLTJHa0RQY2FVcVhLaXJhdmxtYVNrR1lRek9EckhnT3oyZGFRX2sxZmozYzg3TDR1WkRpLUJYUVZKM2ppOVpoZzRUcy1ZRWYtVzRsS1FWdVRJUTl1WUxGdHZ5N2JuVzJKaEk3Mm1FMEpHeGhEUnJraDdkVXFQYUNXSnhndDh3?oc=5
+Sat, 05 Dec 2026 | Weekend a Roma: 22 eventi da non perdere sabato 5 e domenica 6 dicembre - RomaToday | https://news.google.com/rss/articles/CBMigwFBVV95cUxOSHZGM0FPc0Y5dVhqWW5qcFA2djFlX1BZQy1tanVROUtTU2hkMXRYVzZZRGZ1RTA4Nzg5U3ZDbzN6Zno1eXp5OFF6ZDVrek5LYWVoU09abmhLM01JSF9oSmltYUlxb1ljaHU1X0lFUlF1bG9SdTJDYzlGYTNwV21rQW9vcw?oc=5
+Wed, 16 Dec 2026 | Natale al Mercato Centrale Roma: eventi di dicembre - Foodmakers.it | https://news.google.com/rss/articles/CBMie0FVX3lxTE9EQ2c4Mk5lVUFFZERBRFJaaVBLaWdUa0VpU0pHZWpDTzVPOTNmTlBUanNVdUpyWHN2QmppZUktWS1qNTB6aW9YblQzRWRDMXVncURjZGc2TXpFdmhOQk5kWjM0b1kwVklUR3Y4Z2pqM2tiT2NqeEtzWmpFYw?oc=5
+Thu, 03 Dec 2026 | Natale 2026, cosa fare a Roma: gli eventi in programma da non perdere - Sky TG24 | https://news.google.com/rss/articles/CBMic0FVX3lxTE9MWHQ3UEEyU1lWUGZGaDVaSHVFc2I5eEpBenJtTTBkb0xFSkZ3djdSQ0x3eXVtamk2cXA0Yl83TTZhRDdhSWkxbmxxY1c4ZWJMUTA5N1lfSXdENWR3UXNmYU9QcXliOVdjOENUVnRPRzVGd0U?oc=5
+Mon, 14 Dec 2026 | Roma racconta il Natale ai bambini, gli eventi - Teatrionline | https://news.google.com/rss/articles/CBMiigFBVV95cUxNTUdqc2RITGVwYS04akdOUEh2M1BIdmlDc21SSjRHOHpjYlppdi1xQzdjSkQzX2h1V0NqN3Njb3J3SGtRbEl2a3JpUUFmLUVRWFpGOGJRdl9YNDRfaXFSUXFQSDhzem5OMGxKeFNjdFN0d0MwazFkSWh1eGoySWN2X1R5NFJ5c3EtRnc?oc=5
+Mon, 14 Dec 2026 | Natale a Roma e Milano, gli eventi da non perdere - Italia Informa | https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yZWxLV012d3pteTlCZktjQVd0c1dIVHZNSkp1SVNfTW9GUVNhY0FqM2lUMkNaOTFJTE4telNiQmlUM3dzd083cnFTTU5xQnN3QWVQWkpOUGY4bUpsamhyaWJBdDRydnNB?oc=5
+Tue, 15 Dec 2026 | Da Più Libri più Liberi al concerto de Il Volo, tutti gli eventi di dicembre da non perdere a Roma - Moveo by  | https://news.google.com/rss/articles/CBMiY0FVX3lxTFBMTVhDY2JiNURxcUdBbEtVbmYzdFdXZUs2Sk43Mk83WVVMMjRGQnJPQm9oMENxbERscG04RGc5bFpQb0xqbWo4aEZxcDU0cklkUFlJaThjMlhtUFFDNFdmSUowYw?oc=5
+Fri, 04 Dec 2026 | Mercatini, Villaggi e Fiere di Natale 2026 - Turismo Roma | https://news.google.com/rss/articles/CBMihAFBVV95cUxOellZakxkLVlkblNBSUJ3b2t5X1haNzNDcENHa09hRl94OFV2UDFwZGxwMjVSdVg3QjlIWHJEaVk3eDVXamhMYU5hM1ZtWDRUaElOc1NQWm5abDdxblhUZHJ5NlF6XzNIcEs0TkRoVjJneGJPSElmUlVVYUprYVl0YXNtbDc?oc=5
+Tue, 15 Dec 2026 | Bracciano - Natale d'Autore - Città metropolitana di Roma Capitale | https://news.google.com/rss/articles/CBMilAFBVV95cUxOTHNDcEhiY01HTXBzRmhhTlZybWZLbE9WUTNvVGljcFcwTTRha2tXLTQ1MmhMVWVtOUE0NkRfN3hZcVBkT1VXZmk4TE9ST05UM3ozWkxHMTJNZ3M5cURTZElDQ2gzLU5HUDJGRGV4dldnRFpzckZUUGJSVTVsU0lFNGxOZG5IWHc3OWlFYjl4cWdFbGVz?oc=5
+Fri, 04 Dec 2026 | Cosa fare a Natale a Roma, mercatini, concerti e novità per il 2026 - Idealista | https://news.google.com/rss/articles/CBMi0wFBVV95cUxPZ25wVkZoTzJNemVqaEZ0Xy1pTjZOM2g2S3NEZ0hLZGZ4V3NtdzZIaVlfYWJJYU81NE9XaWI3eVd0SmNhZGtDMnNHd2ZwMUVwQk50VE50bGxMandIOGYyM0VJS2dFcDFLUG9NYlZhaFkyQkZwMUZhXy13TFFEaUlvSVh3TWlqN2NQWU8tb2dqTVdUXzB5X1R2LUNKcDF0M1A0dzdXcVU0VzFHTHBnRTlCcDktZnZ4Y0pKOWpoOERTNTVGTjZjQS0ybW1ycDN2R1ZVQWpN?oc=5
+Sat, 12 Dec 2026 | Cosa fare a Roma prima di Natale: dieci mostre ed eventi, cinque gratis - UniversiNet Magazine | https://news.google.com/rss/articles/CBMikgFBVV95cUxQOG1oRGZ1T1pHcGZUV1BZY3Nnd2ZZTERCeVVVR0twamlUVkY2dC1Wbjc2dVFIMjMyZkpiTTlYbGNxUnJtSDF6X0xRdnQ1QkZEdjRiV0F1eEZzTVF5LTB6amFMVktWQXhVMTlXYzdrX2FfbDdISlMyTGNwRVZOdEpBdVlCVzYyeVVhQnFvbjBFTnRGQQ?oc=5
+Mon, 07 Dec 2026 | Sito Istituzionale | Concerti di Natale, musica e spettacolo a Don Bosco e Ostia - Roma Capitale | https://news.google.com/rss/articles/CBMijgFBVV95cUxOSFpkSXdoYUdWM2RPVzRzaFA2VGxUb2toYS1SdVpxUXRXVURQYURpVEdBYmJqY2Y5czVydWY5eXdhZ2tkbHloWVotc01JeUZRdl9YMnRkTl9xcjNvNXdkckpSNS12bnhRell3bEU1ay0xd01Sa1RFQThPYktXM3hsb1lGVE9vMFU0TU9icURn?oc=5
+Thu, 26 Nov 2026 | Villaggi di Natale 2026: i più belli da scoprire a Roma e dintorni - RomaToday | https://news.google.com/rss/articles/CBMiekFVX3lxTFBrMHEtSHVfSG9xcm00SHhyOHNlNEZCbFZJMWF0Ul9nTFl5eElTOTNKWmx1RVpJX1Mwd0lqLWwxMlQ0eE9EcHdTZEdQUm9YbmdVUTNDUmdCZjNJam5KOERHWkpsUjI5dGptLXZOYXRLZGZ0UEQyUFVLd0xn?oc=5
+Sat, 28 Nov 2026 | Natale, Capodanno ed Epifania - Festività Natalizie a Roma 2026-2027 - Turismo Roma | https://news.google.com/rss/articles/CBMirgFBVV95cUxOMk4tVkM5S204LWE2cnljem4wUXhMRWhfaS1hMWRxODhfTDhuWFJzQ3ZwWXhxQVY2Y2xnTzV5S2s5dTdsb1dxSDh5VXkydldneTF0Tkp0cHd4dFdKMUdJQWdpb2FaRnJ2WHlsZEhMRVR0VWdXZ0cxeVVHN2hJNThiUFhNMUhsT1gxVVZfWHRkaHE1UzFIZ3hBdmhDVXZKTnl2N0N3aXZpNUxFeWZkMFE?oc=5
+Thu, 26 Nov 2026 | Sito Istituzionale | Anche quest'anno un Natale ricco di eventi all'Auditorium - Roma Capitale | https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZmxSbXV1T21qbnl4LTVLc2ZaaVQ3TXRIRjRGamN0TUMzVTgzZE9yVndVOEZ5bkhjSGpGSnNSRWZqaW9EYnc4Q1lFYjhEdnozR1hrajNQRUlmRmo4RV8wVUJiZERDZHBZX2hqN2pWSFI4VnM4c29UbjVOTWs4ZkVlcGRwbVRHNGh5bl9n?oc=5
+Sun, 13 Dec 2026 | Calendario scioperi 14 - 20 dicembre 2026: vertenze, mobilitazioni e iniziative Cgil - CGIL | https://news.google.com/rss/articles/CBMi1gFBVV95cUxNd0swOXNtNWNqQWZhYXpxSG43NFNzZVZlY0xEMVNDX1B0OEM1TUdZYkloOS0wYVRWMnBjdGNCbEZ5SjdkVWJkMnNfcXRVdEJRaVRsY0FRMmpkS0tuZEQ0REI2bmFSSGItUWd4aC1UcTRtYVFBTTBsX3FucGo1ZTlVUnRQMFdFNzVjQ055V1kwaGdJWUNiR0dnNUtjY3hTZG9xbHJoQkhQODdfV04xV0h4WUlGZFltdThUbm5NdS1xazMzcGNWMlozTmZsbGhYY2tJZWZpRld3?oc=5
+Sun, 29 Nov 2026 | Sito Istituzionale | Sciopero venerdì 4 dicembre, TPL a rischio - Roma Capitale | https://news.google.com/rss/articles/CBMigAFBVV95cUxNbm5YVUR3d0tlaE93elQ5c0JwR0FyYjVsMGV4N3BPcTdhTVNGVDdlVGNlb184ZUI4di02MXVRWVA0dUVaRlR0aGx0LWI4M2s5WjlQYW02Y1JNb0FlcEtDaXRmdTNrRXU3TmxjcjhaQnRhOWk1WnV0R2Y2SlltTTd4dw?oc=5
+Tue, 15 Dec 2026 | Sciopero agli aeroporti di Fiumicino e Ciampino: oggi voli a rischio - RomaToday | https://news.google.com/rss/articles/CBMioAFBVV95cUxNNnNycm9wd1d4VlF2LXBWQUR2TVVWdG9YVEZSUGZvTXc0WkNPcGlaRWliaHc1c1hRYjFyUjF5eDk5Mmx4SnZnbF9ZdDZBbEdqVG80RXUxb0hpU3BGaFhNdUtaYk5IRWhXSi1jZDFCcEZPSW5lWENnczJaY2RBbW8xYjVYamZac2F2TE5uR0xqcVZuVV9PT0d5OFZqT2ZzR05t?oc=5
+Fri, 30 Oct 2026 | Trasporti, a Roma oggi servizio regolare su intera rete - Roma Servizi per la Mobilità | https://news.google.com/rss/articles/CBMikAFBVV95cUxOazMyM29tY3RUYUVqcnE2bWpoRk9nQ1ZSSnRnNHpkYk45NHhhNkpBdDR4X2ZSOUhtdjNvMEZ1X2FfM2pZbmRZWFNwd1lSVnljVGNiX3hySDk5NEtkYkh1TzhMeE80TGdlQXhzalN3ek4zWVRoWHNjbXQ1RmIzcFNSV1BQSE92anpUMWxDZlJqT3c?oc=5
+Wed, 16 Dec 2026 | Scioperi, oggi e domani si fermano i treni di Italo. A singhiozzo anche il trasporto pubblico locale - La Stam | https://news.google.com/rss/articles/CBMiugFBVV95cUxORmRLSzF6Z2RFVHpjN0NlN292ejFwR1BJbjUyVU1ISlBPX2lpMGkzaGp4QUc1Nll0emd2M21xd0xjX1JQVkc1b3o4WjBlMnB4SkVOdl9zM2N5cWtBcWRvTFQ5U0xUMnhXWTJjWmNabmxLcC1EbUpfVVRsNjV4ZVVua21LTm1Yb09yYWh4Nm1BUUZLV0dNVGEzNFNadFVURElQUXFORmRhRUw4TXFQaHAzMy1haG9FSkRxR1E?oc=5
+Sun, 13 Dec 2026 | Sciopero aeroporti Roma Fiumicino e Ciampino, lunedì possibili disagi - Sky TG24 | https://news.google.com/rss/articles/CBMimAFBVV95cUxPbWNybVoyaHdnaVUwdkRQYUhBblpNNDdaTGlHbkRKQkF1UUZ3bjRMSHcwU0VyUUxjSWk4T2I5dl9zYXpsdjZod0QwVElHTTdITHA4azJ2X0hNbENycTFkT0hoUk5McE5ONFJkaUhTWksyVUd2R3pKS1c2SFo1NjVjdUJPZ1Nub3RHdi1LYWJYNWViOVh2c3k3Mw?oc=5
+Wed, 16 Dec 2026 | Dallo stop nazionale degli aerei a disagi nei trasporti pubblici: il calendario completo degli scioperi di gen | https://news.google.com/rss/articles/CBMia0FVX3lxTE1iUVhvNDVhanZqeDNvdHRlc2JSZXpoTVg1cndhbkhBSk1PTW1JbE5nd2dLLU8tZkZHZ05xSjQ4N1g5d1ZZZ2tsanNnUXVGNjFKdHJPZXJHQTVQcGN0UHBMSXlHTXVSZTZfZXFF?oc=5
+Fri, 04 Dec 2026 | Sciopero generale 4 dicembre 2026: metro Roma a rischio - Metropolitana di Roma | https://news.google.com/rss/articles/CBMinAFBVV95cUxNQWhYUlQ2SERVVFRxd3VZWkh2MzJZTXNpNk5McElNTmlSdUxWczF3S3dVNmZ0WkQtSFgtVDctMURkT2FHeVV2MGFBdEw5cl93cl9URXNLR3ROdUZYeGMydFBTVmJYa1U5MEJJY1FZQUlRRFJDWDEzeW15WVk1Q0Z0dWR3TUFaMzFTcl81bGFMOUVDemRSSXczXzZvM1U?oc=5
+Fri, 04 Dec 2026 | Sciopero a Roma del 4 dicembre, disagi per i trasporti: chiusa la metro A, rallentata la linea B. Guasto alla  | https://news.google.com/rss/articles/CBMinAJBVV95cUxQemk5eVlSOHF0TnZ4M3lxOWNZdjVwelVXLUs3M2dkbTk4ZmFTMlVFRko3aGVnT0tWeEpyb2dFRWJZXzlLeUZobFBpWkNEU3JtcEhta3FyREs3c004Vlk2YmdWRU1lZzhOV001dlREXzE3Q3VKbmdQU1p2VzFpeVNvakRzbkZlYkxPa2JpOXROc0ZiNXR0V1ctdlFjTnBEemxuYW8weGVsZ3UtcHlzTlFXeldlVk1IZ2J1RkU2Q3JtWDEySEpMQXRLRjdHeFViLTFoZWFxSkZicGdzZTlGTHNzMGpHMUZvUEJWMlR2X1p0MnkyV1pUaVljTWRLSU9MOVl0Y0gyckhHS1F4SmhydnU2YWFyVU1YeHU0NUtZY9IBogJBVV95cUxNNlhIck9mSS0yVE4zQTAxZjZOYWdkMW9SZ3lSVEZ4cTNUN0l3TlhnUWdobmFxamNmeEQtdDRrZ3dwaTkzSDd1XzZWZFlOdkFlOVFmSllyWFVNVkR0aDFEeG9VVzlTR2ozSG5GMTFpVThWbExIWE83UmVKYVVCT0RsUXdtOUpLenY2RmxFTWVJTUFzaUw5UC1GMld1S3NvWjd6MTRFclZtNFVfYTVzd0NobzlZTVlfcl9WeUJScTg4MmxPeEU0NGdFQXVzdWpGR1MwNDFhUVBmM1ZheGRTU2NMZVdmUE1iakhvR0xMWnQ2cE5xWERkZ3NEMUVKdG9mZENZdHRRRVluT2ZHbzRmaTVja3k4VnphQjB3VlpsbTRsZlphdw?oc=5
+Sun, 29 Nov 2026 | Roma, sciopero dei mezzi: venerdì 4 dicembre metro e bus a rischio. Orari e fasce di garanzia - RomaToday | https://news.google.com/rss/articles/CBMigAFBVV95cUxQWFlrZTR3OFhQdThVOWxKV2hyYkNFREFVWC1oOXBlWGc1Mll2WDVIV0N6WmNqS2t4Qkx5VjdqbzV5WVI4VkZaaS1ZakVYTWs3S3ZWdXNTd05yMDRkbE84eVZxWTVVTURPRmtCRVYtcVpud3NNQXplQlplaGdnMlZaUQ?oc=5
+Wed, 28 Oct 2026 | Sito Istituzionale | Rinviato sciopero 30 ottobre, servizio regolare su intera rete - Roma Capitale | https://news.google.com/rss/articles/CBMimAFBVV95cUxOSW9iM1VCUFVhbmNJWWtlVXB5b0h4UmJwTmNwNlljczVXWXphVHVQNXRMWno4bU0xS0VtNmRiSEswWVNvcW0wN2ZCa1FPWWxyVi05VUNLZWp3OHZ4aDJSdGl1OXlfV1J1WXhnQWxVOE10MnF2QldmYmJYbHlMUm42b2xuaExtbEE2bld1Q2tkbjhrNlZBY0tjWA?oc=5
+Mon, 14 Dec 2026 | Scioperi, disagi per chi viaggia: aerei fermi a Roma il 14 dicembre, Italo si ferma il 16 - La Stampa | https://news.google.com/rss/articles/CBMiswFBVV95cUxNOFlzT3laUjZ5bzVkMnQ1bTJYOVhPd0t3eXlpay1qWjhoaHZ6SW45LTducUV6YndNa0hRWW1pMEdWeE9WUUVET2szd3FjQTFxYlVwN2xBbkFGUHFnRXk0SUczY2U2eGU5ZUdxTVJ2c1JyZFFTTVl4c0tKSTduQ2xLcXQ0UkZiRVpyRVhVZGZrXzZYRTY4T0ZVV0IxQXlvTXdRR1JWSWdvdWF0a2Q5cnY0ZUx1Zw?oc=5
+Fri, 20 Nov 2026 | Sciopero generale 20 novembre 2026: metro Roma a rischio - Metropolitana di Roma | https://news.google.com/rss/articles/CBMingFBVV95cUxPalRmV2F5ZWFOa3dLejN5VjJ4aEZ2Ry1USUg1NmF0S2ltaGJKOGEwRTRaNlhJZFByNUJ4LXh1QzUxcE1YaU85S1VuakJmczJxNjh1Z3AyZDJtaEgzaTNpbTRSR21BTW9wbjdoRVV1RGlDcktsUHRpdU1LVWlab3l6aUQ3NXlKMEZJdUE5c21BTjl0cHdqR2F6WVhBd3Z2QQ?oc=5
+Fri, 04 Dec 2026 | Sciopero mezzi a Roma oggi 4 dicembre: bus, metro, Cotral e treni a rischio. I dettagli - RomaToday | https://news.google.com/rss/articles/CBMihwFBVV95cUxNby1HV2t2NGsyNGo2czhVZ1FkVjdVbzZ0anFKNUM5Qk5pUXRjQi1ORWhaM2xXa3ptSWNVZVdmcXlNTVczY2dXZkctTzBWWUYySW5KSE03UFNmVUNQQnFrQ01RSXc3bERkMWpMWHJoanVTMTRVUTJfSkxhU3lDcTZBdFoxenJtQkE?oc=5
+Sun, 29 Nov 2026 | Sito Istituzionale | Mobilità e trasporti, weekend 28 e 29 novembre - Roma Capitale | https://news.google.com/rss/articles/CBMimAFBVV95cUxNOU5sbmxOTVJBR3JuaG5wWDhnVE1va3RXaU9rZUNZaWNjU2VESHpiMl91dGl3TGJwU2kyYjlFd0xieS1ZWUJXZVJ2WExaMnJFanRfRjdWcE1GTnpPX2EtQ2hXRlBLcnpJMVBOb0pESllERWFaOWhvVXNqUFYtcllBVHhES3ZfT3dlRGN4bmoyOU40MHNGQy1mXw?oc=5
+Fri, 30 Oct 2026 | Sciopero 30 ottobre 2026 a Roma rinviato: metro, bus e tram regolari - Metropolitana di Roma | https://news.google.com/rss/articles/CBMisAFBVV95cUxQa2Y1MEtWanNzN1luUkNIdk1jeFpLU3I5aVZkcS1fWVlmZmJIUXpWNzJvRDRRazhRX0lZeXJSWVlLWlAwRkJMTDQyYTRmaENxWkhUOUN0MFFxd0ZLV3M4UlhBb1B3ZWVTX0NPVk5pazVvRWxhYzEzM1FEZHVFMFNiQ2pidTZiTWx4X0xERXBnRU9nNkZfNkl0NEVBQnI5bkZyYkNvYVFGNzBPU1dNYU9CRg?oc=5
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && cat > gn.py <<'EOF'
+import sys, urllib.request, re, html, gzip, io
+urls = sys.argv[1:]
+for u in urls:
+    name = u
+    try:
+        req = urllib.request.Request(u, headers={'User-Agent':'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'})
+        op = urllib.request.urlopen(req, timeout=20)
+        final = op.geturl()
+        raw = op.read()
+        if op.headers.get('Content-Encoding')=='gzip':
+            raw = gzip.decompress(raw)
+        txt = raw.decode('utf-8','ignore')
+        title = re.search(r'<title>(.*?)</title>', txt, re.S)
+        print("=====", name)
+        print("FINAL:", final[:200])
+        print("TITLE:", html.unescape(title.group(1))[:200] if title else '')
+        # extract article paragraphs heuristically
+        body = re.sub(r'<script.*?</script>','',txt,flags=re.S)
+        body = re.sub(r'<style.*?</style>','',body,flags=re.S)
+        ps = re.findall(r'<p[^>]*>(.*?)</p>', body, re.S)
+        out = []
+        for p in ps:
+            t = html.unescape(re.sub(r'<[^>]+>','',p)).strip()
+            if len(t) > 40: out.append(t)
+        print("\n".join(out)[:4500])
+    except Exception as e:
+        print("=====", name, "ERR", e)
+EOF
+python3 gn.py "https://news.google.com/rss/articles/CBMiugFBVV95cUxORmRLSzF6Z2RFVHpjN0NlN292ejFwR1BJbjUyVU1ISlBPX2lpMGkzaGp4QUc1Nll0emd2M21xd0xjX1JQVkc1b3o4WjBlMnB4SkVOdl9zM2N5cWtBcWRvTFQ5U0xUMnhXWTJjWmNabmxLcC1EbUpfVVRsNjV4ZVVua21LTm1Yb09yYWh4Nm1BUUZLV0dNVGEzNFNadFVURElQUXFORmRhRUw4TXFQaHAzMy1haG9FSkRxR1E?oc=5" 2>&1 | head -40
+===== https://news.google.com/rss/articles/CBMiugFBVV95cUxORmRLSzF6Z2RFVHpjN0NlN292ejFwR1BJbjUyVU1ISlBPX2lpMGkzaGp4QUc1Nll0emd2M21xd0xjX1JQVkc1b3o4WjBlMnB4SkVOdl9zM2N5cWtBcWRvTFQ5U0xUMnhXWTJjWmNabmxLcC1EbUpfVVRsNjV4ZVVua21LTm1Yb09yYWh4Nm1BUUZLV0dNVGEzNFNadFVURElQUXFORmRhRUw4TXFQaHAzMy1haG9FSkRxR1E?oc=5
+FINAL: https://news.google.com/rss/articles/CBMiugFBVV95cUxORmRLSzF6Z2RFVHpjN0NlN292ejFwR1BJbjUyVU1ISlBPX2lpMGkzaGp4QUc1Nll0emd2M21xd0xjX1JQVkc1b3o4WjBlMnB4SkVOdl9zM2N5cWtBcWRvTFQ5U0xUMnhXWTJjWmNabmxLcC1EbUp
+TITLE: Google News
+> build · deepseek-v4.1-flash-free
+[0m◈ [0mWeb Search via Parallel "sciopero trasporto pubblico locale 17 dicembre 2026 Roma ATAC" 
+[0m◈ [0mWeb Search via Parallel "Roma weekend 18 19 20 dicembre 2026 eventi cosa fare" 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /tmp && curl -s "https://api.open-meteo.com/v1/forecast?latitude=41.8933&longitude=12.4829&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunset&timezone=Europe%2FRome&start_date=2026-12-16&end_date=2026-12-21" | python3 -m json.tool
+{
+    "latitude": 41.923637,
+    "longitude": 12.477454,
+    "generationtime_ms": 0.27382373809814453,
+    "utc_offset_seconds": 3600,
+    "timezone": "Europe/Rome",
+    "timezone_abbreviation": "GMT+1",
+    "elevation": 42.0,
+    "daily_units": {
+        "time": "iso8601",
+        "temperature_2m_max": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "precipitation_sum": "mm",
+        "precipitation_probability_max": "%",
+        "sunset": "iso8601"
+    },
+    "daily": {
+        "time": [
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-20",
+            "2026-12-21"
+        ],
+        "temperature_2m_max": [
+            13.3,
+            14.5,
+            16.6,
+            16.0,
+            17.1,
+            13.7
+        ],
+        "temperature_2m_min": [
+            1.4,
+            6.5,
+            10.6,
+            12.7,
+            13.7,
+            9.5
+        ],
+        "precipitation_sum": [
+            0.0,
+            0.1,
+            25.6,
+            31.2,
+            20.7,
+            20.5
+        ],
+        "precipitation_probability_max": [
+            0,
+            30,
+            78,
+            91,
+            90,
+            81
+        ],
+        "sunset": [
+            "2026-12-16T16:39",
+            "2026-12-17T16:40",
+            "2026-12-18T16:40",
+            "2026-12-19T16:41",
+            "2026-12-20T16:41",
+            "2026-12-21T16:41"
+        ]
+    }
+}
+[0m% [0mWebFetch https://romatoday.it/eventi/il-volo-christmas-nights-palazzo-sport-17-dicembre-2026.html 
+> build · deepseek-v4.1-flash-free
+Excellent — found a strong free weekend event (Cinecittà open). Let me verify details.
+[0m% [0mWebFetch https://romatoday.it/eventi/cinecitta-aperta-gli-studi-di-via-tuscolana-aperti-gratuitamente-per-tre-serate-18-20-dicembre-2026.html 
+[0m% [0mWebFetch https://romatoday.it/eventi/concerto-natale-chiesa-san-paolo-entro-le-mura-17-dicembre-2026.html 
+> build · deepseek-v4.1-flash-free
+[0m% [0mWebFetch https://www.vivereroma.org/2026/12/14/cosa-fare-gratis-a-roma-14-20-dicembre-concerti-e-tevere/90024 
+[0m◈ [0mWeb Search via Parallel ""franchigia" scioperi trasporto pubblico 17 dicembre 2026 7 gennaio 2027 divieto" 
+> build · deepseek-v4.1-flash-free
+Now let me check the cover generator and site pipeline.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && tail -60 covers/generate.py && echo "=== HEAD ===" && head -60 covers/generate.py
+def cover(c: dict) -> str:
+    accent = c["accent"]
+    lines = c["title"]
+    title_svg = []
+    y = 330 if len(lines) == 2 else 360
+    for line in lines:
+        title_svg.append(
+            f'<text x="80" y="{y}" font-family="PT Sans, Arial, sans-serif" '
+            f'font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-3">{escape(line)}</text>'
+        )
+        y += 122
+    sub_y = y + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="810" viewBox="0 0 1080 810">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1424"/>
+      <stop offset="0.55" stop-color="#132844"/>
+      <stop offset="1" stop-color="#1B3352"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="{accent}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#bg)"/>
+  <rect width="1080" height="810" fill="url(#glow)"/>
+  <rect x="30" y="30" width="1020" height="750" rx="28" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="2"/>
+
+  <g font-family="PT Sans, Arial, sans-serif">
+    <circle cx="86" cy="92" r="9" fill="{accent}"/>
+    <text x="110" y="100" font-size="22" font-weight="700" fill="#DCE8F4" letter-spacing="5">РИМ ДЛЯ СВОЇХ</text>
+    <text x="994" y="100" text-anchor="end" font-size="20" font-weight="600" fill="#7F95A9" letter-spacing="3">РИМ · ІТАЛІЯ</text>
+
+    <text x="80" y="230" font-size="24" font-weight="700" fill="{accent}" letter-spacing="5">{escape(c["kicker"])}</text>
+    {"".join(title_svg)}
+    <text x="82" y="{sub_y}" font-size="31" font-weight="500" fill="#C9D6E2">{escape(c["sub"])}</text>
+
+    <rect x="80" y="638" width="{int(len(c["date"]) * 17 + 64)}" height="66" rx="33" fill="{accent}"/>
+    <text x="112" y="682" font-size="27" font-weight="800" fill="#0A1424" letter-spacing="1">{escape(c["date"])}</text>
+
+    <text x="80" y="752" font-size="18" font-weight="600" fill="#7F95A9" letter-spacing="3">t.me/rim_dlia_svoih</text>
+  </g>
+
+  {colosseum(accent)}
+  {icon(c["icon"], accent)}
+</svg>
+'''
+
+
+def main() -> None:
+    for c in COVERS:
+        path = OUT / f'{c["file"]}.svg'
+        path.write_text(cover(c), encoding="utf-8")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
+=== HEAD ===
+#!/usr/bin/env python3
+"""Генерує обкладинки 1080×810 для постів каналу «Рим для своїх»."""
+from pathlib import Path
+from html import escape
+
+OUT = Path(__file__).parent
+
+COVERS = [
+    {
+        "file": "2026-11-09-intro",
+        "kicker": "ЗНАЙОМСТВО",
+        "title": ["РИМ", "ДЛЯ СВОЇХ"],
+        "sub": "Щотижневий дайджест для українців",
+        "date": "СТАРТ 09.11.2026",
+        "accent": "#FFD166",
+        "icon": "home",
+    },
+    {
+        "file": "2026-11-10-transport",
+        "kicker": "ТРАНСПОРТ",
+        "title": ["ЩО ЗМІНИЛОСЯ", "ЦЬОГО ТИЖНЯ"],
+        "sub": "Roma-Lido · Lepanto · страйки 20–21.11",
+        "date": "9–15 ЛИСТОПАДА",
+        "accent": "#5FD3C4",
+        "icon": "metro",
+    },
+    {
+        "file": "2026-11-10-rent",
+        "kicker": "ЖИТЛО Й ГРОШІ",
+        "title": ["СКІЛЬКИ", "КОШТУЄ РИМ"],
+        "sub": "Оренда · ярмарок · здоров'я · культура",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#FFB86B",
+        "icon": "wallet",
+    },
+    {
+        "file": "2026-11-10-events",
+        "kicker": "КАЛЕНДАР",
+        "title": ["РИМ ПЕРЕД", "СВЯТАМИ"],
+        "sub": "Japan Days · екологічна неділя · ярмарки",
+        "date": "14.11 — 08.12",
+        "accent": "#E5C07B",
+        "icon": "pin",
+    },
+    {
+        "file": "2026-11-10-codice-fiscale",
+        "kicker": "ДОКУМЕНТИ",
+        "title": ["CODICE", "FISCALE"],
+        "sub": "16 символів, без яких нічого не оформити",
+        "date": "БЕЗКОШТОВНО",
+        "accent": "#7FB2F0",
+        "icon": "doc",
+    },
+    {
+        "file": "2026-11-10-italy-military-aid",
+        "kicker": "УКРАЇНА І СВІТ",
+        "title": ["13-Й ПАКЕТ", "ДОПОМОГИ"],
+        "sub": "Італія підтвердила нову військову підтримку",
+        "date": "10 ЛИСТОПАДА",
+        "accent": "#6EC1FF",
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -n "2026-12-1[456]" -A 9 covers/generate.py | head -60; echo "=== ICONS ==="; grep -n '"icon"' covers/generate.py | tail -8; grep -n "^def icon" -A 40 covers/generate.py | head -50
+532:        "file": "2026-12-14-rome-cornelia-garbatella-hancock-pontormo",
+533-        "kicker": "ПОНЕДІЛОК",
+534-        "title": ["РИМ 14.12:", "ПЛАН ДНЯ"],
+535-        "sub": "Via Cornelia · A24 · Garbatella · Hancock",
+536-        "date": "14 ГРУДНЯ 2026",
+537-        "accent": "#5FD3C4",
+538-        "icon": "metro",
+539-    },
+540-    {
+541:        "file": "2026-12-14-rome-weekend-campidoglio-tree-tevere-jazz",
+542-        "kicker": "ВІВТОРОК І ВИХІДНІ",
+543-        "title": ["ЯЛИНКА", "І ВИХІДНІ"],
+544-        "sub": "Капітолій · Тибр · Roma–Juve · дощі",
+545-        "date": "15 ТА 19–20 ГРУДНЯ",
+546-        "accent": "#FFD166",
+547-        "icon": "pin",
+548-    },
+549-    {
+550:        "file": "2026-12-15-rome-pedoni-olio-flo-schiaccianoci",
+551-        "kicker": "ВІВТОРОК",
+552-        "title": ["ПІШОХОДИ,", "ОЛІЯ Й БАЛЕТ"],
+553-        "sub": "Помічники · олія · Flo · Лускунчик",
+554-        "date": "15 ГРУДНЯ 2026",
+555-        "accent": "#6EC1FF",
+556-        "icon": "pin",
+557-    },
+558-    {
+559:        "file": "2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni",
+560-        "kicker": "ВИХІДНІ 19–20.12",
+561-        "title": ["СТРАЙК, ЛІД", "І КОЛЯДКИ"],
+562-        "sub": "Italo · ковзанка · хори · Лебедине озеро",
+563-        "date": "16–20 ГРУДНЯ 2026",
+564-        "accent": "#8FD8FF",
+565-        "icon": "frame",
+566-    },
+567-    {
+568:        "file": "2026-12-16-rome-ciclabile-quirino-erasmus-musei",
+569-        "kicker": "СЕРЕДА",
+570-        "title": ["РИМ 16.12:", "П'ЯТЬ СПРАВ"],
+571-        "sub": "Велодоріжка · Quirino · Erasmus · музей",
+572-        "date": "16 ГРУДНЯ 2026",
+573-        "accent": "#5FD3C4",
+574-        "icon": "wheel",
+575-    },
+576-]
+577-
+=== ICONS ===
+520:        "icon": "metro",
+529:        "icon": "frame",
+538:        "icon": "metro",
+547:        "icon": "pin",
+556:        "icon": "pin",
+565:        "icon": "frame",
+574:        "icon": "wheel",
+698:  {icon(c["icon"], accent)}
+579:def icon(kind: str, accent: str) -> str:
+580-    cx, cy, r = 862, 545, 112
+581-    base = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+582-    if kind == "wheel":
+583-        spokes = []
+584-        for angle in range(0, 360, 45):
+585-            import math
+586-            a = math.radians(angle)
+587-            x = cx + 74 * math.cos(a)
+588-            y = cy + 74 * math.sin(a)
+589-            spokes.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{accent}" stroke-width="3" stroke-opacity="0.8"/>')
+590-            spokes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{accent}"/>')
+591-        return base + f'<circle cx="{cx}" cy="{cy}" r="76" fill="none" stroke="{accent}" stroke-width="4"/>' + "".join(spokes) + f'<circle cx="{cx}" cy="{cy}" r="10" fill="{accent}"/>'
+592-    if kind == "frame":
+593-        return base + (
+594-            f'<rect x="{cx-72}" y="{cy-60}" width="144" height="120" rx="6" fill="none" stroke="{accent}" stroke-width="4"/>'
+595-            f'<circle cx="{cx-34}" cy="{cy-24}" r="10" fill="{accent}"/>'
+596-            f'<path d="M{cx-60} {cy+44} L{cx-14} {cy-4} L{cx+18} {cy+26} L{cx+46} {cy-10} L{cx+60} {cy+44} Z" fill="{accent}" opacity="0.85"/>'
+597-        )
+598-    if kind == "pin":
+599-        return base + (
+600-            f'<path d="M{cx} {cy-78} C{cx-46} {cy-78} {cx-62} {cy-34} {cx-62} {cy-8} C{cx-62} {cy+38} {cx} {cy+82} {cx} {cy+82} C{cx} {cy+82} {cx+62} {cy+38} {cx+62} {cy-8} C{cx+62} {cy-34} {cx+46} {cy-78} {cx} {cy-78} Z" fill="none" stroke="{accent}" stroke-width="4"/>'
+601-            f'<circle cx="{cx}" cy="{cy-16}" r="22" fill="{accent}"/>'
+602-        )
+603-    if kind == "home":
+604-        return base + (
+605-            f'<path d="M{cx-70} {cy+10} L{cx} {cy-62} L{cx+70} {cy+10}" fill="none" stroke="{accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+606-            f'<path d="M{cx-52} {cy-2} L{cx-52} {cy+66} L{cx+52} {cy+66} L{cx+52} {cy-2}" fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'
+607-            f'<rect x="{cx-16}" y="{cy+22}" width="32" height="44" rx="4" fill="{accent}"/>'
+608-        )
+609-    if kind == "wallet":
+610-        return base + (
+611-            f'<rect x="{cx-70}" y="{cy-46}" width="140" height="92" rx="14" fill="none" stroke="{accent}" stroke-width="4"/>'
+612-            f'<path d="M{cx-70} {cy-16} L{cx+70} {cy-16}" stroke="{accent}" stroke-width="3" stroke-opacity="0.5"/>'
+613-            f'<rect x="{cx+22}" y="{cy-6}" width="48" height="32" rx="8" fill="{accent}"/>'
+614-            f'<circle cx="{cx+46}" cy="{cy+10}" r="5" fill="#0A1424"/>'
+615-        )
+616-    if kind == "doc":
+617-        return base + (
+618-            f'<path d="M{cx-52} {cy-72} L{cx+24} {cy-72} L{cx+56} {cy-40} L{cx+56} {cy+72} L{cx-52} {cy+72} Z" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+619-            f'<path d="M{cx+24} {cy-72} L{cx+24} {cy-40} L{cx+56} {cy-40}" fill="none" stroke="{accent}" stroke-width="4" stroke-linejoin="round"/>'
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && head -30 content/extra/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md; echo "=== IT ==="; head -20 content/it/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.md; echo "=== SITE PARSE ==="; grep -n "front\|meta\|title\|slug" automation/site.py | head -40
+❄️ **Рим 16–20.12: страйк Italo, безкоштовна ковзанка біля Колізею й колядки в церквах**
+
+Середа в Римі починається з морозу й страйку Italo, а вихідні обіцяють бути дуже мокрими. Тому план такий: у середу й четвер — короткі справи й безкоштовна ковзанка, а на 19–20 грудня краще вибирати закриті локації — «Лебедине озеро», церковні концерти й ринки під дахом парасольки. Ось п'ять речей на завтра й вихідні.
+
+**🚄 Страйк Italo в середу 16 грудня: що з потягами**
+У середу 16 грудня персонал Italo страйкує. Найдовша акція — від Uilt-Uil, для персоналу на борту: з 03:00 середи до 02:00 четверга, тобто 23 години. Друга — від Filt-Cgil, Fit-Cisl, Ugl Ferrovieri і Fast-Confsal: з 09:01 до 16:59 того ж дня. Обидві національні, тож збої можливі на всіх швидкісних лініях країни, а не лише в Римі.
+
+Головне для нас: Italo обіцяє зберегти частину рейсів. З Риму гарантовані сполучення до Мілана, Венеції й Больцано. Повний список «corse garantite» опублікований на italotreno.it — звіряйтеся з ним за конкретним номером потяга, а не з загальним розкладом.
+
+Що робити, якщо у вас квиток на середу: перевірте статус рейсу в застосунку Italo ввечері 15 грудня і вранці 16-го. Якщо рейс скасували, у вас є право на повернення коштів або пересадку на інший потяг — оформлюйте це в застосунку або в касі Termini чи Tiburtina, не чекаючи останньої хвилини. Не плануйте на середу стикувань із малим запасом часу: навіть «гарантовані» потяги можуть їхати з запізненням.
+
+Окремо, щоб не панікувати: автобуси, трамваї й метро ATAC у середу не страйкують. Але 18 грудня оголосили національний страйк шкіл (весь день — уроки можуть не відбутися, уточнюйте в школі) і страйк водіїв вантажівок, а 19 грудня — пожежників. На побутові поїздки містом це прямо не впливає, а от на доставки перед святами — цілком.
+
+**⛸ Ковзанка й керлінг просто біля Колізею — безкоштовно до 28 лютого**
+У парку Colle Oppio, на просторі Illumina за кілька хвилин від Колізею, працює безкоштовна ковзанка. Це проєкт Sport Illumina від Sport e Salute: овальна ковзанка приблизно 22 на 17,5 метра й окремий майданчик для керлінгу 22,5 на 3 метри. Вхід вільний сім днів на тижні, з 4 грудня до 28 лютого 2027 року.
+
+Ковзани можна взяти в прокат на місці — це вже платно, тож свої, якщо маєте, економлять час у черзі. Попит великий: за перші 72 години після відкриття, за даними організаторів, було понад 6000 бронювань. Точний графік роботи на сайті не вивішений стабільно, тому перед поїздкою перевірте сторінку Sport e Salute або зателефонуйте; у вихідні найспокійніше зранку.
+
+Як дістатися: метро B до Colosseo, далі 5–7 хвилин пішки вгору через парк. Це гарна безкоштовна опція для дитини й для дорослого, який давно не стояв на ковзанах: лід відкритий, краєвид на Колізей — безкоштовний бонус.
+
+**🎶 Четвер 17.12, 18:30: п'ять хорів у Teatro Palladium, серед них — українські пісні**
+У четвер 17 грудня о 18:30 у Teatro Palladium (piazza Bartolomeo Romano 8, зона Ostiense–Garbatella) відбудеться безкоштовний концерт «Natale delle tradizioni popolari» — заключний вечір четвертого сезону проєкту про колядки й різдвяні пісні різних народів. Куратори — Лука Аверсано з Фульвією Карузо й Сереною Фаччі.
+
+Співатимуть п'ять колективів: Coro d'Ateneo Університету Катанії з сицилійсько-албанським візантійським гімном і колядкою Ninnaredda, Voci UniTE з Терамо з абруцькою традицією, Coro Gospel di Tor Vergata, Coro Universitario Roma Tre з міжнародним репертуаром і хор «Le vie dei canti», який проведе слухачів через Україну, Францію, Румунію та Грузію.
+
+Вхід безкоштовний, без квитка — але зала не безкінечна, тож приходьте за 20–30 хвилин. Дістатися: метро B до Garbatella або Piramide, далі 10–12 хвилин пішки; трамвай 3 зупиняється поруч. Інформація — на teatropalladium.com.
+
+**🩰 «Лебедине озеро» в Teatro dell'Opera: 18–20 грудня**
+Найкращий варіант на дощовий вечір — балет у Teatro Costanzi (piazza Beniamino Gigli). Цього року різдвяний балет — «Il lago dei cigni» у хореографії Бенжамена Пеша, з оркестром Teatro dell'Opera під керівництвом Ідо Арада. У вихідні чотири вистави: п'ятниця 18 грудня о 20:00, субота 19-го о 15:00 і 20:30, неділя 20-го о 16:30. Балет іде до 31 грудня, у деяких виставах танцюють запрошені Фумі Канеко, Вадім Мунтагіров і Поль Марке.
+
+=== IT ===
+❄️ **Roma 16–20.12: sciopero Italo, pista di ghiaccio gratuita al Colosseo e canti di Natale in chiesa**
+
+Il mercoledì a Roma comincia con il gelo e lo sciopero Italo, e il fine settimana si annuncia molto bagnato. Quindi il piano è questo: mercoledì e giovedì poche commissioni e la pista di ghiaccio gratuita, mentre per il 19–20 dicembre meglio scegliere luoghi al chiuso — "Il lago dei cigni", i concerti nelle chiese e i mercatini con l'ombrello. Ecco cinque cose per domani e per il weekend.
+
+**🚄 Sciopero Italo mercoledì 16 dicembre: cosa succede ai treni**
+Mercoledì 16 dicembre il personale Italo sciopera. L'agitazione più lunga è quella di Uilt-Uil, per il personale di bordo: dalle 3:00 di mercoledì alle 2:00 di giovedì, cioè 23 ore. La seconda è di Filt-Cgil, Fit-Cisl, Ugl Ferrovieri e Fast-Confsal: dalle 9:01 alle 16:59 dello stesso giorno. Entrambe sono nazionali, quindi i disagi possono riguardare tutte le linee alta velocità del Paese, non solo Roma.
+
+La cosa importante per noi: Italo garantisce una parte delle corse. Da Roma sono garantiti i collegamenti verso Milano, Venezia e Bolzano. L'elenco completo delle "corse garantite" è pubblicato su italotreno.it — controllate il numero del vostro treno, non l'orario generale.
+
+Cosa fare se avete un biglietto per mercoledì: verificate lo stato della corsa sull'app Italo la sera del 15 e la mattina del 16. Se la corsa è cancellata, avete diritto al rimborso o alla riprotezione su un altro treno — richiedetela in app o alla biglietteria di Termini o Tiburtina, senza aspettare l'ultimo minuto. Non programmate coincidenze con poco margine mercoledì: anche i treni "garantiti" possono viaggiare in ritardo.
+
+Per non allarmarsi: bus, tram e metro Atac mercoledì non scioperano. Il 18 dicembre però sono stati proclamati uno sciopero nazionale della scuola (tutta la giornata — le lezioni possono non svolgersi, chiedete a scuola) e uno degli autotrasportatori, e il 19 dicembre quello dei vigili del fuoco. Sugli spostamenti in città non incidono direttamente, sulle consegne prima delle feste sì.
+
+**⛸ Pattinaggio e curling a due passi dal Colosseo, gratis fino al 28 febbraio**
+Nel parco di Colle Oppio, nello spazio Illumina a pochi minuti dal Colosseo, c'è una pista di ghiaccio gratuita. È il progetto Sport Illumina di Sport e Salute: una pista ovale di circa 22 per 17,5 metri e un'area curling di 22,5 per 3 metri. Ingresso libero sette giorni su sette, dal 4 dicembre al 28 febbraio 2027.
+
+I pattini si noleggiano sul posto — quello è a pagamento, quindi se li avete portate i vostri e risparmiate la coda. La richiesta è alta: nelle prime 72 ore dall'apertura, secondo gli organizzatori, ci sono state oltre 6000 prenotazioni. L'orario esatto non è pubblicato in modo stabile, quindi prima di andare controllate la pagina di Sport e Salute o telefonate; nel weekend il momento più tranquillo è la mattina.
+
+Come arrivare: metro B fino a Colosseo, poi 5–7 minuti a piedi salendo nel parco. È un'opzione gratuita per un bambino e per un adulto che non pattina da anni: il ghiaccio è scoperto e il Colosseo sullo sfondo è un bonus incluso.
+
+=== SITE PARSE ===
+7:  posts/<slug>.html   — окрема сторінка кожного поста
+50:# Перекладений контент: content/it/<slug>.md (той самий slug, що й обкладинка)
+117:        "meta": ["📅 Один дайджест на тиждень", "🔗 Джерела в кожному пості", "🆓 Безкоштовно"],
+138:        "title_index": "Рим для своїх — телеграм-канал для українців у Римі",
+147:        "meta": ["📅 Un digest a settimana", "🔗 Fonti in ogni post", "🆓 Gratuito"],
+168:        "title_index": "Ucraini a Roma — eventi, trasporti, casa e lavoro | Rim per i nostri",
+194:def slug_from_cover(cover: Path) -> str:
+257:    """Переклади постів: content/it/<slug>.md → текст."""
+279:    posts.sort(key=lambda post: (post["date"], post["slug"]))
+280:    unknown = set(translations) - {post["slug"] for post in posts}
+289:    slug = slug_from_cover(cover)
+293:        "slug": slug,
+295:        "title": first_line(text),
+297:        "url": f"{SITE_URL}/posts/{slug}.html",
+299:        "title_it": first_line(text_it) if text_it else "",
+301:        "url_it": f"{SITE_URL}/it/posts/{slug}.html",
+307:    """Окремі пости з content/extra/<slug>.md + covers/<slug>.png."""
+352:.hero .meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:var(--ink2);font-size:14px}
+353:.hero .meta span{display:inline-flex;gap:6px;align-items:center}
+401:    title: str,
+427:<meta charset="utf-8">
+428:<meta name="viewport" content="width=device-width, initial-scale=1">
+429:<title>{esc(title)}</title>
+430:<meta name="description" content="{esc(description)}">
+432:{hreflang}<meta property="og:type" content="website">
+433:<meta property="og:site_name" content="{esc(SITE_NAME[lang])}">
+434:<meta property="og:title" content="{esc(title)}">
+435:<meta property="og:description" content="{esc(description)}">
+436:<meta property="og:url" content="{esc(canonical)}">
+437:<meta property="og:image" content="{og_image}">
+438:<meta property="og:locale" content="{LOCALE[lang]}">
+439:<meta name="twitter:card" content="summary_large_image">
+440:<meta name="twitter:title" content="{esc(title)}">
+441:<meta name="twitter:description" content="{esc(description)}">
+442:<meta name="twitter:image" content="{og_image}">
+443:<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME[lang])}" href="{SITE_URL}/rss.xml">
+515:  <a href="{(p['url'] if lang == 'uk' else p['url_it'])}"><img src="{SITE_URL}/covers/{p['cover'].name}" alt="{esc(p['title'] if lang == 'uk' else p['title_it'])}" loading="lazy" width="640" height="480"></a>
+518:    <h3><a href="{(p['url'] if lang == 'uk' else p['url_it'])}">{esc(p['title'] if lang == 'uk' else p['title_it'])}</a></h3>
+529:  <h3>{esc(title)}</h3>
+532:        for icon, title, text in TOPICS[lang]
+> build · deepseek-v4.1-flash-free
+I have solid material. Now creating the content files.
+[0m← [0mWrite content/extra/2026-12-16-rome-weekend-cinecitta-tregua-concerti.md
+Created file successfully: content/extra/2026-12-16-rome-weekend-cinecitta-tregua-concerti.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/it/2026-12-16-rome-weekend-cinecitta-tregua-concerti.md
+Created file successfully: content/it/2026-12-16-rome-weekend-cinecitta-tregua-concerti.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md
+Created file successfully: content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+s=open('content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md',encoding='utf-8').read().strip()
+print('chars:', len(s))
+"
+chars: 1256
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md
+Wrote file successfully: content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+s=open('content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md',encoding='utf-8').read().strip()
+print('chars:', len(s))
+"
+chars: 1057
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md
+Wrote file successfully: content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 -c "
+s=open('content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md',encoding='utf-8').read().strip()
+print('chars:', len(s))
+"
+chars: 1008
+> build · deepseek-v4.1-flash-free
+Now the cover. Adding the entry to `covers/generate.py`.
+[0m← [0mEdit covers/generate.py
+Index: covers/generate.py
+===================================================================
+--- covers/generate.py
++++ covers/generate.py
+@@ -572,8 +572,17 @@
+         "date": "16 ГРУДНЯ 2026",
+         "accent": "#5FD3C4",
+         "icon": "wheel",
+     },
++    {
++        "file": "2026-12-16-rome-weekend-cinecitta-tregua-concerti",
++        "kicker": "ВИХІДНІ 18–20.12",
++        "title": ["CINECITTÀ", "БЕЗКОШТОВНО"],
++        "sub": "Перемир'я страйків · концерти · дощі",
++        "date": "17–20 ГРУДНЯ 2026",
++        "accent": "#FFD166",
++        "icon": "frame",
++    },
+ ]
+ 
+ 
+ def icon(kind: str, accent: str) -> str:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 covers/generate.py | tail -3 && rsvg-convert -w 1080 -h 810 covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.svg -o covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png && ls -la covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.*
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-15-rome-weekend-italo-ghiaccio-palladium-cigni.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-16-rome-ciclabile-quirino-erasmus-musei.svg
+/Users/terkin/rim-dlia-svoikh/covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.svg
+-rw-r--r--@ 1 terkin  staff  187621 Dec 16 19:55 covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png
+-rw-r--r--@ 1 terkin  staff    2812 Dec 16 19:55 covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.svg
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png 
+> build · deepseek-v4.1-flash-free
+Cover looks good. Now generating the site.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/site.py 2>&1 | tail -20 && git status --short | head -20
+Сайт згенеровано → /Users/terkin/rim-dlia-svoikh/docs
+  index.html · 64 постів · sitemap.xml · robots.txt · rss.xml
+  it/: 57 перекладених постів
+  IndexNow key: 59109d96a7a1479b32410c75db6bd891 → docs/59109d96a7a1479b32410c75db6bd891.txt
+  SITE_URL: https://ucrainiroma.it
+ M automation/candidates.json
+ D automation/logs/2026-12-01-1904-evening.log
+ M automation/logs/2026-12-16-0900-morning.log
+ M covers/generate.py
+ M docs/index.html
+ M docs/it/index.html
+ M docs/it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html
+ M docs/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html
+ M docs/rss.xml
+ M docs/sitemap.xml
+?? automation/logs/2026-12-16-1903-evening.log
+?? content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md
+?? content/extra/2026-12-16-rome-weekend-cinecitta-tregua-concerti.md
+?? content/it/2026-12-16-rome-weekend-cinecitta-tregua-concerti.md
+?? covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png
+?? covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.svg
+?? docs/covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png
+?? docs/it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html
+?? docs/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -c "cinecitta-tregua" docs/index.html docs/it/index.html docs/sitemap.xml docs/rss.xml && grep -o "<title>[^<]*</title>" docs/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html docs/it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html && git diff --stat docs/index.html docs/rss.xml
+docs/index.html:4
+docs/it/index.html:4
+docs/sitemap.xml:2
+docs/rss.xml:2
+docs/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html:<title>🎬 Рим 17–20.12: безкоштовна Cinecittà, концерти й перемир&#x27;я страйків — Рим для своїх</title>
+docs/it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html:<title>🎬 Roma 17–20.12: Cinecittà gratis, concerti e la tregua degli scioperi — Rim per i nostri</title>
+ docs/index.html | 11 ++++++++++-
+ docs/rss.xml    |  7 +++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git log --oneline -5
+e89e91f Логи автопостингу: ранковий запуск 16.12
+edcef33 Ранковий випуск 16.12: велодоріжка Tevere–Mattatoio, пауза в Quirino, безкоштовний Erasmus, Villa Pamphilj, ціни Колізею (uk+it)
+2b9f1dc Логи автопостингу: вечірній запуск 15.12
+a8f401b Вечірній випуск 15.12: Рим 16–20.12 — страйк Italo, ковзанка, колядки (uk+it)
+ec4ace9 Ранковий випуск 15.12: пішохідні помічники, олія у пляшках, Flo, Лускунчик, парк Бада Спенсера (uk+it)
+> build · deepseek-v4.1-flash-free

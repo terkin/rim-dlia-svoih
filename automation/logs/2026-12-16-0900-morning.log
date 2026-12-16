@@ -968,3 +968,27 @@ url link: ['ucrainiroma.it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei
 [0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short
 M automation/logs/2026-12-16-0900-morning.log
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Логи автопостингу: ранковий запуск 16.12" && git push -q origin main && git log --oneline -2 && git status --short
+e89e91f Логи автопостингу: ранковий запуск 16.12
+edcef33 Ранковий випуск 16.12: велодоріжка Tevere–Mattatoio, пауза в Quirino, безкоштовний Erasmus, Villa Pamphilj, ціни Колізею (uk+it)
+> build · deepseek-v4.1-flash-free
+Готово — ранковий випуск за 16.12 опубліковано (пост у каналі: `message_id=63`, з обкладинкою).
+
+**Що в пості (5 римських тем + погода):**
+1. **🚲 Велодоріжка Tevere–Mattatoio** — відкрита 15.12: 550 м (у Messaggero — 600), 180 LED-вогнів, пандус на lungotevere degli Artigiani, 1,3 млн € від Fondazione Roma. Практика: як заїхати, ліхтарі вночі.
+2. **🎭 Teatro Quirino на паузі** — комісія з нагляду знайшла неповну техдокументацію; «Strappo alla regola» з Марією Амелією Монті (15–20.12) перенесли, квитки/абонементи — чекати інструкцій.
+3. **🎻 Безкоштовно сьогодні** — Erasmus Orchestra «Christmas across Europe», 20:00, Sala Petrassi (реєстрація на indire.eminerva.eu); плюс Casanatense 16:15 і Passeggiate Romane (Porta Pia 10:00, Torre del Papito 14:00, бронь 060608).
+4. **🌳 Villa Pamphilj** — Giardino del Teatro обгородили на 334 дні (1,5 млн €); решта парку відкрита.
+5. **💶 Колізей 18 → 24–25 €** з 2027 (офіційної цифри ще нема, можлива дата 1 березня), Galleria Borghese вже 18 €; що це значить для резидентів (12 місцевих музеїв безкоштовно, MIC card дає Ridotto RAP 14 €).
+6. Погода: туман/мороз сьогодні, мокрі вихідні (19–20.12 до 21–34 мм).
+
+**Файли:**
+- `content/extra/2026-12-16-rome-ciclabile-quirino-erasmus-musei.md`
+- `content/it/2026-12-16-rome-ciclabile-quirino-erasmus-musei.md`
+- `content/channel/2026-12-16-rome-ciclabile-quirino-erasmus-musei-post.md` (1021 символ — у ліміті)
+- `covers/2026-12-16-rome-ciclabile-quirino-erasmus-musei.png` (+ запис у `covers/generate.py`)
+
+**Технічні кроки:** `collect.py` → перевірка джерел (Corriere Roma, Messaggero, ANSA, Repubblica, RomaToday, Erasmus+/INDIRE, culture.roma.it, Open-Meteo) → `site.py` (63 пости, 56 з італійською) → commit+push → публікація → білд Pages `built` → `indexnow.py` (HTTP 200).
+
+**Перевірено:** пост 63 у https://t.me/s/rim_dlia_svoih з фото й посиланням; сторінки 200: `/posts/…`, `/it/posts/…`, обкладинка. Дублів із 14–15.12 немає.
+exit=0

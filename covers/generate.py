@@ -573,6 +573,15 @@ COVERS = [
         "accent": "#5FD3C4",
         "icon": "wheel",
     },
+    {
+        "file": "2026-12-16-rome-weekend-cinecitta-tregua-concerti",
+        "kicker": "ВИХІДНІ 18–20.12",
+        "title": ["CINECITTÀ", "БЕЗКОШТОВНО"],
+        "sub": "Перемир'я страйків · концерти · дощі",
+        "date": "17–20 ГРУДНЯ 2026",
+        "accent": "#FFD166",
+        "icon": "frame",
+    },
 ]
 
 
