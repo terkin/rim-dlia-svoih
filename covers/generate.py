@@ -564,6 +564,15 @@ COVERS = [
         "accent": "#8FD8FF",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-16-rome-ciclabile-quirino-erasmus-musei",
+        "kicker": "СЕРЕДА",
+        "title": ["РИМ 16.12:", "П'ЯТЬ СПРАВ"],
+        "sub": "Велодоріжка · Quirino · Erasmus · музей",
+        "date": "16 ГРУДНЯ 2026",
+        "accent": "#5FD3C4",
+        "icon": "wheel",
+    },
 ]
 
 
