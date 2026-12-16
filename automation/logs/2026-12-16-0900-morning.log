@@ -884,3 +884,87 @@ docs/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html
 ?? docs/it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html
 ?? docs/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Ранковий випуск 16.12: велодоріжка Tevere–Mattatoio, пауза в Quirino, безкоштовний Erasmus, Villa Pamphilj, ціни Колізею (uk+it)" && git push -q origin main && git log --oneline -1 && git status --short | head
+edcef33 Ранковий випуск 16.12: велодоріжка Tevere–Mattatoio, пауза в Quirino, безкоштовний Erasmus, Villa Pamphilj, ціни Колізею (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-16-rome-ciclabile-quirino-erasmus-musei-post.md --cover covers/2026-12-16-rome-ciclabile-quirino-erasmus-musei.png 2>&1 | tail -5
+Пост: 1021 символів · 2026-12-16-rome-ciclabile-quirino-erasmus-musei-post.md · обкладинка 2026-12-16-rome-ciclabile-quirino-erasmus-musei.png
+  message_id=63
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.workflow_runs[0:4][] | "\(.status) \(.created_at) \(.commit[0:7]) \(.url)"' 2>&1 | head
+expected an object but got: array ([{"commit":"edcef33f092e2 ...])
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0:3][] | "\(.status) \(.created_at) \(.commit[0:7])"'
+building 2026-12-16T08:04:23Z edcef33
+built 2026-12-15T19:58:49Z 2b9f1dc
+built 2026-12-15T19:43:10Z a8f401b
+> build · deepseek-v4.1-flash-free
+[0m$ [0msleep 45; cd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | "\(.status) \(.created_at) \(.commit[0:7]) \(.duration // 0)"'
+built 2026-12-16T08:04:23Z edcef33 24263
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for u in https://ucrainiroma.it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html https://ucrainiroma.it/it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html https://ucrainiroma.it/covers/2026-12-16-rome-ciclabile-quirino-erasmus-musei.png https://ucrainiroma.it/; do code=$(curl -s -o /dev/null -w "%{http_code}" "$u"); echo "$code $u"; done
+200 https://ucrainiroma.it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html
+200 https://ucrainiroma.it/it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html
+200 https://ucrainiroma.it/covers/2026-12-16-rome-ciclabile-quirino-erasmus-musei.png
+200 https://ucrainiroma.it/
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -10
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 121
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+blocks=re.split(r'data-post=\"rim_dlia_svoih/',t)[1:4]
+for b in blocks:
+    mid=b.split('\"')[0]
+    txt=re.sub(r'<br/?>','\n',b)
+    txt=re.sub(r'<[^>]+>','',txt)
+    txt=html.unescape(txt)
+    txt=' '.join(txt.split())
+    print('--- post',mid)
+    print(txt[:420])
+    print()
+"
+--- post 44
+44" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6NDQsInQiOjE3OTc0MDgzMzMsImgiOiI0NGM1NmFjZWFiMzdhYzkwODUifQ"> Рим для своїх | Українці в Римі 📷 Рим, 6 грудня: Adams, безкоштовний сад і ярмарок • Bryan Adams «#SHOTBYADAMS» — WeGil, Trastevere, з сьогодні до 24.01, щодня 10:00–19:00, 15 € (shop.midaticket.it). • Giardino Belvedere, via del Colosseo 45 — безкоштовно щодня 16:00–21:00 до 6.01, вид на Колізей. • Natale Artigian
+
+--- post 45
+45" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6NDUsInQiOjE3OTc0MDgzMzMsImgiOiI1NTRmMzYxZTExMzVjMTA5NzEifQ"> Рим для своїх | Українці в Римі 🎁 Рим, 7–13 грудня: маркети, LEGO і проїзд для 16–25 • GIFTLANDino — Opificio Italiacamp, via Pierantoni 2A: 7–8, 12–13, 19–20.12, 10:00–20:00, вільний внесок, дітям майстерні безкоштовні. • Ficus al Massimo — Garum, via dei Cerchi 87 (Circo Massimo): лише до 8.12, 10:00–20:00, вхід 
+
+--- post 46
+46" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6NDYsInQiOjE3OTc0MDgzMzMsImgiOiIwZTNiYjhkOWNhMjQxM2FjMmQifQ"> Рим для своїх | Українці в Римі 🏛 Рим, 8–13 грудня: Ludus Magnus, Папа й дербі 🏛 З 8.12 відкрита найбільша школа гладіаторів біля Колізею — Ludus Magnus, via Labicana. Вт–нд 9:30–16:00, останній вхід 15:30. Резидентам Рима безкоштовно (документ з адресою), нерезидентам 12/8 €, на місці лише готівка. Бронювати не тр
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+ids=[int(x) for x in re.findall(r'data-post=\"rim_dlia_svoih/(\d+)\"',t)]
+print('ids:', ids[-5:], 'count', len(ids))
+b=t.split('data-post=\"rim_dlia_svoih/%d\"'%ids[-1])[1]
+txt=re.sub(r'<br/?>','\n',b); txt=re.sub(r'<[^>]+>','',txt); txt=html.unescape(txt)
+print(' '.join(txt.split())[:700])
+"
+ids: [59, 60, 61, 62, 63] count 20
+data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6NjMsInQiOjE3OTc0MDgzMzcsImgiOiIxN2JiODAzMGRmMzYxNGJiOWYifQ"> Рим для своїх | Українці в Римі 🚲 Рим 16.12: велодоріжка в Тестаччо, пауза в Quirino, безкоштовний Erasmus 🚲 Велодоріжка Tevere–Mattatoio — відкрили 15.12: 550 м (у Messaggero — 600), 180 LED-вогнів, пандус на lungotevere degli Artigiani. Двобічна, тримайте праву сторону; вночі потрібні ліхтарі. 🎭 Quirino на паузі — комісія знайшла неповну техдокументацію. «Strappo alla regola» з Марією Амелією Монті (15–20.12) перенесли; квитки поки не повертають — чекайте інструкцій на teatroquirino.it. 🎻 Сьогодні безкоштовно — Erasmus Orchestra, 20:00, Sala Petrassi в Auditorium. 50+ музикантів із 20+ країн
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && grep -c "2026-12-16-rome-ciclabile-quirino-erasmus-musei" docs/index.html docs/it/index.html docs/sitemap.xml && curl -s "https://t.me/s/rim_dlia_svoih" | grep -o "2026-12-16-rome-ciclabile-quirino-erasmus-musei.png" | head -2 && curl -s "https://t.me/s/rim_dlia_svoih" | grep -o 'message_photo_wrap' | wc -l
+docs/index.html:4
+docs/it/index.html:4
+docs/sitemap.xml:2
+      20
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re
+t=sys.stdin.read()
+b=t.split('data-post=\"rim_dlia_svoih/63\"')[1].split('data-post=')[0]
+print('photo:', 'tgme_widget_message_photo_wrap' in b)
+print('url link:', re.findall(r'ucrainiroma\.it[^\"<]*', b)[:2])
+"
+photo: True
+url link: ['ucrainiroma.it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html', 'ucrainiroma.it/posts/2026-12-16-rome-ciclabile-quirino-erasmus-musei.html']
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git status --short
+M automation/logs/2026-12-16-0900-morning.log
+> build · deepseek-v4.1-flash-free
