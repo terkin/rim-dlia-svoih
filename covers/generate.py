@@ -582,6 +582,15 @@ COVERS = [
         "accent": "#FFD166",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-17-rome-scialoja-116117-monti-palladium",
+        "kicker": "ЧЕТВЕР",
+        "title": ["РИМ 17.12:", "П'ЯТЬ СПРАВ"],
+        "sub": "Scialoja · 116117 · Monti · концерт",
+        "date": "17 ГРУДНЯ 2026",
+        "accent": "#A78BFA",
+        "icon": "frame",
+    },
 ]
 
 

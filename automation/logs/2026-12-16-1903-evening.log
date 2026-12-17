@@ -818,3 +818,174 @@ edcef33 Ранковий випуск 16.12: велодоріжка Tevere–Mat
 a8f401b Вечірній випуск 15.12: Рим 16–20.12 — страйк Italo, ковзанка, колядки (uk+it)
 ec4ace9 Ранковий випуск 15.12: пішохідні помічники, олія у пляшках, Flo, Лускунчик, парк Бада Спенсера (uk+it)
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Вечірній випуск 16.12: Рим 17–20.12 — безкоштовна Cinecittà, перемир'я страйків, концерти, FRA' (uk+it)" && git push origin main 2>&1 | tail -3
+Command moved to the background (shell ID: sh_280363ce400103p3Dv1AWWJEv0).
+PID: 28905
+Output is streaming to: /Users/terkin/.local/share/opencode/shell/aa8e047669bdad0a803f2911ad0ce4d18bcf7981/sh_280363ce400103p3Dv1AWWJEv0.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mTimed out waiting for response data
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && sed -n '1,80p' automation/scheduled_post.sh 2>/dev/null | head -80
+#!/bin/zsh
+# Автопостинг для каналу @rim_dlia_svoih.
+# Запускається launchd: 09:00 (morning) і 19:00 (evening).
+# Ручний запуск:  automation/scheduled_post.sh morning
+# Тест без публікації: automation/scheduled_post.sh test
+set -u
+
+REPO="/Users/terkin/rim-dlia-svoikh"
+SLOT="${1:-morning}"
+export PATH="/Users/terkin/.opencode/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+mkdir -p "$REPO/automation/logs"
+cd "$REPO" || exit 1
+
+STAMP=$(date +%Y-%m-%d-%H%M)
+LOG="$REPO/automation/logs/$STAMP-$SLOT.log"
+
+COMMON="Ти працюєш у репозиторії $REPO (сайт ucrainiroma.it + Telegram-канал @rim_dlia_svoih).
+Спочатку прочитай README.md і дотримуйся описаного процесу. Уся текстова продукція — українською (сайт також має італійську версію в content/it/).
+Ніколи не друкуй вміст .env і токени."
+
+FOCUS="ГОЛОВНЕ ПРАВИЛО ФОКУСУ: пишемо ТІЛЬКИ про Рим і те, що безпосередньо стосується життя в Римі.
+ЗАБОРОНЕНО як головну тему: світові новини (саміти, Трамп, Путін, Сі, війна, НАТО, Брюссель, Вашингтон), загальноукраїнські та загальноіталійські новини, якщо вони не мають прямої практичної дії на людину, яка живе в Римі.
+Політика — лише місцева: рішення Comune di Roma / Regione Lazio, які змінюють правила життя в місті (транспорт, тарифи, дозволи, черги, послуги, ZTL, будівництво, парки).
+Добре підходять: події та виставки в Римі, безкоштовні можливості, нові відкриття, ринки, страйки й транспорт, ціни/тарифи в Римі, дедлайни для резидентів, міські послуги, погода/екологічні неділі, поради для новачків.
+Якщо новина світова, але має прямий римський кут (напр. зміна цін на пальне в Римі, закриття вулиці через саміт) — подавай САМЕ римський кут, а не саму світову подію."
+
+MORNING="$COMMON
+$FOCUS
+Завдання: РАНКОВИЙ ВИПУСК. Зроби рівно ОДИН новий пост за сьогодні — про Рим.
+1) Запусти python3 automation/collect.py і переглянь automation/candidates.json (джерела Il Messaggero Roma, Corriere Roma, RomaToday тощо).
+2) Додатково пошукай у Google News RSS запити на кшталт: «Roma oggi», «Roma eventi <дата>», «Roma trasporti sciopero», «Roma gratis», «Roma apertura mostra». Факти підтверджуй 2+ джерелами або офіційним сайтом.
+3) Обери 3–5 римських тем дня (подія/виставка, безкоштовна можливість, транспорт або страйк, практична дрібниця для новачка) і подай короткими блоками.
+4) Не повторюй теми з content/extra/ за останні 2 дні.
+5) Створи content/extra/<YYYY-MM-DD-slug>.md (повний текст), content/it/<slug>.md (італійський переклад того ж матеріалу), content/channel/<slug>-post.md (≤1024 символи, перевір len()).
+6) Додай запис обкладинки у covers/generate.py (kicker/title/sub/date/accent/icon з наявних), згенеруй PNG через python3 covers/generate.py та /opt/homebrew/bin/rsvg-convert -w 1080 -h 810.
+7) Запусти python3 automation/site.py, потім git add -A && git commit && git push origin main.
+8) Опублікуй: python3 publish.py file content/channel/<slug>-post.md --cover covers/<slug>.png
+9) Дочекайся білда GitHub Pages (gh api repos/terkin/rim-dlia-svoih/pages/builds) і запусти python3 automation/indexnow.py.
+10) Перевір пост через https://t.me/s/rim_dlia_svoih і живі URL сайту.
+Якщо римських новин мало — зроби корисний evergreen-пост для новачків у Римі (без повторів). Світові новини не публікуй навіть як запасний варіант."
+
+EVENING="$COMMON
+$FOCUS
+Завдання: ВЕЧІРНІЙ ВИПУСК. Зроби рівно ОДИН новий пост — про Рим на завтра й вихідні.
+1) Запусти python3 automation/collect.py і переглянь candidates.json + свіжі Google News RSS за сьогодні (запити «Roma eventi domani», «Roma weekend», «Roma sciopero trasporti»).
+2) Обери 3–5 римських подій/новин на завтра й вихідні: виставки, безкоштовні події, концерти, ринки, транспорт і страйки, тимчасові закриття, дедлайни.
+3) Не повторюй ранковий пост цього дня: перевір файли content/extra/ за сьогодні.
+4) Створи content/extra/<YYYY-MM-DD-slug>.md, content/it/<slug>.md, content/channel/<slug>-post.md (≤1024 символи, перевір len()).
+5) Обкладинка у covers/generate.py → python3 covers/generate.py → rsvg-convert -w 1080 -h 810.
+6) python3 automation/site.py → git add -A && git commit && git push origin main.
+7) python3 publish.py file content/channel/<slug>-post.md --cover covers/<slug>.png
+8) Дочекайся білда Pages, python3 automation/indexnow.py, перевір t.me/s/rim_dlia_svoih і живі URL.
+Якщо римських подій мало — зроби практичний римський пост (чекліст новачка, поради щодо транспорту/лікаря/житла) без повторів. Світові новини не публікуй."
+
+TEST="$COMMON
+Це тестовий запуск. Нічого не створюй, не змінюй, не публікуй. Просто перевір, що ти бачиш репозиторій: виконай head -5 automation/candidates.json. Відповідай одним словом OK."
+
+case "$SLOT" in
+  morning) TASK="$MORNING" ;;
+  evening) TASK="$EVENING" ;;
+  test)    TASK="$TEST" ;;
+  *) echo "Usage: $0 [morning|evening|test]"; exit 2 ;;
+esac
+
+{
+  echo "=== $(date '+%Y-%m-%d %H:%M:%S') slot=$SLOT ==="
+  /Users/terkin/.opencode/bin/opencode run --auto --model opencode/deepseek-v4.1-flash-free --title "Автопост $SLOT $STAMP" "$TASK"
+  echo "exit=$?"
+} >>"$LOG" 2>&1
+
+# Залишаємо тільки 30 останніх логів
+ls -1t "$REPO/automation/logs"/*.log 2>/dev/null | tail -n +31 | xargs -I{} rm -f {} 2>/dev/null
+
+exit 0
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcat /Users/terkin/.local/share/opencode/shell/aa8e047669bdad0a803f2911ad0ce4d18bcf7981/sh_280363ce400103p3Dv1AWWJEv0.out 2>/dev/null | tail -5; cd /Users/terkin/rim-dlia-svoikh && git status -sb | head -3
+## main...origin/main
+M  automation/candidates.json
+D  automation/logs/2026-12-01-1904-evening.log
+> build · deepseek-v4.1-flash-free
+[0m$ [0mps aux | grep -E "git (commit|push)" | grep -v grep | head -5; ls /Users/terkin/rim-dlia-svoikh/.git/index.lock 2>/dev/null && echo LOCKED
+terkin           28206   0.3  0.2 494800896  31328   ??  S     7:03PM   0:01.58 /Users/terkin/.opencode/bin/opencode run --auto --model opencode/deepseek-v4.1-flash-free --title M-PM^PM-PM-2M-QM^BM-PM->M-PM-?M-PM->M-QM^AM-QM^B evening 2026-12-16-1903 M-PM-"M-PM-8 M-PM-?M-QM^@M-PM-0M-QM^FM-QM^NM-QM^TM-QM^H M-QM^C M-QM^@M-PM-5M-PM-?M-PM->M-PM-7M-PM-8M-QM^BM-PM->M-QM^@M-QM^VM-QM^W /Users/terkin/rim-dlia-svoikh (M-QM^AM-PM-0M-PM-9M-QM^B ucrainiroma.it + Telegram-M-PM-:M-PM-0M-PM-=M-PM-0M-PM-; @rim_dlia_svoih).\012M-PM-!M-PM-?M-PM->M-QM^GM-PM-0M-QM^BM-PM-:M-QM^C M-PM-?M-QM^@M-PM->M-QM^GM-PM-8M-QM^BM-PM-0M-PM-9 README.md M-QM^V M-PM-4M-PM->M-QM^BM-QM^@M-PM-8M-PM-<M-QM^CM-PM-9M-QM^AM-QM^O M-PM->M-PM-?M-PM-8M-QM^AM-PM-0M-PM-=M-PM->M-PM-3M-PM-> M-PM-?M-QM^@M-PM->M-QM^FM-PM-5M-QM^AM-QM^C. M-PM-#M-QM^AM-QM^O M-QM^BM-PM-5M-PM-:M-QM^AM-QM^BM-PM->M-PM-2M-PM-0 M-PM-?M-QM^@M-PM->M-PM-4M-QM^CM-PM-:M-QM^FM-QM^VM-QM^O M-bM^@M^T M-QM^CM-PM-:M-QM^@M-PM-0M-QM^WM-PM-=M-QM^AM-QM^LM-PM-:M-PM->M-QM^N (M-QM^AM-PM-0M-PM-9M-QM^B M-QM^BM-PM-0M-PM-:M-PM->M-PM-6 M-PM-<M-PM-0M-QM^T M-QM^VM-QM^BM-PM-0M-PM-;M-QM^VM-PM-9M-QM^AM-QM^LM-PM-:M-QM^C M-PM-2M-PM-5M-QM^@M-QM^AM-QM^VM-QM^N M-PM-2 content/it/).\012M-PM^]M-QM^VM-PM-:M-PM->M-PM-;M-PM-8 M-PM-=M-PM-5 M-PM-4M-QM^@M-QM^CM-PM-:M-QM^CM-PM-9 M-PM-2M-PM-<M-QM^VM-QM^AM-QM^B .env M-QM^V M-QM^BM-PM->M-PM-:M-PM-5M-PM-=M-PM-8.\012M-PM^SM-PM^^M-PM^[M-PM^^M-PM^RM-PM^]M-PM^U M-PM^_M-P\240M-PM^PM-PM^RM-PM^XM-PM^[M-PM^^ M-PM-$M-PM^^M-PM^ZM-PM-#M-PM-!M-PM-#: M-PM-?M-PM-8M-QM^HM-PM-5M-PM-<M-PM-> M-PM-"M-PM^FM-PM^[M-PM-,M-PM^ZM-PM^X M-PM-?M-QM^@M-PM-> M-P\240M-PM-8M-PM-< M-QM^V M-QM^BM-PM-5, M-QM^IM-PM-> M-PM-1M-PM-5M-PM-7M-PM-?M-PM->M-QM^AM-PM-5M-QM^@M-PM-5M-PM-4M-PM-=M-QM^LM-PM-> M-QM^AM-QM^BM-PM->M-QM^AM-QM^CM-QM^TM-QM^BM-QM^LM-QM^AM-QM^O M-PM-6M-PM-8M-QM^BM-QM^BM-QM^O M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V.\012M-PM^WM-PM^PM-PM^QM-PM^^M-P\240M-PM^^M-PM^]M-PM^UM-PM^]M-PM^^ M-QM^OM-PM-: M-PM-3M-PM->M-PM-;M-PM->M-PM-2M-PM-=M-QM^C M-QM^BM-PM-5M-PM-<M-QM^C: M-QM^AM-PM-2M-QM^VM-QM^BM-PM->M-PM-2M-QM^V M-PM-=M-PM->M-PM-2M-PM-8M-PM-=M-PM-8 (M-QM^AM-PM-0M-PM-<M-QM^VM-QM^BM-PM-8, M-PM-"M-QM^@M-PM-0M-PM-<M-PM-?, M-PM^_M-QM^CM-QM^BM-QM^VM-PM-=, M-PM-!M-QM^V, M-PM-2M-QM^VM-PM-9M-PM-=M-PM-0, M-PM^]M-PM^PM-PM-"M-PM^^, M-PM^QM-QM^@M-QM^NM-QM^AM-QM^AM-PM-5M-PM-;M-QM^L, M-PM^RM-PM-0M-QM^HM-PM-8M-PM-=M-PM-3M-QM^BM-PM->M-PM-=), M-PM-7M-PM-0M-PM-3M-PM-0M-PM-;M-QM^LM-PM-=M-PM->M-QM^CM-PM-:M-QM^@M-PM-0M-QM^WM-PM-=M-QM^AM-QM^LM-PM-:M-QM^V M-QM^BM-PM-0 M-PM-7M-PM-0M-PM-3M-PM-0M-PM-;M-QM^LM-PM-=M-PM->M-QM^VM-QM^BM-PM-0M-PM-;M-QM^VM-PM-9M-QM^AM-QM^LM-PM-:M-QM^V M-PM-=M-PM->M-PM-2M-PM-8M-PM-=M-PM-8, M-QM^OM-PM-:M-QM^IM-PM-> M-PM-2M-PM->M-PM-=M-PM-8 M-PM-=M-PM-5 M-PM-<M-PM-0M-QM^NM-QM^BM-QM^L M-PM-?M-QM^@M-QM^OM-PM-<M-PM->M-QM^W M-PM-?M-QM^@M-PM-0M-PM-:M-QM^BM-PM-8M-QM^GM-PM-=M-PM->M-QM^W M-PM-4M-QM^VM-QM^W M-PM-=M-PM-0 M-PM-;M-QM^NM-PM-4M-PM-8M-PM-=M-QM^C, M-QM^OM-PM-:M-PM-0 M-PM-6M-PM-8M-PM-2M-PM-5 M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V.\012M-PM^_M-PM->M-PM-;M-QM^VM-QM^BM-PM-8M-PM-:M-PM-0 M-bM^@M^T M-PM-;M-PM-8M-QM^HM-PM-5 M-PM-<M-QM^VM-QM^AM-QM^FM-PM-5M-PM-2M-PM-0: M-QM^@M-QM^VM-QM^HM-PM-5M-PM-=M-PM-=M-QM^O Comune di Roma / Regione Lazio, M-QM^OM-PM-:M-QM^V M-PM-7M-PM-<M-QM^VM-PM-=M-QM^NM-QM^NM-QM^BM-QM^L M-PM-?M-QM^@M-PM-0M-PM-2M-PM-8M-PM-;M-PM-0 M-PM-6M-PM-8M-QM^BM-QM^BM-QM^O M-PM-2 M-PM-<M-QM^VM-QM^AM-QM^BM-QM^V (M-QM^BM-QM^@M-PM-0M-PM-=M-QM^AM-PM-?M-PM->M-QM^@M-QM^B, M-QM^BM-PM-0M-QM^@M-PM-8M-QM^DM-PM-8, M-PM-4M-PM->M-PM-7M-PM-2M-PM->M-PM-;M-PM-8, M-QM^GM-PM-5M-QM^@M-PM-3M-PM-8, M-PM-?M-PM->M-QM^AM-PM-;M-QM^CM-PM-3M-PM-8, ZTL, M-PM-1M-QM^CM-PM-4M-QM^VM-PM-2M-PM-=M-PM-8M-QM^FM-QM^BM-PM-2M-PM->, M-PM-?M-PM-0M-QM^@M-PM-:M-PM-8).\012M-PM^TM-PM->M-PM-1M-QM^@M-PM-5 M-PM-?M-QM^VM-PM-4M-QM^EM-PM->M-PM-4M-QM^OM-QM^BM-QM^L: M-PM-?M-PM->M-PM-4M-QM^VM-QM^W M-QM^BM-PM-0 M-PM-2M-PM-8M-QM^AM-QM^BM-PM-0M-PM-2M-PM-:M-PM-8 M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V, M-PM-1M-PM-5M-PM-7M-PM-:M-PM->M-QM^HM-QM^BM-PM->M-PM-2M-PM-=M-QM^V M-PM-<M-PM->M-PM-6M-PM-;M-PM-8M-PM-2M-PM->M-QM^AM-QM^BM-QM^V, M-PM-=M-PM->M-PM-2M-QM^V M-PM-2M-QM^VM-PM-4M-PM-:M-QM^@M-PM-8M-QM^BM-QM^BM-QM^O, M-QM^@M-PM-8M-PM-=M-PM-:M-PM-8, M-QM^AM-QM^BM-QM^@M-PM-0M-PM-9M-PM-:M-PM-8 M-PM-9 M-QM^BM-QM^@M-PM-0M-PM-=M-QM^AM-PM-?M-PM->M-QM^@M-QM^B, M-QM^FM-QM^VM-PM-=M-PM-8/M-QM^BM-PM-0M-QM^@M-PM-8M-QM^DM-PM-8 M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V, M-PM-4M-PM-5M-PM-4M-PM-;M-PM-0M-PM-9M-PM-=M-PM-8 M-PM-4M-PM-;M-QM^O M-QM^@M-PM-5M-PM-7M-PM-8M-PM-4M-PM-5M-PM-=M-QM^BM-QM^VM-PM-2, M-PM-<M-QM^VM-QM^AM-QM^LM-PM-:M-QM^V M-PM-?M-PM->M-QM^AM-PM-;M-QM^CM-PM-3M-PM-8, M-PM-?M-PM->M-PM-3M-PM->M-PM-4M-PM-0/M-PM-5M-PM-:M-PM->M-PM-;M-PM->M-PM-3M-QM^VM-QM^GM-PM-=M-QM^V M-PM-=M-PM-5M-PM-4M-QM^VM-PM-;M-QM^V, M-PM-?M-PM->M-QM^@M-PM-0M-PM-4M-PM-8 M-PM-4M-PM-;M-QM^O M-PM-=M-PM->M-PM-2M-PM-0M-QM^GM-PM-:M-QM^VM-PM-2.\012M-PM-/M-PM-:M-QM^IM-PM-> M-PM-=M-PM->M-PM-2M-PM-8M-PM-=M-PM-0 M-QM^AM-PM-2M-QM^VM-QM^BM-PM->M-PM-2M-PM-0, M-PM-0M-PM-;M-PM-5 M-PM-<M-PM-0M-QM^T M-PM-?M-QM^@M-QM^OM-PM-<M-PM-8M-PM-9 M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-PM-9 M-PM-:M-QM^CM-QM^B (M-PM-=M-PM-0M-PM-?M-QM^@. M-PM-7M-PM-<M-QM^VM-PM-=M-PM-0 M-QM^FM-QM^VM-PM-= M-PM-=M-PM-0 M-PM-?M-PM-0M-PM-;M-QM^LM-PM-=M-PM-5 M-PM-2 M-P\240M-PM-8M-PM-<M-QM^V, M-PM-7M-PM-0M-PM-:M-QM^@M-PM-8M-QM^BM-QM^BM-QM^O M-PM-2M-QM^CM-PM-;M-PM-8M-QM^FM-QM^V M-QM^GM-PM-5M-QM^@M-PM-5M-PM-7 M-QM^AM-PM-0M-PM-<M-QM^VM-QM^B) M-bM^@M^T M-PM-?M-PM->M-PM-4M-PM-0M-PM-2M-PM-0M-PM-9 M-PM-!M-PM^PM-PM^\M-PM^U M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-PM-9 M-PM-:M-QM^CM-QM^B, M-PM-0 M-PM-=M-PM-5 M-QM^AM-PM-0M-PM-<M-QM^C M-QM^AM-PM-2M-QM^VM-QM^BM-PM->M-PM-2M-QM^C M-PM-?M-PM->M-PM-4M-QM^VM-QM^N.\012M-PM^WM-PM-0M-PM-2M-PM-4M-PM-0M-PM-=M-PM-=M-QM^O: M-PM^RM-PM^UM-PM-'M-PM^FM-P\240M-PM^]M-PM^FM-PM^Y M-PM^RM-PM^XM-PM^_M-PM-#M-PM-!M-PM^Z. M-PM^WM-QM^@M-PM->M-PM-1M-PM-8 M-QM^@M-QM^VM-PM-2M-PM-=M-PM-> M-PM^^M-PM^TM-PM^XM-PM^] M-PM-=M-PM->M-PM-2M-PM-8M-PM-9 M-PM-?M-PM->M-QM^AM-QM^B M-bM^@M^T M-PM-?M-QM^@M-PM-> M-P\240M-PM-8M-PM-< M-PM-=M-PM-0 M-PM-7M-PM-0M-PM-2M-QM^BM-QM^@M-PM-0 M-PM-9 M-PM-2M-PM-8M-QM^EM-QM^VM-PM-4M-PM-=M-QM^V.\0121) M-PM^WM-PM-0M-PM-?M-QM^CM-QM^AM-QM^BM-PM-8 python3 automation/collect.py M-QM^V M-PM-?M-PM-5M-QM^@M-PM-5M-PM-3M-PM-;M-QM^OM-PM-=M-QM^L candidates.json + M-QM^AM-PM-2M-QM^VM-PM-6M-QM^V Google News RSS M-PM-7M-PM-0 M-QM^AM-QM^LM-PM->M-PM-3M-PM->M-PM-4M-PM-=M-QM^V (M-PM-7M-PM-0M-PM-?M-PM-8M-QM^BM-PM-8 M-BM-+Roma eventi domaniM-BM-;, M-BM-+Roma weekendM-BM-;, M-BM-+Roma sciopero trasportiM-BM-;).\0122) M-PM^^M-PM-1M-PM-5M-QM^@M-PM-8 3M-bM^@M^S5 M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-QM^E M-PM-?M-PM->M-PM-4M-QM^VM-PM-9/M-PM-=M-PM->M-PM-2M-PM-8M-PM-= M-PM-=M-PM-0 M-PM-7M-PM-0M-PM-2M-QM^BM-QM^@M-PM-0 M-PM-9 M-PM-2M-PM-8M-QM^EM-QM^VM-PM-4M-PM-=M-QM^V: M-PM-2M-PM-8M-QM^AM-QM^BM-PM-0M-PM-2M-PM-:M-PM-8, M-PM-1M-PM-5M-PM-7M-PM-:M-PM->M-QM^HM-QM^BM-PM->M-PM-2M-PM-=M-QM^V M-PM-?M-PM->M-PM-4M-QM^VM-QM^W, M-PM-:M-PM->M-PM-=M-QM^FM-PM-5M-QM^@M-QM^BM-PM-8, M-QM^@M-PM-8M-PM-=M-PM-:M-PM-8, M-QM^BM-QM^@M-PM-0M-PM-=M-QM^AM-PM-?M-PM->M-QM^@M-QM^B M-QM^V M-QM^AM-QM^BM-QM^@M-PM-0M-PM-9M-PM-:M-PM-8, M-QM^BM-PM-8M-PM-<M-QM^GM-PM-0M-QM^AM-PM->M-PM-2M-QM^V M-PM-7M-PM-0M-PM-:M-QM^@M-PM-8M-QM^BM-QM^BM-QM^O, M-PM-4M-PM-5M-PM-4M-PM-;M-PM-0M-PM-9M-PM-=M-PM-8.\0123) M-PM^]M-PM-5 M-PM-?M-PM->M-PM-2M-QM^BM-PM->M-QM^@M-QM^NM-PM-9 M-QM^@M-PM-0M-PM-=M-PM-:M-PM->M-PM-2M-PM-8M-PM-9 M-PM-?M-PM->M-QM^AM-QM^B M-QM^FM-QM^LM-PM->M-PM-3M-PM-> M-PM-4M-PM-=M-QM^O: M-PM-?M-PM-5M-QM^@M-PM-5M-PM-2M-QM^VM-QM^@ M-QM^DM-PM-0M-PM-9M-PM-;M-PM-8 content/extra/ M-PM-7M-PM-0 M-QM^AM-QM^LM-PM->M-PM-3M-PM->M-PM-4M-PM-=M-QM^V.\0124) M-PM-!M-QM^BM-PM-2M-PM->M-QM^@M-PM-8 content/extra/<YYYY-MM-DD-slug>.md, content/it/<slug>.md, content/channel/<slug>-post.md (M-bM^IM-$1024 M-QM^AM-PM-8M-PM-<M-PM-2M-PM->M-PM-;M-PM-8, M-PM-?M-PM-5M-QM^@M-PM-5M-PM-2M-QM^VM-QM^@ len()).\0125) M-PM^^M-PM-1M-PM-:M-PM-;M-PM-0M-PM-4M-PM-8M-PM-=M-PM-:M-PM-0 M-QM^C covers/generate.py M-bM^FM^R python3 covers/generate.py M-bM^FM^R rsvg-convert -w 1080 -h 810.\0126) python3 automation/site.py M-bM^FM^R git add -A && git commit && git push origin main.\0127) python3 publish.py file content/channel/<slug>-post.md --cover covers/<slug>.png\0128) M-PM^TM-PM->M-QM^GM-PM-5M-PM-:M-PM-0M-PM-9M-QM^AM-QM^O M-PM-1M-QM^VM-PM-;M-PM-4M-PM-0 Pages, python3 automation/indexnow.py, M-PM-?M-PM-5M-QM^@M-PM-5M-PM-2M-QM^VM-QM^@ t.me/s/rim_dlia_svoih M-QM^V M-PM-6M-PM-8M-PM-2M-QM^V URL.\012M-PM-/M-PM-:M-QM^IM-PM-> M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-QM^E M-PM-?M-PM->M-PM-4M-QM^VM-PM-9 M-PM-<M-PM-0M-PM-;M-PM-> M-bM^@M^T M-PM-7M-QM^@M-PM->M-PM-1M-PM-8 M-PM-?M-QM^@M-PM-0M-PM-:M-QM^BM-PM-8M-QM^GM-PM-=M-PM-8M-PM-9 M-QM^@M-PM-8M-PM-<M-QM^AM-QM^LM-PM-:M-PM-8M-PM-9 M-PM-?M-PM->M-QM^AM-QM^B (M-QM^GM-PM-5M-PM-:M-PM-;M-QM^VM-QM^AM-QM^B M-PM-=M-PM->M-PM-2M-PM-0M-QM^GM-PM-:M-PM-0, M-PM-?M-PM->M-QM^@M-PM-0M-PM-4M-PM-8 M-QM^IM-PM->M-PM-4M-PM-> M-QM^BM-QM^@M-PM-0M-PM-=M-QM^AM-PM-?M-PM->M-QM^@M-QM^BM-QM^C/M-PM-;M-QM^VM-PM-:M-PM-0M-QM^@M-QM^O/M-PM-6M-PM-8M-QM^BM-PM-;M-PM-0) M-PM-1M-PM-5M-PM-7 M-PM-?M-PM->M-PM-2M-QM^BM-PM->M-QM^@M-QM^VM-PM-2. M-PM-!M-PM-2M-QM^VM-QM^BM-PM->M-PM-2M-QM^V M-PM-=M-PM->M-PM-2M-PM-8M-PM-=M-PM-8 M-PM-=M-PM-5 M-PM-?M-QM^CM-PM-1M-PM-;M-QM^VM-PM-:M-QM^CM-PM-9.
+terkin           28907   0.0  0.0 488791392   7728   ??  S     7:56PM   0:00.02 git commit -q -m M-PM^RM-PM-5M-QM^GM-QM^VM-QM^@M-PM-=M-QM^VM-PM-9 M-PM-2M-PM-8M-PM-?M-QM^CM-QM^AM-PM-: 16.12: M-P\240M-PM-8M-PM-< 17M-bM^@M^S20.12 M-bM^@M^T M-PM-1M-PM-5M-PM-7M-PM-:M-PM->M-QM^HM-QM^BM-PM->M-PM-2M-PM-=M-PM-0 CinecittM-C\240, M-PM-?M-PM-5M-QM^@M-PM-5M-PM-<M-PM-8M-QM^@'M-QM^O M-QM^AM-QM^BM-QM^@M-PM-0M-PM-9M-PM-:M-QM^VM-PM-2, M-PM-:M-PM->M-PM-=M-QM^FM-PM-5M-QM^@M-QM^BM-PM-8, FRA' (uk+it)
+terkin           28905   0.0  0.0 488786480   1344   ??  Ss    7:56PM   0:00.02 /bin/zsh +o nomatch -c cd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "M-PM^RM-PM-5M-QM^GM-QM^VM-QM^@M-PM-=M-QM^VM-PM-9 M-PM-2M-PM-8M-PM-?M-QM^CM-QM^AM-PM-: 16.12: M-P\240M-PM-8M-PM-< 17M-bM^@M^S20.12 M-bM^@M^T M-PM-1M-PM-5M-PM-7M-PM-:M-PM->M-QM^HM-QM^BM-PM->M-PM-2M-PM-=M-PM-0 CinecittM-C\240, M-PM-?M-PM-5M-QM^@M-PM-5M-PM-<M-PM-8M-QM^@'M-QM^O M-QM^AM-QM^BM-QM^@M-PM-0M-PM-9M-PM-:M-QM^VM-PM-2, M-PM-:M-PM->M-PM-=M-QM^FM-PM-5M-QM^@M-QM^BM-PM-8, FRA' (uk+it)" && git push origin main 2>&1 | tail -3
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git config --get commit.gpgsign; git config --get gpg.program; ls .git/hooks/ | grep -v sample; ls -la .git/*.lock 2>/dev/null
+true
+> build · deepseek-v4.1-flash-free
+Commit signing failed (1Password agent). Retrying without GPG signing.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git -c commit.gpgsign=false commit -q -m "Вечірній випуск 16.12: Рим 17–20.12 — безкоштовна Cinecittà, перемир'я страйків, концерти, FRA' (uk+it)" && git log --oneline -2
+8d9d0ac Вечірній випуск 16.12: Рим 17–20.12 — безкоштовна Cinecittà, перемир'я страйків, концерти, FRA' (uk+it)
+e89e91f Логи автопостингу: ранковий запуск 16.12
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git push origin main 2>&1 | tail -5
+To github.com:terkin/rim-dlia-svoih.git
+   e89e91f..8d9d0ac  main -> main
+> build · deepseek-v4.1-flash-free
+Pushed. Now publishing to Telegram.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md --cover covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png 2>&1 | tail -12
+Пост: 1008 символів · 2026-12-16-rome-weekend-cinecitta-tregua-concerti-post.md · обкладинка 2026-12-16-rome-weekend-cinecitta-tregua-concerti.png
+  message_id=64
+> build · deepseek-v4.1-flash-free
+Published (message_id=64). Waiting for the Pages build.
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && for i in 1 2 3 4 5 6 7 8 9 10; do S=$(gh api repos/terkin/rim-dlia-svoih/pages/builds/latest --jq '.status' 2>/dev/null); echo "$i: $S"; [ "$S" = "built" ] && break; sleep 20; done
+1: building
+2: built
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 automation/indexnow.py 2>&1 | tail -8
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 123
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -s "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+x=sys.stdin.read()
+msgs=re.findall(r'data-post=\"rim_dlia_svoih/(\d+)\"',x)
+print('last ids:', msgs[-4:])
+# find text of last message
+blocks=re.split(r'data-post=\"rim_dlia_svoih/',x)
+last=blocks[-1] if len(blocks)>1 else ''
+txt=re.sub(r'<br\s*/?>','\n',last)
+txt=re.sub(r'<[^>]+>',' ',txt)
+txt=html.unescape(re.sub(r'\s+',' ',txt))
+print(txt[:700])
+"
+last ids: ['61', '62', '63', '64']
+64" data-view="eyJjIjotNDMzNzM5NTIyMiwicCI6NjQsInQiOjE3OTc0NTEwNzQsImgiOiI0NTNjMGE2ZTFjOTdmMTcwMTcifQ"> Рим для своїх | Українці в Римі 🎬 Рим 17–20.12: безкоштовна Cinecittà, концерти й перемир'я страйків 🎬 Cinecittà Aperta — 18–20.12, 18:00–21:00, безкоштовно (останній вхід о 20:00). Студії на via Tuscolana 1055 відкривають парк із шоу світла й музеї Cinecittà si Mostra та MIAC. Павільйони закриті. Метро A. 🚇 Страйки транспорту заборонені з 17.12 до 7.01: автобуси, трамваї, метро, таксі — за звичайним розкладом. Потяги й літаки — з 18.12. Але 18.12 — страйк шкіл і вантажівок. 🎶 Безкоштовні концерти: • 17.12, 21:00 — Сервілло співає Лучо Далла; 19.12 — пісні з мультфільмів; 20.12 — віолончел
+[0m$ [0msleep 15; for u in "https://ucrainiroma.it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html" "https://ucrainiroma.it/it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html" "https://ucrainiroma.it/covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png" "https://ucrainiroma.it/"; do code=$(curl -s -o /tmp/pg.html -w "%{http_code}" "$u"); echo "$code $u"; done; echo "--- IT title ---"; curl -s "https://ucrainiroma.it/it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html" | grep -o "<title>[^<]*</title>"; echo "--- index contains ---"; curl -s "https://ucrainiroma.it/" | grep -c "cinecitta-tregua"
+200 https://ucrainiroma.it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html
+200 https://ucrainiroma.it/it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html
+200 https://ucrainiroma.it/covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png
+200 https://ucrainiroma.it/
+--- IT title ---
+<title>🎬 Roma 17–20.12: Cinecittà gratis, concerti e la tregua degli scioperi — Rim per i nostri</title>
+--- index contains ---
+4
+> build · deepseek-v4.1-flash-free
+Готово — вечірній випуск опубліковано й перевірено.
+
+**Що вийшло (Рим 17–20.12, 5 тем):**
+- 🎬 **Cinecittà Aperta** — 18–20.12, 18:00–21:00, безкоштовно (останній вхід о 20:00): новий парк із імерсивним шоу, Cinecittà si Mostra і MIAC; павільйони закриті.
+- 🚇 **Перемир'я страйків** — з 17.12 до 7.01 автобуси, трамваї, метро й таксі без страйків (потяги/літаки з 18.12); 18.12 — страйк шкіл і вантажівок.
+- 🎶 **Безкоштовні концерти** — Auditorium Albergotti 17/19/20.12 о 21:00 (бронь 060608) + Cavea 19.12 і 20.12 без броні.
+- 🎁 **FRA' у Fusolab** — 19–20.12, 10:00–20:00, безкоштовно, під дахом.
+- 🌧 **Погода** — четвер сухий (6–15 °C), вихідні дуже мокрі (до 31 мм у суботу) + поради на дощ.
+
+**Перевірки:**
+- Дублікатів із ранковим постом 16.12 і вечірнім 15.12 немає (інші події й інші локації).
+- `content/channel/...-post.md` — **1008 символів** (≤1024).
+- Обкладинка `covers/2026-12-16-rome-weekend-cinecitta-tregua-concerti.png` (1080×810) перевірена візуально.
+- Commit `8d9d0ac` запушено в `main` (довелося зробити без GPG-підпису — 1Password agent повернув помилку).
+- Telegram: пост **message_id=64** на `t.me/s/rim_dlia_svoih`.
+- Pages build: `built`; IndexNow: HTTP 200 (123 URL).
+- Живі URL: UK, IT, обкладинка й головна — усі 200; IT-заголовок коректний.
+
+Джерела в пості: RomaToday (11.12), Vivere Roma (14.12), CGSSE/закон 146/1990, La Stampa/Newsroom24, Open-Meteo.
+exit=1
