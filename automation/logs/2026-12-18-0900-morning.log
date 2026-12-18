@@ -3125,3 +3125,17 @@ Index: covers/generate.py
 ?? covers/2026-12-18-rome-natale-musei-paesaggi-space.png
 ?? covers/2026-12-18-rome-natale-musei-paesaggi-space.svg
 > build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && git add -A && git commit -q -m "Ранковий випуск 18.12: Natale nei Musei, Paesaggi dell'anima, безкоштовний Space Habitat, дерева-привиди (uk+it)" && git push origin main 2>&1 | tail -5 && git log --oneline -1
+To github.com:terkin/rim-dlia-svoih.git
+   05dfe73..5317c96  main -> main
+5317c96 Ранковий випуск 18.12: Natale nei Musei, Paesaggi dell'anima, безкоштовний Space Habitat, дерева-привиди (uk+it)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && python3 publish.py file content/channel/2026-12-18-rome-natale-musei-paesaggi-space-post.md --cover covers/2026-12-18-rome-natale-musei-paesaggi-space.png 2>&1 | tail -15
+Пост: 1003 символів · 2026-12-18-rome-natale-musei-paesaggi-space-post.md · обкладинка 2026-12-18-rome-natale-musei-paesaggi-space.png
+  message_id=66
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /Users/terkin/rim-dlia-svoikh && gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0:3] | .[] | {status, commit, created_at, updated_at, error: .error.message}'
+{"commit":"5317c96da0c1a82e409148281587d6fa03001e26","created_at":"2026-12-18T08:11:17Z","error":null,"status":"building","updated_at":"2026-12-18T08:11:17Z"}
+{"commit":"05dfe7307691fce75fbc2c6e31393b7362067ffd","created_at":"2026-12-17T08:04:54Z","error":null,"status":"built","updated_at":"2026-12-17T08:05:34Z"}
+{"commit":"8d9d0ac84865d968b7c61dab81cc4fbb7faea825","created_at":"2026-12-16T19:57:19Z","error":null,"status":"built","updated_at":"2026-12-16T19:57:39Z"}
+> build · deepseek-v4.1-flash-free
