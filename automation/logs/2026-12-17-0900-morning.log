@@ -1998,3 +1998,90 @@ edcef33 Ранковий випуск 16.12: велодоріжка Tevere–Mat
 2b9f1dc Логи автопостингу: вечірній запуск 15.12
 a8f401b Вечірній випуск 15.12: Рим 16–20.12 — страйк Italo, ковзанка, колядки (uk+it)
 > build · deepseek-v4.1-flash-free
+[0m$ [0mgit add -A && git commit -m "Ранковий випуск 17.12: безкоштовна виставка Scialoja, 116117, затори в Monti, концерт у Palladium, Magliana (uk+it)" && git push origin main
+[main 05dfe73] Ранковий випуск 17.12: безкоштовна виставка Scialoja, 116117, затори в Monti, концерт у Palladium, Magliana (uk+it)
+ 19 files changed, 2886 insertions(+), 998 deletions(-)
+ delete mode 100644 automation/logs/2026-12-02-0900-morning.log
+ create mode 100644 automation/logs/2026-12-17-0900-morning.log
+ create mode 100644 content/channel/2026-12-17-rome-scialoja-116117-monti-palladium-post.md
+ create mode 100644 content/extra/2026-12-17-rome-scialoja-116117-monti-palladium.md
+ create mode 100644 content/it/2026-12-17-rome-scialoja-116117-monti-palladium.md
+ create mode 100644 covers/2026-12-17-rome-scialoja-116117-monti-palladium.png
+ create mode 100644 covers/2026-12-17-rome-scialoja-116117-monti-palladium.svg
+ create mode 100644 docs/covers/2026-12-17-rome-scialoja-116117-monti-palladium.png
+ create mode 100644 docs/it/posts/2026-12-17-rome-scialoja-116117-monti-palladium.html
+ create mode 100644 docs/posts/2026-12-17-rome-scialoja-116117-monti-palladium.html
+To github.com:terkin/rim-dlia-svoih.git
+   8d9d0ac..05dfe73  main -> main
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 publish.py file content/channel/2026-12-17-rome-scialoja-116117-monti-palladium-post.md --cover covers/2026-12-17-rome-scialoja-116117-monti-palladium.png
+Пост: 1016 символів · 2026-12-17-rome-scialoja-116117-monti-palladium-post.md · обкладинка 2026-12-17-rome-scialoja-116117-monti-palladium.png
+  message_id=65
+> build · deepseek-v4.1-flash-free
+[0m$ [0mfor i in $(seq 1 30); do
+  out=$(gh api repos/terkin/rim-dlia-svoih/pages/builds --jq '.[0] | {status, commit: .commit, created_at}')
+  echo "$out"
+  echo "$out" | grep -q '"status":"built"' && break
+  sleep 8
+done
+{"commit":"05dfe7307691fce75fbc2c6e31393b7362067ffd","created_at":"2026-12-17T08:04:54Z","status":"building"}
+{"commit":"05dfe7307691fce75fbc2c6e31393b7362067ffd","created_at":"2026-12-17T08:04:54Z","status":"building"}
+{"commit":"05dfe7307691fce75fbc2c6e31393b7362067ffd","created_at":"2026-12-17T08:04:54Z","status":"building"}
+{"commit":"05dfe7307691fce75fbc2c6e31393b7362067ffd","created_at":"2026-12-17T08:04:54Z","status":"building"}
+{"commit":"05dfe7307691fce75fbc2c6e31393b7362067ffd","created_at":"2026-12-17T08:04:54Z","status":"built"}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mfor u in "https://ucrainiroma.it/posts/2026-12-17-rome-scialoja-116117-monti-palladium.html" "https://ucrainiroma.it/it/posts/2026-12-17-rome-scialoja-116117-monti-palladium.html" "https://ucrainiroma.it/covers/2026-12-17-rome-scialoja-116117-monti-palladium.png"; do echo "$u -> $(curl -s -o /dev/null -w '%{http_code}' "$u")"; done
+https://ucrainiroma.it/posts/2026-12-17-rome-scialoja-116117-monti-palladium.html -> 200
+https://ucrainiroma.it/it/posts/2026-12-17-rome-scialoja-116117-monti-palladium.html -> 200
+https://ucrainiroma.it/covers/2026-12-17-rome-scialoja-116117-monti-palladium.png -> 200
+[0m$ [0mpython3 automation/indexnow.py
+IndexNow → https://api.indexnow.org/indexnow
+  host: ucrainiroma.it
+  URLs: 125
+  HTTP 200
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcurl -sL "https://t.me/s/rim_dlia_svoih" | python3 -c "
+import sys,re,html
+t=sys.stdin.read()
+t=html.unescape(re.sub(r'<[^>]+>',' ',t))
+t=re.sub(r'\s+',' ',t)
+i=t.find('Рим 17.12')
+print(t[max(0,i-150):i+1600] if i!=-1 else 'NOT FOUND in top page')
+"
+локації. Деталі: https://ucrainiroma.it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html 2 views 19:57 Рим для своїх | Українці в Римі 🎨 Рим 17.12: Scialoja, 116117, затори Monti, концерт хорів 🎨 Scialoja, безкоштовно з сьогодні — до 27.02.2027 у Palazzo Carpegna і Ripense (via Ripense 6). 76 творів, зокрема Burri, de Kooning, Twombly, Morandi. Вт–пт 15:30–19:30, сб 10:30–19:30, нд/пн зачинено. 🩺 116117 у Лаціо — ~3 242 дзвінки/день у грудні проти 1 918 у листопаді (+69 %): грип і сервіс на весь регіон. Безкоштовно, 24/7; екстрені — 112/118. 🚗 Monti — 12 500 авто/день, піки 1 000/год, 3,5 км/год на via dei Serpenti, 11 хв/250 м. Понад 1 000 підписів; Santori: Campidoglio не діє. 🎶 Сьогодні 18:30 — безкоштовний концерт п'яти хорів у Teatro Palladium (piazza Bartolomeo Romano 8): сицилійські новени, абруцькі й українські пісні, госпел. 🎭 Magliana, 17–18.12 — безкоштовно: сьогодні 16:30 майстерня «Musica e Poesia», завтра 17:30 вистава «Dal Vesuvio al Cupolone» (via Greve 63). 🌤 6–15 °C, сухо, захід 16:40. Завтра дощ. Деталі: https://ucrainiroma.it/posts/2026-12-17-rome-scialoja-116117-monti-palladium.html 1 view 08:04 TWeb.init();
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit status --short
+M automation/logs/2026-12-17-0900-morning.log
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit diff --stat automation/logs/2026-12-17-0900-morning.log && tail -5 automation/logs/2026-12-17-0900-morning.log
+automation/logs/2026-12-17-0900-morning.log | 55 +++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+локації. Деталі: https://ucrainiroma.it/posts/2026-12-16-rome-weekend-cinecitta-tregua-concerti.html 2 views 19:57 Рим для своїх | Українці в Римі 🎨 Рим 17.12: Scialoja, 116117, затори Monti, концерт хорів 🎨 Scialoja, безкоштовно з сьогодні — до 27.02.2027 у Palazzo Carpegna і Ripense (via Ripense 6). 76 творів, зокрема Burri, de Kooning, Twombly, Morandi. Вт–пт 15:30–19:30, сб 10:30–19:30, нд/пн зачинено. 🩺 116117 у Лаціо — ~3 242 дзвінки/день у грудні проти 1 918 у листопаді (+69 %): грип і сервіс на весь регіон. Безкоштовно, 24/7; екстрені — 112/118. 🚗 Monti — 12 500 авто/день, піки 1 000/год, 3,5 км/год на via dei Serpenti, 11 хв/250 м. Понад 1 000 підписів; Santori: Campidoglio не діє. 🎶 Сьогодні 18:30 — безкоштовний концерт п'яти хорів у Teatro Palladium (piazza Bartolomeo Romano 8): сицилійські новени, абруцькі й українські пісні, госпел. 🎭 Magliana, 17–18.12 — безкоштовно: сьогодні 16:30 майстерня «Musica e Poesia», завтра 17:30 вистава «Dal Vesuvio al Cupolone» (via Greve 63). 🌤 6–15 °C, сухо, захід 16:40. Завтра дощ. Деталі: https://ucrainiroma.it/posts/2026-12-17-rome-scialoja-116117-monti-palladium.html 1 view 08:04 TWeb.init();
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit status --short
+M automation/logs/2026-12-17-0900-morning.log
+> build · deepseek-v4.1-flash-free
+> build · deepseek-v4.1-flash-free
+Готово — ранковий пост за 17.12.2026 опубліковано.
+
+**Теми випуску (усі римські, факти підтверджені 2+ джерелами):**
+1. 🎨 Виставка **Toti Scialoja. Le forme del tempo** — відкриття сьогодні, до 27.02.2027, безкоштовно, Palazzo Carpegna і Ripense.
+2. 🩺 **116117 у Лаціо** — +69 % дзвінків у грудні, практика використання (24/7, безкоштовно, не екстрені випадки).
+3. 🚗 **Rione Monti** — 12 500 авто/день, 3–3,5 км/год, петиція й вимоги комітету.
+4. 🎶 Безкоштовний концерт **п'яти університетських хорів** у Teatro Palladium сьогодні о 18:30.
+5. 🎭 **Incontr'Arti… a Natale** — безкоштовні майстерня (17.12, 16:30) і вистава (18.12, 17:30) у Magliana.
+- Плюс короткий блок погоди (6–15 °C, сухо, захід 16:40) із прогнозом на вихідні.
+
+**Файли:**
+- `content/extra/2026-12-17-rome-scialoja-116117-monti-palladium.md`
+- `content/it/2026-12-17-rome-scialoja-116117-monti-palladium.md`
+- `content/channel/2026-12-17-rome-scialoja-116117-monti-palladium-post.md` (1017 символів ≤ 1024)
+- `covers/2026-12-17-rome-scialoja-116117-monti-palladium.svg` / `.png` (1080×810)
+
+**Публікація та перевірка:**
+- Коміт `05dfe73` → запушено в `main`
+- `publish.py` → `message_id=65` (канал @rim_dlia_svoih, пост видно в `t.me/s/rim_dlia_svoih`)
+- GitHub Pages build: `built`
+- IndexNow: HTTP 200 (125 URL)
+- Живі сторінки: UA / IT / обкладинка — усі HTTP 200
+exit=0

@@ -591,6 +591,15 @@ COVERS = [
         "accent": "#A78BFA",
         "icon": "frame",
     },
+    {
+        "file": "2026-12-18-rome-natale-musei-paesaggi-space",
+        "kicker": "П'ЯТНИЦЯ",
+        "title": ["РИМ 18.12:", "МУЗЕЇ Й ДОЩ"],
+        "sub": "Natale nei Musei · Space · дерева",
+        "date": "18 ГРУДНЯ 2026",
+        "accent": "#7DD3FC",
+        "icon": "frame",
+    },
 ]
 
 
